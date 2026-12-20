@@ -194,13 +194,19 @@ with sync_playwright() as p:
     pp = b.new_page(viewport={"width": 390, "height": 844}); perr = []
     pp.on("pageerror", lambda e: perr.append(str(e)))
     pp.goto(PURL); pp.wait_for_timeout(300)
+    drafts = [a for a in ARTS if a["id"] not in _appr]
     pp.click("#open-search"); pp.fill("#sq", "passport"); pp.press("#sq", "Enter")
-    check("production: search does not surface drafts (Kenyan passport guide is in review)", pp.locator("#search-status a[href='#guide/kenyan-passport-abroad']").count() == 0)
+    kp_approved = BYSLUG["kenyan-passport-abroad"]["id"] in _appr
+    check("production: search shows the Kenyan passport guide only once approved", (pp.locator("#search-status a[href='#guide/kenyan-passport-abroad']").count() == 1) == kp_approved)
     pp.click("dialog#search [data-close]")
     pp.click("button[data-to=FR]"); pp.wait_for_timeout(200)
     check("production: France filter lists approved guides only, no 'In review' label anywhere", pp.locator("main .inreview:not(#resources .inreview)").count() == 0 and pp.locator("#featured a.lead").count() == 1 and not perr)
-    pp.goto(PURL + "#guide/kenyan-passport-abroad"); pp.wait_for_timeout(300)
-    check("production: a draft's address shows nothing", pp.locator("#guide-title").count() == 0)
+    if drafts:
+        pp.goto(PURL + "#guide/" + drafts[0]["slug"]); pp.wait_for_timeout(300)
+        check(f"production: a draft's address shows nothing ({drafts[0]['slug']})", pp.locator("#guide-title").count() == 0)
+    pp.goto(PURL + "#guide/kenyan-passport-abroad"); pp.wait_for_timeout(500)
+    check("production: approved batch-01 guide opens with its sources and approval line" if kp_approved else "production: Kenyan passport draft not reachable",
+          (pp.locator(".sources li").count() >= 1 and "Reviewed and approved by" in pp.text_content("#guide-view")) if kp_approved else pp.locator("#guide-title").count() == 0)
     pp.close()
     pg.goto(URL + "#guide/kenyan-passport-abroad"); pg.click("button[data-lang=fr]"); pg.wait_for_timeout(300)
     check("staging: audience note shown in FR on the Kenyan passport guide", "citoyens kényans" in pg.text_content(".curated.audience"))
