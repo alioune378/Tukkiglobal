@@ -1,0 +1,13 @@
+{
+  "note": "Keyed by article slug. Geographic scope corrections for articles whose package location is a service city but whose title and procedure cover a whole province or country. Locations (country/province/city) are NOT changed; only the scope is stated. Any article not listed here takes its scope from its fields: city -> city, province -> subnational, country -> national, region 'Global' -> global, otherwise regional.",
+  "scopes": {
+    "open-bank-account-canada": {"geo_scope": "national", "reason": "Title and content cover opening a bank account anywhere in Canada (federal consumer rules)."},
+    "buy-used-car-quebec": {"geo_scope": "subnational", "reason": "Title and content cover Québec-wide SAAQ rules, not Montréal only."},
+    "foreign-diploma-recognition-quebec": {"geo_scope": "subnational", "reason": "Title and content cover Québec's recognition bodies (province-wide)."},
+    "register-business-senegal": {"geo_scope": "national", "reason": "National business registration procedure; Dakar is only where the agency sits."},
+    "register-business-cote-divoire": {"geo_scope": "national", "reason": "National CEPICI procedure for all of Côte d'Ivoire."},
+    "register-business-ghana": {"geo_scope": "national", "reason": "National ORC procedure for all of Ghana."},
+    "register-business-kenya": {"geo_scope": "national", "reason": "National BRS procedure for all of Kenya."},
+    "connect-ghana-diaspora-office": {"geo_scope": "national", "reason": "National diaspora office serving returns to any part of Ghana."}
+  }
+}

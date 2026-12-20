@@ -193,6 +193,21 @@
     },
     "editorial_note": {
       "type": "string"
+    },
+    "geo_scope": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "city",
+        "subnational",
+        "national",
+        "regional",
+        "global",
+        null
+      ],
+      "description": "Where the article applies, at the level it was researched. Optional: derived from city/province/country/region when absent; a collection's geo.json (keyed by slug) can state it when a guide is filed under a service city but covers a whole province or country. Never change an article's location to balance the front page."
     }
   }
 }

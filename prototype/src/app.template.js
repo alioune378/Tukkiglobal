@@ -17,7 +17,7 @@ const T = {
   cpNextT:"What happens next",cpNext:"Your submission goes to the editorial review queue. An editor may ask for evidence, permission or revisions; only approved submissions can be published. You may also report a correction on an existing article.",
   cpSubmit:"Submit a contribution",cpRules:"Read editorial guidelines",cpFormT:"Your contribution",cpF1:"Title",cpF2:"Content category",cpF3:"Country/city",cpF4:"Language",cpF5:"Your original text",cpF6:"Public source links",cpF7:"Media credit and permission",cpF8:"Conflict-of-interest disclosure",cpF9:"Contact details (private)",cpDemo:"Prototype: in the live site this goes to the editorial review queue after you sign in. Nothing was sent.",cpLegal:"Contributor terms, privacy notice and rights consent will be added after legal review.",
   contribMore:"How contributing works",multiCountry:"Several countries",bizT2:"Business & directory",protoReal:"Launch edition · Guides checked against official sources. The business directory opens soon.",inReview:"In review",cat_all:"All",cat_mobility:"Settling in",cat_money:"Money",cat_transport:"Transport",cat_housing:"Housing",cat_education:"Education",cat_careers:"Work",cat_business:"Business",cat_health:"Health",catLabel:"Filter guides by topic",
-  approvedBy:"Reviewed and approved by {name}",revT:"Official sources checked {date} · Editorial review in progress",revP:"Researched from official sources on {date}. An ADUNYAA editor must recheck every condition and link before publication.",
+  approvedBy:"Reviewed and approved by {name}",scope_city:"City guide",scope_sub_CA:"Province-wide",scope_sub_US:"State-wide",scope_sub:"Region-wide",scope_national:"Nationwide",scope_regional:"Multi-country",scope_global:"Worldwide",reg_Africa:"Africa",reg_Europe:"Europe","reg_North America":"North America","reg_Middle East":"Middle East",reg_Asia:"Asia","reg_Europe / Asia":"Europe / Asia",reg_Global:"Worldwide",geoShowing:"Showing what applies to {place}",geoCount:"{n} article(s) specific to {place}",geoClear:"Show everything",geoNone:"No guide has been researched for {place} yet.",geoNoneP:"ADUNYAA publishes only guides researched independently for each place, never copies of another city’s guide. Meanwhile, these apply more widely:",geoContrib:"Know {place} well? Help write its first guide.",geoEmptySec:"Nothing in this section for {place} yet.",showMore:"Show more",loading:"Loading the article…",loadErr:"This article could not be loaded. Check your connection and try again.",revT:"Official sources checked {date} · Editorial review in progress",revP:"Researched from official sources on {date}. An ADUNYAA editor must recheck every condition and link before publication.",
   bylineNone:"Researched from official sources",bylineNone2:"No individual author · awaiting editorial approval",checkedL:"Sources last checked",pubL:"Published",pubNone:"not yet — in review",minRead:"{n} min read",
   sourcesT:"Official sources",sourcesP:"Each number in the text links to the source below. Links open the official page.",inEN:"page in English",inFR:"page in French",accessed:"accessed {date}",
   reportBtn:"Report an error",reportT:"Report an error",reportSub:"Tell the editors what is wrong or out of date. Reports go to editorial review, never straight to the article.",reportLabel:"What needs correcting?",reportSend:"Send to editors",reportDemo:"Prototype: in the live site this report goes to the editors’ review queue. Nothing was sent.",reportDraft:"Error reports open once the guide is published.",
@@ -56,7 +56,7 @@ const T = {
   cpNextT:"Et ensuite ?",cpNext:"Votre proposition rejoint la file de révision éditoriale. Un éditeur peut demander des preuves, autorisations ou modifications ; seules les propositions approuvées peuvent être publiées. Vous pouvez également signaler une correction sur un article existant.",
   cpSubmit:"Proposer une contribution",cpRules:"Lire les règles éditoriales",cpFormT:"Votre contribution",cpF1:"Titre",cpF2:"Catégorie",cpF3:"Pays/ville",cpF4:"Langue",cpF5:"Texte original",cpF6:"Sources publiques",cpF7:"Crédit média et autorisation",cpF8:"Déclaration de conflit d’intérêts",cpF9:"Coordonnées (privées)",cpDemo:"Prototype : sur le site réel, cette proposition rejoint la file de révision éditoriale après connexion. Rien n’a été envoyé.",cpLegal:"Les conditions des contributeurs, l’avis de confidentialité et le consentement aux droits seront ajoutés après examen juridique.",
   contribMore:"Comment contribuer",multiCountry:"Plusieurs pays",bizT2:"Entreprendre et annuaire",protoReal:"Édition de lancement · Guides vérifiés à partir de sources officielles. L’annuaire des entreprises ouvre bientôt.",inReview:"En relecture",cat_all:"Tout",cat_mobility:"S’installer",cat_money:"Argent",cat_transport:"Transport",cat_housing:"Logement",cat_education:"Éducation",cat_careers:"Emploi",cat_business:"Entreprise",cat_health:"Santé",catLabel:"Filtrer les guides par thème",
-  approvedBy:"Relu et validé par {name}",revT:"Sources officielles vérifiées le {date} · Relecture éditoriale en cours",revP:"Recherche effectuée à partir de sources officielles le {date}. Un éditeur ADUNYAA doit revérifier chaque condition et chaque lien avant toute publication.",
+  approvedBy:"Relu et validé par {name}",scope_city:"Guide local",scope_sub_CA:"Toute la province",scope_sub_US:"Tout l’État",scope_sub:"Toute la région",scope_national:"Tout le pays",scope_regional:"Plusieurs pays",scope_global:"Partout",reg_Africa:"Afrique",reg_Europe:"Europe","reg_North America":"Amérique du Nord","reg_Middle East":"Moyen-Orient",reg_Asia:"Asie","reg_Europe / Asia":"Europe / Asie",reg_Global:"Monde",geoShowing:"Ce qui s’applique à : {place}",geoCount:"{n} article(s) propre(s) à : {place}",geoClear:"Tout afficher",geoNone:"Aucun guide n’a encore été réalisé pour : {place}.",geoNoneP:"ADUNYAA ne publie que des guides documentés séparément pour chaque lieu, jamais la copie du guide d’une autre ville. En attendant, ceux-ci s’appliquent plus largement :",geoContrib:"Vous connaissez bien : {place} ? Aidez à écrire son premier guide.",geoEmptySec:"Rien dans cette rubrique pour : {place}, pour l’instant.",showMore:"Afficher plus",loading:"Chargement de l’article…",loadErr:"Impossible de charger cet article. Vérifiez votre connexion et réessayez.",revT:"Sources officielles vérifiées le {date} · Relecture éditoriale en cours",revP:"Recherche effectuée à partir de sources officielles le {date}. Un éditeur ADUNYAA doit revérifier chaque condition et chaque lien avant toute publication.",
   bylineNone:"Rédigé à partir de sources officielles",bylineNone2:"Aucun auteur individuel · en attente de validation éditoriale",checkedL:"Sources vérifiées le",pubL:"Publication",pubNone:"pas encore — en relecture",minRead:"{n} min de lecture",
   sourcesT:"Sources officielles",sourcesP:"Chaque numéro du texte renvoie à la source ci-dessous. Les liens ouvrent la page officielle.",inEN:"page en anglais",inFR:"page en français",accessed:"consultée le {date}",
   reportBtn:"Signaler une erreur",reportT:"Signaler une erreur",reportSub:"Indiquez aux éditeurs ce qui est faux ou dépassé. Les signalements passent en relecture, jamais directement dans l’article.",reportLabel:"Que faut-il corriger ?",reportSend:"Envoyer aux éditeurs",reportDemo:"Prototype : sur le site réel, ce signalement arrive dans la file de relecture des éditeurs. Rien n’a été envoyé.",reportDraft:"Les signalements seront ouverts une fois le guide publié.",
@@ -96,6 +96,13 @@ const AU = {rN:["DZ","EG","LY","MR","MA","TN"],rW:["BJ","BF","CV","CI","GM","GH"
   rC:["BI","CM","CF","TD","CG","CD","GQ","GA","ST"],rE:["KM","DJ","ER","ET","KE","MG","MU","RW","SC","SO","SS","SD","TZ","UG"],
   rS:["AO","BW","SZ","LS","MW","MZ","NA","ZA","ZM","ZW"]};
 const REAL = ARTICLES.length > 0;
+// Geography. Continent of each destination (African countries come from the reference data).
+const CONT = {CA:"North America",US:"North America",FR:"Europe",GB:"Europe",ES:"Europe",IT:"Europe",TR:"Europe",AE:"Middle East",CN:"Asia"};
+const contOf = iso => !iso ? null : AFRICA.some(c => c.iso2 === iso) ? "Africa" : CONT[iso] || null;
+const aCont = a => a.country ? contOf(a.country) : a.region;
+const PROV = {AB:["Alberta","Alberta"],BC:["British Columbia","Colombie-Britannique"],MB:["Manitoba","Manitoba"],NB:["New Brunswick","Nouveau-Brunswick"],
+  NL:["Newfoundland and Labrador","Terre-Neuve-et-Labrador"],NS:["Nova Scotia","Nouvelle-Écosse"],NT:["Northwest Territories","Territoires du Nord-Ouest"],
+  NU:["Nunavut","Nunavut"],ON:["Ontario","Ontario"],PE:["Prince Edward Island","Île-du-Prince-Édouard"],QC:["Québec","Québec"],SK:["Saskatchewan","Saskatchewan"],YT:["Yukon","Yukon"]};
 const bySlug = s => ARTICLES.find(a => a.slug === s);
 
 // TEST content — sample headlines only; never presented as real articles, people or businesses.
@@ -146,8 +153,16 @@ const bizTile = () => `<div class="bph"><svg viewBox="0 0 24 24" fill="none" str
 const tt = a => a.t[lang];
 const badge = a => a && a.status === "published" ? "" : `<span class="inreview">${esc(T[lang].inReview)}</span>`;
 const akick = a => `<span class="kicker">${esc(T[lang]["cat_" + a.category] || a.category)} ${badge(a)}</span>`;
-const where = a => [a.city, a.country ? nameOf(a.country) : a.region].filter(Boolean).join(", ");
-const aplace = a => `<div class="meta"><span>${esc(where(a))}</span><span>${esc(fmt(T[lang].minRead, {n: tt(a).minutes || 2}))}</span></div>`;
+const provName = a => a.country === "CA" && PROV[a.province] ? PROV[a.province][lang === "fr" ? 1 : 0] : a.province;
+const regName = r => T[lang]["reg_" + r] || r;
+// Where an article applies, at the level it was researched: city, province/state, country, several countries or worldwide.
+const where = a => a.scope === "city" ? [a.city, nameOf(a.country)].filter(Boolean).join(", ")
+  : a.scope === "subnational" ? [provName(a), nameOf(a.country)].filter(Boolean).join(", ")
+  : a.scope === "national" ? nameOf(a.country)
+  : a.scope === "global" ? T[lang].reg_Global
+  : (a.relatedCountries || []).length ? a.relatedCountries.map(nameOf).join(" · ") : regName(a.region);
+const scopeName = a => a.scope === "subnational" ? (T[lang]["scope_sub_" + a.country] || T[lang].scope_sub) : T[lang]["scope_" + a.scope];
+const aplace = a => `<div class="meta"><span>${esc(where(a))}</span>${a.scope === "global" ? "" : `<span class="scope scope-${a.scope}">${esc(scopeName(a))}</span>`}<span>${esc(fmt(T[lang].minRead, {n: tt(a).minutes || 2}))}</span></div>`;
 const href = a => `#guide/${a.slug}`;
 const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-CA", {day:"numeric", month:"long", year:"numeric"});
 function md(src, slug){
@@ -177,66 +192,175 @@ function fillSelects(){
 }
 
 let cat = "all";
+// Homepage selection. Nothing is hard-wired to a place: every block picks from the articles that
+// apply to the chosen destination (or to everyone, by default), spreading picks across continents,
+// countries and cities. On the default page no city appears more than twice and no country more than
+// three times while other suitable articles exist. A daily rotation varies the order among equals
+// (?seed=N pins it, for tests and previews).
+const SEED = (() => { const p = new URLSearchParams(location.search).get("seed"); return p !== null && p !== "" ? +p : Math.floor(Date.now() / 864e5); })();
+const jitter = s => { let x = (2166136261 ^ SEED) >>> 0; for (const c of s) x = Math.imul(x ^ c.charCodeAt(0), 16777619); return ((x >>> 0) % 1000) / 1000; };
+const PRI = {high:3, standard:2, low:1};
+const base = a => (PRI[a.priority] || 1) + jitter(a.slug) * 1.2;
+let geo = null;           // {iso, origin, label} for a country, or {region, label} for an African region
+let shown = 12;           // pagination of topic lists
+const geoCountries = () => !geo ? null : geo.region ? AU[geo.region] : [geo.iso, geo.origin].filter(Boolean);
+// 2 = researched for the chosen place, 1 = a broader guide that also applies there, 0 = elsewhere
+function fit(a){
+  if (!geo) return 2;
+  const cs = geoCountries();
+  if (cs.includes(a.country) || (a.relatedCountries || []).some(c => cs.includes(c))) return 2;
+  if (a.scope === "global") return 1;
+  if (a.scope === "regional" && !a.country && cs.some(c => contOf(c) === a.region)) return 1;
+  return 0;
+}
+function picker(){
+  const used = new Set(), city = {}, country = {};
+  const CITY_MAX = geo ? 99 : 2, COUNTRY_MAX = geo ? 99 : 3;
+  // blk: pass the same object to several calls that form one visual block (e.g. big card + list)
+  return (pool, n, bonus, blk) => {
+    const b = blk || {}, out = [];
+    const bCity = b.city = b.city || {}, bCountry = b.country = b.country || {}, bCont = b.cont = b.cont || {}, taken = b.taken = b.taken || new Set();
+    while (out.length < n) {
+      // default page: each article appears once. For a chosen destination, every section lists what it has
+      // for that place, even if the same article is already featured above.
+      const left = pool.filter(a => (geo || !used.has(a.slug)) && !taken.has(a.slug));
+      if (!left.length) break;
+      const level = lvl => left.filter(a => {
+        const c = a.scope === "city" && a.city, k = a.country;
+        if ((c && (city[c] || 0) >= CITY_MAX) || (k && (country[k] || 0) >= COUNTRY_MAX)) return false;
+        return lvl < 2 || !((c && bCity[c]) || ((!geo || geo.region) && k && bCountry[k]));
+      });
+      const cand = level(2).length ? level(2) : level(1).length ? level(1) : left;
+      const score = a => fit(a) * 10 + base(a) + (bonus ? bonus(a) : 0) + (bCont[aCont(a)] ? 0 : 1.5);
+      const best = cand.reduce((m, a) => score(a) > score(m) ? a : m);
+      out.push(best); used.add(best.slug); taken.add(best.slug);
+      const c = best.scope === "city" && best.city;
+      if (c) { city[c] = (city[c] || 0) + 1; bCity[c] = 1; }
+      if (best.country) { country[best.country] = (country[best.country] || 0) + 1; bCountry[best.country] = 1; }
+      bCont[aCont(best)] = 1;
+    }
+    return out;
+  };
+}
+// Full lists: most relevant first, never two from the same country in a row when avoidable.
+function spread(list){
+  const rest = list.slice().sort((a, b) => fit(b) - fit(a) || base(b) - base(a)), out = [];
+  while (rest.length) {
+    const last = out.length ? out[out.length - 1].country : null;
+    const i = rest.findIndex(a => fit(a) === fit(rest[0]) && (!a.country || a.country !== last));
+    out.push(rest.splice(i < 0 ? 0 : i, 1)[0]);
+  }
+  return out;
+}
+function setGeo(g){
+  geo = g; shown = 12; render();
+  const bar = $("geo-bar"); (bar.hidden ? $("discover") : bar).scrollIntoView({behavior:"smooth", block:"start"});
+}
+const PRACTICAL = ["mobility","info","careers","return","community"];
+const isPractical = a => PRACTICAL.includes(a.section) && a.type !== "culture";
+
 function renderReal(){
-  const t = T[lang], A = slug => bySlug(slug);
-  const lead = A("first-30-days-montreal") || ARTICLES[0];
+  const t = T[lang], pick = picker();
+  const pool = ARTICLES.filter(a => fit(a) > 0);
+  const specific = pool.filter(a => fit(a) === 2);
+  const placeName = geo ? geo.label : "";
   const pic = (a, sizes, eager) => a.photo ? photo(a.photo, sizes, eager) + credit(a.photo) : "";
   const row = a => `<a class="card row${a.photo ? "" : " nophoto"}" href="${href(a)}"><div>${akick(a)}<h3 class="hl">${esc(tt(a).title)}</h3>${aplace(a)}</div>${a.photo ? photo(a.photo, "120px") + credit(a.photo) : ""}</a>`;
   const item = a => `<a class="card col-item nophoto" href="${href(a)}">${akick(a)}<h3 class="hl">${esc(tt(a).title)}</h3><p>${esc(tt(a).excerpt)}</p>${aplace(a)}${a.credit ? `<div class="meta src-credit">${esc(a.credit)}</div>` : ""}</a>`;
-  $("featured").innerHTML = `<a class="lead" href="${href(lead)}">${pic(lead, "(max-width:760px) 100vw, (max-width:1080px) 64vw, 620px", true)}${akick(lead)}<h3 class="hl">${esc(tt(lead).title)}</h3><p>${esc(tt(lead).excerpt)}</p>${aplace(lead)}</a>`;
-  $("featured-side").innerHTML = ["settle-paris","settle-london","register-business-senegal"].map(A).filter(Boolean).map(a =>
+  const emptySec = () => `<p class="geo-empty-sec">${esc(fmt(t.geoEmptySec, {place: placeName}))}</p>`;
+
+  // where the reader is looking
+  $("geo-bar").hidden = !geo;
+  $("geo-bar").innerHTML = geo ? `<p><b>${esc(fmt(t.geoShowing, {place: placeName}))}</b><span>${esc(fmt(t.geoCount, {n: specific.length, place: placeName}))}</span></p><button class="btn" type="button" data-geo-clear>${esc(t.geoClear)}</button>` : "";
+
+  // front: by default a guide that concerns everyone; for a destination, the best guide researched for it
+  const notWatch = pool.filter(a => a.type !== "watch");
+  const fblk = {};
+  const lead = !geo ? pick(ARTICLES.filter(a => (a.scope === "global" || a.scope === "regional") && a.type === "guide"), 1, null, fblk)[0] || pick(notWatch, 1, null, fblk)[0]
+                    : pick(notWatch, 1, a => a.photo ? 1 : 0, fblk)[0];
+  const none = geo && !specific.length;
+  $("featured").innerHTML = (none ? `<div class="geo-none" role="note"><b>${esc(fmt(t.geoNone, {place: placeName}))}</b><p>${esc(t.geoNoneP)}</p><button class="btn" type="button" data-open-signin>${esc(fmt(t.geoContrib, {place: placeName}))}</button></div>` : "") +
+    (lead ? `<a class="lead${lead.photo ? "" : " nophoto"}" href="${href(lead)}">${pic(lead, "(max-width:760px) 100vw, (max-width:1080px) 64vw, 620px", true)}${akick(lead)}<h3 class="hl">${esc(tt(lead).title)}</h3><p>${esc(tt(lead).excerpt)}</p>${aplace(lead)}</a>` : "");
+  // a lead without a photo leaves room on wide screens: two more picks from other places
+  if (lead && !lead.photo) $("featured").innerHTML += `<div class="lead-more">${pick(geo ? notWatch.filter(x => fit(x) === 2) : notWatch, 2, null, fblk).map(row).join("")}</div>`;
+  // the side column shows only articles researched for the destination (broader guides appear in the sections below)
+  $("featured-side").innerHTML = pick(geo ? notWatch.filter(a => fit(a) === 2) : notWatch, 3, null, fblk).map(a =>
     `<a class="mini nophoto" href="${href(a)}"><div>${akick(a)}<h3 class="hl">${esc(tt(a).title)}</h3>${aplace(a)}</div></a>`).join("");
-  const PRACTICAL = ["mobility","info","careers","return","community"];
-  const practical = ARTICLES.filter(a => PRACTICAL.includes(a.section) && a.type !== "culture");
+
+  // practical guides
+  const practical = pool.filter(isPractical);
   $("cats").innerHTML = ["all", ...PRACTICAL].map(c => `<button type="button" data-cat="${c}" aria-pressed="${c === cat}">${esc(t["sec_" + c])}</button>`).join("");
   if (cat === "all") {
-    const big = A("foreign-diploma-recognition-quebec");
-    $("guides-body").innerHTML =
-      `<a class="card g-big" href="${href(big)}">${pic(big, "(max-width:760px) 100vw, 700px")}${akick(big)}<h3 class="hl">${esc(tt(big).title)}</h3><p>${esc(tt(big).excerpt)}</p>${aplace(big)}</a>` +
-      `<div class="g-list">${["settle-new-york","settle-toronto","recognize-diploma-europe","return-senegal-customs","compare-remittance-costs"].map(A).filter(Boolean).map(row).join("")}</div>`;
-    $("guides-body").className = "guides";
+    const blk = {}, big = pick(practical, 1, a => a.photo ? 2 : 0, blk)[0], rows = pick(practical, 5, null, blk);
+    $("guides-body").innerHTML = big ? `<a class="card g-big${big.photo ? "" : " nophoto"}" href="${href(big)}">${pic(big, "(max-width:760px) 100vw, 700px")}${akick(big)}<h3 class="hl">${esc(tt(big).title)}</h3><p>${esc(tt(big).excerpt)}</p>${aplace(big)}</a>` +
+      `<div class="g-list">${rows.map(row).join("")}</div>` : emptySec();
+    $("guides-body").className = big ? "guides" : "";
   } else {
-    $("guides-body").innerHTML = `<div class="list-all">${practical.filter(a => a.section === cat).map(row).join("")}</div>`;
+    const list = spread(practical.filter(a => a.section === cat));
+    $("guides-body").innerHTML = list.length ? `<div class="list-all">${list.slice(0, shown).map(row).join("")}</div>` +
+      (list.length > shown ? `<button class="btn more-btn" type="button" data-more>${esc(t.showMore)} (${list.length - shown})</button>` : "") : emptySec();
     $("guides-body").className = "";
   }
   $("all-guides").textContent = `${t.allGuides} (${practical.length})`;
+
   // stories, interviews and culture: curated external material, text-only (no photos of named people)
   $("stories").hidden = false;
   $("stories-title").textContent = t.storiesT2;
-  $("stories-body").innerHTML = ARTICLES.filter(a => a.section === "stories" || a.type === "culture").map(item).join("");
-  const biz = A("start-small-business-montreal");
-  $("biz-feature").innerHTML = (biz ? `<a class="card b-feature" href="${href(biz)}">${pic(biz, "(max-width:760px) 100vw, 400px")}${akick(biz)}<h3 class="hl">${esc(tt(biz).title)}</h3></a>` : "") +
-    `<div class="g-list biz-guides">${ARTICLES.filter(a => a.section === "business" && a.slug !== "start-small-business-montreal").slice(0, 4).map(row).join("")}</div>`;
+  const stories = spread(pool.filter(a => a.section === "stories" || a.type === "culture"));
+  $("stories-body").innerHTML = stories.length ? stories.map(item).join("") : emptySec();
+
+  // business guides (the directory itself stays empty until listings pass screening)
+  const bizPool = pool.filter(a => a.section === "business");
+  const bblk = {}, biz = pick(bizPool, 1, a => a.photo ? 2 : 0, bblk)[0];
+  $("biz-feature").innerHTML = biz ? `<a class="card b-feature${biz.photo ? "" : " nophoto"}" href="${href(biz)}">${pic(biz, "(max-width:760px) 100vw, 400px")}${akick(biz)}<h3 class="hl">${esc(tt(biz).title)}</h3>${aplace(biz)}</a>` +
+    `<div class="g-list biz-guides">${pick(bizPool, 4, null, bblk).map(row).join("")}</div>` : emptySec();
   $("biz").innerHTML = `<div class="dir-empty"><p>${esc(t.dirIntro)}</p><p class="empty-line">${esc(t.dirEmpty)}</p></div>`;
   $("biz-ctas").innerHTML = `<button class="btn solid" type="button" data-open-signin>${esc(t.dirCta)}</button> <a class="btn" href="#resources">${esc(t.dirRes)}</a>`;
   document.querySelectorAll(".ad").forEach(ad => { const c = ad.querySelector("a"); if (c) c.textContent = t.adCta2; });
+
   // Play: editorial selections that link to official providers — no embeds, no images
-  $("play-body").innerHTML = ARTICLES.filter(a => a.section === "play").map(a =>
-    `<div class="tile text"><a href="${href(a)}">${akick(a)}<h3 class="hl">${esc(tt(a).title)}</h3><p>${esc(tt(a).excerpt)}</p></a><div class="meta">${esc(a.credit || "")}</div>${a.watchUrl ? `<a class="watch" href="${esc(a.watchUrl)}" target="_blank" rel="noopener noreferrer">${esc(t.watchBtn)} ↗</a>` : ""}</div>`).join("");
+  const play = spread(pool.filter(a => a.section === "play"));
+  $("play-body").innerHTML = play.length ? play.map(a =>
+    `<div class="tile text"><a href="${href(a)}">${akick(a)}<h3 class="hl">${esc(tt(a).title)}</h3><p>${esc(tt(a).excerpt)}</p></a><div class="meta">${esc(a.credit || "")}</div>${a.watchUrl ? `<a class="watch" href="${esc(a.watchUrl)}" target="_blank" rel="noopener noreferrer">${esc(t.watchBtn)} ↗</a>` : ""}</div>`).join("") : emptySec();
   $("play-note").textContent = t.watchNote;
-  // official resources: separate from the business directory
+
+  // official resources: separate from the business directory; filtered to the destination when one is chosen
+  const cs = geoCountries();
+  const res = RESOURCES.filter(x => !cs || !x.country || cs.includes(x.country));
   const groups = {};
-  RESOURCES.forEach(x => { const k = x.country ? nameOf(x.country) : t.multiCountry; (groups[k] = groups[k] || []).push(x); });
+  res.forEach(x => { const k = x.country ? nameOf(x.country) : t.multiCountry; (groups[k] = groups[k] || []).push(x); });
   $("resources-body").innerHTML = Object.keys(groups).sort((a, b) => a.localeCompare(b, lang)).map(k =>
     `<div class="res-group"><h3>${esc(k)}</h3><ul>${groups[k].map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(lang === "fr" ? x.title_fr : x.title_en)} ↗</a><span>${esc(x.organization)}${x.city ? " · " + esc(x.city) : ""} · ${esc(t.resKind)}</span>${badge()}</li>`).join("")}</ul></div>`).join("");
-  $("resources").hidden = !RESOURCES.length;
+  $("resources").hidden = !res.length;
   $("biz-title").textContent = t.bizT2;
   document.querySelector("#businesses .note").hidden = true;
   document.querySelector("#businesses .list-cta").hidden = true;
   document.querySelector(".proto .proto-long").textContent = t.protoReal;
 }
 
+// Full text, disclaimers and sources of each article load when it opens (content/<slug>.json),
+// so the front page stays light however many guides exist.
+const BODY = {};
+const loadBody = a => BODY[a.slug] ? Promise.resolve(BODY[a.slug])
+  : fetch(`content/${a.slug}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => (BODY[a.slug] = d));
 function renderGuide(slug){
   const a = bySlug(slug), t = T[lang];
   if (!a) { $("guide-view").innerHTML = ""; return false; }
-  const x = tt(a);
+  const full = BODY[a.slug];
+  if (!full) {
+    $("guide-view").innerHTML = `<div class="art"><div class="crumb"><a href="#home">${esc(t.back)}</a> · <span>${esc(where(a))}</span></div>${akick(a)}<h1 id="guide-title">${esc(tt(a).title)}</h1><p class="standfirst">${esc(tt(a).excerpt)}</p><p class="loading" role="status">${esc(t.loading)}</p></div>`;
+    loadBody(a).then(() => { if (location.hash === "#guide/" + slug) renderGuide(slug); })
+      .catch(() => { const l = document.querySelector("#guide-view .loading"); if (l) l.textContent = t.loadErr; });
+    return true;
+  }
+  const x = Object.assign({}, tt(a), full.t[lang]);
   const fig = a.photo ? `<figure>${photo(a.photo, "(max-width:760px) 100vw, 720px", true)}<figcaption>${esc(PHOTOS[a.photo][lang])}${a.photo === "airport-travel" ? " " + esc(t.photoNoteAirport) : ""} ${credit(a.photo)}</figcaption></figure>` : "";
-  const srcs = a.sources.map((s, i) => `<li id="src-${i + 1}"><span class="org">${esc(s.organization)}</span> — <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(lang === "fr" ? s.label_fr : s.label_en)}</a>${s.source_language !== lang ? ` <span class="src-lang">(${esc(fmt(t.pageIn, {lang: t["lang_" + s.source_language] || s.source_language}))})</span>` : ""} <span class="src-lang">· ${esc(fmt(t.accessed, {date: fmtDate(s.accessed_on)}))}</span></li>`).join("");
-  const curated = (a.credit && !a.originalInterview && a.section !== "play") ? `<div class="curated" role="note"><b>${esc(t.curatedT)}</b>${esc(fmt(t.curatedP, {credit: a.credit}))} <a href="${esc(a.sources[0].url)}" target="_blank" rel="noopener noreferrer">${esc(t.readOriginal)} ↗</a></div>` : "";
+  const srcs = full.sources.map((s, i) => `<li id="src-${i + 1}"><span class="org">${esc(s.organization)}</span> — <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(lang === "fr" ? s.label_fr : s.label_en)}</a>${s.source_language !== lang ? ` <span class="src-lang">(${esc(fmt(t.pageIn, {lang: t["lang_" + s.source_language] || s.source_language}))})</span>` : ""} <span class="src-lang">· ${esc(fmt(t.accessed, {date: fmtDate(s.accessed_on)}))}</span></li>`).join("");
+  const curated = (a.credit && !a.originalInterview && a.section !== "play") ? `<div class="curated" role="note"><b>${esc(t.curatedT)}</b>${esc(fmt(t.curatedP, {credit: a.credit}))} <a href="${esc(full.sources[0].url)}" target="_blank" rel="noopener noreferrer">${esc(t.readOriginal)} ↗</a></div>` : "";
   const watch = a.watchUrl ? `<div class="curated watchbox" role="note"><a class="btn solid" href="${esc(a.watchUrl)}" target="_blank" rel="noopener noreferrer">${esc(t.watchBtn)} ↗</a><span>${esc(a.credit || "")}</span><span>${esc(t.watchNote)}</span></div>` : "";
   const rel = a.related.map(bySlug).filter(Boolean).map(b => `<a class="${b.photo ? "" : "nophoto"}" href="${href(b)}"><div>${akick(b)}<h3 class="hl">${esc(tt(b).title)}</h3>${aplace(b)}</div>${b.photo ? photo(b.photo, "96px") : ""}</a>`).join("");
   $("guide-view").innerHTML = `<div class="art">
-    <div class="crumb"><a href="#home">${esc(t.back)}</a> · <span>${esc(t["sec_" + a.section] || a.section)}</span> · <span>${esc(where(a))}</span></div>
+    <div class="crumb"><a href="#home">${esc(t.back)}</a> · <span>${esc(t["sec_" + a.section] || a.section)}</span> · <span>${esc(where(a))}</span> · <span class="scope scope-${a.scope}">${esc(scopeName(a))}</span></div>
     ${a.status === "published" ? "" : `<div class="review-banner" role="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>${esc(fmt(t.revT, {date: fmtDate(a.checked)}))}</div>`}
     ${akick(a)}
     <h1 id="guide-title">${esc(x.title)}</h1>
@@ -279,12 +403,14 @@ function render(){
   const byN = (a,b) => a[lang].localeCompare(b[lang],lang);
   const P = iso => PRIORITY.find(c => c.iso2 === iso);
   const group = (cls, title, items) => `<div class="region ${cls}"><h3>${esc(title)}</h3><ul>${items.join("")}</ul></div>`;
-  const dest = (c, launch) => `<li><button type="button" class="dest${launch ? " pilot" : ""}" data-to="${c.iso2}">${esc(c[lang])}</button></li>`;
+  const count = cs => REAL ? ARTICLES.filter(a => cs.includes(a.country) || (a.relatedCountries || []).some(c => cs.includes(c))).length : null;
+  const n = cs => { const k = count(cs); return k === null ? "" : ` <span class="n">${k}</span>`; };
+  const dest = (c, launch) => `<li><button type="button" class="dest${launch ? " pilot" : ""}${geo && geo.iso === c.iso2 ? " on" : ""}" data-to="${c.iso2}">${esc(c[lang])}${n([c.iso2])}</button></li>`;
   $("dests").innerHTML =
     group("launch", t.regLaunch, PRIORITY.filter(c => c.launch).sort(byN).map(c => dest(c, true))) +
     group("", t.regEurope, ["ES","IT"].map(P).sort(byN).map(c => dest(c))) +
     group("", t.regAsia, ["AE","TR","CN"].map(P).sort(byN).map(c => dest(c))) +
-    group("", t.regAfrica, ["rN","rW","rC","rE","rS"].map(k => `<li><button type="button" class="dest" data-region="${k}">${esc(t[k])}</button></li>`));
+    group("", t.regAfrica, ["rN","rW","rC","rE","rS"].map(k => `<li><button type="button" class="dest${geo && geo.region === k ? " on" : ""}" data-region="${k}">${esc(t[k])}${n(AU[k])}</button></li>`));
   if (REAL) renderReal();
   document.querySelectorAll(".quick [data-name]").forEach(b => { b.textContent = nameOf(b.dataset.to); });
   $("art-figure").innerHTML = `${photo(FEATURE.ph, "(max-width:760px) 100vw, 720px", document.body.classList.contains("reading"))}<figcaption>${esc(PHOTOS[FEATURE.ph][lang])} ${credit(FEATURE.ph)}</figcaption>`;
@@ -306,7 +432,9 @@ function apply(){
   document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t[el.dataset.i18nAria]));
   document.querySelectorAll("[data-i18n-ph]").forEach(el => el.setAttribute("placeholder", t[el.dataset.i18nPh]));
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-  fillSelects(); render();
+  fillSelects();
+  if (geo) geo.label = geo.region ? t[geo.region] : [geo.origin && nameOf(geo.origin), nameOf(geo.iso)].filter(Boolean).join(" → ");
+  render();
   if (gs) renderGuide(gs.slug);
   $("route-status").textContent = "";
 }
@@ -328,7 +456,7 @@ $("search-form").addEventListener("submit", e => { e.preventDefault(); const q =
   $("search-status").innerHTML = found.length ? `${esc(fmt(T[lang].searchFound, {n: found.length, q}))}<ul class="route-results">${resultItems(found)}</ul>` : esc(fmt(T[lang].searchNone, {q})); });
 $("search").addEventListener("click", e => { if (e.target.closest("#search-status a")) $("search").close(); });
 $("report-form").addEventListener("submit", e => { e.preventDefault(); const m = $("report-msg"); if (!m.checkValidity()) { m.reportValidity(); return; } $("report-status").textContent = T[lang].reportDemo; });
-document.addEventListener("click", e => { const c = e.target.closest("[data-cat]"); if (c) { cat = c.dataset.cat; renderReal(); bindSignin(); } });
+document.addEventListener("click", e => { const c = e.target.closest("[data-cat]"); if (c) { cat = c.dataset.cat; shown = 12; renderReal(); bindSignin(); } });
 $("cp-form").addEventListener("submit", e => { e.preventDefault(); $("cp-status").textContent = T[lang].cpDemo; });
 function openSignin(){ if ($("menu").open) $("menu").close(); $("signin-status").textContent = ""; openDlg(dlg); $("email").focus(); }
 function bindSignin(){ document.querySelectorAll("[data-open-signin]").forEach(b => { if (!b.dataset.bound) { b.dataset.bound = "1"; b.addEventListener("click", openSignin); } }); }
@@ -352,32 +480,40 @@ function route(){
 }
 addEventListener("hashchange", route);
 
-const matches = (a, q) => !q || [a.t.en.title, a.t.fr.title, a.t.en.excerpt, a.t.fr.excerpt, a.t.en.body, a.t.fr.body].join(" ").toLowerCase().includes(q.toLowerCase());
+const fold = x => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const matches = (a, q) => !q || fold([a.t.en.title, a.t.fr.title, a.t.en.excerpt, a.t.fr.excerpt, (a.subject || []).join(" "), a.city || "", a.country ? nameOf(a.country) : "", T.en["cat_" + a.category] || "", T.fr["cat_" + a.category] || ""].join(" ")).includes(fold(q));
 const resultItems = list => list.map(a => `<li><a href="${href(a)}">${esc(tt(a).title)}<span>${esc(T[lang]["cat_" + a.category] || a.category)}${a.status === "published" ? "" : " · " + esc(T[lang].inReview)}</span></a></li>`).join("");
 function routeSearch(){
   const f = $("from"), to = $("to"), q = $("q").value.trim();
-  const r = (f.value ? f.options[f.selectedIndex].text : T[lang].anyAfrica) + " → " + (to.value ? to.options[to.selectedIndex].text : T[lang].anyDest);
   const dest = to.value.slice(0, 2), orig = f.value;
-  const inCountry = (a, c) => a.country === c || (a.relatedCountries || []).includes(c);
-  const found = REAL ? ARTICLES.filter(a => (!dest || inCountry(a, dest)) && (!orig || dest || inCountry(a, orig)) && matches(a, q)) : [];
-  $("route-status").textContent = found.length ? fmt(T[lang].routeFound, {n: found.length, route: r}) : fmt(T[lang].routeNone, {route: r});
+  const label = [orig && f.options[f.selectedIndex].text, dest && to.options[to.selectedIndex].text].filter(Boolean).join(" → ");
+  if (dest || orig) { geo = {iso: dest || orig, origin: dest && orig ? orig : null, label}; shown = 12; render(); }
+  else if (geo) { geo = null; render(); }
+  const r = label || T[lang].anyDest;
+  if (!REAL) { $("route-status").textContent = fmt(T[lang].routeNone, {route: (f.value ? f.options[f.selectedIndex].text : T[lang].anyAfrica) + " → " + (to.value ? to.options[to.selectedIndex].text : T[lang].anyDest)}); $("route-results").innerHTML = ""; return; }
+  const found = REAL && q ? spread(ARTICLES.filter(a => fit(a) > 0 && matches(a, q))) : [];
+  $("route-status").textContent = !q ? "" : found.length ? fmt(T[lang].searchFound, {n: found.length, q}) : fmt(T[lang].searchNone, {q});
   $("route-results").innerHTML = resultItems(found);
+  if (!q && (dest || orig)) $("geo-bar").scrollIntoView({behavior:"smooth", block:"start"});
 }
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
   lang = b.dataset.lang; try { localStorage.setItem("adunyaa.lang", lang); } catch (e) {} apply();
 }));
 $("route").addEventListener("submit", e => { e.preventDefault(); routeSearch(); });
 document.addEventListener("click", e => {
+  if (e.target.closest("[data-geo-clear]")) { $("from").value = ""; $("to").value = ""; $("q").value = ""; $("route-status").textContent = ""; $("route-results").innerHTML = ""; setGeo(null); return; }
+  if (e.target.closest("[data-more]")) { shown += 12; renderReal(); bindSignin(); return; }
   const rg = e.target.closest("[data-region]");
-  if (rg) { $("from").value = ""; $("to").value = ""; if (location.hash !== "#home" && location.hash !== "") location.hash = "#home"; $("discover").scrollIntoView({behavior:"smooth", block:"start"});
-    const reg = T[lang][rg.dataset.region], list = REAL ? ARTICLES.filter(a => AU[rg.dataset.region].includes(a.country) || (a.relatedCountries || []).some(c => AU[rg.dataset.region].includes(c))) : [];
-    $("route-status").textContent = list.length ? fmt(T[lang].routeFound, {n: list.length, route: reg}) : fmt(T[lang].routeNone, {route: reg});
-    $("route-results").innerHTML = resultItems(list); return; }
+  if (rg) { $("from").value = ""; $("to").value = ""; $("route-results").innerHTML = ""; $("route-status").textContent = "";
+    if (location.hash !== "#home" && location.hash !== "") location.hash = "#home";
+    if (REAL) setGeo({region: rg.dataset.region, label: T[lang][rg.dataset.region]});
+    else { $("discover").scrollIntoView({behavior:"smooth", block:"start"}); $("route-status").textContent = fmt(T[lang].routeNone, {route: T[lang][rg.dataset.region]}); }
+    return; }
   const b = e.target.closest("[data-to]"); if (!b) return;
-  $("to").value = b.dataset.to;
-  if (location.hash === "#article") location.hash = "#home";
-  $("discover").scrollIntoView({behavior:"smooth", block:"start"});
-  routeSearch();
+  $("to").value = b.dataset.to; $("q").value = "";
+  if (location.hash === "#article" || location.hash.startsWith("#guide/")) location.hash = "#home";
+  if (REAL) { $("route-results").innerHTML = ""; $("route-status").textContent = ""; const o = $("from").value; setGeo({iso: b.dataset.to, origin: o || null, label: [o && nameOf(o), nameOf(b.dataset.to)].filter(Boolean).join(" → ")}); }
+  else { $("discover").scrollIntoView({behavior:"smooth", block:"start"}); routeSearch(); }
 });
 $("signin-form").addEventListener("submit", e => {
   if (e.submitter && e.submitter.value === "cancel") return;

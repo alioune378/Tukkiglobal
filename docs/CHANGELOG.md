@@ -1,6 +1,32 @@
 # ADUNYAA — Development changelog
 (Formerly TUKKI GLOBAL. Entries below 2026-12-20 use the old name and are kept as history.)
 
+## 2026-12-20 — Geography: neutral front page, destination filters, scope levels, scale
+
+### Audit (before)
+- Front page hard-wired to specific articles: lead, big guide card and business feature were all
+  Montréal/Québec. Canada had 14 of 47 articles, Montréal 9; only Montréal articles had photos.
+- Destination and region filters only filled a small results list; sections never changed.
+- No notion of scope: national procedures filed under capital cities, a Canada-wide guide filed
+  under Montréal. Related reading ignored subject. Every article's full text shipped in the page.
+
+### Changed
+- Front page picks by rule, not by slug: neutral lead (multi-country or worldwide guide), spread
+  across continents/countries/cities, max 2 per city and 3 per country, daily rotation.
+- Destinations (route form, "Start with", region list) drive every section: lead, side column,
+  guides, business, stories, Play and official resources; bar with count and "Show everything";
+  honest empty state for places without research; article counts on destination buttons.
+- Scope labels on every card and article (City guide / Province-wide / Nationwide /
+  Multi-country / Worldwide). 8 scope corrections in `global-founding-v2/geo.json`, each with a
+  reason; no location field changed, no article text changed.
+- Related reading: geography + category + subject, with same-topic-elsewhere slot.
+- Scale: article text split into `content/<slug>.json` (page script 277 KB → 136 KB);
+  topic lists paginate; duplicate/clone detection across collections; migration 0004 adds
+  `geo_scope`/`region`, consistency check, indexes and the import step (service role only).
+- Unchanged: visual identity, typography, editorial workflow, approvals, business screening.
+- Known limit: photos exist only for Montréal-filed articles; place-appropriate photography is
+  needed for other destinations (no generic photo is re-labelled as another place).
+
 ## 2026-12-20 — Global Founding Content v2.0 (branch `content/global-founding-v2`, private preview; not deployed)
 
 ### Imported (all into editorial review; nothing approved or published)

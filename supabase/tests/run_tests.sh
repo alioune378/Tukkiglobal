@@ -20,3 +20,4 @@ for i in 1 2; do $P -d adunyaa -f "$C/montreal-founding-v1.sql" >/dev/null; done
 for i in 1 2; do $P -d adunyaa -f "$C/global-founding-v2.sql" >/dev/null; done
 $P -d adunyaa -f "$HERE/20_editorial_import.sql"
 $P -d adunyaa -f "$HERE/30_global_import.sql"
+$P -d adunyaa -f "$HERE/40_geography.sql"

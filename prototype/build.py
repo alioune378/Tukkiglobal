@@ -66,7 +66,15 @@ if (STAGING or SHOW_IN_REVIEW_LIVE) and not SAMPLES:
     cols = content_import.load_collections()
     for c in cols:
         content_import.validate(c)
+    content_import.validate_corpus(cols)
     articles = content_import.frontend_articles(cols)
+    # Scale: the page carries a light index (titles, excerpts, places, scope); each article's full
+    # text, disclaimers and sources live in content/<slug>.json and load when the article opens.
+    bodies = {}
+    for a in articles:
+        bodies[a["slug"]] = {"sources": a.pop("sources"),
+                             "t": {loc: {"body": a["t"][loc].pop("body"), "disclaimer": a["t"][loc].pop("disclaimer")} for loc in a["t"]}}
+        a["nSources"] = len(bodies[a["slug"]]["sources"])
     jsubs["{{ARTICLES_JSON}}"] = json.dumps(articles, ensure_ascii=False).replace("</", "<\\/")
     resources = [r for c in cols for r in content_import.load_resources(c)]
     jsubs["{{RESOURCES_JSON}}"] = json.dumps(resources, ensure_ascii=False).replace("</", "<\\/")
@@ -81,6 +89,12 @@ out = ROOT / "prototype" / ("dist-staging" if STAGING else "dist-samples" if SAM
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(html, encoding="utf-8")
 (out.parent / "app.js").write_text(js, encoding="utf-8")
+if (out.parent / "content").exists():
+    shutil.rmtree(out.parent / "content")
+if jsubs["{{ARTICLES_JSON}}"] != "[]":
+    (out.parent / "content").mkdir()
+    for slug, b in bodies.items():
+        (out.parent / "content" / f"{slug}.json").write_text(json.dumps(b, ensure_ascii=False), encoding="utf-8")
 for sub in ("photos", "fonts"):
     if (out.parent / sub).exists():
         shutil.rmtree(out.parent / sub)

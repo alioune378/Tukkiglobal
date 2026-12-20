@@ -119,7 +119,7 @@ with sync_playwright() as p:
     pg.click(".list-cta .btn"); check("business-listing CTA opens sign-in", pg.locator("dialog#signin").is_visible()); pg.keyboard.press("Escape")
     pg.goto(URL); pg.reload(); pg.keyboard.press("Tab"); check("first Tab reaches skip link", pg.evaluate("document.activeElement.className") == "skip")
     check("home link has accessible name 'ADUNYAA — home'", pg.get_attribute(".brand", "aria-label") == "ADUNYAA — home")
-    check("page title is ADUNYAA", pg.title() == "ADUNYAA — Private prototype")
+    check("page title is ADUNYAA", pg.title() == "ADUNYAA — Community and guides for Africa and the diaspora")
     pg.goto(URL); pg.wait_for_timeout(200)
     check("one visible h1 on the front page", pg.locator("h1:visible").count() == 1)
     # --- sample article page ---
@@ -163,7 +163,7 @@ with sync_playwright() as p:
     pg.click("button[data-lang=fr]")
     vis = pg.evaluate("document.body.innerText + ' ' + document.title + ' ' + [...document.querySelectorAll('[aria-label]')].map(e=>e.getAttribute('aria-label')).join(' ')")
     check("FR: no TUKKI anywhere visible", "tukki" not in vis.lower())
-    check("FR: title + home label in French", pg.title() == "ADUNYAA — Prototype privé" and pg.get_attribute(".brand","aria-label") == "ADUNYAA — accueil")
+    check("FR: title + home label in French", pg.title() == "ADUNYAA — Communauté et guides pour l’Afrique et la diaspora" and pg.get_attribute(".brand","aria-label") == "ADUNYAA — accueil")
     check("FR: editorial promise kept", "Connecter l’Afrique et sa diaspora." in vis)
     pg.click("button[data-lang=en]")
     # --- refinement checks ---

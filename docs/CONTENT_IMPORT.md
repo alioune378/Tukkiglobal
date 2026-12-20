@@ -41,5 +41,30 @@ guides and a "Report an error" form that feeds the review queue.
 includes drafts, marked "In review"). `python3 prototype/build.py` builds the production site,
 which never contains drafts. Tests: `prototype/tests/test_staging.py`, `supabase/tests/run_tests.sh`.
 
+## 5. Geography and scale (hundreds of guides)
+- **Scope.** Every article applies at one level: `city`, `subnational` (province/state),
+  `national`, `regional` (several countries or a continent) or `global`. It is derived from the
+  location fields, or stated in the collection's `geo.json` (keyed by slug, with a reason) when a
+  guide is filed under a service city but covers a whole province or country. The validator and
+  the database (migration 0004) reject a scope that does not match the location fields.
+- **One place, one piece of research.** `validate` compares every article with every other one
+  (6-word shingles, per language). A guide that largely repeats another place's guide with the
+  names swapped is rejected. Coverage grows only by researching each destination separately;
+  never re-tag an article's location to balance the front page.
+- **Front page.** Nothing is wired to a place. By default the lead is a multi-country or
+  worldwide guide, no city appears more than twice and no country more than three times while
+  other suitable articles exist, and the top block spans at least three continents. Order among
+  equals rotates daily (`?seed=N` pins it). Choosing a destination (route form, "Start with",
+  region buttons) re-filters every section; broader guides are labelled as such, and a place
+  with no research says so honestly and asks for contributors.
+- **Related reading** (computed at build time across all collections): geography (city >
+  province/country > shared countries > continent, plus broader guides that apply there),
+  category and subject words; at most two from one city, and one same-topic guide from another
+  place when one exists.
+- **Page weight.** The page carries a light index (titles, excerpts, places, scope). Each
+  article's text, disclaimer and sources are written to `content/<slug>.json` and load when the
+  article opens; topic lists page in steps of 12. With Supabase live, the same split maps to the
+  `published_content` view (indexed by country and scope) and full-text search moves server-side.
+
 New categories: add the key to `CATEGORIES` in `tools/content_import.py` and a `cat_<key>`
 label (EN/FR) in `prototype/src/app.template.js`.

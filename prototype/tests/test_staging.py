@@ -12,6 +12,15 @@ def check(name, cond, detail=""): results.append((name, bool(cond), detail))
 coll = json.loads((REPO / "content/collections/global-founding-v2/articles.json").read_text(encoding="utf-8"))
 RES = json.loads((REPO / "content/collections/global-founding-v2/public_resources.json").read_text(encoding="utf-8"))["resources"]
 ARTS = coll["articles"]
+sys.path.insert(0, str(REPO / "tools"))
+import content_import as CI
+for _c in CI.load_collections():
+    for _a in _c["articles"]:
+        for a in ARTS:
+            if a["id"] == _a["id"]:
+                a["geo_scope"] = _a.get("geo_scope")
+SCOPE = {a["slug"]: CI.scope_of(a) for a in ARTS}
+BYSLUG = {a["slug"]: a for a in ARTS}
 
 # production build must not leak drafts
 prod_js = (ROOT / "dist/app.js").read_text(encoding="utf-8") + (ROOT / "dist/index.html").read_text(encoding="utf-8")
@@ -22,6 +31,10 @@ import json as _j
 _appr = {x["id"] for x in _j.loads((ROOT.parent / "content/approvals.json").read_text())["approved"]} if (ROOT.parent / "content/approvals.json").exists() else set()
 check(f"production build: only founder-approved articles are published ({len(_appr)} approved, rest in review)",
       prod_js.count('"status": "published"') == len(_appr) and prod_js.count('"status": "in_review"') == len(present) - len(_appr))
+
+# article text is split out of the page: one file per article, page index stays light
+check("scale: each article's text ships in its own file, not in the page script",
+      all((ROOT / "dist/content" / f"{a['slug']}.json").exists() for a in ARTS) and ARTS[0]["translations"]["en"]["body_markdown"][:80] not in prod_js)
 
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT / "dist-staging")))
 srv.RequestHandlerClass.log_message = lambda *a: None
@@ -44,7 +57,29 @@ with sync_playwright() as p:
 
     pg = b.new_page(viewport={"width": 390, "height": 844})
     pg.goto(URL); pg.wait_for_timeout(300)
-    check("front page: 30-day guide is the lead story", "first 30 days" in pg.text_content(".lead h3"))
+    # geographic neutrality of the default front page, over ten daily rotations
+    HOME = "[...document.querySelectorAll('#featured a.lead,#featured .lead-more a,#featured-side a,#guides-body a,#biz-feature a')].map(a=>a.getAttribute('href').slice(7))"
+    TOP = "[...document.querySelectorAll('#featured a.lead,#featured-side a')].map(a=>a.getAttribute('href').slice(7))"
+    leads, worst_city, worst_country, conts_ok = set(), 0, 0, True
+    import collections
+    def cont(a):
+        return "Africa" if a["country"] in CI.AFRICA_ISO else CI._continent(a["country"], a.get("region"))
+    for seed in range(10):
+        pg.goto(URL + f"?seed={seed}"); pg.wait_for_timeout(150)
+        home = [BYSLUG[x] for x in pg.evaluate(HOME)]
+        lead = pg.evaluate("document.querySelector('#featured a.lead').getAttribute('href').slice(7)")
+        leads.add(lead)
+        cities = collections.Counter(a["city"] for a in home if SCOPE[a["slug"]] == "city")
+        countries = collections.Counter(a["country"] for a in home if a["country"])
+        worst_city = max(worst_city, max(cities.values()))
+        worst_country = max(worst_country, max(countries.values()))
+        conts_ok &= len({cont(BYSLUG[x]) for x in pg.evaluate(TOP)}) >= 3
+    check("front page: the lead is a guide for everyone (multi-country or worldwide), never one city", all(SCOPE[l] in ("regional", "global") for l in leads), str(leads))
+    check("front page: the lead rotates between days", len(leads) >= 2, str(leads))
+    check(f"front page: no city more than twice (max {worst_city}), no country more than 3 times (max {worst_country})", worst_city <= 2 and worst_country <= 3)
+    check("front page: the top block always spans at least three continents", conts_ok)
+    check("every card states where it applies (city / province / country / multi-country / worldwide)", pg.evaluate("[...document.querySelectorAll('#guides-body a .meta')].every(m=>m.querySelector('span').textContent.trim())"))
+    pg.goto(URL); pg.wait_for_timeout(200)
     lead_bottom = pg.evaluate("document.querySelector('.lead h3').getBoundingClientRect().bottom")
     check(f"mobile: lead guide headline above the fold ({lead_bottom:.0f}px)", lead_bottom < 844)
     cards = pg.evaluate("[...document.querySelectorAll('#home a[href^=\"#guide/\"]')].map(a=>a.getAttribute('href'))")
@@ -58,22 +93,49 @@ with sync_playwright() as p:
     play = pg.evaluate("[...document.querySelectorAll('#play-body a.watch')].map(a=>[a.href,a.target,a.rel])")
     watch_urls = sorted(a["external_watch_url"] for a in ARTS if a.get("external_watch_url"))
     check("Play: 4 selections link to the official provider in a new tab; no embeds or images", sorted(x[0] for x in play) == watch_urls and all(x[1] == "_blank" and "noopener" in x[2] for x in play) and pg.locator("#play iframe, #play img, #play video").count() == 0)
-    # section filter
+    # section filter (lists page in steps of 12; no country twice in a row when avoidable)
     for sec in ("mobility", "careers", "return"):
         pg.click(f"#cats [data-cat={sec}]")
+        while pg.locator("[data-more]").count():
+            pg.click("[data-more]")
         n = len([a for a in ARTS if a["section"].lower() == sec and a["content_type"] != "culture"])
-        check(f"section filter '{sec}' lists {n} articles", pg.locator("#guides-body a").count() == n)
+        order = [BYSLUG[x]["country"] for x in pg.evaluate("[...document.querySelectorAll('#guides-body a')].map(a=>a.getAttribute('href').slice(7))")]
+        check(f"section filter '{sec}' lists all {n} articles", len(order) == n)
+        if sec == "mobility":
+            check("topic list: never the same country twice in a row while others remain", all(order[i] != order[i + 1] for i in range(len(order) - 3)), str(order))
     pg.click("#cats [data-cat=all]")
-    # location filters
+    # destination filters drive the whole page, not only a results list
+    def shown():
+        return [BYSLUG[x] for x in pg.evaluate("[...document.querySelectorAll('#featured a.lead,#featured-side a,#guides-body a,#biz-feature a,#stories-body a,#play-body .tile > a:not(.watch)')].map(a=>a.getAttribute('href').slice(7))")]
+    def applies(a, cs):
+        return a["country"] in cs or set(a.get("related_countries") or []) & set(cs) or SCOPE[a["slug"]] == "global" or (SCOPE[a["slug"]] == "regional" and not a["country"])
     ca = len([a for a in ARTS if a["country"] == "CA" or "CA" in (a.get("related_countries") or [])])
-    pg.select_option("#to", "CA"); pg.click("#route button[type=submit]")
-    check(f"location filter: Canada → {ca} articles", pg.locator("#route-results a").count() == ca)
-    pg.select_option("#to", "ZA"); pg.click("#route button[type=submit]")
-    check("location filter: South Africa → honest 'no guides yet'", pg.locator("#route-results a").count() == 0 and "No published guides" in pg.text_content("#route-status"))
-    pg.click(".dest[data-region=rW]")
+    pg.select_option("#to", "CA"); pg.click("#route button[type=submit]"); pg.wait_for_timeout(200)
+    got = shown()
+    check(f"destination Canada: bar counts {ca} articles; every section shows only what applies to Canada",
+          f"{ca} article" in pg.text_content("#geo-bar") and got and all(applies(a, ["CA"]) for a in got), str([a["slug"] for a in got if not applies(a, ["CA"])]))
+    check("destination Canada: business and guide sections follow the filter", all(BYSLUG[x]["country"] in ("CA", None) for x in pg.evaluate("[...document.querySelectorAll('#biz-feature a')].map(a=>a.getAttribute('href').slice(7))")))
+    pg.select_option("#to", "ZA"); pg.click("#route button[type=submit]"); pg.wait_for_timeout(200)
+    check("destination South Africa: honest 'no guide researched yet', no other country's guide passed off as local",
+          pg.locator(".geo-none").is_visible() and "South Africa" in pg.text_content(".geo-none") and all(SCOPE[a["slug"]] in ("regional", "global") for a in shown()))
+    pg.click("[data-geo-clear]"); pg.wait_for_timeout(200)
+    check("clearing the destination restores the full front page", pg.locator("#geo-bar").is_hidden() and pg.input_value("#to") == "")
+    pg.click(".dest[data-region=rW]"); pg.wait_for_timeout(200)
     west = {"BJ","BF","CV","CI","GM","GH","GN","GW","LR","ML","NE","NG","SN","SL","TG"}
     nw = len([a for a in ARTS if a["country"] in west or set(a.get("related_countries") or []) & west])
-    check(f"region filter: West Africa → {nw} articles", pg.locator("#route-results a").count() == nw)
+    check(f"region West Africa: bar counts {nw} articles and the page shows only what applies there",
+          f"{nw} article" in pg.text_content("#geo-bar") and all(applies(a, west) for a in shown()))
+    pg.click("[data-geo-clear]"); pg.wait_for_timeout(200)
+    # related reading: geography + topic, and one same-topic guide from elsewhere when one exists
+    ok_rel = True
+    for a in ARTS:
+        rel = [BYSLUG[x] for x in CI.related_for(a, [x for c in CI.load_collections() for x in c["articles"]])]
+        cand = [b for b in ARTS if b["id"] != a["id"] and b["category"] == a["category"] and b["country"] != a["country"]]
+        if cand and not any(b["category"] == a["category"] and b["country"] != a["country"] for b in rel):
+            ok_rel = False
+        if sum(1 for b in rel if b.get("city") and b.get("city") == a.get("city")) > 2:
+            ok_rel = False
+    check("related reading: never three from one city, and includes the same topic in another place when it exists", ok_rel)
     pg.click("#open-search"); pg.fill("#sq", "OPUS"); pg.press("#sq", "Enter")
     check("search finds the transit guide by keyword", pg.locator("#search-status a[href='#guide/public-transit-montreal-laval']").count() == 1)
     pg.click("dialog#search [data-close]")
