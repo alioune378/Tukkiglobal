@@ -138,7 +138,17 @@ def related_for(article, articles, k=3):
     return [b["slug"] for b in ranked[:k]]
 
 
+APPROVALS = pathlib.Path(__file__).resolve().parent.parent / "content" / "approvals.json"
+
+
+def load_approvals():
+    if not APPROVALS.exists():
+        return {}
+    return {x["id"]: x for x in json.loads(APPROVALS.read_text(encoding="utf-8"))["approved"]}
+
+
 def frontend_articles(collections):
+    approvals = load_approvals()
     out = []
     for c in collections:
         arts = c["articles"]
@@ -149,7 +159,9 @@ def frontend_articles(collections):
                 "credit": a.get("source_credit"), "originalInterview": bool(a.get("original_interview")),
                 "watchUrl": a.get("external_watch_url"), "priority": PRIORITY[a["review_priority"]],
                 "country": a["country"], "province": a.get("province"), "city": a.get("city"),
-                "status": "in_review", "checked": a["source_checked_at"], "published": a.get("publication_date"),
+                "status": "published" if a["id"] in approvals else "in_review", "checked": a["source_checked_at"],
+                "published": approvals[a["id"]]["approved_on"] if a["id"] in approvals else a.get("publication_date"),
+                "approvedBy": approvals[a["id"]]["approved_by"] if a["id"] in approvals else None,
                 "photo": (pathlib.Path(a["photo_asset"]).stem if a.get("photo_asset") else None),
                 "photoNote": a.get("photo_note"),
                 "related": related_for(a, arts),

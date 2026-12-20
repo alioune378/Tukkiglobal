@@ -17,7 +17,7 @@ const T = {
   cpNextT:"What happens next",cpNext:"Your submission goes to the editorial review queue. An editor may ask for evidence, permission or revisions; only approved submissions can be published. You may also report a correction on an existing article.",
   cpSubmit:"Submit a contribution",cpRules:"Read editorial guidelines",cpFormT:"Your contribution",cpF1:"Title",cpF2:"Content category",cpF3:"Country/city",cpF4:"Language",cpF5:"Your original text",cpF6:"Public source links",cpF7:"Media credit and permission",cpF8:"Conflict-of-interest disclosure",cpF9:"Contact details (private)",cpDemo:"Prototype: in the live site this goes to the editorial review queue after you sign in. Nothing was sent.",cpLegal:"Contributor terms, privacy notice and rights consent will be added after legal review.",
   contribMore:"How contributing works",multiCountry:"Several countries",bizT2:"Business & directory",protoReal:"Articles marked IN REVIEW are researched drafts awaiting editorial approval. Business and story samples have been removed.",inReview:"In review",cat_all:"All",cat_mobility:"Settling in",cat_money:"Money",cat_transport:"Transport",cat_housing:"Housing",cat_education:"Education",cat_careers:"Work",cat_business:"Business",cat_health:"Health",catLabel:"Filter guides by topic",
-  revT:"Official sources checked {date} · Editorial review in progress",revP:"Researched from official sources on {date}. An ADUNYAA editor must recheck every condition and link before publication.",
+  approvedBy:"Reviewed and approved by {name}",revT:"Official sources checked {date} · Editorial review in progress",revP:"Researched from official sources on {date}. An ADUNYAA editor must recheck every condition and link before publication.",
   bylineNone:"Researched from official sources",bylineNone2:"No individual author · awaiting editorial approval",checkedL:"Sources last checked",pubL:"Published",pubNone:"not yet — in review",minRead:"{n} min read",
   sourcesT:"Official sources",sourcesP:"Each number in the text links to the source below. Links open the official page.",inEN:"page in English",inFR:"page in French",accessed:"accessed {date}",
   reportBtn:"Report an error",reportT:"Report an error",reportSub:"Tell the editors what is wrong or out of date. Reports go to editorial review, never straight to the article.",reportLabel:"What needs correcting?",reportSend:"Send to editors",reportDemo:"Prototype: in the live site this report goes to the editors’ review queue. Nothing was sent.",reportDraft:"Error reports open once the guide is published.",
@@ -56,7 +56,7 @@ const T = {
   cpNextT:"Et ensuite ?",cpNext:"Votre proposition rejoint la file de révision éditoriale. Un éditeur peut demander des preuves, autorisations ou modifications ; seules les propositions approuvées peuvent être publiées. Vous pouvez également signaler une correction sur un article existant.",
   cpSubmit:"Proposer une contribution",cpRules:"Lire les règles éditoriales",cpFormT:"Votre contribution",cpF1:"Titre",cpF2:"Catégorie",cpF3:"Pays/ville",cpF4:"Langue",cpF5:"Texte original",cpF6:"Sources publiques",cpF7:"Crédit média et autorisation",cpF8:"Déclaration de conflit d’intérêts",cpF9:"Coordonnées (privées)",cpDemo:"Prototype : sur le site réel, cette proposition rejoint la file de révision éditoriale après connexion. Rien n’a été envoyé.",cpLegal:"Les conditions des contributeurs, l’avis de confidentialité et le consentement aux droits seront ajoutés après examen juridique.",
   contribMore:"Comment contribuer",multiCountry:"Plusieurs pays",bizT2:"Entreprendre et annuaire",protoReal:"Les articles marqués EN RELECTURE sont des brouillons documentés en attente de validation. Les exemples d’entreprises et de récits ont été retirés.",inReview:"En relecture",cat_all:"Tout",cat_mobility:"S’installer",cat_money:"Argent",cat_transport:"Transport",cat_housing:"Logement",cat_education:"Éducation",cat_careers:"Emploi",cat_business:"Entreprise",cat_health:"Santé",catLabel:"Filtrer les guides par thème",
-  revT:"Sources officielles vérifiées le {date} · Relecture éditoriale en cours",revP:"Recherche effectuée à partir de sources officielles le {date}. Un éditeur ADUNYAA doit revérifier chaque condition et chaque lien avant toute publication.",
+  approvedBy:"Relu et validé par {name}",revT:"Sources officielles vérifiées le {date} · Relecture éditoriale en cours",revP:"Recherche effectuée à partir de sources officielles le {date}. Un éditeur ADUNYAA doit revérifier chaque condition et chaque lien avant toute publication.",
   bylineNone:"Rédigé à partir de sources officielles",bylineNone2:"Aucun auteur individuel · en attente de validation éditoriale",checkedL:"Sources vérifiées le",pubL:"Publication",pubNone:"pas encore — en relecture",minRead:"{n} min de lecture",
   sourcesT:"Sources officielles",sourcesP:"Chaque numéro du texte renvoie à la source ci-dessous. Les liens ouvrent la page officielle.",inEN:"page en anglais",inFR:"page en français",accessed:"consultée le {date}",
   reportBtn:"Signaler une erreur",reportT:"Signaler une erreur",reportSub:"Indiquez aux éditeurs ce qui est faux ou dépassé. Les signalements passent en relecture, jamais directement dans l’article.",reportLabel:"Que faut-il corriger ?",reportSend:"Envoyer aux éditeurs",reportDemo:"Prototype : sur le site réel, ce signalement arrive dans la file de relecture des éditeurs. Rien n’a été envoyé.",reportDraft:"Les signalements seront ouverts une fois le guide publié.",
@@ -144,8 +144,8 @@ const place = iso => `<div class="meta"><span>${esc(nameOf(iso))}</span></div>`;
 const bizTile = () => `<div class="bph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10h16v10H4zM3 10l2-5h14l2 5M9 20v-5h6v5"/></svg>${esc(T[lang].bizPhoto)}</div>`;
 
 const tt = a => a.t[lang];
-const badge = () => `<span class="inreview">${esc(T[lang].inReview)}</span>`;
-const akick = a => `<span class="kicker">${esc(T[lang]["cat_" + a.category] || a.category)} ${badge()}</span>`;
+const badge = a => a && a.status === "published" ? "" : `<span class="inreview">${esc(T[lang].inReview)}</span>`;
+const akick = a => `<span class="kicker">${esc(T[lang]["cat_" + a.category] || a.category)} ${badge(a)}</span>`;
 const where = a => [a.city, a.country ? nameOf(a.country) : a.region].filter(Boolean).join(", ");
 const aplace = a => `<div class="meta"><span>${esc(where(a))}</span><span>${esc(fmt(T[lang].minRead, {n: tt(a).minutes || 2}))}</span></div>`;
 const href = a => `#guide/${a.slug}`;
@@ -237,12 +237,12 @@ function renderGuide(slug){
   const rel = a.related.map(bySlug).filter(Boolean).map(b => `<a class="${b.photo ? "" : "nophoto"}" href="${href(b)}"><div>${akick(b)}<h3 class="hl">${esc(tt(b).title)}</h3>${aplace(b)}</div>${b.photo ? photo(b.photo, "96px") : ""}</a>`).join("");
   $("guide-view").innerHTML = `<div class="art">
     <div class="crumb"><a href="#home">${esc(t.back)}</a> · <span>${esc(t["sec_" + a.section] || a.section)}</span> · <span>${esc(where(a))}</span></div>
-    <div class="review-banner" role="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>${esc(fmt(t.revT, {date: fmtDate(a.checked)}))}</div>
+    ${a.status === "published" ? "" : `<div class="review-banner" role="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>${esc(fmt(t.revT, {date: fmtDate(a.checked)}))}</div>`}
     ${akick(a)}
     <h1 id="guide-title">${esc(x.title)}</h1>
     <p class="standfirst">${esc(x.excerpt)}</p>
     ${curated}${watch}
-    <div class="byline"><div class="avatar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5h11l5 5v9z"/><path d="M14 5v6h6"/></svg></div><div><b>${esc(t.bylineNone)}</b><span>${esc(t.bylineNone2)}</span>
+    <div class="byline"><div class="avatar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5h11l5 5v9z"/><path d="M14 5v6h6"/></svg></div><div><b>${esc(t.bylineNone)}</b><span>${esc(a.status === "published" ? fmt(t.approvedBy, {name: a.approvedBy}) : t.bylineNone2)}</span>
       <div class="dates"><span>${esc(t.checkedL)} <b>${esc(fmtDate(a.checked))}</b></span><span>${esc(t.pubL)}: <b>${esc(a.published ? fmtDate(a.published) : t.pubNone)}</b></span><span>${esc(fmt(t.minRead, {n: x.minutes || 2}))}</span></div></div></div>
     ${fig}
     <div class="body">${md(x.body, a.slug)}</div>
@@ -353,7 +353,7 @@ function route(){
 addEventListener("hashchange", route);
 
 const matches = (a, q) => !q || [a.t.en.title, a.t.fr.title, a.t.en.excerpt, a.t.fr.excerpt, a.t.en.body, a.t.fr.body].join(" ").toLowerCase().includes(q.toLowerCase());
-const resultItems = list => list.map(a => `<li><a href="${href(a)}">${esc(tt(a).title)}<span>${esc(T[lang]["cat_" + a.category] || a.category)} · ${esc(T[lang].inReview)}</span></a></li>`).join("");
+const resultItems = list => list.map(a => `<li><a href="${href(a)}">${esc(tt(a).title)}<span>${esc(T[lang]["cat_" + a.category] || a.category)}${a.status === "published" ? "" : " · " + esc(T[lang].inReview)}</span></a></li>`).join("");
 function routeSearch(){
   const f = $("from"), to = $("to"), q = $("q").value.trim();
   const r = (f.value ? f.options[f.selectedIndex].text : T[lang].anyAfrica) + " → " + (to.value ? to.options[to.selectedIndex].text : T[lang].anyDest);
