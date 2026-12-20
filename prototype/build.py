@@ -6,10 +6,11 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "tools")
 import content_import
 STAGING = "--staging" in sys.argv  # private preview output (prototype/dist-staging)
 SAMPLES = "--samples" in sys.argv  # layout test build with sample content only (prototype/dist-samples)
-# Founder decision 2026-12-20: researched guides are shown on the live site while still in
-# editorial review, each clearly labelled "In editorial review — not published".
-# Set to False to show only approved content in production again.
-SHOW_IN_REVIEW_LIVE = True
+# Production carries only founder-approved articles (content/approvals.json). Drafts in editorial
+# review appear only in the private staging build and the Review Desk: never in the public page,
+# its search, filters, related links or article files. (The 47 founding articles were approved on
+# 2026-12-20; earlier the same day they were shown live labelled "In review" by founder decision.)
+SHOW_IN_REVIEW_LIVE = False
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BRAND = ROOT / "brand" / "SVG"
@@ -29,6 +30,7 @@ rows = re.findall(r"\('([A-Z]{2})','([^']*)','([^']*)','([^']*)'(?:,(true|false)
 africa = [{"iso2": a, "en": b, "fr": c} for a, b, c, cont, _ in rows if cont == "Africa"]
 launch = set(re.search(r"is_launch_market = true where iso2 in \(([^)]*)\)", seed).group(1).replace("'", "").split(","))
 priority = [{"iso2": a, "en": b, "fr": c, "launch": a in launch} for a, b, c, cont, p in rows if p == "true"]
+other = [{"iso2": a, "en": b, "fr": c, "cont": cont} for a, b, c, cont, p in rows if p == "false"]
 assert len(launch) == 4, launch
 assert len(africa) == 54, len(africa)
 assert len(priority) == 9, len(priority)
@@ -58,16 +60,19 @@ subs = {
 jsubs = {
     "{{AFRICA_JSON}}": json.dumps(africa, ensure_ascii=False),
     "{{PRIORITY_JSON}}": json.dumps(priority, ensure_ascii=False),
+    "{{OTHER_JSON}}": json.dumps(other, ensure_ascii=False),
     "{{PHOTOS_JSON}}": json.dumps(photos, ensure_ascii=False),
     "{{ARTICLES_JSON}}": "[]",
     "{{RESOURCES_JSON}}": "[]",
 }
-if (STAGING or SHOW_IN_REVIEW_LIVE) and not SAMPLES:
+if not SAMPLES:
     cols = content_import.load_collections()
     for c in cols:
         content_import.validate(c)
     content_import.validate_corpus(cols)
-    articles = content_import.frontend_articles(cols)
+    approved = set(content_import.load_approvals())
+    include = None if (STAGING or SHOW_IN_REVIEW_LIVE) else (lambda a: a["id"] in approved)
+    articles = content_import.frontend_articles(cols, include)
     # Scale: the page carries a light index (titles, excerpts, places, scope); each article's full
     # text, disclaimers and sources live in content/<slug>.json and load when the article opens.
     bodies = {}
@@ -115,4 +120,4 @@ manifest = {
     ],
 }
 (out.parent / "manifest.webmanifest").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-print(f"built {'STAGING' if STAGING else 'PRODUCTION'}{' (includes guides in review)' if (STAGING or SHOW_IN_REVIEW_LIVE) else ' (published content only)'} {out} ({len(html)//1024} KB html, {len(js)//1024} KB js), {len(photos)} photos, {len(africa)} African countries, {len(priority)} priority destinations")
+print(f"built {'STAGING' if STAGING else 'SAMPLES' if SAMPLES else 'PRODUCTION'}{'' if SAMPLES else ' (all articles, drafts labelled)' if (STAGING or SHOW_IN_REVIEW_LIVE) else ' (approved articles only)'} {len(articles) if not SAMPLES else 0} articles, {out} ({len(html)//1024} KB html, {len(js)//1024} KB js), {len(photos)} photos, {len(africa)} African countries, {len(priority)} priority destinations")

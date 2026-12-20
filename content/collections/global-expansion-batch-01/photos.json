@@ -1,0 +1,13 @@
+{
+  "note": "Keyed by article slug. Only licensed photos from the approved bank (docs/photo-rights/photo-manifest.json) whose place matches the article's own city. Shown as illustrative with the photographer's credit. Every other article in this batch is text-led on purpose.",
+  "photos": {
+    "public-transport-ile-de-france": {
+      "photo_asset": "paris-city.webp",
+      "reason": "Paris city guide; photo taken in Paris (Yaopey Yong / Unsplash)."
+    },
+    "public-school-enrollment-nyc": {
+      "photo_asset": "nyc-bridge.webp",
+      "reason": "New York City guide; photo of the Brooklyn Bridge and Manhattan (Kevin Durango / Pexels)."
+    }
+  }
+}

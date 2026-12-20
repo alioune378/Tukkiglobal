@@ -66,5 +66,16 @@ which never contains drafts. Tests: `prototype/tests/test_staging.py`, `supabase
   article opens; topic lists page in steps of 12. With Supabase live, the same split maps to the
   `published_content` view (indexed by country and scope) and full-text search moves server-side.
 
+## 6. Per-collection editorial files
+- `geo.json` (slug -> `geo_scope`, optional `province` as an ISO 3166-2 code, optional
+  `audience` {en, fr}, and a `reason`). Package scope suggestions are mapped here, never written
+  into the delivered `articles.json`.
+- `photos.json` (slug -> `photo_asset`, `reason`): only licensed photos from the approved bank
+  whose place matches the article. Anything else stays text-led.
+- Approvals: `python3 tools/review_desk.py` builds the founder's Review Desk of drafts;
+  `python3 tools/approve.py APPROVE: id1, id2` records approval; production builds include only
+  approved articles.
+- Research backlog topics (docs/editorial/) are never imported.
+
 New categories: add the key to `CATEGORIES` in `tools/content_import.py` and a `cat_<key>`
 label (EN/FR) in `prototype/src/app.template.js`.

@@ -1,6 +1,31 @@
 # ADUNYAA — Development changelog
 (Formerly TUKKI GLOBAL. Entries below 2026-12-20 use the old name and are kept as history.)
 
+## 2026-12-20 — Global Content Expansion, batch 01 (45 articles, in editorial review)
+
+- Imported `content/collections/global-expansion-batch-01` as delivered: 45 new canonical articles,
+  90 EN/FR versions, 56 source citations. Library: 92 canonical articles / 184 language versions.
+  Founding 47 untouched (texts, revisions, approvals); no duplicate ids, slugs or texts.
+- Geography: package scopes mapped in the collection's `geo.json` (city / province / nationwide /
+  multi-country / worldwide -> city / subnational / national / regional / global). Province names
+  normalised to ISO 3166-2 codes (IDF, ENG, MD, GD, DU, BRU; NY, ON unchanged), same jurisdiction.
+  Audience notes (Kenyan passport, Erasmus Mundus) shown on the article in EN and FR.
+- Reference data: Belgium, Germany, Portugal added (Europe, not priority destinations); shown in
+  the destination list and under Europe in "Explore by region".
+- Photos: only place-matching licensed photos: Paris photo on the Paris transport guide, NYC photo
+  on the NYC schools guide. All other new articles are text-led (no stand-in photos for people,
+  kente, Gifaataa or other places).
+- Reported stories show the original publisher, journalist and original publication date.
+- Production now carries approved articles only (`SHOW_IN_REVIEW_LIVE = False`): drafts are not
+  in the public page, search, filters, related links or article files. All 92 are in the private
+  staging preview; the 45 drafts are in the Review Desk (`tools/review_desk.py`) and go live only
+  through `tools/approve.py` after founder approval.
+- Database: `global-expansion-batch-01.sql` (idempotent, all locales `submitted`); tests
+  `50_batch01.sql` (library size, review status, founding revisions unchanged vs a snapshot,
+  drafts invisible to anon and the public view, sources, scopes, new countries).
+- Editorial pipeline and the 58-topic research backlog kept in `docs/editorial/` only; nothing
+  from the backlog is in the content tables or the site.
+
 ## 2026-12-20 — Geography: neutral front page, destination filters, scope levels, scale
 
 ### Audit (before)

@@ -9,32 +9,38 @@ EXTERNAL_OK = ("fonts.googleapis.com", "fonts.gstatic.com", "ERR_TUNNEL_CONNECTI
 results = []
 def check(name, cond, detail=""): results.append((name, bool(cond), detail))
 
-coll = json.loads((REPO / "content/collections/global-founding-v2/articles.json").read_text(encoding="utf-8"))
 RES = json.loads((REPO / "content/collections/global-founding-v2/public_resources.json").read_text(encoding="utf-8"))["resources"]
-ARTS = coll["articles"]
 sys.path.insert(0, str(REPO / "tools"))
 import content_import as CI
-for _c in CI.load_collections():
-    for _a in _c["articles"]:
-        for a in ARTS:
-            if a["id"] == _a["id"]:
-                a["geo_scope"] = _a.get("geo_scope")
+# every collection, as the importer sees it (scopes, ISO subdivision codes, chosen photos applied)
+COLS = CI.load_collections()
+ARTS = [a for c in COLS for a in c["articles"]]
+FOUNDING = [a for c in COLS if c["_dir"] == "global-founding-v2" for a in c["articles"]]
+BATCH01 = [a for c in COLS if c["_dir"] == "global-expansion-batch-01" for a in c["articles"]]
+check(f"library: {len(ARTS)} canonical articles, {len(ARTS) * 2} language versions (47 founding + 45 batch 01)", len(ARTS) == 92 and len(FOUNDING) == 47 and len(BATCH01) == 45)
 SCOPE = {a["slug"]: CI.scope_of(a) for a in ARTS}
 BYSLUG = {a["slug"]: a for a in ARTS}
 
 # production build must not leak drafts
 prod_js = (ROOT / "dist/app.js").read_text(encoding="utf-8") + (ROOT / "dist/index.html").read_text(encoding="utf-8")
-# Founder decision 2026-12-20: guides in review are shown live, labelled as such.
+_appr = set(CI.load_approvals())
 present = [a["slug"] for a in ARTS if a["translations"]["en"]["title"] in prod_js and a["translations"]["fr"]["title"] in prod_js]
-check(f"production build: every included article is in EN + FR ({len(present)})", len(present) in (9, 47))
-import json as _j
-_appr = {x["id"] for x in _j.loads((ROOT.parent / "content/approvals.json").read_text())["approved"]} if (ROOT.parent / "content/approvals.json").exists() else set()
-check(f"production build: only founder-approved articles are published ({len(_appr)} approved, rest in review)",
-      prod_js.count('"status": "published"') == len(_appr) and prod_js.count('"status": "in_review"') == len(present) - len(_appr))
+check(f"production build: carries exactly the {len(_appr)} founder-approved articles, in EN + FR", set(present) == {a["slug"] for a in ARTS if a["id"] in _appr})
+check("production build: no article in editorial review (title, status, file or related link)",
+      prod_js.count('"status": "in_review"') == 0 and not any(a["translations"][l]["title"] in prod_js for a in ARTS if a["id"] not in _appr for l in ("en", "fr"))
+      and not any((ROOT / "dist/content" / f"{a['slug']}.json").exists() for a in ARTS if a["id"] not in _appr)
+      and not any(f'"{a["slug"]}"' in prod_js for a in ARTS if a["id"] not in _appr))
+check("staging build: all 92 articles, drafts labelled in review", all((ROOT / "dist-staging/content" / f"{a['slug']}.json").exists() for a in ARTS))
 
 # article text is split out of the page: one file per article, page index stays light
 check("scale: each article's text ships in its own file, not in the page script",
-      all((ROOT / "dist/content" / f"{a['slug']}.json").exists() for a in ARTS) and ARTS[0]["translations"]["en"]["body_markdown"][:80] not in prod_js)
+      all((ROOT / "dist/content" / f"{a['slug']}.json").exists() for a in ARTS if a["id"] in _appr) and ARTS[0]["translations"]["en"]["body_markdown"][:80] not in prod_js)
+# photos: only place-matching licensed photos from the approved bank
+photo_ok = all(a.get("photo_asset") in (None, "paris-city.webp", "nyc-bridge.webp") for a in BATCH01) and \
+    {a["slug"]: a.get("photo_asset") for a in BATCH01 if a.get("photo_asset")} == {"public-transport-ile-de-france": "paris-city.webp", "public-school-enrollment-nyc": "nyc-bridge.webp"}
+check("batch 01 photos: Paris photo only on the Paris guide, NYC photo only on the NYC guide; every other new article text-led", photo_ok)
+check("batch 01: subdivisions are ISO codes (ENG, MD, IDF, GD, DU, BRU, NY, ON), nationwide guides carry no city",
+      all(not a.get("province") or re.fullmatch(r"[A-Z]{2,3}", a["province"]) for a in BATCH01) and all(not a.get("city") for a in BATCH01 if CI.scope_of(a) == "national"))
 
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT / "dist-staging")))
 srv.RequestHandlerClass.log_message = lambda *a: None
@@ -115,9 +121,9 @@ with sync_playwright() as p:
     check(f"destination Canada: bar counts {ca} articles; every section shows only what applies to Canada",
           f"{ca} article" in pg.text_content("#geo-bar") and got and all(applies(a, ["CA"]) for a in got), str([a["slug"] for a in got if not applies(a, ["CA"])]))
     check("destination Canada: business and guide sections follow the filter", all(BYSLUG[x]["country"] in ("CA", None) for x in pg.evaluate("[...document.querySelectorAll('#biz-feature a')].map(a=>a.getAttribute('href').slice(7))")))
-    pg.select_option("#to", "ZA"); pg.click("#route button[type=submit]"); pg.wait_for_timeout(200)
-    check("destination South Africa: honest 'no guide researched yet', no other country's guide passed off as local",
-          pg.locator(".geo-none").is_visible() and "South Africa" in pg.text_content(".geo-none") and all(SCOPE[a["slug"]] in ("regional", "global") for a in shown()))
+    pg.select_option("#to", "NA"); pg.click("#route button[type=submit]"); pg.wait_for_timeout(200)
+    check("destination Namibia (no research yet): honest 'no guide researched yet', no other country's guide passed off as local",
+          pg.locator(".geo-none").is_visible() and "Namibia" in pg.text_content(".geo-none") and all(SCOPE[a["slug"]] in ("regional", "global") for a in shown()))
     pg.click("[data-geo-clear]"); pg.wait_for_timeout(200)
     check("clearing the destination restores the full front page", pg.locator("#geo-bar").is_hidden() and pg.input_value("#to") == "")
     pg.click(".dest[data-region=rW]"); pg.wait_for_timeout(200)
@@ -161,9 +167,10 @@ with sync_playwright() as p:
             ok_disc = tr["disclaimer"] in txt
             ok_rev = pg.locator(".review-banner").is_visible() != (a["id"] in _appr)
             ok_rel = pg.locator(".related a").count() == 3
-            ok_cur = (pg.locator(".curated:not(.watchbox)").count() == 1) == bool(a.get("source_credit") and not a.get("original_interview") and a["section"] != "Play")
+            ok_aud = (pg.locator(".curated.audience").count() == 1) == bool(a.get("audience"))
+            ok_cur = ok_aud and (pg.locator(".curated:not(.watchbox):not(.audience)").count() == 1) == bool(a.get("source_credit") and not a.get("original_interview") and a["section"] != "Play")
             ok_watch = (pg.locator(".watchbox a[target=_blank]").count() == 1) == bool(a.get("external_watch_url"))
-            ok_auth = "Contributor" not in txt and "ADUNYAA Editorial" not in txt
+            ok_auth = "Contributor" not in txt and "ADUNYAA Editorial" not in txt and (not a.get("external_original_published_at") or ("Originally published" if loc == "en" else "Publication originale") in txt)
             ok_img = (pg.locator("#guide-view figure img").count() == 1) == bool(a.get("photo_asset"))
             ok_lang = all((s["source_language"] != loc) == (pg.locator(f"#src-{i} .src-lang").count() == 2) for i, s in enumerate(a["sources"], 1))
             ok_pub = (("Reviewed and approved by Pape Alioune Sène" if loc == "en" else "Relu et validé par Pape Alioune Sène") in txt) if a["id"] in _appr else (("not yet" in txt) if loc == "en" else ("pas encore" in txt))
@@ -179,6 +186,29 @@ with sync_playwright() as p:
     pg.keyboard.press("Escape")
     pg.click(".related a >> nth=0"); pg.wait_for_timeout(200)
     check("related guide link opens another guide", pg.url.split("#guide/")[1] != "public-transit-montreal-laval")
+    # production site: approved articles only, nothing in review anywhere
+    srv2 = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT / "dist")))
+    srv2.RequestHandlerClass.log_message = lambda *a: None
+    threading.Thread(target=srv2.serve_forever, daemon=True).start()
+    PURL = f"http://127.0.0.1:{srv2.server_address[1]}/index.html"
+    pp = b.new_page(viewport={"width": 390, "height": 844}); perr = []
+    pp.on("pageerror", lambda e: perr.append(str(e)))
+    pp.goto(PURL); pp.wait_for_timeout(300)
+    pp.click("#open-search"); pp.fill("#sq", "passport"); pp.press("#sq", "Enter")
+    check("production: search does not surface drafts (Kenyan passport guide is in review)", pp.locator("#search-status a[href='#guide/kenyan-passport-abroad']").count() == 0)
+    pp.click("dialog#search [data-close]")
+    pp.click("button[data-to=FR]"); pp.wait_for_timeout(200)
+    check("production: France filter lists approved guides only, no 'In review' label anywhere", pp.locator("main .inreview:not(#resources .inreview)").count() == 0 and pp.locator("#featured a.lead").count() == 1 and not perr)
+    pp.goto(PURL + "#guide/kenyan-passport-abroad"); pp.wait_for_timeout(300)
+    check("production: a draft's address shows nothing", pp.locator("#guide-title").count() == 0)
+    pp.close()
+    pg.goto(URL + "#guide/kenyan-passport-abroad"); pg.click("button[data-lang=fr]"); pg.wait_for_timeout(300)
+    check("staging: audience note shown in FR on the Kenyan passport guide", "citoyens kényans" in pg.text_content(".curated.audience"))
+    pg.goto(URL + "#guide/register-gp-england"); pg.click("button[data-lang=en]"); pg.wait_for_timeout(300)
+    check("staging: England-only guide reads 'England, United Kingdom'", "England, United Kingdom" in pg.text_content("#guide-view .crumb"))
+    pg.goto(URL); pg.wait_for_timeout(200)
+    pg.click("button[data-to=DE]"); pg.wait_for_timeout(200)
+    check("new destinations: Germany in 'Explore by region' filters the page to its guide", "Germany" in pg.text_content("#geo-bar") and pg.locator("#featured a.lead[href='#guide/recognize-qualifications-germany']").count() == 1)
     pg.goto(URL + "#guide/first-30-days-montreal"); pg.click("button[data-lang=fr]")
     check("FR page title and labels in French", pg.title().startswith("S’installer à Montréal") and "Sources officielles" in pg.text_content(".sources h2"))
     pg.screenshot(path=str(ROOT / "tests/shots/staging_guide_fr.png"), full_page=True)

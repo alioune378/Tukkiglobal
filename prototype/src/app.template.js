@@ -17,7 +17,7 @@ const T = {
   cpNextT:"What happens next",cpNext:"Your submission goes to the editorial review queue. An editor may ask for evidence, permission or revisions; only approved submissions can be published. You may also report a correction on an existing article.",
   cpSubmit:"Submit a contribution",cpRules:"Read editorial guidelines",cpFormT:"Your contribution",cpF1:"Title",cpF2:"Content category",cpF3:"Country/city",cpF4:"Language",cpF5:"Your original text",cpF6:"Public source links",cpF7:"Media credit and permission",cpF8:"Conflict-of-interest disclosure",cpF9:"Contact details (private)",cpDemo:"Prototype: in the live site this goes to the editorial review queue after you sign in. Nothing was sent.",cpLegal:"Contributor terms, privacy notice and rights consent will be added after legal review.",
   contribMore:"How contributing works",multiCountry:"Several countries",bizT2:"Business & directory",protoReal:"Launch edition · Guides checked against official sources. The business directory opens soon.",inReview:"In review",cat_all:"All",cat_mobility:"Settling in",cat_money:"Money",cat_transport:"Transport",cat_housing:"Housing",cat_education:"Education",cat_careers:"Work",cat_business:"Business",cat_health:"Health",catLabel:"Filter guides by topic",
-  approvedBy:"Reviewed and approved by {name}",scope_city:"City guide",scope_sub_CA:"Province-wide",scope_sub_US:"State-wide",scope_sub:"Region-wide",scope_national:"Nationwide",scope_regional:"Multi-country",scope_global:"Worldwide",reg_Africa:"Africa",reg_Europe:"Europe","reg_North America":"North America","reg_Middle East":"Middle East",reg_Asia:"Asia","reg_Europe / Asia":"Europe / Asia",reg_Global:"Worldwide",geoShowing:"Showing what applies to {place}",geoCount:"{n} article(s) specific to {place}",geoClear:"Show everything",geoNone:"No guide has been researched for {place} yet.",geoNoneP:"ADUNYAA publishes only guides researched independently for each place, never copies of another city’s guide. Meanwhile, these apply more widely:",geoContrib:"Know {place} well? Help write its first guide.",geoEmptySec:"Nothing in this section for {place} yet.",showMore:"Show more",loading:"Loading the article…",loadErr:"This article could not be loaded. Check your connection and try again.",revT:"Official sources checked {date} · Editorial review in progress",revP:"Researched from official sources on {date}. An ADUNYAA editor must recheck every condition and link before publication.",
+  approvedBy:"Reviewed and approved by {name}",audienceT:"Who this is for",reportedOn:"Originally published {date}.",grpOther:"More destinations",scope_city:"City guide",scope_sub_CA:"Province-wide",scope_sub_US:"State-wide",scope_sub:"Region-wide",scope_national:"Nationwide",scope_regional:"Multi-country",scope_global:"Worldwide",reg_Africa:"Africa",reg_Europe:"Europe","reg_North America":"North America","reg_Middle East":"Middle East",reg_Asia:"Asia","reg_Europe / Asia":"Europe / Asia",reg_Global:"Worldwide",geoShowing:"Showing what applies to {place}",geoCount:"{n} article(s) specific to {place}",geoClear:"Show everything",geoNone:"No guide has been researched for {place} yet.",geoNoneP:"ADUNYAA publishes only guides researched independently for each place, never copies of another city’s guide. Meanwhile, these apply more widely:",geoContrib:"Know {place} well? Help write its first guide.",geoEmptySec:"Nothing in this section for {place} yet.",showMore:"Show more",loading:"Loading the article…",loadErr:"This article could not be loaded. Check your connection and try again.",revT:"Official sources checked {date} · Editorial review in progress",revP:"Researched from official sources on {date}. An ADUNYAA editor must recheck every condition and link before publication.",
   bylineNone:"Researched from official sources",bylineNone2:"No individual author · awaiting editorial approval",checkedL:"Sources last checked",pubL:"Published",pubNone:"not yet — in review",minRead:"{n} min read",
   sourcesT:"Official sources",sourcesP:"Each number in the text links to the source below. Links open the official page.",inEN:"page in English",inFR:"page in French",accessed:"accessed {date}",
   reportBtn:"Report an error",reportT:"Report an error",reportSub:"Tell the editors what is wrong or out of date. Reports go to editorial review, never straight to the article.",reportLabel:"What needs correcting?",reportSend:"Send to editors",reportDemo:"Prototype: in the live site this report goes to the editors’ review queue. Nothing was sent.",reportDraft:"Error reports open once the guide is published.",
@@ -56,7 +56,7 @@ const T = {
   cpNextT:"Et ensuite ?",cpNext:"Votre proposition rejoint la file de révision éditoriale. Un éditeur peut demander des preuves, autorisations ou modifications ; seules les propositions approuvées peuvent être publiées. Vous pouvez également signaler une correction sur un article existant.",
   cpSubmit:"Proposer une contribution",cpRules:"Lire les règles éditoriales",cpFormT:"Votre contribution",cpF1:"Titre",cpF2:"Catégorie",cpF3:"Pays/ville",cpF4:"Langue",cpF5:"Texte original",cpF6:"Sources publiques",cpF7:"Crédit média et autorisation",cpF8:"Déclaration de conflit d’intérêts",cpF9:"Coordonnées (privées)",cpDemo:"Prototype : sur le site réel, cette proposition rejoint la file de révision éditoriale après connexion. Rien n’a été envoyé.",cpLegal:"Les conditions des contributeurs, l’avis de confidentialité et le consentement aux droits seront ajoutés après examen juridique.",
   contribMore:"Comment contribuer",multiCountry:"Plusieurs pays",bizT2:"Entreprendre et annuaire",protoReal:"Édition de lancement · Guides vérifiés à partir de sources officielles. L’annuaire des entreprises ouvre bientôt.",inReview:"En relecture",cat_all:"Tout",cat_mobility:"S’installer",cat_money:"Argent",cat_transport:"Transport",cat_housing:"Logement",cat_education:"Éducation",cat_careers:"Emploi",cat_business:"Entreprise",cat_health:"Santé",catLabel:"Filtrer les guides par thème",
-  approvedBy:"Relu et validé par {name}",scope_city:"Guide local",scope_sub_CA:"Toute la province",scope_sub_US:"Tout l’État",scope_sub:"Toute la région",scope_national:"Tout le pays",scope_regional:"Plusieurs pays",scope_global:"Partout",reg_Africa:"Afrique",reg_Europe:"Europe","reg_North America":"Amérique du Nord","reg_Middle East":"Moyen-Orient",reg_Asia:"Asie","reg_Europe / Asia":"Europe / Asie",reg_Global:"Monde",geoShowing:"Ce qui s’applique à : {place}",geoCount:"{n} article(s) propre(s) à : {place}",geoClear:"Tout afficher",geoNone:"Aucun guide n’a encore été réalisé pour : {place}.",geoNoneP:"ADUNYAA ne publie que des guides documentés séparément pour chaque lieu, jamais la copie du guide d’une autre ville. En attendant, ceux-ci s’appliquent plus largement :",geoContrib:"Vous connaissez bien : {place} ? Aidez à écrire son premier guide.",geoEmptySec:"Rien dans cette rubrique pour : {place}, pour l’instant.",showMore:"Afficher plus",loading:"Chargement de l’article…",loadErr:"Impossible de charger cet article. Vérifiez votre connexion et réessayez.",revT:"Sources officielles vérifiées le {date} · Relecture éditoriale en cours",revP:"Recherche effectuée à partir de sources officielles le {date}. Un éditeur ADUNYAA doit revérifier chaque condition et chaque lien avant toute publication.",
+  approvedBy:"Relu et validé par {name}",audienceT:"À qui s’adresse ce guide",reportedOn:"Publication originale : {date}.",grpOther:"Autres pays couverts",scope_city:"Guide local",scope_sub_CA:"Toute la province",scope_sub_US:"Tout l’État",scope_sub:"Toute la région",scope_national:"Tout le pays",scope_regional:"Plusieurs pays",scope_global:"Partout",reg_Africa:"Afrique",reg_Europe:"Europe","reg_North America":"Amérique du Nord","reg_Middle East":"Moyen-Orient",reg_Asia:"Asie","reg_Europe / Asia":"Europe / Asie",reg_Global:"Monde",geoShowing:"Ce qui s’applique à : {place}",geoCount:"{n} article(s) propre(s) à : {place}",geoClear:"Tout afficher",geoNone:"Aucun guide n’a encore été réalisé pour : {place}.",geoNoneP:"ADUNYAA ne publie que des guides documentés séparément pour chaque lieu, jamais la copie du guide d’une autre ville. En attendant, ceux-ci s’appliquent plus largement :",geoContrib:"Vous connaissez bien : {place} ? Aidez à écrire son premier guide.",geoEmptySec:"Rien dans cette rubrique pour : {place}, pour l’instant.",showMore:"Afficher plus",loading:"Chargement de l’article…",loadErr:"Impossible de charger cet article. Vérifiez votre connexion et réessayez.",revT:"Sources officielles vérifiées le {date} · Relecture éditoriale en cours",revP:"Recherche effectuée à partir de sources officielles le {date}. Un éditeur ADUNYAA doit revérifier chaque condition et chaque lien avant toute publication.",
   bylineNone:"Rédigé à partir de sources officielles",bylineNone2:"Aucun auteur individuel · en attente de validation éditoriale",checkedL:"Sources vérifiées le",pubL:"Publication",pubNone:"pas encore — en relecture",minRead:"{n} min de lecture",
   sourcesT:"Sources officielles",sourcesP:"Chaque numéro du texte renvoie à la source ci-dessous. Les liens ouvrent la page officielle.",inEN:"page en anglais",inFR:"page en français",accessed:"consultée le {date}",
   reportBtn:"Signaler une erreur",reportT:"Signaler une erreur",reportSub:"Indiquez aux éditeurs ce qui est faux ou dépassé. Les signalements passent en relecture, jamais directement dans l’article.",reportLabel:"Que faut-il corriger ?",reportSend:"Envoyer aux éditeurs",reportDemo:"Prototype : sur le site réel, ce signalement arrive dans la file de relecture des éditeurs. Rien n’a été envoyé.",reportDraft:"Les signalements seront ouverts une fois le guide publié.",
@@ -85,6 +85,8 @@ const T = {
 // Same reference data as supabase/seed/0001_reference_data.sql
 const AFRICA = {{AFRICA_JSON}};
 const PRIORITY = {{PRIORITY_JSON}};
+// Further destinations covered by content (reference data, not priority destinations)
+const OTHER = {{OTHER_JSON}};
 // Licensed illustrative photos (record: docs/photo-rights/photo-manifest.json)
 const PHOTOS = {{PHOTOS_JSON}};
 // Researched articles (content/collections/*). Only the private staging build includes them;
@@ -98,8 +100,12 @@ const AU = {rN:["DZ","EG","LY","MR","MA","TN"],rW:["BJ","BF","CV","CI","GM","GH"
 const REAL = ARTICLES.length > 0;
 // Geography. Continent of each destination (African countries come from the reference data).
 const CONT = {CA:"North America",US:"North America",FR:"Europe",GB:"Europe",ES:"Europe",IT:"Europe",TR:"Europe",AE:"Middle East",CN:"Asia"};
+OTHER.forEach(c => { if (!CONT[c.iso2]) CONT[c.iso2] = c.cont; });
 const contOf = iso => !iso ? null : AFRICA.some(c => c.iso2 === iso) ? "Africa" : CONT[iso] || null;
 const aCont = a => a.country ? contOf(a.country) : a.region;
+// Subdivisions by ISO 3166-2 code, per country (EN, FR)
+const SUBDIV = {US:{NY:["New York State","État de New York"]},GB:{ENG:["England","Angleterre"]},ES:{MD:["Community of Madrid","Communauté de Madrid"]},
+  FR:{IDF:["Île-de-France","Île-de-France"]},CN:{GD:["Guangdong","Guangdong"]},AE:{DU:["Dubai (emirate)","Dubaï (émirat)"]},BE:{BRU:["Brussels-Capital Region","Région de Bruxelles-Capitale"]}};
 const PROV = {AB:["Alberta","Alberta"],BC:["British Columbia","Colombie-Britannique"],MB:["Manitoba","Manitoba"],NB:["New Brunswick","Nouveau-Brunswick"],
   NL:["Newfoundland and Labrador","Terre-Neuve-et-Labrador"],NS:["Nova Scotia","Nouvelle-Écosse"],NT:["Northwest Territories","Territoires du Nord-Ouest"],
   NU:["Nunavut","Nunavut"],ON:["Ontario","Ontario"],PE:["Prince Edward Island","Île-du-Prince-Édouard"],QC:["Québec","Québec"],SK:["Saskatchewan","Saskatchewan"],YT:["Yukon","Yukon"]};
@@ -138,7 +144,7 @@ if (saved === "fr" || saved === "en") lang = saved;
 else if ((navigator.language || "").slice(0,2) === "fr") lang = "fr";
 
 const $ = id => document.getElementById(id);
-const ALL = AFRICA.concat(PRIORITY);
+const ALL = AFRICA.concat(PRIORITY, OTHER);
 const nameOf = iso => { const c = ALL.find(x => x.iso2 === iso); return c ? c[lang] : iso; };
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const fmt = (s,o) => s.replace(/\{(\w+)\}/g, (_,k) => o[k]);
@@ -153,7 +159,7 @@ const bizTile = () => `<div class="bph"><svg viewBox="0 0 24 24" fill="none" str
 const tt = a => a.t[lang];
 const badge = a => a && a.status === "published" ? "" : `<span class="inreview">${esc(T[lang].inReview)}</span>`;
 const akick = a => `<span class="kicker">${esc(T[lang]["cat_" + a.category] || a.category)} ${badge(a)}</span>`;
-const provName = a => a.country === "CA" && PROV[a.province] ? PROV[a.province][lang === "fr" ? 1 : 0] : a.province;
+const provName = a => { const m = a.country === "CA" ? PROV : SUBDIV[a.country] || {}; return m[a.province] ? m[a.province][lang === "fr" ? 1 : 0] : a.province; };
 const regName = r => T[lang]["reg_" + r] || r;
 // Where an article applies, at the level it was researched: city, province/state, country, several countries or worldwide.
 const where = a => a.scope === "city" ? [a.city, nameOf(a.country)].filter(Boolean).join(", ")
@@ -187,7 +193,7 @@ function fillSelects(){
   const fv = from.value, tv = to.value, byName = (a,b) => a[lang].localeCompare(b[lang], lang);
   const opts = list => list.slice().sort(byName).map(c => `<option value="${c.iso2}">${esc(c[lang])}</option>`).join("");
   from.innerHTML = `<option value="">${esc(t.anyAfrica)}</option>` + opts(AFRICA);
-  to.innerHTML = `<option value="">${esc(t.anyDest)}</option><optgroup label="${esc(t.grpPilot)}">${opts(PRIORITY.filter(c => c.launch))}</optgroup><optgroup label="${esc(t.grpPriority)}">${opts(PRIORITY.filter(c => !c.launch))}</optgroup><optgroup label="${esc(t.grpAfrica)}">${opts(AFRICA)}</optgroup>`;
+  to.innerHTML = `<option value="">${esc(t.anyDest)}</option><optgroup label="${esc(t.grpPilot)}">${opts(PRIORITY.filter(c => c.launch))}</optgroup><optgroup label="${esc(t.grpPriority)}">${opts(PRIORITY.filter(c => !c.launch))}</optgroup><optgroup label="${esc(t.grpOther)}">${opts(OTHER)}</optgroup><optgroup label="${esc(t.grpAfrica)}">${opts(AFRICA)}</optgroup>`;
   from.value = fv; to.value = tv;
 }
 
@@ -356,7 +362,7 @@ function renderGuide(slug){
   const x = Object.assign({}, tt(a), full.t[lang]);
   const fig = a.photo ? `<figure>${photo(a.photo, "(max-width:760px) 100vw, 720px", true)}<figcaption>${esc(PHOTOS[a.photo][lang])}${a.photo === "airport-travel" ? " " + esc(t.photoNoteAirport) : ""} ${credit(a.photo)}</figcaption></figure>` : "";
   const srcs = full.sources.map((s, i) => `<li id="src-${i + 1}"><span class="org">${esc(s.organization)}</span> — <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(lang === "fr" ? s.label_fr : s.label_en)}</a>${s.source_language !== lang ? ` <span class="src-lang">(${esc(fmt(t.pageIn, {lang: t["lang_" + s.source_language] || s.source_language}))})</span>` : ""} <span class="src-lang">· ${esc(fmt(t.accessed, {date: fmtDate(s.accessed_on)}))}</span></li>`).join("");
-  const curated = (a.credit && !a.originalInterview && a.section !== "play") ? `<div class="curated" role="note"><b>${esc(t.curatedT)}</b>${esc(fmt(t.curatedP, {credit: a.credit}))} <a href="${esc(full.sources[0].url)}" target="_blank" rel="noopener noreferrer">${esc(t.readOriginal)} ↗</a></div>` : "";
+  const curated = (a.credit && !a.originalInterview && a.section !== "play") ? `<div class="curated" role="note"><b>${esc(t.curatedT)}</b>${esc(fmt(t.curatedP, {credit: a.credit}))}${a.reportedOn ? " " + esc(fmt(t.reportedOn, {date: fmtDate(a.reportedOn)})) : ""} <a href="${esc(full.sources[0].url)}" target="_blank" rel="noopener noreferrer">${esc(t.readOriginal)} ↗</a></div>` : "";
   const watch = a.watchUrl ? `<div class="curated watchbox" role="note"><a class="btn solid" href="${esc(a.watchUrl)}" target="_blank" rel="noopener noreferrer">${esc(t.watchBtn)} ↗</a><span>${esc(a.credit || "")}</span><span>${esc(t.watchNote)}</span></div>` : "";
   const rel = a.related.map(bySlug).filter(Boolean).map(b => `<a class="${b.photo ? "" : "nophoto"}" href="${href(b)}"><div>${akick(b)}<h3 class="hl">${esc(tt(b).title)}</h3>${aplace(b)}</div>${b.photo ? photo(b.photo, "96px") : ""}</a>`).join("");
   $("guide-view").innerHTML = `<div class="art">
@@ -365,6 +371,7 @@ function renderGuide(slug){
     ${akick(a)}
     <h1 id="guide-title">${esc(x.title)}</h1>
     <p class="standfirst">${esc(x.excerpt)}</p>
+    ${a.audience ? `<div class="curated audience" role="note"><b>${esc(t.audienceT)}</b>${esc(a.audience[lang])}</div>` : ""}
     ${curated}${watch}
     <div class="byline"><div class="avatar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5h11l5 5v9z"/><path d="M14 5v6h6"/></svg></div><div><b>${esc(t.bylineNone)}</b><span>${esc(a.status === "published" ? fmt(t.approvedBy, {name: a.approvedBy}) : t.bylineNone2)}</span>
       <div class="dates"><span>${esc(t.checkedL)} <b>${esc(fmtDate(a.checked))}</b></span><span>${esc(t.pubL)}: <b>${esc(a.published ? fmtDate(a.published) : t.pubNone)}</b></span><span>${esc(fmt(t.minRead, {n: x.minutes || 2}))}</span></div></div></div>
@@ -408,7 +415,7 @@ function render(){
   const dest = (c, launch) => `<li><button type="button" class="dest${launch ? " pilot" : ""}${geo && geo.iso === c.iso2 ? " on" : ""}" data-to="${c.iso2}">${esc(c[lang])}${n([c.iso2])}</button></li>`;
   $("dests").innerHTML =
     group("launch", t.regLaunch, PRIORITY.filter(c => c.launch).sort(byN).map(c => dest(c, true))) +
-    group("", t.regEurope, ["ES","IT"].map(P).sort(byN).map(c => dest(c))) +
+    group("", t.regEurope, ["ES","IT"].map(P).concat(OTHER.filter(c => c.cont === "Europe")).sort(byN).map(c => dest(c))) +
     group("", t.regAsia, ["AE","TR","CN"].map(P).sort(byN).map(c => dest(c))) +
     group("", t.regAfrica, ["rN","rW","rC","rE","rS"].map(k => `<li><button type="button" class="dest${geo && geo.region === k ? " on" : ""}" data-region="${k}">${esc(t[k])}${n(AU[k])}</button></li>`));
   if (REAL) renderReal();

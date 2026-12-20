@@ -48,4 +48,11 @@ insert into public.countries (iso2, name_en, name_fr, continent, is_priority_des
  ('AE','United Arab Emirates','Émirats arabes unis','Asia',true),
  ('TR','Türkiye','Turquie','Asia',true);
 
+-- Further destinations covered by editorial content (not priority destinations).
+insert into public.countries (iso2, name_en, name_fr, continent, is_priority_destination) values
+ ('BE','Belgium','Belgique','Europe',false),
+ ('DE','Germany','Allemagne','Europe',false),
+ ('PT','Portugal','Portugal','Europe',false)
+on conflict (iso2) do nothing;
+
 update public.countries set is_launch_market = true where iso2 in ('FR','GB','CA','US');

@@ -1,0 +1,415 @@
+{
+  "bank-account-refusal-france": {
+    "scope": "nationwide",
+    "country": "FR",
+    "province": null,
+    "city": null,
+    "region": "Europe",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "france-travail-foreign-workers": {
+    "scope": "nationwide",
+    "country": "FR",
+    "province": null,
+    "city": null,
+    "region": "Europe",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "public-transport-ile-de-france": {
+    "scope": "city",
+    "country": "FR",
+    "province": "Île-de-France",
+    "city": "Paris",
+    "region": "Europe",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "housing-assistance-france": {
+    "scope": "nationwide",
+    "country": "FR",
+    "province": null,
+    "city": null,
+    "region": "Europe",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "build-credit-history-us": {
+    "scope": "nationwide",
+    "country": "US",
+    "province": null,
+    "city": null,
+    "region": "North America",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "public-school-enrollment-nyc": {
+    "scope": "city",
+    "country": "US",
+    "province": "NY",
+    "city": "New York City",
+    "region": "North America",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "buy-register-used-car-new-york-state": {
+    "scope": "province",
+    "country": "US",
+    "province": "NY",
+    "city": null,
+    "region": "North America",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "health-insurance-marketplace-us": {
+    "scope": "nationwide",
+    "country": "US",
+    "province": null,
+    "city": null,
+    "region": "North America",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "basic-bank-account-uk": {
+    "scope": "nationwide",
+    "country": "GB",
+    "province": null,
+    "city": null,
+    "region": "Europe",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "register-gp-england": {
+    "scope": "province",
+    "country": "GB",
+    "province": "England",
+    "city": null,
+    "region": "Europe",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "public-transport-london-contactless": {
+    "scope": "city",
+    "country": "GB",
+    "province": "England",
+    "city": "London",
+    "region": "Europe",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "register-address-madrid": {
+    "scope": "city",
+    "country": "ES",
+    "province": "Community of Madrid",
+    "city": "Madrid",
+    "region": "Europe",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "foreign-school-qualifications-spain": {
+    "scope": "nationwide",
+    "country": "ES",
+    "province": null,
+    "city": null,
+    "region": "Europe",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "public-transport-madrid-card": {
+    "scope": "city",
+    "country": "ES",
+    "province": "Community of Madrid",
+    "city": "Madrid",
+    "region": "Europe",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "health-service-ssn-italy": {
+    "scope": "nationwide",
+    "country": "IT",
+    "province": null,
+    "city": null,
+    "region": "Europe",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "professional-qualifications-italy": {
+    "scope": "nationwide",
+    "country": "IT",
+    "province": null,
+    "city": null,
+    "region": "Europe",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "payments-and-mobile-china": {
+    "scope": "nationwide",
+    "country": "CN",
+    "province": null,
+    "city": null,
+    "region": "Asia",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "canton-fair-african-importers": {
+    "scope": "city",
+    "country": "CN",
+    "province": "Guangdong",
+    "city": "Guangzhou",
+    "region": "Asia",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "chinese-government-scholarship-applications": {
+    "scope": "nationwide",
+    "country": "CN",
+    "province": null,
+    "city": null,
+    "region": "Asia",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "check-job-offer-uae": {
+    "scope": "nationwide",
+    "country": "AE",
+    "province": null,
+    "city": null,
+    "region": "Middle East",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "dubai-nol-public-transport": {
+    "scope": "city",
+    "country": "AE",
+    "province": "Dubai",
+    "city": "Dubai",
+    "region": "Middle East",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "dubai-free-zone-business-planning": {
+    "scope": "city",
+    "country": "AE",
+    "province": "Dubai",
+    "city": "Dubai",
+    "region": "Middle East",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "work-permission-turkiye": {
+    "scope": "nationwide",
+    "country": "TR",
+    "province": null,
+    "city": null,
+    "region": "Europe / Asia",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "istanbulkart-metro-travel": {
+    "scope": "city",
+    "country": "TR",
+    "province": null,
+    "city": "Istanbul",
+    "region": "Europe / Asia",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "toronto-ttc-presto-transit": {
+    "scope": "city",
+    "country": "CA",
+    "province": "ON",
+    "city": "Toronto",
+    "region": "North America",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "newcomer-settlement-agencies-ontario": {
+    "scope": "province",
+    "country": "CA",
+    "province": "ON",
+    "city": null,
+    "region": "North America",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "register-company-benin-online": {
+    "scope": "nationwide",
+    "country": "BJ",
+    "province": null,
+    "city": null,
+    "region": "Africa",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "register-business-rwanda": {
+    "scope": "nationwide",
+    "country": "RW",
+    "province": null,
+    "city": null,
+    "region": "Africa",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "study-morocco-amci": {
+    "scope": "nationwide",
+    "country": "MA",
+    "province": null,
+    "city": null,
+    "region": "Africa",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "work-permits-kenya": {
+    "scope": "nationwide",
+    "country": "KE",
+    "province": null,
+    "city": null,
+    "region": "Africa",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "kenyan-passport-abroad": {
+    "scope": "multi-country",
+    "country": "KE",
+    "province": null,
+    "city": null,
+    "region": "Global",
+    "related_countries": [
+      "KE"
+    ],
+    "audience_note": "Kenyan citizens abroad; applicable consular jurisdiction depends on current residence."
+  },
+  "erasmus-mundus-african-applicants": {
+    "scope": "multi-country",
+    "country": null,
+    "province": null,
+    "city": null,
+    "region": "Europe",
+    "related_countries": [],
+    "audience_note": "Worldwide applicants to participating programmes; programme countries vary."
+  },
+  "ghana-highlife-music-heritage": {
+    "scope": "nationwide",
+    "country": "GH",
+    "province": null,
+    "city": null,
+    "region": "Africa",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "watch-fields-of-endless-day": {
+    "scope": "nationwide",
+    "country": "CA",
+    "province": null,
+    "city": null,
+    "region": "North America",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "ghana-kente-craftsmanship-heritage": {
+    "scope": "nationwide",
+    "country": "GH",
+    "province": null,
+    "city": null,
+    "region": "Africa",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "diaspora-cido-african-union": {
+    "scope": "worldwide",
+    "country": null,
+    "province": null,
+    "city": null,
+    "region": "Africa",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "mariam-kone-return-entrepreneurship": {
+    "scope": "multi-country",
+    "country": "ML",
+    "province": null,
+    "city": "Bamako",
+    "region": "Global",
+    "related_countries": [
+      "CA",
+      "ML"
+    ],
+    "audience_note": null
+  },
+  "bob-kamwanya-diaspora-youth-interview": {
+    "scope": "multi-country",
+    "country": "CD",
+    "province": null,
+    "city": null,
+    "region": "Global",
+    "related_countries": [
+      "BE",
+      "CD"
+    ],
+    "audience_note": null
+  },
+  "recognize-qualifications-germany": {
+    "scope": "nationwide",
+    "country": "DE",
+    "province": null,
+    "city": null,
+    "region": "Europe",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "actiris-employment-brussels": {
+    "scope": "city",
+    "country": "BE",
+    "province": "Brussels-Capital",
+    "city": "Brussels",
+    "region": "Europe",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "residence-permit-aima-portugal": {
+    "scope": "nationwide",
+    "country": "PT",
+    "province": null,
+    "city": null,
+    "region": "Europe",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "work-authorisation-south-africa": {
+    "scope": "nationwide",
+    "country": "ZA",
+    "province": null,
+    "city": null,
+    "region": "Africa",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "residence-permits-tanzania": {
+    "scope": "nationwide",
+    "country": "TZ",
+    "province": null,
+    "city": null,
+    "region": "Africa",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "watch-gifaataa-ethiopia": {
+    "scope": "nationwide",
+    "country": "ET",
+    "province": null,
+    "city": null,
+    "region": "Africa",
+    "related_countries": [],
+    "audience_note": null
+  },
+  "sejnane-pottery-tunisia-heritage": {
+    "scope": "city",
+    "country": "TN",
+    "province": null,
+    "city": "Sejnane",
+    "region": "Africa",
+    "related_countries": [],
+    "audience_note": null
+  }
+}

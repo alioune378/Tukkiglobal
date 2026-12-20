@@ -63,7 +63,7 @@ with sync_playwright() as p:
     biz = pg.evaluate("document.getElementById('businesses').getBoundingClientRect().top")
     check("editorial process explained below content and businesses", how > biz > feat)
     check("from list has 54 countries + 'any'", pg.locator("#from option").count() == 55)
-    check("to list has 4 launch + 5 other + 54 Africa + 'any'", pg.locator("#to option").count() == 64)
+    check("to list has 4 launch + 5 priority + 3 further (BE, DE, PT) + 54 Africa + 'any'", pg.locator("#to option").count() == 67 and pg.locator("#to option[value=DE]").count() == 1)
     check("launch markets group = France, UK, Canada, US", sorted(pg.eval_on_selector_all("#to optgroup:first-of-type option", "o=>o.map(x=>x.value)")) == ["CA","FR","GB","US"])
     check("4 destination tiles marked launch market", pg.locator(".dest.pilot").count() == 4)
     n_content = pg.locator("#home .lead, #home .mini, #home .card, #home .bcard").count()

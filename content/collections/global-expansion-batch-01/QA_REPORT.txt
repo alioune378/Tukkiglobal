@@ -1,0 +1,17 @@
+ADUNYAA Batch 01 — static integrity report
+Canonical new records: 45
+New language versions: 90
+Original founding records inspected: 47
+Combined potential library: 92
+Distinct new source URLs: 56
+Distinct primary country codes across combined packages: 29
+New exclusive Montréal records: 0
+Duplicate slugs and IDs vs founding package: 0
+EN/FR missing: 0
+Incomplete or unreferenced numbered citations: 0
+Body below 120 words: 0
+Draft/publication/author flag violations: 0
+Assigned images: 0 (intentional)
+Media: external links only; no embedding authorization
+Source inventory: official/institutional search-retrieved pages and excerpts, not a complete link-health/rights/legal review
+Actual current website schema, app tests, import and live content approval: not performed, Claude handoff

@@ -1,0 +1,202 @@
+{
+  "note": "Keyed by article slug. Scopes mapped from geo_scope_suggestions.json (package vocabulary city/province/nationwide/multi-country/worldwide -> city/subnational/national/regional/global). Province names normalised to ISO 3166-2 subdivision codes; jurisdiction unchanged. No location, city or text changed.",
+  "scopes": {
+    "bank-account-refusal-france": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "france-travail-foreign-workers": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "public-transport-ile-de-france": {
+      "geo_scope": "city",
+      "reason": "Package scope suggestion 'city' mapped to 'city'. Province 'Île-de-France' normalised to ISO 3166-2 code FR-IDF (same jurisdiction).",
+      "province": "IDF"
+    },
+    "housing-assistance-france": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "build-credit-history-us": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "public-school-enrollment-nyc": {
+      "geo_scope": "city",
+      "reason": "Package scope suggestion 'city' mapped to 'city'."
+    },
+    "buy-register-used-car-new-york-state": {
+      "geo_scope": "subnational",
+      "reason": "Package scope suggestion 'province' mapped to 'subnational'."
+    },
+    "health-insurance-marketplace-us": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "basic-bank-account-uk": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "register-gp-england": {
+      "geo_scope": "subnational",
+      "reason": "Package scope suggestion 'province' mapped to 'subnational'. Province 'England' normalised to ISO 3166-2 code GB-ENG (same jurisdiction).",
+      "province": "ENG"
+    },
+    "public-transport-london-contactless": {
+      "geo_scope": "city",
+      "reason": "Package scope suggestion 'city' mapped to 'city'. Province 'England' normalised to ISO 3166-2 code GB-ENG (same jurisdiction).",
+      "province": "ENG"
+    },
+    "register-address-madrid": {
+      "geo_scope": "city",
+      "reason": "Package scope suggestion 'city' mapped to 'city'. Province 'Community of Madrid' normalised to ISO 3166-2 code ES-MD (same jurisdiction).",
+      "province": "MD"
+    },
+    "foreign-school-qualifications-spain": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "public-transport-madrid-card": {
+      "geo_scope": "city",
+      "reason": "Package scope suggestion 'city' mapped to 'city'. Province 'Community of Madrid' normalised to ISO 3166-2 code ES-MD (same jurisdiction).",
+      "province": "MD"
+    },
+    "health-service-ssn-italy": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "professional-qualifications-italy": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "payments-and-mobile-china": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "canton-fair-african-importers": {
+      "geo_scope": "city",
+      "reason": "Package scope suggestion 'city' mapped to 'city'. Province 'Guangdong' normalised to ISO 3166-2 code CN-GD (same jurisdiction).",
+      "province": "GD"
+    },
+    "chinese-government-scholarship-applications": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "check-job-offer-uae": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "dubai-nol-public-transport": {
+      "geo_scope": "city",
+      "reason": "Package scope suggestion 'city' mapped to 'city'. Province 'Dubai' normalised to ISO 3166-2 code AE-DU (same jurisdiction).",
+      "province": "DU"
+    },
+    "dubai-free-zone-business-planning": {
+      "geo_scope": "city",
+      "reason": "Package scope suggestion 'city' mapped to 'city'. Province 'Dubai' normalised to ISO 3166-2 code AE-DU (same jurisdiction).",
+      "province": "DU"
+    },
+    "work-permission-turkiye": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "istanbulkart-metro-travel": {
+      "geo_scope": "city",
+      "reason": "Package scope suggestion 'city' mapped to 'city'."
+    },
+    "toronto-ttc-presto-transit": {
+      "geo_scope": "city",
+      "reason": "Package scope suggestion 'city' mapped to 'city'."
+    },
+    "newcomer-settlement-agencies-ontario": {
+      "geo_scope": "subnational",
+      "reason": "Package scope suggestion 'province' mapped to 'subnational'."
+    },
+    "register-company-benin-online": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "register-business-rwanda": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "study-morocco-amci": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "work-permits-kenya": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "kenyan-passport-abroad": {
+      "geo_scope": "regional",
+      "reason": "Package scope suggestion 'multi-country' mapped to 'regional'. Audience note from the package, shown on the article in EN and FR.",
+      "audience": {
+        "en": "For Kenyan citizens abroad. Which consulate or embassy handles your application depends on where you currently live.",
+        "fr": "Pour les citoyens kényans à l’étranger. Le consulat ou l’ambassade compétent dépend de votre lieu de résidence actuel."
+      }
+    },
+    "erasmus-mundus-african-applicants": {
+      "geo_scope": "regional",
+      "reason": "Package scope suggestion 'multi-country' mapped to 'regional'. Audience note from the package, shown on the article in EN and FR.",
+      "audience": {
+        "en": "Open to applicants worldwide for participating programmes; the countries where you study vary by programme.",
+        "fr": "Ouvert aux candidats du monde entier pour les programmes participants ; les pays d’études varient selon le programme."
+      }
+    },
+    "ghana-highlife-music-heritage": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "watch-fields-of-endless-day": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "ghana-kente-craftsmanship-heritage": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "diaspora-cido-african-union": {
+      "geo_scope": "global",
+      "reason": "Package scope suggestion 'worldwide' mapped to 'global'."
+    },
+    "mariam-kone-return-entrepreneurship": {
+      "geo_scope": "regional",
+      "reason": "Package scope suggestion 'multi-country' mapped to 'regional'."
+    },
+    "bob-kamwanya-diaspora-youth-interview": {
+      "geo_scope": "regional",
+      "reason": "Package scope suggestion 'multi-country' mapped to 'regional'."
+    },
+    "recognize-qualifications-germany": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "actiris-employment-brussels": {
+      "geo_scope": "city",
+      "reason": "Package scope suggestion 'city' mapped to 'city'. Province 'Brussels-Capital' normalised to ISO 3166-2 code BE-BRU (same jurisdiction).",
+      "province": "BRU"
+    },
+    "residence-permit-aima-portugal": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "work-authorisation-south-africa": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "residence-permits-tanzania": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "watch-gifaataa-ethiopia": {
+      "geo_scope": "national",
+      "reason": "Package scope suggestion 'nationwide' mapped to 'national'."
+    },
+    "sejnane-pottery-tunisia-heritage": {
+      "geo_scope": "city",
+      "reason": "Package scope suggestion 'city' mapped to 'city'."
+    }
+  }
+}

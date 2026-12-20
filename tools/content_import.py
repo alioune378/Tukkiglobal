@@ -22,7 +22,8 @@ COLLECTIONS = ROOT / "content" / "collections"
 PHOTOS = ROOT / "prototype" / "assets" / "photos"
 LOCALES = ("en", "fr")
 _seed = (ROOT / "supabase" / "seed" / "0001_reference_data.sql").read_text(encoding="utf-8")
-AFRICA_ISO = {m[0] for m in re.findall(r"\('([A-Z]{2})','([^']*)','([^']*)','([^']*)'(?:,(?:true|false))?\)", _seed) if m[3] == "Africa"}
+CONTINENT = {m[0]: m[3] for m in re.findall(r"\('([A-Z]{2})','([^']*)','([^']*)','([^']*)'(?:,(?:true|false))?\)", _seed)}
+AFRICA_ISO = {k for k, v in CONTINENT.items() if v == "Africa"}
 CATEGORIES = {  # topic -> default platform section (an article's own "section" field wins)
     "mobility": "mobility", "money": "info", "transport": "info", "housing": "info",
     "education": "info", "health": "info", "careers": "careers", "business": "business",
@@ -63,8 +64,24 @@ def load_collections(include_superseded=False):
             if unknown:
                 raise ImportError_(f"{d.name}/geo.json: unknown article ids {sorted(unknown)}")
             for a in data["articles"]:
-                if a["slug"] in scopes and not a.get("geo_scope"):
-                    a["geo_scope"] = scopes[a["slug"]]["geo_scope"]
+                g = scopes.get(a["slug"])
+                if not g:
+                    continue
+                if not a.get("geo_scope"):
+                    a["geo_scope"] = g["geo_scope"]
+                if g.get("province"):      # canonical ISO 3166-2 subdivision code, same jurisdiction
+                    a["province"] = g["province"]
+                if g.get("audience"):      # who the article is for, EN + FR
+                    a["audience"] = g["audience"]
+        media = d / "photos.json"
+        if media.exists():
+            chosen = json.loads(media.read_text(encoding="utf-8"))["photos"]
+            unknown = set(chosen) - {a["slug"] for a in data["articles"]}
+            if unknown:
+                raise ImportError_(f"{d.name}/photos.json: unknown article slugs {sorted(unknown)}")
+            for a in data["articles"]:
+                if a["slug"] in chosen and not a.get("photo_asset"):
+                    a["photo_asset"] = chosen[a["slug"]]["photo_asset"]
         out.append(data)
     return out
 
@@ -124,6 +141,10 @@ def validate(collection):
         if a["country"] is not None and not re.fullmatch(r"[A-Z]{2}", a["country"]):
             errors.append(f"{tag}: country must be ISO-2 or null (multi-country)")
         datetime.date.fromisoformat(a["source_checked_at"])
+        if a.get("province") and not re.fullmatch(r"[A-Z0-9]{1,3}", a["province"]):
+            errors.append(f"{tag}: province must be an ISO 3166-2 subdivision code (e.g. QC, NY, ENG, IDF); map it in geo.json")
+        if a.get("audience") and not all(a["audience"].get(l) for l in LOCALES):
+            errors.append(f"{tag}: audience note needs EN and FR")
         sc = scope_of(a)
         if sc not in GEO_SCOPES:
             errors.append(f"{tag}: geo_scope must be one of {GEO_SCOPES}")
@@ -203,11 +224,11 @@ def validate_corpus(collections, threshold=0.5):
     return True
 
 
+_CONT_OVERRIDE = {"TR": "Europe", "AE": "Middle East"}   # how the site groups these destinations
+
+
 def _continent(iso, region):
-    if iso in AFRICA_ISO:
-        return "Africa"
-    return {"CA": "North America", "US": "North America", "FR": "Europe", "GB": "Europe", "ES": "Europe", "IT": "Europe",
-            "TR": "Europe", "AE": "Middle East", "CN": "Asia"}.get(iso, region)
+    return _CONT_OVERRIDE.get(iso) or CONTINENT.get(iso) or region
 
 
 def related_for(article, articles, k=3):
@@ -267,17 +288,23 @@ def load_approvals():
     return {x["id"]: x for x in json.loads(APPROVALS.read_text(encoding="utf-8"))["approved"]}
 
 
-def frontend_articles(collections):
+def frontend_articles(collections, include=None):
+    """include: optional filter (production passes 'approved only'); related reading is then
+    computed among the included articles only, so a public page never links to a draft."""
     approvals = load_approvals()
-    corpus = [a for c in collections for a in c["articles"]]
+    corpus = [a for c in collections for a in c["articles"] if include is None or include(a)]
     out = []
     for c in collections:
         arts = c["articles"]
         for a in arts:
+            if include is not None and not include(a):
+                continue
             out.append({
                 "id": a["id"], "slug": a["slug"], "type": a["content_type"], "category": a["category"],
                 "section": section_of(a), "region": a.get("region"), "relatedCountries": a.get("related_countries") or [],
                 "credit": a.get("source_credit"), "originalInterview": bool(a.get("original_interview")),
+                "reportedBy": a.get("original_reporting_by"), "reportedOn": a.get("external_original_published_at"),
+                "audience": a.get("audience"),
                 "watchUrl": a.get("external_watch_url"), "priority": PRIORITY[a["review_priority"]],
                 "country": a["country"], "province": a.get("province"), "city": a.get("city"),
                 "scope": scope_of(a), "subject": sorted(_subject(a)),

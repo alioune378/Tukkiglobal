@@ -21,3 +21,7 @@ for i in 1 2; do $P -d adunyaa -f "$C/global-founding-v2.sql" >/dev/null; done
 $P -d adunyaa -f "$HERE/20_editorial_import.sql"
 $P -d adunyaa -f "$HERE/30_global_import.sql"
 $P -d adunyaa -f "$HERE/40_geography.sql"
+# 3) Batch 01 (45 new articles), applied twice; founding revisions snapshotted first to prove nothing changes.
+$P -d adunyaa -c "create table public._before_batch01 as select r.id, r.status, r.content_id from content_revisions r join content_items i on i.id = r.content_id where i.import_collection in ('global-founding-v2','montreal-founding-v1')"
+for i in 1 2; do $P -d adunyaa -f "$C/global-expansion-batch-01.sql" >/dev/null; done
+$P -d adunyaa -f "$HERE/50_batch01.sql"
