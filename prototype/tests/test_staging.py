@@ -18,7 +18,10 @@ prod_js = (ROOT / "dist/app.js").read_text(encoding="utf-8") + (ROOT / "dist/ind
 # Founder decision 2026-12-20: guides in review are shown live, labelled as such.
 present = [a["slug"] for a in ARTS if a["translations"]["en"]["title"] in prod_js and a["translations"]["fr"]["title"] in prod_js]
 check(f"production build: every included article is in EN + FR ({len(present)})", len(present) in (9, 47))
-check("production build: every article still carries status 'in_review' (none presented as approved)", prod_js.count('"status": "in_review"') == len(present))
+import json as _j
+_appr = {x["id"] for x in _j.loads((ROOT.parent / "content/approvals.json").read_text())["approved"]} if (ROOT.parent / "content/approvals.json").exists() else set()
+check(f"production build: only founder-approved articles are published ({len(_appr)} approved, rest in review)",
+      prod_js.count('"status": "published"') == len(_appr) and prod_js.count('"status": "in_review"') == len(present) - len(_appr))
 
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT / "dist-staging")))
 srv.RequestHandlerClass.log_message = lambda *a: None
@@ -48,7 +51,7 @@ with sync_playwright() as p:
     cards = set(pg.evaluate("[...document.querySelectorAll('#home a[href^=\"#guide/\"]')].map(a=>a.getAttribute('href'))"))
     check(f"front page: diverse mix of {len(cards)} articles across sections", len(cards) >= 20 and all(pg.locator(f"#{sec} a[href^='#guide/']").count() > 0 for sec in ("guides","stories","businesses","play")))
     check("no TEST sample cards left anywhere on the front page", pg.locator("#home .test").count() == 0)
-    check("every article card says 'In review'", pg.evaluate("[...document.querySelectorAll('#home a[href^=\"#guide/\"]')].every(a=>a.querySelector('.inreview'))"))
+    check("article cards say 'In review' only when not approved", pg.evaluate("ok=>[...document.querySelectorAll('#home a[href^=\"#guide/\"]')].every(a=>!!a.querySelector('.inreview') === !ok.includes(a.getAttribute('href').split('/').pop()))", [x["slug"] for x in ARTS if x["id"] in _appr]))
     check("named stories/interviews are text-only (no photos of people)", pg.locator("#stories img").count() == 0)
     check("business directory empty: no listings, only the screening explanation", pg.locator("#biz .bcard").count() == 0 and "No businesses have been screened yet" in pg.text_content("#biz"))
     check(f"official resources: {len(RES)} links, all labelled public institution + in review, none inside the directory", pg.locator("#resources-body li").count() == len(RES) and pg.locator("#resources-body li .inreview").count() == len(RES) and pg.locator("#biz a[href^='http']").count() == 0)
@@ -94,14 +97,14 @@ with sync_playwright() as p:
             txt = pg.text_content("#guide-view")
             ok_date = ("December 20, 2026" in txt) if loc == "en" else ("20 décembre 2026" in txt)
             ok_disc = tr["disclaimer"] in txt
-            ok_rev = pg.locator(".review-banner").is_visible()
+            ok_rev = pg.locator(".review-banner").is_visible() != (a["id"] in _appr)
             ok_rel = pg.locator(".related a").count() == 3
             ok_cur = (pg.locator(".curated:not(.watchbox)").count() == 1) == bool(a.get("source_credit") and not a.get("original_interview") and a["section"] != "Play")
             ok_watch = (pg.locator(".watchbox a[target=_blank]").count() == 1) == bool(a.get("external_watch_url"))
             ok_auth = "Contributor" not in txt and "ADUNYAA Editorial" not in txt
             ok_img = (pg.locator("#guide-view figure img").count() == 1) == bool(a.get("photo_asset"))
             ok_lang = all((s["source_language"] != loc) == (pg.locator(f"#src-{i} .src-lang").count() == 2) for i, s in enumerate(a["sources"], 1))
-            ok_pub = ("not yet" in txt) if loc == "en" else ("pas encore" in txt)
+            ok_pub = (("Reviewed and approved by Pape Alioune Sène" if loc == "en" else "Relu et validé par Pape Alioune Sène") in txt) if a["id"] in _appr else (("not yet" in txt) if loc == "en" else ("pas encore" in txt))
             check(f"{a['slug']} [{loc}]: title, exact URLs, refs, check + publication dates, disclaimer, review banner, related, no invented author, photo rule, source language, attribution/watch link",
                   all([ok_title, ok_src, ok_refs, ok_date, ok_disc, ok_rev, ok_rel, ok_auth, ok_img, ok_lang, ok_cur, ok_watch, ok_pub]),
                   str(dict(title=ok_title, src=ok_src, refs=bool(ok_refs), date=ok_date, disc=ok_disc, rev=ok_rev, rel=ok_rel, auth=ok_auth, img=ok_img, lang=ok_lang, cur=ok_cur, watch=ok_watch, pub=ok_pub)))

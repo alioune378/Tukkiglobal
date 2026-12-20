@@ -1,0 +1,240 @@
+{
+  "note": "Founder editorial approvals. Edited only through tools/approve.py.",
+  "approved": [
+    {
+      "id": "adunyaa-afcfta-explained",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-ceebu-jen-heritage",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-compare-remittance-costs",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-congolese-rumba-heritage",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-connect-ghana-diaspora-office",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-find-work-canada-credentials",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-gnawa-morocco-heritage",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-hafizou-waziri-story",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-interview-adichie-unesco",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-interview-hugo-soares-unesco",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-joyce-iganjo-story",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-migrant-londoners-hub",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-recognize-diploma-europe",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-register-business-cameroon",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-register-business-cote-divoire",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-register-business-ghana",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-register-business-kenya",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-register-business-nigeria",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-register-business-senegal",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-return-senegal-customs",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-settle-china",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-settle-dubai",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-settle-istanbul",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-settle-london",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-settle-madrid",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-settle-milan",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-settle-new-york",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-settle-paris",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-settle-toronto",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-start-business-canada",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-start-business-france",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-start-business-uk",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-start-business-us",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-watch-ceebu-jen",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-watch-congolese-rumba",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-watch-nfb-black-mother-black-daughter",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-watch-where-i-belong",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "adunyaa-we-speak-nyc",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "ca-qc-mtl-buy-used-car-quebec",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "ca-qc-mtl-enrol-child-school-quebec",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "ca-qc-mtl-find-first-job-montreal",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "ca-qc-mtl-first-30-days-montreal",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "ca-qc-mtl-foreign-diploma-recognition-quebec",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "ca-qc-mtl-open-bank-account-canada",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "ca-qc-mtl-public-transit-montreal-laval",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "ca-qc-mtl-rent-apartment-montreal",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "ca-qc-mtl-start-small-business-montreal",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    }
+  ]
+}
