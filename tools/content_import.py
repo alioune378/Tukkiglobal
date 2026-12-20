@@ -5,6 +5,7 @@ One format for every city/country: content/collections/<collection-id>/articles.
 
     python3 tools/content_import.py validate            # check every collection
     python3 tools/content_import.py sql                 # write supabase/seed/content/<id>.sql
+    python3 tools/content_import.py overlaps            # report guides that may cover the same ground
     (prototype/build.py --staging uses frontend_articles() for the private preview)
 
 Rules enforced here (failures stop the import):
@@ -20,6 +21,7 @@ import json, math, pathlib, re, sys, datetime, urllib.parse
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 COLLECTIONS = ROOT / "content" / "collections"
 PHOTOS = ROOT / "prototype" / "assets" / "photos"
+MANIFEST = {pathlib.Path(r["file"]).name: r for r in json.loads((ROOT / "docs" / "photo-rights" / "photo-manifest.json").read_text(encoding="utf-8"))}
 LOCALES = ("en", "fr")
 _seed = (ROOT / "supabase" / "seed" / "0001_reference_data.sql").read_text(encoding="utf-8")
 CONTINENT = {m[0]: m[3] for m in re.findall(r"\('([A-Z]{2})','([^']*)','([^']*)','([^']*)'(?:,(?:true|false))?\)", _seed)}
@@ -103,9 +105,50 @@ def scope_of(a):
     return "global" if (a.get("region") or "").lower() == "global" else "regional"
 
 
+TEMPLATES = ROOT / "content" / "templates"
+
+
+def template_sections(name):
+    """Required (EN, FR) headings from content/templates/<name>.md."""
+    rows = re.findall(r"^## (.+?)\s*\|\s*## (.+)$", (TEMPLATES / f"{name}.md").read_text(encoding="utf-8"), re.M)
+    return [(e.strip(), f.strip()) for e, f in rows]
+
+
+TEMPLATE_OF = {"guide": "practical-guide", "business": "business-guide", "curated": "curated-story",
+               "interview": "original-interview", "play": "play-pick"}
+TEMPLATE_FIELDS = {"curated": ("source_credit", "original_reporting_by", "external_original_published_at"),
+                   "interview": ("interview_date", "consent_recorded"),
+                   "play": ("external_watch_url", "playback_mode", "source_credit")}
+
+
+def validate_template(a, tag):
+    """Structure required from template_version 2 collections onwards."""
+    errs, f = [], article_format(a)
+    name = TEMPLATE_OF.get(f)
+    if not name:
+        return errs
+    for k in TEMPLATE_FIELDS.get(f, ()):
+        if not a.get(k):
+            errs.append(f"{tag}: {f} needs '{k}'")
+    if f == "interview" and a.get("consent_recorded") is not True:
+        errs.append(f"{tag}: original interview needs consent_recorded: true")
+    if f == "play" and a.get("playback_mode") != "external_link":
+        errs.append(f"{tag}: Play picks link out only (playback_mode external_link)")
+    for i, loc in enumerate(LOCALES):
+        body = a["translations"][loc]["body_markdown"]
+        heads = {h.strip() for h in re.findall(r"^## (.+)$", body, re.M)}
+        missing = [pair[i] for pair in template_sections(name) if pair[i] not in heads]
+        if missing:
+            errs.append(f"{tag}/{loc}: missing template sections {missing}")
+        if f in ("guide", "business") and len(re.findall(r"\w+", body)) < 600:
+            errs.append(f"{tag}/{loc}: comprehensive guides need at least 600 words")
+    return errs
+
+
 def validate(collection):
     errors, seen = [], set()
     cid = collection["_dir"]
+    templated = int(collection.get("template_version") or 1) >= 2
     if not collection.get("articles"):
         errors.append(f"{cid}: no articles")
     for a in collection.get("articles", []):
@@ -153,6 +196,13 @@ def validate(collection):
             errors.append(f"{tag}: geo_scope '{sc}' does not match its location fields")
         if a.get("photo_asset") and not (PHOTOS / a["photo_asset"]).exists():
             errors.append(f"{tag}: photo_asset {a['photo_asset']} is not an approved photo")
+        ph = MANIFEST.get(a.get("photo_asset") or "")
+        if a.get("photo_asset") and not ph:
+            errors.append(f"{tag}: photo_asset {a['photo_asset']} has no rights record in docs/photo-rights/photo-manifest.json")
+        elif ph and ph.get("kind") == "local":
+            # a photo of a real place may only illustrate that place
+            if ph.get("country") != a.get("country") or (a.get("city") and ph.get("city") and ph["city"] != a["city"]):
+                errors.append(f"{tag}: photo {a['photo_asset']} was taken in {ph.get('city')}, {ph.get('country')}; it cannot illustrate {a.get('city') or a.get('country')}")
         n = len(a["sources"])
         if n == 0:
             errors.append(f"{tag}: no sources")
@@ -164,6 +214,8 @@ def validate(collection):
                 errors.append(f"{tag}: source {i} url must be https")
             if not re.fullmatch(r"[a-z]{2}", str(s.get("source_language", ""))):
                 errors.append(f"{tag}: source {i} language must be a 2-letter code")
+        if templated:
+            errors += validate_template(a, tag)
         for loc in LOCALES:
             t = a["translations"].get(loc)
             if not t:
@@ -288,6 +340,62 @@ def load_approvals():
     return {x["id"]: x for x in json.loads(APPROVALS.read_text(encoding="utf-8"))["approved"]}
 
 
+# Destination starter pack: the practical topics every destination hub tracks.
+PACK = ("settling", "banking", "housing", "transport", "driving", "health", "education", "work",
+        "business", "community", "government", "culture")
+_DRIVING = {"car", "cars", "vehicle", "vehicles", "driving", "driver", "licence", "license"}
+_HEALTH = {"health", "healthcare", "insurance", "doctor", "hospital", "clinic", "medical"}
+_BANK = {"bank", "banking", "account", "credit", "payments", "payment"}
+
+
+def pack_topic(a):
+    """Starter-pack topic of an article (stated as 'pack_topic', or derived from category and title)."""
+    if a.get("pack_topic"):
+        return a["pack_topic"]
+    words = set(re.findall(r"[a-z]+", (a["translations"]["en"]["title"] + " " + a["translations"]["en"]["excerpt"]).lower()))
+    cat = a["category"]
+    if cat == "transport":
+        return "driving" if words & _DRIVING else "transport"
+    if cat in ("money",):
+        return "banking" if words & _BANK else None
+    if cat == "info":
+        return "health" if (words & _HEALTH) or "gp" in words else "government"
+    return {"mobility": "settling", "housing": "housing", "education": "education", "careers": "work",
+            "business": "business", "community": "community", "culture": "culture"}.get(cat)
+
+
+def article_format(a):
+    """How the article was made, shown to readers: practical / business guide researched by ADUNYAA,
+    curated summary of someone else's reporting, original ADUNYAA interview, Play pick, or explainer."""
+    if a.get("original_interview"):
+        return "interview"
+    if a["content_type"] == "watch" or section_of(a) == "play":
+        return "play"
+    if a["content_type"] == "story":
+        return "curated"
+    if a["content_type"] == "culture":
+        return "explainer"
+    if a["content_type"] == "resource":
+        return "resource"
+    return "business" if section_of(a) == "business" else "guide"
+
+
+def overlaps(collections, threshold=0.25):
+    """Editorial report (not a blocker): guides for the same country and starter-pack topic whose
+    subjects overlap, so editors can merge, differentiate or keep both on purpose."""
+    arts = [a for c in collections for a in c["articles"]]
+    out = []
+    for i, a in enumerate(arts):
+        for b in arts[i + 1:]:
+            if a["country"] and a["country"] == b["country"] and pack_topic(a) and pack_topic(a) == pack_topic(b):
+                sa, sb = _subject(a), _subject(b)
+                j = len(sa & sb) / len(sa | sb) if (sa | sb) else 0
+                same_place = (a.get("city") or None) == (b.get("city") or None) or not a.get("city") or not b.get("city")
+                if j >= threshold or (same_place and scope_of(a) == scope_of(b) and j >= 0.1):
+                    out.append((round(j, 2), a["slug"], b["slug"], a["country"], pack_topic(a)))
+    return sorted(out, reverse=True)
+
+
 WORDS_PER_MINUTE = 220
 
 
@@ -322,7 +430,8 @@ def frontend_articles(collections, include=None):
                 "audience": a.get("audience"),
                 "watchUrl": a.get("external_watch_url"), "priority": PRIORITY[a["review_priority"]],
                 "country": a["country"], "province": a.get("province"), "city": a.get("city"),
-                "scope": scope_of(a), "subject": sorted(_subject(a)),
+                "scope": scope_of(a), "subject": sorted(_subject(a)), "pack": pack_topic(a), "format": article_format(a),
+                "verifiedOn": approvals[a["id"]].get("verified_on") if a["id"] in approvals else None,
                 "status": "published" if a["id"] in approvals else "in_review", "checked": a["source_checked_at"],
                 "published": approvals[a["id"]]["approved_on"] if a["id"] in approvals else a.get("publication_date"),
                 "approvedBy": approvals[a["id"]]["approved_by"] if a["id"] in approvals else None,
@@ -417,6 +526,11 @@ def main(argv):
         n = len(c["articles"])
         load_resources(c)
         print(f"ok  {c['_dir']}: {n} articles, {n * len(LOCALES)} locale versions, {sum(len(a['sources']) for a in c['articles'])} source citations")
+    if cmd == "overlaps":
+        rows = overlaps(cols)
+        print(f"{len(rows)} possible overlaps (same country + starter-pack topic):")
+        for j, x, y, c, t in rows:
+            print(f"  {c} {t:<11} subject overlap {j:.2f}  {x}  <->  {y}")
     if cmd == "sql":
         out = ROOT / "supabase" / "seed" / "content"
         out.mkdir(parents=True, exist_ok=True)

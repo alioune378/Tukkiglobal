@@ -452,6 +452,30 @@ body.guide #guide-view{display:block}
 #contribute-view{display:none;background:var(--wh)}
 body.cpage #home,body.cpage #article,body.cpage #guide-view{display:none}
 body.cpage #contribute-view{display:block}
+#hub-view{display:none;background:var(--wh)}
+body.hub #home,body.hub #article,body.hub #guide-view,body.hub #contribute-view{display:none}
+body.hub #hub-view{display:block}
+.hub{padding-top:18px;padding-bottom:40px;font-family:var(--sans)}
+.hub h1{font-size:clamp(32px,4vw,48px);font-weight:800;letter-spacing:-.02em;margin:8px 0 6px;line-height:1.05}
+.hub h2{font-size:22px;font-weight:800;margin:30px 0 12px;padding-top:12px;border-top:3px solid var(--ink,#1d1f1c)}
+.hub h3{font-size:15px;font-weight:700;margin:0 0 6px}
+.hub ul{list-style:none;margin:0;padding:0}
+.hub li{padding:8px 0;border-top:1px solid var(--rule)}
+.hub li > a{font-weight:700;font-size:16px;line-height:1.3}
+.hub-cov{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:10px 0 0;font-size:14px}
+.hub-cov .bar{display:block;flex:1;min-width:140px;max-width:320px;height:6px;background:var(--rule);border-radius:3px;overflow:hidden}
+.hub-cov .bar i{display:block;height:100%;background:var(--tc-ink)}
+.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px 24px}
+.pack{border-top:1px solid var(--rule);padding-top:10px}
+.pack.empty h3{color:var(--muted)}
+.pack.empty p{margin:0;font-size:14px;color:var(--muted)}
+.linkish{all:unset;cursor:pointer;color:var(--tc-ink);font-weight:600;text-decoration:underline}
+.hub-cities{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px 24px}
+.geo-actions{display:flex;gap:8px;flex-wrap:wrap}
+.toc{font-family:var(--sans);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;margin:14px 0}
+.toc b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.toc ol{margin:0;padding-left:20px;font-size:15px;line-height:1.6}
+.toc a{color:var(--tc-ink)}
 .cp-body{font-size:17px;line-height:1.6}
 .cp-body h2{font-size:21px;font-weight:800;margin:24px 0 6px}
 .cp-body ul{padding-left:1.2em}
@@ -605,6 +629,7 @@ body.cpage #contribute-view{display:block}
 </article>
 
 <article id="guide-view" aria-live="polite"></article>
+<section id="hub-view" aria-labelledby="hub-title"></section>
 
 <section id="contribute-view" aria-labelledby="cp-title">
   <div class="art">

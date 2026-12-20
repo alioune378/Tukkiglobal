@@ -77,5 +77,15 @@ which never contains drafts. Tests: `prototype/tests/test_staging.py`, `supabase
   approved articles.
 - Research backlog topics (docs/editorial/) are never imported.
 
+## 7. Expansion toolkit
+- Templates and required sections: `content/templates/README.md` (opt in per collection with
+  `"template_version": 2`).
+- Starter-pack topic per article is derived from category and title; state `pack_topic` in
+  articles.json to override. Hubs (`#place/XX`) show coverage per destination.
+- `python3 tools/content_import.py overlaps` before each import: resolve or justify overlaps.
+- `python3 tools/photo_intake.py` to add photos (local photos only illustrate their own place).
+- Approvals: `tools/approve.py` (records who, when, how); add `verified_on` only after an editor
+  has checked the sources page by page.
+
 New categories: add the key to `CATEGORIES` in `tools/content_import.py` and a `cat_<key>`
 label (EN/FR) in `prototype/src/app.template.js`.

@@ -174,7 +174,7 @@ with sync_playwright() as p:
             ok_auth = "Contributor" not in txt and "ADUNYAA Editorial" not in txt and (not a.get("external_original_published_at") or ("Originally published" if loc == "en" else "Publication originale") in txt)
             ok_img = (pg.locator("#guide-view figure img").count() == 1) == bool(a.get("photo_asset"))
             ok_lang = all((s["source_language"] != loc) == (pg.locator(f"#src-{i} .src-lang").count() == 2) for i, s in enumerate(a["sources"], 1))
-            ok_pub = (("Reviewed and approved by Pape Alioune Sène" if loc == "en" else "Relu et validé par Pape Alioune Sène") in txt) if a["id"] in _appr else (("not yet" in txt) if loc == "en" else ("pas encore" in txt))
+            ok_pub = (("Approved by Pape Alioune Sène on" if loc == "en" else "Approuvé par Pape Alioune Sène le") in txt) if a["id"] in _appr else (("not yet" in txt) if loc == "en" else ("pas encore" in txt))
             check(f"{a['slug']} [{loc}]: title, exact URLs, refs, check + publication dates, disclaimer, review banner, related, no invented author, photo rule, source language, attribution/watch link",
                   all([ok_title, ok_src, ok_refs, ok_date, ok_disc, ok_rev, ok_rel, ok_auth, ok_img, ok_lang, ok_cur, ok_watch, ok_pub]),
                   str(dict(title=ok_title, src=ok_src, refs=bool(ok_refs), date=ok_date, disc=ok_disc, rev=ok_rev, rel=ok_rel, auth=ok_auth, img=ok_img, lang=ok_lang, cur=ok_cur, watch=ok_watch, pub=ok_pub)))
@@ -207,7 +207,7 @@ with sync_playwright() as p:
         check(f"production: a draft's address shows nothing ({drafts[0]['slug']})", pp.locator("#guide-title").count() == 0)
     pp.goto(PURL + "#guide/kenyan-passport-abroad"); pp.wait_for_timeout(500)
     check("production: approved batch-01 guide opens with its sources and approval line" if kp_approved else "production: Kenyan passport draft not reachable",
-          (pp.locator(".sources li").count() >= 1 and "Reviewed and approved by" in pp.text_content("#guide-view")) if kp_approved else pp.locator("#guide-title").count() == 0)
+          (pp.locator(".sources li").count() >= 1 and "Approved by Pape Alioune Sène on" in pp.text_content("#guide-view")) if kp_approved else pp.locator("#guide-title").count() == 0)
     pp.close()
     pg.goto(URL + "#guide/kenyan-passport-abroad"); pg.click("button[data-lang=fr]"); pg.wait_for_timeout(300)
     check("staging: audience note shown in FR on the Kenyan passport guide", "citoyens kényans" in pg.text_content(".curated.audience"))
@@ -216,6 +216,25 @@ with sync_playwright() as p:
     pg.goto(URL); pg.wait_for_timeout(200)
     pg.click("button[data-to=DE]"); pg.wait_for_timeout(200)
     check("new destinations: Germany in 'Explore by region' filters the page to its guide", "Germany" in pg.text_content("#geo-bar") and pg.locator("#featured a.lead[href='#guide/recognize-qualifications-germany']").count() == 1)
+    # platform readiness: neutral header, destination hubs, formats, contents, photo labels
+    pg.goto(URL); pg.wait_for_timeout(200); pg.click("button[data-lang=en]")
+    check("header: no fixed launch-market label; shows 'All destinations' by default", pg.inner_text(".topics .pilot") == "All destinations")
+    pg.click("button[data-to=ES]"); pg.wait_for_timeout(200)
+    check("header follows the chosen destination and links to its hub", pg.inner_text(".topics .pilot") == "Spain" and pg.get_attribute(".topics .pilot", "href") == "#place/ES")
+    pg.click("#geo-bar a.btn"); pg.wait_for_timeout(300)
+    es = [a for a in ARTS if a["country"] == "ES" or "ES" in (a.get("related_countries") or [])]
+    es_packs = {CI.pack_topic(a) for a in es} - {None}
+    check(f"Spain hub: built from data, {len(es_packs)} of 12 starter-pack topics covered, the rest marked 'Not researched yet'",
+          pg.locator("#hub-view h1").inner_text() == "Spain" and f"{len(es_packs)} of 12" in pg.inner_text(".hub-cov")
+          and pg.locator(".pack.empty").count() == 12 - len(es_packs) and all(pg.locator(f"#hub-view a[href='#guide/{a['slug']}']").count() >= 1 for a in es))
+    pg.goto(URL + "#place/NA"); pg.wait_for_timeout(300)
+    check("hub for a country with no research says so and lists only broader guides as 'Also applies here'", "No article has been researched for Namibia yet" in pg.inner_text("#hub-view") and pg.locator(".pack.empty").count() == 12)
+    pg.goto(URL + "#guide/mariam-kone-return-entrepreneurship"); pg.wait_for_timeout(500)
+    check("curated story labelled as a summary of another publication's reporting", "Curated summary of reporting by another publication" in pg.inner_text("#guide-view .byline"))
+    pg.goto(URL + "#guide/settle-paris"); pg.wait_for_timeout(500)
+    check("practical guide labelled as researched by ADUNYAA; contents list for 3+ sections", "Practical guide researched by ADUNYAA" in pg.inner_text("#guide-view .byline") and pg.locator(".toc li").count() >= 3)
+    pg.goto(URL + "#guide/public-transport-ile-de-france"); pg.wait_for_timeout(500)
+    check("local photo says where it was taken (Paris, France); general photos say 'Illustrative photo'", "Photo taken in Paris, France" in pg.inner_text("#guide-view figcaption"))
     pg.goto(URL + "#guide/first-30-days-montreal"); pg.click("button[data-lang=fr]")
     check("FR page title and labels in French", pg.title().startswith("S’installer à Montréal") and "Sources officielles" in pg.text_content(".sources h2"))
     pg.screenshot(path=str(ROOT / "tests/shots/staging_guide_fr.png"), full_page=True)

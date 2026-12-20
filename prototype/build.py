@@ -47,7 +47,8 @@ for row in manifest_rows:
         photos[pid] = {"w": row["width"], "h": row["height"], "pos": row["object_position"],
                        "en": row["alt_en"], "fr": row["alt_fr"], "by": row["photographer"],
                        "site": "Pexels" if "pexels" in host else "Unsplash" if "unsplash" in host else host,
-                       "src": row["source_page"], "lic": row["license_url"], "licName": row["license"]}
+                       "src": row["source_page"], "lic": row["license_url"], "licName": row["license"],
+                       "kind": row.get("kind", "illustrative"), "city": row.get("city"), "country": row.get("country")}
 assert photos, "no photos found"
 
 html = (ROOT / "prototype" / "src" / "index.template.html").read_text(encoding="utf-8")

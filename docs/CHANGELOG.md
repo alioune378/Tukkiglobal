@@ -1,6 +1,32 @@
 # ADUNYAA — Development changelog
 (Formerly TUKKI GLOBAL. Entries below 2026-12-20 use the old name and are kept as history.)
 
+## 2026-12-20 — Platform ready for editorial expansion (no redesign, no new content)
+
+- Header: fixed "France · UK · North America" replaced by "All destinations", which follows the
+  chosen destination and links to its hub.
+- Destination hubs `#place/XX`, generated from data for any country: 12-topic starter pack
+  (settling, banking, housing, transport, driving, health, education, work, business, community,
+  government, culture) with honest "Not researched yet" gaps, coverage bar, city guides, broader
+  guides that also apply, stories/culture/Play, official resources. Linked from the destination
+  bar, the header and each article's place.
+- Formats shown on every article: practical guide / business guide researched by ADUNYAA,
+  curated summary of another publication's reporting, ADUNYAA interview, Play selection,
+  explainer, resource guide. Contents list for articles with 3+ sections.
+- Approval line now reads "Approved by … on {date}" and appears only for articles with an
+  approval record; each record states how the approval was given. "Sources researched" date
+  kept separate; "Sources verified by an editor" appears only when recorded (`verified_on`).
+- Reading time computed from each article (220 words/min, rounded up).
+- Templates (`content/templates/`) for practical guides, business guides, curated stories,
+  original interviews and Play; enforced for collections with `template_version: 2`
+  (required EN/FR sections, fields, 600-word minimum for comprehensive guides).
+- Photos: manifest records kind (local / illustrative) and place; local photos are labelled
+  "Photo taken in {city}, {country}" and the importer refuses them on articles about other places.
+  `tools/photo_intake.py` adds a licensed photo with its rights record.
+- `content_import.py overlaps` reports guides covering the same ground (first finding: two Madrid
+  padrón guides).
+- 17 official resources approved by the founder; "In review" label removed.
+
 ## 2026-12-20 — Global Content Expansion, batch 01 (45 articles, in editorial review)
 
 - Imported `content/collections/global-expansion-batch-01` as delivered: 45 new canonical articles,

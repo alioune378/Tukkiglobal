@@ -1,552 +1,661 @@
 {
-  "note": "Founder editorial approvals. Edited only through tools/approve.py.",
+  "note": "Founder editorial approvals. One record per article: who approved, when, and how. The site shows 'Approved by …' only for articles listed here. 'verified_on' is added only when an editor has checked the sources page by page.",
   "approved": [
     {
       "id": "adunyaa-actiris-employment-brussels",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-afcfta-explained",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-bank-account-refusal-france",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-basic-bank-account-uk",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-bob-kamwanya-diaspora-youth-interview",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-build-credit-history-us",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-buy-register-used-car-new-york-state",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-canton-fair-african-importers",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-ceebu-jen-heritage",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-check-job-offer-uae",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-chinese-government-scholarship-applications",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-compare-remittance-costs",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-congolese-rumba-heritage",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-connect-ghana-diaspora-office",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-diaspora-cido-african-union",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-dubai-free-zone-business-planning",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-dubai-nol-public-transport",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-erasmus-mundus-african-applicants",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-find-work-canada-credentials",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-foreign-school-qualifications-spain",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-france-travail-foreign-workers",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-ghana-highlife-music-heritage",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-ghana-kente-craftsmanship-heritage",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-gnawa-morocco-heritage",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-hafizou-waziri-story",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-health-insurance-marketplace-us",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-health-service-ssn-italy",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-housing-assistance-france",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-interview-adichie-unesco",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-interview-hugo-soares-unesco",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-istanbulkart-metro-travel",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-joyce-iganjo-story",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-kenyan-passport-abroad",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-mariam-kone-return-entrepreneurship",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-migrant-londoners-hub",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-newcomer-settlement-agencies-ontario",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-payments-and-mobile-china",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-professional-qualifications-italy",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-public-school-enrollment-nyc",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-public-transport-ile-de-france",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-public-transport-london-contactless",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-public-transport-madrid-card",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-recognize-diploma-europe",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-recognize-qualifications-germany",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-register-address-madrid",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-register-business-cameroon",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-register-business-cote-divoire",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-register-business-ghana",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-register-business-kenya",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-register-business-nigeria",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-register-business-rwanda",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-register-business-senegal",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-register-company-benin-online",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-register-gp-england",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-residence-permit-aima-portugal",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-residence-permits-tanzania",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-return-senegal-customs",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-sejnane-pottery-tunisia-heritage",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-settle-china",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-settle-dubai",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-settle-istanbul",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-settle-london",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-settle-madrid",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-settle-milan",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-settle-new-york",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-settle-paris",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-settle-toronto",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-start-business-canada",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-start-business-france",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-start-business-uk",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-start-business-us",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-study-morocco-amci",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-toronto-ttc-presto-transit",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-watch-ceebu-jen",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-watch-congolese-rumba",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-watch-fields-of-endless-day",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-watch-gifaataa-ethiopia",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-watch-nfb-black-mother-black-daughter",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-watch-where-i-belong",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-we-speak-nyc",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "adunyaa-work-authorisation-south-africa",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-work-permission-turkiye",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "adunyaa-work-permits-kenya",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of all batch 01 articles in chat ('All approved'), 2026-12-20"
     },
     {
       "id": "ca-qc-mtl-buy-used-car-quebec",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "ca-qc-mtl-enrol-child-school-quebec",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "ca-qc-mtl-find-first-job-montreal",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "ca-qc-mtl-first-30-days-montreal",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "ca-qc-mtl-foreign-diploma-recognition-quebec",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "ca-qc-mtl-open-bank-account-canada",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "ca-qc-mtl-public-transit-montreal-laval",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "ca-qc-mtl-rent-apartment-montreal",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     },
     {
       "id": "ca-qc-mtl-start-small-business-montreal",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval of the whole founding collection in chat ('I approve all'), 2026-12-20"
     }
   ],
   "resources": [
     {
       "id": "resource-register-business-senegal",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval in chat ('remove the in review label'), 2026-12-20"
     },
     {
       "id": "resource-register-business-cote-divoire",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval in chat ('remove the in review label'), 2026-12-20"
     },
     {
       "id": "resource-register-business-ghana",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval in chat ('remove the in review label'), 2026-12-20"
     },
     {
       "id": "resource-register-business-nigeria",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval in chat ('remove the in review label'), 2026-12-20"
     },
     {
       "id": "resource-register-business-kenya",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval in chat ('remove the in review label'), 2026-12-20"
     },
     {
       "id": "resource-register-business-cameroon",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval in chat ('remove the in review label'), 2026-12-20"
     },
     {
       "id": "resource-start-business-canada",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval in chat ('remove the in review label'), 2026-12-20"
     },
     {
       "id": "resource-start-business-uk",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval in chat ('remove the in review label'), 2026-12-20"
     },
     {
       "id": "resource-compare-remittance-costs",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval in chat ('remove the in review label'), 2026-12-20"
     },
     {
       "id": "resource-return-senegal-customs",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval in chat ('remove the in review label'), 2026-12-20"
     },
     {
       "id": "resource-connect-ghana-diaspora-office",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval in chat ('remove the in review label'), 2026-12-20"
     },
     {
       "id": "resource-find-work-canada-credentials",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval in chat ('remove the in review label'), 2026-12-20"
     },
     {
       "id": "resource-recognize-diploma-europe",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval in chat ('remove the in review label'), 2026-12-20"
     },
     {
       "id": "resource-start-business-us",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval in chat ('remove the in review label'), 2026-12-20"
     },
     {
       "id": "resource-start-business-france",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval in chat ('remove the in review label'), 2026-12-20"
     },
     {
       "id": "resource-we-speak-nyc",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval in chat ('remove the in review label'), 2026-12-20"
     },
     {
       "id": "resource-migrant-londoners-hub",
       "approved_by": "Pape Alioune Sène",
-      "approved_on": "2026-12-20"
+      "approved_on": "2026-12-20",
+      "method": "Founder approval in chat ('remove the in review label'), 2026-12-20"
     }
   ]
 }
