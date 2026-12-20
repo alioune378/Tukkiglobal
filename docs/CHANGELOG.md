@@ -1,6 +1,15 @@
 # ADUNYAA — Development changelog
 (Formerly TUKKI GLOBAL. Entries below 2026-12-20 use the old name and are kept as history.)
 
+## 2026-12-20 — Montréal guides shown on the live site (founder decision)
+
+- Founder instruction: push the Montréal guides live. `SHOW_IN_REVIEW_LIVE = True` in
+  `prototype/build.py` includes them in the production build. Every guide still displays
+  "In editorial review — not published"; database status stays `submitted` until an editor
+  approves each locale. Set the flag to False to show only approved content again.
+- Layout regression tests now run on a sample-content build (`build.py --samples`).
+- Tests: layout 116 passed; guides 40 passed; database 72 passed.
+
 ## 2026-12-20 — Montréal founding guides imported (private staging only, all in editorial review)
 
 ### Added

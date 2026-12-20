@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 import http.server, threading, functools
-_srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT / "dist")))
+_srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT / "dist-samples")))  # layout tests use sample content (python3 prototype/build.py --samples)
 _srv.RequestHandlerClass.log_message = lambda *a: None
 threading.Thread(target=_srv.serve_forever, daemon=True).start()
 URL = f"http://127.0.0.1:{_srv.server_address[1]}/index.html"
@@ -153,7 +153,7 @@ with sync_playwright() as p:
     import base64 as _b64
     fav = pg.get_attribute("link[rel=icon][type='image/svg+xml']", "href")
     check("SVG favicon is the kit favicon.svg", _b64.b64decode(fav.split(",",1)[1]) == (ROOT.parent/"brand"/"Web"/"favicon.svg").read_bytes())
-    dist = ROOT / "dist"
+    dist = ROOT / "dist-samples"
     import json as _json
     man = _json.loads((dist/"manifest.webmanifest").read_text())
     check("manifest: name ADUNYAA, 192 + 512 icons present on disk", man["name"] == "ADUNYAA" and all((dist/i["src"]).exists() for i in man["icons"]))

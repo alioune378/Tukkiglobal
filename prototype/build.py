@@ -4,7 +4,12 @@ Usage: python3 prototype/build.py"""
 import base64, json, pathlib, re, shutil, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "tools"))
 import content_import
-STAGING = "--staging" in sys.argv  # private preview: includes articles still in editorial review
+STAGING = "--staging" in sys.argv  # private preview output (prototype/dist-staging)
+SAMPLES = "--samples" in sys.argv  # layout test build with sample content only (prototype/dist-samples)
+# Founder decision 2026-12-20: researched guides are shown on the live site while still in
+# editorial review, each clearly labelled "In editorial review — not published".
+# Set to False to show only approved content in production again.
+SHOW_IN_REVIEW_LIVE = True
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BRAND = ROOT / "brand" / "SVG"
@@ -56,7 +61,7 @@ jsubs = {
     "{{PHOTOS_JSON}}": json.dumps(photos, ensure_ascii=False),
     "{{ARTICLES_JSON}}": "[]",
 }
-if STAGING:
+if (STAGING or SHOW_IN_REVIEW_LIVE) and not SAMPLES:
     cols = content_import.load_collections()
     for c in cols:
         content_import.validate(c)
@@ -69,7 +74,7 @@ for k, v in jsubs.items():
     assert k in js, k
     js = js.replace(k, v)
 assert "{{" not in html and "{{" not in js
-out = ROOT / "prototype" / ("dist-staging" if STAGING else "dist") / "index.html"
+out = ROOT / "prototype" / ("dist-staging" if STAGING else "dist-samples" if SAMPLES else "dist") / "index.html"
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(html, encoding="utf-8")
 (out.parent / "app.js").write_text(js, encoding="utf-8")
@@ -93,4 +98,4 @@ manifest = {
     ],
 }
 (out.parent / "manifest.webmanifest").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-print(f"built {'STAGING (includes drafts in review)' if STAGING else 'PRODUCTION (published content only)'} {out} ({len(html)//1024} KB html, {len(js)//1024} KB js), {len(photos)} photos, {len(africa)} African countries, {len(priority)} priority destinations")
+print(f"built {'STAGING' if STAGING else 'PRODUCTION'}{' (includes guides in review)' if (STAGING or SHOW_IN_REVIEW_LIVE) else ' (published content only)'} {out} ({len(html)//1024} KB html, {len(js)//1024} KB js), {len(photos)} photos, {len(africa)} African countries, {len(priority)} priority destinations")

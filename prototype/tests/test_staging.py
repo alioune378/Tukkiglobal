@@ -14,9 +14,10 @@ ARTS = coll["articles"]
 
 # production build must not leak drafts
 prod_js = (ROOT / "dist/app.js").read_text(encoding="utf-8") + (ROOT / "dist/index.html").read_text(encoding="utf-8")
-leaks = [a["slug"] for a in ARTS if a["translations"]["en"]["title"] in prod_js or a["translations"]["fr"]["title"] in prod_js]
-check("production build contains no draft article text (drafts stay private)", not leaks, str(leaks))
-check("production build ships an empty article list", "const ARTICLES = [];" in prod_js)
+# Founder decision 2026-12-20: guides in review are shown live, labelled as such.
+present = [a["slug"] for a in ARTS if a["translations"]["en"]["title"] in prod_js and a["translations"]["fr"]["title"] in prod_js]
+check(f"production build includes all 9 guides in EN + FR ({len(present)})", len(present) == 9)
+check("production guides still carry status 'in_review' (not presented as approved)", prod_js.count('"status": "in_review"') == 9)
 
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT / "dist-staging")))
 srv.RequestHandlerClass.log_message = lambda *a: None
