@@ -13,6 +13,10 @@ $P -d adunyaa -f "$HERE/00_supabase_shim.sql"
 for m in "$ROOT"/migrations/*.sql; do $P -d adunyaa -f "$m"; done
 $P -d adunyaa -f "$ROOT/seed/0001_reference_data.sql"
 $P -d adunyaa -f "$HERE/10_workflow_and_rls.sql"
-# Editorial imports: apply every generated collection twice to prove idempotency
-for c in "$ROOT"/seed/content/*.sql; do $P -d adunyaa -f "$c" >/dev/null; $P -d adunyaa -f "$c" >/dev/null; done
+# Editorial imports, in the order they happened; each applied twice to prove idempotency.
+# 1) Montréal v1, then its tests  2) Global v2 (re-imports the 9 Montréal ids), then its tests.
+C="$ROOT/seed/content"
+for i in 1 2; do $P -d adunyaa -f "$C/montreal-founding-v1.sql" >/dev/null; done
+for i in 1 2; do $P -d adunyaa -f "$C/global-founding-v2.sql" >/dev/null; done
 $P -d adunyaa -f "$HERE/20_editorial_import.sql"
+$P -d adunyaa -f "$HERE/30_global_import.sql"

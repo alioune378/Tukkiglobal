@@ -382,6 +382,7 @@ body.hide-empty-ads .biz-wrap{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
         <div>
           <p class="note" data-i18n="bizNote">Every listing is checked by a reviewer before it appears. Screening never depends on advertising.</p>
           <div class="biz" id="biz"></div>
+          <div class="ctas" id="biz-ctas"></div>
           <div class="list-cta"><h3 data-i18n="listT">Own a business?</h3><p data-i18n="listP">Get a free listing. A reviewer checks it before it goes live.</p><button class="btn solid" type="button" data-open-signin data-i18n="listCta">List your business</button></div>
         </div>
         <aside class="ad mpu" style="margin-top:0" data-i18n-aria="adLabel" aria-label="Advertisement"><span class="lbl" data-i18n="adTag">Advertisement</span><b data-i18n="adFree">Ad space available</b><span data-i18n="adRule">Reviewed and clearly labelled</span><a href="#businesses" data-i18n="adCta">Advertise with ADUNYAA</a></aside>
@@ -392,11 +393,18 @@ body.hide-empty-ads .biz-wrap{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
   <div class="play-band" id="play">
     <section class="sec" aria-labelledby="play-title">
       <div class="wrap">
-        <div class="sec-head"><h2 id="play-title">ADUNYAA Play</h2><span class="note" style="margin:0" data-i18n="playNote">Preview of the future video section. Nothing streams yet.</span></div>
+        <div class="sec-head"><h2 id="play-title">ADUNYAA Play</h2><span class="note" id="play-note" style="margin:0" data-i18n="playNote">Preview of the future video section. Nothing streams yet.</span></div>
         <div class="play-grid" id="play-body"></div>
       </div>
     </section>
   </div>
+
+  <section class="sec" id="resources" aria-labelledby="res-title" hidden>
+    <div class="wrap">
+      <div class="sec-head"><h2 id="res-title" data-i18n="resT">Official resources</h2><span class="note" style="margin:0" data-i18n="resNote">Public institutions and tools — not ADUNYAA partners, advertisers or screened businesses.</span></div>
+      <div class="res-grid" id="resources-body"></div>
+    </div>
+  </section>
 
   <section class="sec" id="destinations" aria-labelledby="dest-title">
     <div class="wrap">
@@ -410,7 +418,7 @@ body.hide-empty-ads .biz-wrap{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
       <div>
         <h2 id="contrib-title" data-i18n="contribTitle">Your experience can save someone months.</h2>
         <p data-i18n="contribText">Share a guide, your story or what you know about your city. Our editors help you get it right before it is published.</p>
-        <div class="ctas"><button class="btn solid" type="button" data-open-signin data-i18n="contribCta">Become a contributor</button><button class="btn" type="button" data-open-signin data-i18n="bizCta">Register a business</button></div>
+        <div class="ctas"><button class="btn solid" type="button" data-open-signin data-i18n="contribCta">Become a contributor</button><a class="btn" href="#contribute-page" data-i18n="contribMore">How contributing works</a></div>
       </div>
       <div class="formats">
         <div data-i18n-html="fmt1">Guide<small>How-to, step by step</small></div>
@@ -440,6 +448,40 @@ body.hide-empty-ads .biz-wrap{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
 body.reading #home,body.guide #home{display:none}
 body.reading #article{display:block}
 body.guide #guide-view{display:block}
+#contribute-view{display:none;background:var(--wh)}
+body.cpage #home,body.cpage #article,body.cpage #guide-view{display:none}
+body.cpage #contribute-view{display:block}
+.cp-body{font-size:17px;line-height:1.6}
+.cp-body h2{font-size:21px;font-weight:800;margin:24px 0 6px}
+.cp-body ul{padding-left:1.2em}
+.cp-form{margin-top:28px;border-top:3px solid var(--ch);padding-top:10px;display:grid;gap:12px}
+.cp-form label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.cp-form input,.cp-form select,.cp-form textarea{width:100%;font:16px var(--sans);border:1px solid #BDB5A9;border-radius:var(--r);padding:8px 10px;min-height:44px;background:var(--wh)}
+.curated{font-family:var(--sans);background:var(--iv);border-left:3px solid var(--ch);padding:12px 14px;margin:0 0 16px;font-size:15px;line-height:1.5;display:flex;flex-direction:column;gap:6px}
+.curated a{color:var(--tc-ink);font-weight:700;text-decoration:underline}
+.curated.watchbox a.btn{color:var(--wh);text-decoration:none;align-self:flex-start}
+.curated span{color:var(--muted);font-size:14px}
+.tile.text{border-top:1px solid #3a3d3b;padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.tile.text p{margin:0;color:#C9C3B9;font-size:14.5px}
+.tile.text .meta{color:#8f8a82;font-size:12.5px}
+.tile .watch{color:#F0A487;font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;margin-top:auto}
+.play-grid:has(.tile.text){grid-template-columns:repeat(4,minmax(0,1fr))}
+.res-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--g)}
+.res-group{border-top:1px solid var(--rule);padding:10px 0}
+.res-group h3{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.res-group ul{list-style:none;margin:0;padding:0}
+.res-group li{padding:6px 0}
+.res-group a{font-weight:700;text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--rule)}
+.res-group span{display:block;font-size:12.5px;color:var(--muted)}
+.res-group .inreview{display:inline-block;margin-top:3px}
+.dir-empty p{margin:0 0 8px;font-size:14.5px;color:#3d403c}
+.dir-empty .empty-line{font-weight:700;color:var(--ch)}
+.biz-guides{margin-top:14px}
+.src-credit{font-style:italic}
+.cols3 > .col-item:nth-child(3n+1){padding-left:0;border-left:none;margin-left:0}
+.cols3{row-gap:28px}
+@media (max-width:1080px){.play-grid:has(.tile.text){grid-template-columns:repeat(2,minmax(0,1fr))}.res-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.play-grid:has(.tile.text),.res-grid{grid-template-columns:1fr}.col-item.nophoto{display:block}.cols3{row-gap:16px}}
 .review-banner{font-family:var(--sans);background:#FFF4E5;border:1px solid #E8C58F;border-left:4px solid #B7791F;padding:10px 14px;font-size:14.5px;line-height:1.45;margin:0 0 16px}
 .review-banner b{display:block;font-size:15px}
 .dates{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px;color:var(--muted);margin-top:2px}
@@ -536,6 +578,36 @@ body.guide #guide-view{display:block}
 </article>
 
 <article id="guide-view" aria-live="polite"></article>
+
+<section id="contribute-view" aria-labelledby="cp-title">
+  <div class="art">
+    <div class="crumb"><a href="#home" data-i18n="back">← Front page</a></div>
+    <h1 id="cp-title" data-i18n="cpTitle">Share something that helps someone else</h1>
+    <p class="standfirst" data-i18n="cpLede">Your experience, knowledge and discoveries can help Africans living at home and abroad.</p>
+    <div class="cp-body">
+      <h2 data-i18n="cpWhatT">What you can submit</h2>
+      <ul><li data-i18n="cpW1"></li><li data-i18n="cpW2"></li><li data-i18n="cpW3"></li><li data-i18n="cpW4"></li></ul>
+      <h2 data-i18n="cpBeforeT">Before submitting</h2><p data-i18n="cpBefore"></p>
+      <h2 data-i18n="cpNextT">What happens next</h2><p data-i18n="cpNext"></p>
+      <div class="ctas"><button class="btn solid" type="button" data-open-signin data-i18n="cpSubmit">Submit a contribution</button><a class="btn" href="#how" data-i18n="cpRules">Read editorial guidelines</a></div>
+      <form class="cp-form" id="cp-form">
+        <h2 data-i18n="cpFormT">Your contribution</h2>
+        <label><span data-i18n="cpF1">Title</span><input type="text" maxlength="200"></label>
+        <label><span data-i18n="cpF2">Content category</span><select><option data-i18n="sec_mobility"></option><option data-i18n="sec_info"></option><option data-i18n="sec_careers"></option><option data-i18n="sec_business"></option><option data-i18n="sec_return"></option><option data-i18n="sec_community"></option><option data-i18n="sec_stories"></option></select></label>
+        <label><span data-i18n="cpF3">Country/city</span><input type="text" maxlength="120"></label>
+        <label><span data-i18n="cpF4">Language</span><select><option>English</option><option>Français</option></select></label>
+        <label><span data-i18n="cpF5">Your original text</span><textarea rows="6" maxlength="20000"></textarea></label>
+        <label><span data-i18n="cpF6">Public source links</span><textarea rows="2"></textarea></label>
+        <label><span data-i18n="cpF7">Media credit and permission</span><input type="text"></label>
+        <label><span data-i18n="cpF8">Conflict-of-interest disclosure</span><input type="text"></label>
+        <label><span data-i18n="cpF9">Contact details (private)</span><input type="email" autocomplete="email"></label>
+        <p class="note" data-i18n="cpLegal"></p>
+        <button class="btn solid" type="submit" data-i18n="cpSubmit">Submit a contribution</button>
+        <p class="status" id="cp-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
 
 <section class="wrap credits" id="credits" aria-labelledby="credits-title">
   <details><summary id="credits-title" data-i18n="creditsTitle">Photo credits</summary>

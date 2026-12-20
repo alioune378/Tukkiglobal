@@ -30,7 +30,7 @@ select set_config('request.jwt.claims','{"sub":"00000000-0000-0000-0000-00000000
 create temp table imp as select r.id rid, i.id iid, i.locale from content_revisions r join content_items i on i.id = r.content_id where i.external_id = 'ca-qc-mtl-first-30-days-montreal';
 grant select on imp to anon, authenticated;
 select t.ok('editor: sees the review queue (18)', (select count(*) from content_items where import_collection = 'montreal-founding-v1') = 18);
-select t.ok('editor: sees draft sources (4 for the 30-day guide)', (select count(*) from content_sources where content_external_id = 'ca-qc-mtl-first-30-days-montreal') = 4);
+select t.ok('editor: sees draft sources (4 current for the 30-day guide)', (select count(*) from current_sources where content_external_id = 'ca-qc-mtl-first-30-days-montreal') = 4);
 select t.fails('editor: cannot publish without review', $$select transition_revision('$$||(select rid from imp where locale='en')||$$','published')$$, 'not allowed');
 select transition_revision((select rid from imp where locale='en'),'under_review');
 select transition_revision((select rid from imp where locale='en'),'approved','Sources rechecked 2026-12-21');
@@ -39,7 +39,7 @@ select transition_revision((select rid from imp where locale='en'),'published');
 set role anon; select set_config('request.jwt.claims','',false);
 select t.ok('after approval: EN guide public with disclaimer + check date', (select count(*) from published_content where external_id = 'ca-qc-mtl-first-30-days-montreal' and locale='en' and disclaimer <> '' and source_checked_at = date '2026-12-20') = 1);
 select t.ok('after approval: FR version still in review (each locale approved separately)', (select count(*) from published_content where external_id = 'ca-qc-mtl-first-30-days-montreal') = 1);
-select t.ok('after approval: its 4 sources are now public', (select count(*) from content_sources where content_external_id = 'ca-qc-mtl-first-30-days-montreal') = 4);
+select t.ok('after approval: its 4 current sources are now public', (select count(*) from current_sources where content_external_id = 'ca-qc-mtl-first-30-days-montreal') = 4);
 select t.ok('after approval: other guides still hidden', (select count(distinct content_external_id) from content_sources) = 1);
 select report_correction((select iid from imp where locale='en'), 'The RAMQ waiting period link has moved.');
 select t.fails('report error: only on published content', $$select report_correction('$$||(select iid from imp where locale='fr')||$$','x x x x x')$$, 'only published');

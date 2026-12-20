@@ -36,7 +36,7 @@ create table public.content_sources (
   label_en            text not null,
   label_fr            text not null,
   url                 text not null check (url ~ '^https://'),
-  source_language     text not null check (source_language in ('en','fr')),
+  source_language     text not null check (source_language ~ '^[a-z]{2}$'),
   accessed_on         date not null,
   unique (content_external_id, collection_version, position)
 );
@@ -77,7 +77,7 @@ begin
   end if;
 
   update content_items set source_checked_at = p_checked, review_interval_days = p_interval,
-         review_priority = p_priority, reading_minutes = p_minutes, import_collection = p_collection, photo_asset = p_media_url
+         review_priority = p_priority, reading_minutes = p_minutes, photo_asset = coalesce(p_media_url, photo_asset)
     where id = item.id;
   select * into last from content_revisions where content_id = item.id order by revision_no desc limit 1;
   if (last.title, last.summary, last.body, last.disclaimer) = (p_title, p_summary, p_body, p_disclaimer) then

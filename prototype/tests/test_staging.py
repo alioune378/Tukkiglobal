@@ -9,15 +9,16 @@ EXTERNAL_OK = ("fonts.googleapis.com", "fonts.gstatic.com", "ERR_TUNNEL_CONNECTI
 results = []
 def check(name, cond, detail=""): results.append((name, bool(cond), detail))
 
-coll = json.loads((REPO / "content/collections/montreal-founding-v1/articles.json").read_text(encoding="utf-8"))
+coll = json.loads((REPO / "content/collections/global-founding-v2/articles.json").read_text(encoding="utf-8"))
+RES = json.loads((REPO / "content/collections/global-founding-v2/public_resources.json").read_text(encoding="utf-8"))["resources"]
 ARTS = coll["articles"]
 
 # production build must not leak drafts
 prod_js = (ROOT / "dist/app.js").read_text(encoding="utf-8") + (ROOT / "dist/index.html").read_text(encoding="utf-8")
 # Founder decision 2026-12-20: guides in review are shown live, labelled as such.
 present = [a["slug"] for a in ARTS if a["translations"]["en"]["title"] in prod_js and a["translations"]["fr"]["title"] in prod_js]
-check(f"production build includes all 9 guides in EN + FR ({len(present)})", len(present) == 9)
-check("production guides still carry status 'in_review' (not presented as approved)", prod_js.count('"status": "in_review"') == 9)
+check(f"production build: every included article is in EN + FR ({len(present)})", len(present) in (9, 47))
+check("production build: every article still carries status 'in_review' (none presented as approved)", prod_js.count('"status": "in_review"') == len(present))
 
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT / "dist-staging")))
 srv.RequestHandlerClass.log_message = lambda *a: None
@@ -35,7 +36,7 @@ with sync_playwright() as p:
         for a in ARTS:
             pg.goto(URL + "#guide/" + a["slug"]); pg.wait_for_timeout(120)
         sw = pg.evaluate("document.documentElement.scrollWidth")
-        check(f"{vw}px: all 9 guide pages open with no errors and no overflow", not errs and sw <= vw, "; ".join(errs) + f" sw={sw}")
+        check(f"{vw}px: all {len(ARTS)} article pages open with no errors and no overflow", not errs and sw <= vw, "; ".join(errs) + f" sw={sw}")
         pg.close()
 
     pg = b.new_page(viewport={"width": 390, "height": 844})
@@ -44,27 +45,39 @@ with sync_playwright() as p:
     lead_bottom = pg.evaluate("document.querySelector('.lead h3').getBoundingClientRect().bottom")
     check(f"mobile: lead guide headline above the fold ({lead_bottom:.0f}px)", lead_bottom < 844)
     cards = pg.evaluate("[...document.querySelectorAll('#home a[href^=\"#guide/\"]')].map(a=>a.getAttribute('href'))")
-    check(f"front page links to all 9 guides ({len(set(cards))})", len(set(cards)) == 9)
-    check("no TEST sample articles left on the front page (stories hidden, guides real)", pg.locator("#home .lead .test, #home .mini .test, #guides .test, #biz-feature .test").count() == 0 and not pg.locator("#stories").is_visible())
-    check("every guide card says 'In review'", pg.evaluate("[...document.querySelectorAll('#home a[href^=\"#guide/\"]')].every(a=>a.querySelector('.inreview'))"))
-    check("text-only guides have no image (no stock stand-ins)", pg.evaluate("[...document.querySelectorAll('#home a[href=\"#guide/open-bank-account-canada\"], #home a[href=\"#guide/rent-apartment-montreal\"]')].every(a=>!a.querySelector('img'))"))
-    # category filter
-    pg.click("#cats [data-cat=transport]")
-    check("category filter: Transport shows 2 guides", pg.locator("#guides-body a").count() == 2)
-    pg.click("#cats [data-cat=education]")
-    check("category filter: Education shows 2 guides", pg.locator("#guides-body a").count() == 2)
+    cards = set(pg.evaluate("[...document.querySelectorAll('#home a[href^=\"#guide/\"]')].map(a=>a.getAttribute('href'))"))
+    check(f"front page: diverse mix of {len(cards)} articles across sections", len(cards) >= 20 and all(pg.locator(f"#{sec} a[href^='#guide/']").count() > 0 for sec in ("guides","stories","businesses","play")))
+    check("no TEST sample cards left anywhere on the front page", pg.locator("#home .test").count() == 0)
+    check("every article card says 'In review'", pg.evaluate("[...document.querySelectorAll('#home a[href^=\"#guide/\"]')].every(a=>a.querySelector('.inreview'))"))
+    check("named stories/interviews are text-only (no photos of people)", pg.locator("#stories img").count() == 0)
+    check("business directory empty: no listings, only the screening explanation", pg.locator("#biz .bcard").count() == 0 and "No businesses have been screened yet" in pg.text_content("#biz"))
+    check(f"official resources: {len(RES)} links, all labelled public institution + in review, none inside the directory", pg.locator("#resources-body li").count() == len(RES) and pg.locator("#resources-body li .inreview").count() == len(RES) and pg.locator("#biz a[href^='http']").count() == 0)
+    play = pg.evaluate("[...document.querySelectorAll('#play-body a.watch')].map(a=>[a.href,a.target,a.rel])")
+    watch_urls = sorted(a["external_watch_url"] for a in ARTS if a.get("external_watch_url"))
+    check("Play: 4 selections link to the official provider in a new tab; no embeds or images", sorted(x[0] for x in play) == watch_urls and all(x[1] == "_blank" and "noopener" in x[2] for x in play) and pg.locator("#play iframe, #play img, #play video").count() == 0)
+    # section filter
+    for sec in ("mobility", "careers", "return"):
+        pg.click(f"#cats [data-cat={sec}]")
+        n = len([a for a in ARTS if a["section"].lower() == sec and a["content_type"] != "culture"])
+        check(f"section filter '{sec}' lists {n} articles", pg.locator("#guides-body a").count() == n)
     pg.click("#cats [data-cat=all]")
-    # location filter
+    # location filters
+    ca = len([a for a in ARTS if a["country"] == "CA" or "CA" in (a.get("related_countries") or [])])
     pg.select_option("#to", "CA"); pg.click("#route button[type=submit]")
-    check("location filter: Canada → 9 guides listed", pg.locator("#route-results a").count() == 9)
-    pg.fill("#q", "RAMQ"); pg.click("#route button[type=submit]")
-    n = pg.locator("#route-results a").count()
-    check(f"location + topic filter: Canada + 'RAMQ' narrows the list ({n})", 0 < n < 9)
-    pg.fill("#q", ""); pg.select_option("#to", "FR"); pg.click("#route button[type=submit]")
-    check("location filter: France → honest 'no guides yet'", pg.locator("#route-results a").count() == 0 and "No published guides" in pg.text_content("#route-status"))
+    check(f"location filter: Canada → {ca} articles", pg.locator("#route-results a").count() == ca)
+    pg.select_option("#to", "ZA"); pg.click("#route button[type=submit]")
+    check("location filter: South Africa → honest 'no guides yet'", pg.locator("#route-results a").count() == 0 and "No published guides" in pg.text_content("#route-status"))
+    pg.click(".dest[data-region=rW]")
+    west = {"BJ","BF","CV","CI","GM","GH","GN","GW","LR","ML","NE","NG","SN","SL","TG"}
+    nw = len([a for a in ARTS if a["country"] in west or set(a.get("related_countries") or []) & west])
+    check(f"region filter: West Africa → {nw} articles", pg.locator("#route-results a").count() == nw)
     pg.click("#open-search"); pg.fill("#sq", "OPUS"); pg.press("#sq", "Enter")
     check("search finds the transit guide by keyword", pg.locator("#search-status a[href='#guide/public-transit-montreal-laval']").count() == 1)
     pg.click("dialog#search [data-close]")
+    pg.goto(URL + "#contribute-page"); pg.wait_for_timeout(150)
+    check("contribution page: founder copy, 9 form fields, nothing sent", "Share something that helps someone else" in pg.text_content("#contribute-view h1") and pg.locator("#cp-form label").count() == 9)
+    pg.click("#cp-form button[type=submit]")
+    check("contribution form says it goes to editorial review (prototype)", "editorial review queue" in pg.text_content("#cp-status"))
 
     for a in ARTS:
         for loc in ("en", "fr"):
@@ -83,12 +96,15 @@ with sync_playwright() as p:
             ok_disc = tr["disclaimer"] in txt
             ok_rev = pg.locator(".review-banner").is_visible()
             ok_rel = pg.locator(".related a").count() == 3
+            ok_cur = (pg.locator(".curated:not(.watchbox)").count() == 1) == bool(a.get("source_credit") and not a.get("original_interview") and a["section"] != "Play")
+            ok_watch = (pg.locator(".watchbox a[target=_blank]").count() == 1) == bool(a.get("external_watch_url"))
             ok_auth = "Contributor" not in txt and "ADUNYAA Editorial" not in txt
             ok_img = (pg.locator("#guide-view figure img").count() == 1) == bool(a.get("photo_asset"))
             ok_lang = all((s["source_language"] != loc) == (pg.locator(f"#src-{i} .src-lang").count() == 2) for i, s in enumerate(a["sources"], 1))
-            check(f"{a['slug']} [{loc}]: title, exact source URLs, refs, check date, disclaimer, review banner, 3 related, no invented author, photo rule, source-language note",
-                  all([ok_title, ok_src, ok_refs, ok_date, ok_disc, ok_rev, ok_rel, ok_auth, ok_img, ok_lang]),
-                  str(dict(title=ok_title, src=ok_src, refs=bool(ok_refs), date=ok_date, disc=ok_disc, rev=ok_rev, rel=ok_rel, auth=ok_auth, img=ok_img, lang=ok_lang)))
+            ok_pub = ("not yet" in txt) if loc == "en" else ("pas encore" in txt)
+            check(f"{a['slug']} [{loc}]: title, exact URLs, refs, check + publication dates, disclaimer, review banner, related, no invented author, photo rule, source language, attribution/watch link",
+                  all([ok_title, ok_src, ok_refs, ok_date, ok_disc, ok_rev, ok_rel, ok_auth, ok_img, ok_lang, ok_cur, ok_watch, ok_pub]),
+                  str(dict(title=ok_title, src=ok_src, refs=bool(ok_refs), date=ok_date, disc=ok_disc, rev=ok_rev, rel=ok_rel, auth=ok_auth, img=ok_img, lang=ok_lang, cur=ok_cur, watch=ok_watch, pub=ok_pub)))
     pg.goto(URL + "#guide/public-transit-montreal-laval"); pg.click("button[data-lang=en]")
     check("airport photo captioned as not Montréal-Trudeau", "not Montréal-Trudeau" in pg.text_content("#guide-view figcaption"))
     pg.click(".body a.ref[data-src='3']"); pg.wait_for_timeout(200)

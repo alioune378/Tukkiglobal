@@ -1,6 +1,38 @@
 # ADUNYAA — Development changelog
 (Formerly TUKKI GLOBAL. Entries below 2026-12-20 use the old name and are kept as history.)
 
+## 2026-12-20 — Global Founding Content v2.0 (branch `content/global-founding-v2`, private preview; not deployed)
+
+### Imported (all into editorial review; nothing approved or published)
+- 47 articles x EN/FR = 94 locale versions (38 new + the 9 Montréal ids, which were identical
+  and therefore created no new revisions), 111 source citations / 105 distinct URLs, 17 public
+  institutional resources, contribute-page and business/advertising copy.
+- `montreal-founding-v1` marked SUPERSEDED_BY global-founding-v2 (history kept in the database).
+
+### Added
+- Migration 0003: attribution / external link / playback mode / related countries on content
+  items; `public_resources` table (separate from businesses; public only after editor approval);
+  `current_sources` view (latest cited sources; older versions kept as history).
+- Importer: package types story/culture/watch/resource, sections, "normal" priority, any
+  2-letter source language (es, it, tr), multi-country articles, embed ban, attribution required
+  for curated stories and Play items.
+- Front page (preview): mixed lead + side picks across countries; practical guides with section
+  filters (25); Stories, interviews & culture (7, text-only); Business & directory (explainers,
+  empty directory with founder copy, no listings); Play (4 text tiles linking to NFB / UNESCO,
+  "View on original site", no embeds or images); Official resources (17, grouped by country,
+  labelled "public institution", not in the directory); region links filter by AU region.
+- Article page: "Curated from an external source" box with original credit and "Read the
+  original" for stories/interviews; "View on original site" + provider-availability note for Play;
+  source-language notes for any language.
+- Contribution page (`#contribute-page`) with the founder's copy and the 9 listed fields
+  (prototype: nothing sent).
+
+### Test results (actual)
+- Preview: 122 passed (all 47 articles x EN/FR, filters, region, search, Play links, resources,
+  empty directory, contribute page). Layout regression: 116 passed. Database: 45 + 27 + 20 passed.
+- Fixed during testing: an ambiguous test selector, the link checker not knowing the new
+  contribute route, and a regression where picking a destination cleared "I am from".
+
 ## 2026-12-20 — Montréal guides shown on the live site (founder decision)
 
 - Founder instruction: push the Montréal guides live. `SHOW_IN_REVIEW_LIVE = True` in

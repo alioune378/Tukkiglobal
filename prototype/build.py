@@ -60,6 +60,7 @@ jsubs = {
     "{{PRIORITY_JSON}}": json.dumps(priority, ensure_ascii=False),
     "{{PHOTOS_JSON}}": json.dumps(photos, ensure_ascii=False),
     "{{ARTICLES_JSON}}": "[]",
+    "{{RESOURCES_JSON}}": "[]",
 }
 if (STAGING or SHOW_IN_REVIEW_LIVE) and not SAMPLES:
     cols = content_import.load_collections()
@@ -67,6 +68,8 @@ if (STAGING or SHOW_IN_REVIEW_LIVE) and not SAMPLES:
         content_import.validate(c)
     articles = content_import.frontend_articles(cols)
     jsubs["{{ARTICLES_JSON}}"] = json.dumps(articles, ensure_ascii=False).replace("</", "<\\/")
+    resources = [r for c in cols for r in content_import.load_resources(c)]
+    jsubs["{{RESOURCES_JSON}}"] = json.dumps(resources, ensure_ascii=False).replace("</", "<\\/")
 for k, v in subs.items():
     assert k in html, k
     html = html.replace(k, v)

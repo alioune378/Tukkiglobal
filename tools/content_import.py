@@ -21,24 +21,37 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 COLLECTIONS = ROOT / "content" / "collections"
 PHOTOS = ROOT / "prototype" / "assets" / "photos"
 LOCALES = ("en", "fr")
-CATEGORIES = {  # topic -> platform section (sections table) ; labels live in the front end
+CATEGORIES = {  # topic -> default platform section (an article's own "section" field wins)
     "mobility": "mobility", "money": "info", "transport": "info", "housing": "info",
     "education": "info", "health": "info", "careers": "careers", "business": "business",
-    "return": "return", "community": "community", "stories": "stories",
+    "return": "return", "community": "community", "stories": "stories", "interviews": "stories",
+    "culture": "info", "play": "play", "info": "info",
 }
+SECTIONS = {"info", "mobility", "business", "careers", "return", "community", "stories", "play"}
+PRIORITY = {"high": "high", "standard": "standard", "normal": "standard", "low": "low"}
 REQUIRED = ["id", "slug", "content_type", "category", "country", "status", "source_checked_at",
             "review_interval_days", "review_priority", "translations", "sources"]
+# package type -> database content_type enum (curated external stories are articles, not first-person stories)
 CONTENT_TYPES = {"guide": "guide", "article": "article", "interview": "interview",
-                 "personal_story": "personal_story", "community_info": "community_info"}
+                 "personal_story": "personal_story", "community_info": "community_info",
+                 "story": "article", "culture": "article", "watch": "video", "resource": "community_info"}
+
+
+def section_of(a):
+    return (a.get("section") or CATEGORIES[a["category"]]).lower()
 
 
 class ImportError_(Exception):
     pass
 
 
-def load_collections():
+def load_collections(include_superseded=False):
+    """Collections replaced by a newer one (file SUPERSEDED_BY) are skipped for display; their
+    stable ids live on in the newer collection, and the database keeps their history."""
     out = []
     for d in sorted(p for p in COLLECTIONS.iterdir() if p.is_dir()):
+        if (d / "SUPERSEDED_BY").exists() and not include_superseded:
+            continue
         data = json.loads((d / "articles.json").read_text(encoding="utf-8"))
         data["_dir"] = d.name
         out.append(data)
@@ -68,10 +81,20 @@ def validate(collection):
             errors.append(f"{tag}: author_display must be null until editors authorise a byline")
         if a["category"] not in CATEGORIES:
             errors.append(f"{tag}: unknown category {a['category']}")
+        if section_of(a) not in SECTIONS:
+            errors.append(f"{tag}: unknown section {a.get('section')}")
+        if a["review_priority"] not in PRIORITY:
+            errors.append(f"{tag}: unknown review_priority {a['review_priority']}")
+        if a.get("embed_authorized"):
+            errors.append(f"{tag}: embeds are not authorised (external links only)")
+        if a.get("external_watch_url") and not str(a["external_watch_url"]).startswith("https://"):
+            errors.append(f"{tag}: external_watch_url must be https")
+        if a["content_type"] in ("story", "watch") and not a.get("source_credit"):
+            errors.append(f"{tag}: curated stories and Play items need source_credit (original attribution)")
         if a["content_type"] not in CONTENT_TYPES:
             errors.append(f"{tag}: unknown content_type {a['content_type']}")
-        if not re.fullmatch(r"[A-Z]{2}", a["country"]):
-            errors.append(f"{tag}: country must be ISO-2")
+        if a["country"] is not None and not re.fullmatch(r"[A-Z]{2}", a["country"]):
+            errors.append(f"{tag}: country must be ISO-2 or null (multi-country)")
         datetime.date.fromisoformat(a["source_checked_at"])
         if a.get("photo_asset") and not (PHOTOS / a["photo_asset"]).exists():
             errors.append(f"{tag}: photo_asset {a['photo_asset']} is not an approved photo")
@@ -84,8 +107,8 @@ def validate(collection):
                     errors.append(f"{tag}: source {i} missing {k}")
             if not str(s.get("url", "")).startswith("https://"):
                 errors.append(f"{tag}: source {i} url must be https")
-            if s.get("source_language") not in LOCALES:
-                errors.append(f"{tag}: source {i} language must be en/fr")
+            if not re.fullmatch(r"[a-z]{2}", str(s.get("source_language", ""))):
+                errors.append(f"{tag}: source {i} language must be a 2-letter code")
         for loc in LOCALES:
             t = a["translations"].get(loc)
             if not t:
@@ -106,8 +129,10 @@ def validate(collection):
 def related_for(article, articles, k=3):
     """Same city first, then same country; same category ranks higher; keeps collection order."""
     def score(b):
-        return ((b.get("city") == article.get("city")) * 4 + (b["country"] == article["country"]) * 2
-                + (b["category"] == article["category"]) * 1)
+        return ((bool(b.get("city")) and b.get("city") == article.get("city")) * 4
+                + (bool(b["country"]) and b["country"] == article["country"]) * 3
+                + (bool(b.get("region")) and b.get("region") == article.get("region")) * 2
+                + (section_of(b) == section_of(article)) * 2 + (b["category"] == article["category"]) * 1)
     others = [b for b in articles if b["id"] != article["id"]]
     ranked = sorted(others, key=lambda b: (-score(b), articles.index(b)))
     return [b["slug"] for b in ranked[:k]]
@@ -120,6 +145,9 @@ def frontend_articles(collections):
         for a in arts:
             out.append({
                 "id": a["id"], "slug": a["slug"], "type": a["content_type"], "category": a["category"],
+                "section": section_of(a), "region": a.get("region"), "relatedCountries": a.get("related_countries") or [],
+                "credit": a.get("source_credit"), "originalInterview": bool(a.get("original_interview")),
+                "watchUrl": a.get("external_watch_url"), "priority": PRIORITY[a["review_priority"]],
                 "country": a["country"], "province": a.get("province"), "city": a.get("city"),
                 "status": "in_review", "checked": a["source_checked_at"], "published": a.get("publication_date"),
                 "photo": (pathlib.Path(a["photo_asset"]).stem if a.get("photo_asset") else None),
@@ -132,6 +160,25 @@ def frontend_articles(collections):
                 "collection": c["_dir"],
             })
     return out
+
+
+def load_resources(collection):
+    p = COLLECTIONS / collection["_dir"] / "public_resources.json"
+    if not p.exists():
+        return []
+    res = json.loads(p.read_text(encoding="utf-8"))["resources"]
+    errs = []
+    for x in res:
+        for k in ("id", "organization", "title_en", "title_fr", "url", "category", "source_checked_at"):
+            if not x.get(k):
+                errs.append(f"resource {x.get('id')}: missing {k}")
+        if not str(x.get("url", "")).startswith("https://"):
+            errs.append(f"resource {x['id']}: url must be https")
+        if x.get("commercial_listing") or x.get("screened_business") or x.get("sponsored"):
+            errs.append(f"resource {x['id']}: public resources can never be listings, screened businesses or sponsors")
+    if errs:
+        raise ImportError_("\n".join(errs))
+    return res
 
 
 def _q(text):
@@ -160,15 +207,25 @@ def to_sql(collection):
         media = f"/photos/{pathlib.Path(a['photo_asset']).stem}.webp" if a.get("photo_asset") else None
         for loc in LOCALES:
             t = a["translations"][loc]
-            args = [a["id"], loc, a["content_type"], CATEGORIES[a["category"]], a["category"], a["country"],
+            args = [a["id"], loc, CONTENT_TYPES[a["content_type"]], section_of(a), a["category"], a["country"],
                     a.get("province"), a.get("city"), t["title"], t["excerpt"], t["body_markdown"], t["disclaimer"],
-                    media, a["source_checked_at"], a["review_interval_days"], a["review_priority"],
+                    media, a["source_checked_at"], a["review_interval_days"], PRIORITY[a["review_priority"]],
                     t.get("reading_minutes"), collection["_dir"]]
             lines.append("select public.import_editorial_revision(" + ", ".join(_lit(x) for x in args) + ");")
+        if any(a.get(k) is not None for k in ("source_credit", "external_watch_url", "related_countries", "original_interview")):
+            rc = a.get("related_countries")
+            arr = "null" if not rc else "array[" + ", ".join(_lit(c) for c in rc) + "]::char(2)[]"
+            lines.append("select public.import_editorial_metadata(" + ", ".join([_lit(a["id"]), _lit(a.get("source_credit")), _lit(a.get("external_watch_url")),
+                         _lit(a.get("playback_mode")), "true" if a.get("original_interview") else "false", arr]) + ");")
         for i, s in enumerate(a["sources"], 1):
             vals = [a["id"], ver, i, s["organization"], s["label_en"], s["label_fr"], s["url"], s["source_language"], s["accessed_on"]]
             lines.append("insert into public.content_sources (content_external_id, collection_version, position, organization, label_en, label_fr, url, source_language, accessed_on) values ("
                          + ", ".join(_lit(x) for x in vals) + ") on conflict (content_external_id, collection_version, position) do nothing;")
+    for x in load_resources(collection):
+        vals = [x["id"], x["organization"], x["title_en"], x["title_fr"], x["url"], x.get("country"), x.get("city"),
+                x["category"], x.get("related_article_slug"), x["source_checked_at"], collection["_dir"]]
+        lines.append("insert into public.public_resources (external_id, organization, title_en, title_fr, url, country_iso2, city_name, category, related_article_slug, source_checked_at, import_collection) values ("
+                     + ", ".join(_lit(v) for v in vals) + ") on conflict (external_id) do nothing;")
     lines.append("commit;")
     return "\n".join(lines) + "\n"
 
@@ -179,6 +236,7 @@ def main(argv):
     for c in cols:
         validate(c)
         n = len(c["articles"])
+        load_resources(c)
         print(f"ok  {c['_dir']}: {n} articles, {n * len(LOCALES)} locale versions, {sum(len(a['sources']) for a in c['articles'])} source citations")
     if cmd == "sql":
         out = ROOT / "supabase" / "seed" / "content"
