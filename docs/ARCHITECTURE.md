@@ -1,10 +1,10 @@
-# TUKKI GLOBAL — Architecture (Milestone Zero)
+# ADUNYAA (formerly TUKKI GLOBAL) — Architecture (Milestone Zero)
 
 ## Recommendation: greenfield
 The LËK repository was not provided, so it could not be audited. Starting a new
-repository is recommended regardless: TUKKI's core value (editorial workflow,
+repository is recommended regardless: the platform's core value (editorial workflow,
 roles, screening, bilingual geography) lives in the database and server rules,
-which have to be designed for TUKKI anyway. If access to LËK is given, it will be
+which have to be designed for it anyway. If access to LËK is given, it will be
 reviewed read-only for small reusable pieces (UI components, i18n helpers,
 deployment config). LËK production will not be touched.
 
@@ -67,7 +67,7 @@ stay hidden until they have real content.
 
 ## Folder structure (target for Milestone A)
 ```
-tukki-global/
+adunyaa/  (repo currently named Tukkiglobal)
   brand/                 approved logo kit, copied unchanged from 02_Approved_Final
   docs/                  ARCHITECTURE.md, CHANGELOG.md, DEPLOYMENT.md (Milestone A)
   supabase/

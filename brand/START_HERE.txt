@@ -1,0 +1,7 @@
+ADUNYAA — APPROVED VERSION 01 | V1.0
+Use SVG/01_ADUNYAA_Primary.svg in light website headers, SVG/02_ADUNYAA_Reverse.svg on dark backgrounds, and SVG/09_ADUNYAA_App_Icon.svg for app/social icon.
+SVG contains editable paths, not fonts or embedded raster images.
+PNG contains transparent high-resolution variants (except solid app/social tiles).
+JPEG is a flat background option; WebP provides lossless web variants; Print contains vector PDF and EPS (RGB: verify print color proofing).
+Web includes favicon SVG, ICO, PNG sizes, Apple touch icon and PWA icon sizes. Reference contains the earlier concept board; do not use the unselected concepts.
+Please read the brand guide and Claude integration prompt. Domain/trademark clearance is not implied. The proposed brand line is not a new editorial strategy.

@@ -1,4 +1,4 @@
--- TUKKI GLOBAL — reference data (real geography, no invented content)
+-- ADUNYAA — reference data (real geography, no invented content)
 -- All 54 African countries + initial priority destinations.
 -- Launch markets: France, United Kingdom, Canada, United States.
 -- Further countries can be inserted at any time; the schema supports every ISO country.

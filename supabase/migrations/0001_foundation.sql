@@ -1,4 +1,4 @@
--- TUKKI GLOBAL — Migration 0001: foundation
+-- ADUNYAA — Migration 0001: foundation
 -- Target: Supabase (PostgreSQL 15+). Tested locally on PostgreSQL 16 with a
 -- minimal auth shim (see supabase/tests/00_supabase_shim.sql).
 --

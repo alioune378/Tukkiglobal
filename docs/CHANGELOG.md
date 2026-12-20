@@ -1,4 +1,42 @@
-# TUKKI GLOBAL — Development changelog
+# ADUNYAA — Development changelog
+(Formerly TUKKI GLOBAL. Entries below 2026-12-20 use the old name and are kept as history.)
+
+## 2026-12-20 — Rebrand to ADUNYAA (branch `rebrand/adunyaa`, not merged, not deployed)
+
+Founder selected ADUNYAA Version 01; brand kit V1.0 is authoritative.
+
+### Changed
+- `brand/`: ADUNYAA SVG + Web assets copied byte-for-byte from the kit (checksums verified);
+  old TUKKI GLOBAL assets moved to `brand/archive/` (no longer referenced by the UI).
+- Header uses `01_ADUNYAA_Primary.svg` (44 px tall desktop, 38 px mobile = 142/122 px wide,
+  above the 120 px brand minimum); footer uses `02_ADUNYAA_Reverse.svg`. Single wordmark
+  replaces the old desktop/compact pair.
+- Favicon (`favicon.svg` inline + `favicon.ico`), `apple-touch-icon.png`, PWA
+  `manifest.webmanifest` with 192/512 icons, `theme-color`, description and Open Graph tags.
+- All visible EN/FR strings, page titles, aria-labels and metadata: TUKKI / TUKKI GLOBAL →
+  ADUNYAA. Editorial promise unchanged; the proposed line "Our world. Our stories." is NOT used
+  until approved.
+- Language preference key `tukki.lang` → `adunyaa.lang` (old key still read, so saved
+  choices survive).
+- Comment headers in migration/seed renamed (no schema change); local test database renamed.
+- Fix found during testing: section headings could overflow by 2 px at 375 px wide; they now wrap.
+
+### Unchanged
+Database schema, RLS, workflows, roles, launch markets (FR, GB, CA, US), test-fixture
+labelling, Dalal Technologies credit, layout and features.
+
+### Test results (actual)
+- Prototype: 81 passed, 0 failed (`python3 prototype/tests/test_prototype.py`) at 1440, 820,
+  390 and 375 px, EN and FR. First run: 80/1 (375 px overflow) — fixed and re-run.
+- Database: 45 passed, 0 failed (`supabase/tests/run_tests.sh`).
+
+### Deliberate exceptions (old name kept)
+- GitHub repo `alioune378/Tukkiglobal` and Netlify project `tukkiglobal` — renaming needs approval.
+- Fallback read of `tukki.lang`; archived assets; historical changelog entries.
+
+### Not present yet (nothing to rebrand)
+Dashboards, contributor/editor/admin screens, policy pages and real auth screens are not built
+yet (Milestones A–D); the sign-in dialog shell is rebranded.
 
 ## 2026-12-19 — Launch markets + hosting setup
 

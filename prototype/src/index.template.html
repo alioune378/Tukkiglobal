@@ -4,9 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>TUKKI GLOBAL — Private prototype</title>
-<meta name="claude:search" content="Private bilingual (English/French) homepage prototype for TUKKI GLOBAL, a community media platform of practical guides, stories and screened businesses for Africans and the diaspora. Visitors pick where they are from and where they live, browse featured stories, guides and business cards (all labelled test content), and find ways to contribute. Editorial magazine design in terracotta, charcoal and ivory.">
-<link rel="icon" href="data:image/svg+xml;base64,{{FAVICON_B64}}">
+<title>ADUNYAA — Private prototype</title>
+<meta name="claude:search" content="Private bilingual (English/French) homepage prototype for ADUNYAA, a community media platform of practical guides, stories and screened businesses for Africans and the diaspora. Visitors pick where they are from and where they live, browse featured stories, guides and business cards (all labelled test content), and find ways to contribute. Editorial magazine design in terracotta, charcoal and ivory.">
+<meta name="description" content="ADUNYAA — guides, stories and trusted businesses for Africans everywhere. Connecting Africa and its diaspora.">
+<meta property="og:site_name" content="ADUNYAA">
+<meta property="og:title" content="ADUNYAA — Private prototype">
+<meta property="og:description" content="Connecting Africa and its diaspora. / Connecter l’Afrique et sa diaspora.">
+<meta name="theme-color" content="#202321">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,{{FAVICON_B64}}">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{
   --tc:#B6492F; --tc-ink:#9E3D26; --ch:#202321; --iv:#F9F6F1; --wh:#FFFFFF;
@@ -37,9 +45,7 @@ button{font:inherit}
 header.site{background:var(--iv);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:22px;min-height:68px}
 .brand{flex:none;display:flex;align-items:center}
-.brand .full svg{height:56px;width:auto}
-.brand .compact{display:none}
-.brand .compact svg{height:44px;width:auto}
+.brand svg{height:44px;width:auto}
 nav.primary{display:flex;gap:2px}
 nav.primary a{font-weight:600;font-size:15px;padding:10px 12px;border-radius:4px}
 nav.primary a:hover{background:#EFE9E0}
@@ -114,7 +120,7 @@ form.route .btn{min-height:46px}
 /* section heads */
 section.block{padding:44px 0}
 section.block + section.block{border-top:1px solid var(--line)}
-.head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:20px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:20px}
 h2.title{font-family:var(--serif);font-weight:600;font-size:clamp(26px,2.8vw,34px);line-height:1.1;margin:0}
 .more{font-weight:700;font-size:14.5px;color:var(--tc-ink);white-space:nowrap}
 .more::after{content:" →"}
@@ -234,7 +240,7 @@ dialog::backdrop{background:rgba(32,35,33,.55)}
   form.route .go .btn{width:100%}
 }
 @media (max-width:860px){
-  .brand .full{display:none} .brand .compact{display:block}
+  .brand svg{height:38px}
   nav.primary,.signin-label,.contribute-top{display:none}
   .bar{min-height:60px;gap:10px}
   .feature{grid-template-columns:1fr}
@@ -293,9 +299,8 @@ dialog::backdrop{background:rgba(32,35,33,.55)}
 
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="#main" data-i18n-aria="homeLabel" aria-label="TUKKI GLOBAL — home">
-      <span class="full" aria-hidden="true">{{LOGO_HORIZONTAL}}</span>
-      <span class="compact" aria-hidden="true">{{LOGO_COMPACT}}</span>
+    <a class="brand" href="#main" data-i18n-aria="homeLabel" aria-label="ADUNYAA — home">
+      <span aria-hidden="true">{{LOGO_PRIMARY}}</span>
     </a>
     <nav class="primary" data-i18n-aria="navLabel" aria-label="Main">
       <a href="#featured" data-i18n="navExplore">Explore</a>
@@ -406,7 +411,7 @@ dialog::backdrop{background:rgba(32,35,33,.55)}
 
   <section class="block" id="how" aria-labelledby="how-title">
     <div class="wrap how">
-      <div><h2 id="how-title" data-i18n="howTitle">How TUKKI stays trustworthy</h2><p data-i18n="howSub">Community-powered, editor-checked. Nothing goes live on its own.</p></div>
+      <div><h2 id="how-title" data-i18n="howTitle">How ADUNYAA stays trustworthy</h2><p data-i18n="howSub">Community-powered, editor-checked. Nothing goes live on its own.</p></div>
       <ol class="flow">
         <li><b data-i18n="s1t">The community writes</b><span data-i18n="s1p">Members share guides, experiences, interviews and local information.</span></li>
         <li><b data-i18n="s2t">Editors review</b><span data-i18n="s2p">Every submission is checked, corrected or sent back. Updates are reviewed again.</span></li>
@@ -419,11 +424,11 @@ dialog::backdrop{background:rgba(32,35,33,.55)}
 <footer class="site">
   <div class="wrap">
     <div class="foot">
-      <div><span role="img" aria-label="TUKKI GLOBAL">{{LOGO_WHITE}}</span><p style="margin:16px 0 0" data-i18n="tagline">Connecting Africa and its diaspora.</p></div>
+      <div><span role="img" aria-label="ADUNYAA">{{LOGO_REVERSE}}</span><p style="margin:16px 0 0" data-i18n="tagline">Connecting Africa and its diaspora.</p></div>
       <div><h3 data-i18n="fPlatform">Platform</h3><ul><li><a href="#guides" data-i18n="navGuides">Guides</a></li><li><a href="#stories" data-i18n="navStories">Stories</a></li><li><a href="#businesses" data-i18n="navBusinesses">Businesses</a></li><li><a href="#contribute" data-i18n="contributeShort">Contribute</a></li></ul></div>
       <div><h3 data-i18n="fPolicies">Policies</h3><ul><li><a href="#how" data-i18n="pPrivacy">Privacy policy</a></li><li><a href="#how" data-i18n="pEditorial">Editorial policy</a></li><li><a href="#how" data-i18n="pAds">Advertising policy</a></li></ul></div>
     </div>
-    <div class="legal"><span data-i18n="legal">© 2026 TUKKI GLOBAL · Private prototype, not for public release</span><span data-i18n="credit">Built by Dalal Technologies</span></div>
+    <div class="legal"><span data-i18n="legal">© 2026 ADUNYAA · Private prototype, not for public release</span><span data-i18n="credit">Built by Dalal Technologies</span></div>
   </div>
 </footer>
 
@@ -436,7 +441,7 @@ dialog::backdrop{background:rgba(32,35,33,.55)}
 
 <dialog id="signin" aria-labelledby="signin-title">
   <form class="dlg" method="dialog" id="signin-form">
-    <h2 id="signin-title" data-i18n="dlgTitle">Join TUKKI</h2>
+    <h2 id="signin-title" data-i18n="dlgTitle">Join ADUNYAA</h2>
     <p style="margin:0;color:var(--muted)" data-i18n="dlgSub">Sign in or create an account with a one-time email link. No password to remember.</p>
     <div class="row"><label for="email" data-i18n="email">Email address</label><input type="email" id="email" required autocomplete="email"></div>
     <div class="pnote" data-i18n="dlgNote">Prototype: accounts connect to the secure database in Milestone A. No email is sent and nothing is stored.</div>
@@ -449,7 +454,7 @@ dialog::backdrop{background:rgba(32,35,33,.55)}
 {
 "use strict";
 const T = {
- en:{skip:"Skip to content",protoTag:"Private prototype",protoText:"Everything marked TEST is placeholder content. No real articles, businesses or figures.",homeLabel:"TUKKI GLOBAL — home",navLabel:"Main",navExplore:"Explore",navGuides:"Guides",navStories:"Stories",navBusinesses:"Businesses",langLabel:"Language",contributeShort:"Contribute",signIn:"Sign in",signInSr:"Sign in or create an account",
+ en:{skip:"Skip to content",protoTag:"Private prototype",protoText:"Everything marked TEST is placeholder content. No real articles, businesses or figures.",homeLabel:"ADUNYAA — home",navLabel:"Main",navExplore:"Explore",navGuides:"Guides",navStories:"Stories",navBusinesses:"Businesses",langLabel:"Language",contributeShort:"Contribute",signIn:"Sign in",signInSr:"Sign in or create an account",
   topicsLabel:"Topics",tPilot:"France · UK · North America",tMobility:"Immigration & relocation",tInfo:"Useful information",tStories:"Stories",tBiz:"Businesses",tDest:"Destinations",
   heroTitle:"Guides, stories and trusted businesses for Africans everywhere.",tagline:"Connecting Africa and its diaspora.",
   routeLabel:"Find guides for your route",from:"I am from",to:"I live in / moving to",topic:"Topic",topicPh:"Housing, bank account, diploma…",routeGo:"Explore",anyAfrica:"Any country",anyDest:"Anywhere",grpAfrica:"Africa",grpPriority:"Other destinations",grpPilot:"Launch markets",popular:"Start with:",
@@ -460,12 +465,12 @@ const T = {
   destTitle:"Explore by destination",pilotLabel:"Launch market",soon:"Opens with real guides",
   contribTitle:"Your experience can save someone months.",contribText:"Share a guide, your story or what you know about your city. Our editors help you get it right before it is published.",contribCta:"Become a contributor",bizCta:"Register a business",
   fmt1:"Guide<small>How-to, step by step</small>",fmt2:"Story<small>Your own journey</small>",fmt3:"Interview<small>Text or video</small>",fmt4:"Local info<small>Your city, your community</small>",fmt5:"Video<small>Approved media only</small>",fmt6:"Business<small>Free listing</small>",
-  howTitle:"How TUKKI stays trustworthy",howSub:"Community-powered, editor-checked. Nothing goes live on its own.",s1t:"The community writes",s1p:"Members share guides, experiences, interviews and local information.",s2t:"Editors review",s2p:"Every submission is checked, corrected or sent back. Updates are reviewed again.",s3t:"Then it is published",s3p:"Sponsored content is always labelled. Business screening never depends on advertising.",
-  fPlatform:"Platform",fPolicies:"Policies",pPrivacy:"Privacy policy",pEditorial:"Editorial policy",pAds:"Advertising policy",legal:"© 2026 TUKKI GLOBAL · Private prototype, not for public release",credit:"Built by Dalal Technologies",
+  howTitle:"How ADUNYAA stays trustworthy",howSub:"Community-powered, editor-checked. Nothing goes live on its own.",s1t:"The community writes",s1p:"Members share guides, experiences, interviews and local information.",s2t:"Editors review",s2p:"Every submission is checked, corrected or sent back. Updates are reviewed again.",s3t:"Then it is published",s3p:"Sponsored content is always labelled. Business screening never depends on advertising.",
+  fPlatform:"Platform",fPolicies:"Policies",pPrivacy:"Privacy policy",pEditorial:"Editorial policy",pAds:"Advertising policy",legal:"© 2026 ADUNYAA · Private prototype, not for public release",credit:"Built by Dalal Technologies",
   tabLabel:"Quick navigation",tabExplore:"Explore",tabGuides:"Guides",tabBiz:"Businesses",tabContribute:"Contribute",
   test:"Test",photo:"Photo slot · approved image needed",photoShort:"Photo pending",guide:"Guide",story:"Story",interview:"Interview",info:"Info",
-  dlgTitle:"Join TUKKI",dlgSub:"Sign in or create an account with a one-time email link. No password to remember.",email:"Email address",dlgNote:"Prototype: accounts connect to the secure database in Milestone A. No email is sent and nothing is stored.",close:"Close",sendLink:"Email me a link",sentDemo:"Prototype only — in Milestone A this sends a secure sign-in link to {email}."},
- fr:{skip:"Aller au contenu",protoTag:"Prototype privé",protoText:"Tout ce qui est marqué TEST est un contenu fictif. Aucun vrai article, entreprise ou chiffre.",homeLabel:"TUKKI GLOBAL — accueil",navLabel:"Principal",navExplore:"Explorer",navGuides:"Guides",navStories:"Récits",navBusinesses:"Entreprises",langLabel:"Langue",contributeShort:"Contribuer",signIn:"Connexion",signInSr:"Se connecter ou créer un compte",
+  dlgTitle:"Join ADUNYAA",dlgSub:"Sign in or create an account with a one-time email link. No password to remember.",email:"Email address",dlgNote:"Prototype: accounts connect to the secure database in Milestone A. No email is sent and nothing is stored.",close:"Close",sendLink:"Email me a link",sentDemo:"Prototype only — in Milestone A this sends a secure sign-in link to {email}."},
+ fr:{skip:"Aller au contenu",protoTag:"Prototype privé",protoText:"Tout ce qui est marqué TEST est un contenu fictif. Aucun vrai article, entreprise ou chiffre.",homeLabel:"ADUNYAA — accueil",navLabel:"Principal",navExplore:"Explorer",navGuides:"Guides",navStories:"Récits",navBusinesses:"Entreprises",langLabel:"Langue",contributeShort:"Contribuer",signIn:"Connexion",signInSr:"Se connecter ou créer un compte",
   topicsLabel:"Rubriques",tPilot:"France · Royaume-Uni · Amérique du Nord",tMobility:"Immigration et installation",tInfo:"Infos utiles",tStories:"Récits",tBiz:"Entreprises",tDest:"Destinations",
   heroTitle:"Guides, récits et entreprises de confiance pour les Africains du monde entier.",tagline:"Connecter l’Afrique et sa diaspora.",
   routeLabel:"Trouver des guides pour votre parcours",from:"Je viens de",to:"Je vis à / je m’installe à",topic:"Sujet",topicPh:"Logement, compte bancaire, diplôme…",routeGo:"Explorer",anyAfrica:"Tout pays",anyDest:"Partout",grpAfrica:"Afrique",grpPriority:"Autres destinations",grpPilot:"Marchés de lancement",popular:"Commencer par :",
@@ -476,11 +481,11 @@ const T = {
   destTitle:"Explorer par destination",pilotLabel:"Marché de lancement",soon:"Ouvre avec de vrais guides",
   contribTitle:"Votre expérience peut faire gagner des mois à quelqu’un.",contribText:"Partagez un guide, votre parcours ou ce que vous savez de votre ville. Nos éditeurs vous aident avant la publication.",contribCta:"Devenir contributeur",bizCta:"Inscrire une entreprise",
   fmt1:"Guide<small>Pas à pas</small>",fmt2:"Récit<small>Votre parcours</small>",fmt3:"Entretien<small>Texte ou vidéo</small>",fmt4:"Info locale<small>Votre ville, votre communauté</small>",fmt5:"Vidéo<small>Médias approuvés</small>",fmt6:"Entreprise<small>Fiche gratuite</small>",
-  howTitle:"Comment TUKKI reste fiable",howSub:"Porté par la communauté, vérifié par des éditeurs. Rien n’est publié tout seul.",s1t:"La communauté écrit",s1p:"Les membres partagent guides, expériences, entretiens et infos locales.",s2t:"Les éditeurs relisent",s2p:"Chaque contribution est vérifiée, corrigée ou renvoyée. Les mises à jour sont relues à nouveau.",s3t:"Puis c’est publié",s3p:"Le contenu sponsorisé est toujours signalé. La vérification des entreprises ne dépend jamais de la publicité.",
-  fPlatform:"Plateforme",fPolicies:"Politiques",pPrivacy:"Politique de confidentialité",pEditorial:"Politique éditoriale",pAds:"Politique publicitaire",legal:"© 2026 TUKKI GLOBAL · Prototype privé, non destiné au public",credit:"Réalisé par Dalal Technologies",
+  howTitle:"Comment ADUNYAA reste fiable",howSub:"Porté par la communauté, vérifié par des éditeurs. Rien n’est publié tout seul.",s1t:"La communauté écrit",s1p:"Les membres partagent guides, expériences, entretiens et infos locales.",s2t:"Les éditeurs relisent",s2p:"Chaque contribution est vérifiée, corrigée ou renvoyée. Les mises à jour sont relues à nouveau.",s3t:"Puis c’est publié",s3p:"Le contenu sponsorisé est toujours signalé. La vérification des entreprises ne dépend jamais de la publicité.",
+  fPlatform:"Plateforme",fPolicies:"Politiques",pPrivacy:"Politique de confidentialité",pEditorial:"Politique éditoriale",pAds:"Politique publicitaire",legal:"© 2026 ADUNYAA · Prototype privé, non destiné au public",credit:"Réalisé par Dalal Technologies",
   tabLabel:"Navigation rapide",tabExplore:"Explorer",tabGuides:"Guides",tabBiz:"Entreprises",tabContribute:"Contribuer",
   test:"Test",photo:"Emplacement photo · image approuvée requise",photoShort:"Photo à venir",guide:"Guide",story:"Récit",interview:"Entretien",info:"Info",
-  dlgTitle:"Rejoindre TUKKI",dlgSub:"Connectez-vous ou créez un compte avec un lien unique envoyé par courriel. Aucun mot de passe à retenir.",email:"Adresse courriel",dlgNote:"Prototype : les comptes seront reliés à la base de données sécurisée au jalon A. Aucun courriel n’est envoyé et rien n’est enregistré.",close:"Fermer",sendLink:"M’envoyer un lien",sentDemo:"Prototype uniquement — au jalon A, un lien de connexion sécurisé sera envoyé à {email}."}
+  dlgTitle:"Rejoindre ADUNYAA",dlgSub:"Connectez-vous ou créez un compte avec un lien unique envoyé par courriel. Aucun mot de passe à retenir.",email:"Adresse courriel",dlgNote:"Prototype : les comptes seront reliés à la base de données sécurisée au jalon A. Aucun courriel n’est envoyé et rien n’est enregistré.",close:"Fermer",sendLink:"M’envoyer un lien",sentDemo:"Prototype uniquement — au jalon A, un lien de connexion sécurisé sera envoyé à {email}."}
 };
 
 // Same reference data as supabase/seed/0001_reference_data.sql
@@ -511,7 +516,7 @@ const BIZ = [
 
 let lang = "en";
 let saved = null;
-try { saved = localStorage.getItem("tukki.lang"); } catch (e) {}
+try { saved = localStorage.getItem("adunyaa.lang") || localStorage.getItem("tukki.lang"); } catch (e) {}
 if (saved === "fr" || saved === "en") lang = saved;
 else if ((navigator.language || "").slice(0,2) === "fr") lang = "fr";
 
@@ -555,7 +560,7 @@ function render(){
 function apply(){
   const t = T[lang];
   document.documentElement.lang = lang;
-  document.title = lang === "fr" ? "TUKKI GLOBAL — Prototype privé" : "TUKKI GLOBAL — Private prototype";
+  document.title = lang === "fr" ? "ADUNYAA — Prototype privé" : "ADUNYAA — Private prototype";
   document.querySelectorAll("[data-i18n]").forEach(el => { const v = t[el.dataset.i18n]; if (v != null) el.textContent = v; });
   document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t[el.dataset.i18nHtml]; });
   document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t[el.dataset.i18nAria]));
@@ -576,7 +581,7 @@ function routeSearch(){
 }
 
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
-  lang = b.dataset.lang; try { localStorage.setItem("tukki.lang", lang); } catch (e) {} apply();
+  lang = b.dataset.lang; try { localStorage.setItem("adunyaa.lang", lang); } catch (e) {} apply();
 }));
 document.getElementById("route").addEventListener("submit", e => { e.preventDefault(); routeSearch(); });
 document.addEventListener("click", e => {
