@@ -1,0 +1,4 @@
+prototype/tests/shots/
+__pycache__/
+.netlify/
+.env*

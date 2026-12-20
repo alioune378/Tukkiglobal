@@ -1,0 +1,12 @@
+# Private prototype: static build of prototype/dist. No build step on Netlify.
+[build]
+  publish = "prototype/dist"
+  command = ""
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
