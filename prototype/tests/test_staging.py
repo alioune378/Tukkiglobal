@@ -95,7 +95,7 @@ with sync_playwright() as p:
     check("article cards say 'In review' only when not approved", pg.evaluate("ok=>[...document.querySelectorAll('#home a[href^=\"#guide/\"]')].every(a=>!!a.querySelector('.inreview') === !ok.includes(a.getAttribute('href').split('/').pop()))", [x["slug"] for x in ARTS if x["id"] in _appr]))
     check("named stories/interviews are text-only (no photos of people)", pg.locator("#stories img").count() == 0)
     check("business directory empty: no listings, only the screening explanation", pg.locator("#biz .bcard").count() == 0 and "No businesses have been screened yet" in pg.text_content("#biz"))
-    check(f"official resources: {len(RES)} links, all labelled public institution + in review, none inside the directory", pg.locator("#resources-body li").count() == len(RES) and pg.locator("#resources-body li .inreview").count() == len(RES) and pg.locator("#biz a[href^='http']").count() == 0)
+    check(f"official resources: {len(RES)} links, all labelled public institution, 'In review' only until approved, none inside the directory", pg.locator("#resources-body li").count() == len(RES) and pg.locator("#resources-body li .inreview").count() == len([x for x in RES if x["id"] not in CI.load_resource_approvals()]) and pg.locator("#biz a[href^='http']").count() == 0)
     play = pg.evaluate("[...document.querySelectorAll('#play-body a.watch')].map(a=>[a.href,a.target,a.rel])")
     watch_urls = sorted(a["external_watch_url"] for a in ARTS if a.get("external_watch_url"))
     check("Play: 4 selections link to the official provider in a new tab; no embeds or images", sorted(x[0] for x in play) == watch_urls and all(x[1] == "_blank" and "noopener" in x[2] for x in play) and pg.locator("#play iframe, #play img, #play video").count() == 0)
@@ -201,7 +201,7 @@ with sync_playwright() as p:
     check("production: search shows the Kenyan passport guide only once approved", (pp.locator("#search-status a[href='#guide/kenyan-passport-abroad']").count() == 1) == kp_approved)
     pp.click("dialog#search [data-close]")
     pp.click("button[data-to=FR]"); pp.wait_for_timeout(200)
-    check("production: France filter lists approved guides only, no 'In review' label anywhere", pp.locator("main .inreview:not(#resources .inreview)").count() == 0 and pp.locator("#featured a.lead").count() == 1 and not perr)
+    check("production: France filter lists approved guides only, no 'In review' label anywhere", pp.locator("main .inreview").count() == 0 and pp.locator("#featured a.lead").count() == 1 and not perr)
     if drafts:
         pp.goto(PURL + "#guide/" + drafts[0]["slug"]); pp.wait_for_timeout(300)
         check(f"production: a draft's address shows nothing ({drafts[0]['slug']})", pp.locator("#guide-title").count() == 0)

@@ -336,7 +336,7 @@ function renderReal(){
   const groups = {};
   res.forEach(x => { const k = x.country ? nameOf(x.country) : t.multiCountry; (groups[k] = groups[k] || []).push(x); });
   $("resources-body").innerHTML = Object.keys(groups).sort((a, b) => a.localeCompare(b, lang)).map(k =>
-    `<div class="res-group"><h3>${esc(k)}</h3><ul>${groups[k].map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(lang === "fr" ? x.title_fr : x.title_en)} ↗</a><span>${esc(x.organization)}${x.city ? " · " + esc(x.city) : ""} · ${esc(t.resKind)}</span>${badge()}</li>`).join("")}</ul></div>`).join("");
+    `<div class="res-group"><h3>${esc(k)}</h3><ul>${groups[k].map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(lang === "fr" ? x.title_fr : x.title_en)} ↗</a><span>${esc(x.organization)}${x.city ? " · " + esc(x.city) : ""} · ${esc(t.resKind)}</span>${badge(x)}</li>`).join("")}</ul></div>`).join("");
   $("resources").hidden = !res.length;
   $("biz-title").textContent = t.bizT2;
   document.querySelector("#businesses .note").hidden = true;

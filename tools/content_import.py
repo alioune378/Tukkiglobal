@@ -15,7 +15,7 @@ Rules enforced here (failures stop the import):
   * author_display must be null unless the editors have authorised a byline (no invented people)
   * photo_asset must be null or an approved photo already in prototype/assets/photos
 """
-import json, pathlib, re, sys, datetime, urllib.parse
+import json, math, pathlib, re, sys, datetime, urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 COLLECTIONS = ROOT / "content" / "collections"
@@ -288,6 +288,21 @@ def load_approvals():
     return {x["id"]: x for x in json.loads(APPROVALS.read_text(encoding="utf-8"))["approved"]}
 
 
+WORDS_PER_MINUTE = 220
+
+
+def reading_minutes(markdown):
+    """Reading time computed from the article itself (words / 220 per minute, at least 1)."""
+    text = re.sub(r"\[\d+\]|[#*_>`-]", " ", markdown)
+    return max(1, math.ceil(len(re.findall(r"\w+", text)) / WORDS_PER_MINUTE))
+
+
+def load_resource_approvals():
+    if not APPROVALS.exists():
+        return {}
+    return {x["id"]: x for x in json.loads(APPROVALS.read_text(encoding="utf-8")).get("resources", [])}
+
+
 def frontend_articles(collections, include=None):
     """include: optional filter (production passes 'approved only'); related reading is then
     computed among the included articles only, so a public page never links to a draft."""
@@ -317,7 +332,7 @@ def frontend_articles(collections, include=None):
                 "sources": [{k: s[k] for k in ("organization", "label_en", "label_fr", "url", "source_language", "accessed_on")} for s in a["sources"]],
                 "t": {loc: {"title": a["translations"][loc]["title"], "excerpt": a["translations"][loc]["excerpt"],
                             "body": a["translations"][loc]["body_markdown"], "disclaimer": a["translations"][loc]["disclaimer"],
-                            "minutes": a["translations"][loc].get("reading_minutes")} for loc in LOCALES},
+                            "minutes": reading_minutes(a["translations"][loc]["body_markdown"])} for loc in LOCALES},
                 "collection": c["_dir"],
             })
     return out
@@ -371,7 +386,7 @@ def to_sql(collection):
             args = [a["id"], loc, CONTENT_TYPES[a["content_type"]], section_of(a), a["category"], a["country"],
                     a.get("province"), a.get("city"), t["title"], t["excerpt"], t["body_markdown"], t["disclaimer"],
                     media, a["source_checked_at"], a["review_interval_days"], PRIORITY[a["review_priority"]],
-                    t.get("reading_minutes"), collection["_dir"]]
+                    reading_minutes(t["body_markdown"]), collection["_dir"]]
             lines.append("select public.import_editorial_revision(" + ", ".join(_lit(x) for x in args) + ");")
         if any(a.get(k) is not None for k in ("source_credit", "external_watch_url", "related_countries", "original_interview")):
             rc = a.get("related_countries")

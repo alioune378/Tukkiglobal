@@ -461,5 +461,92 @@
       "approved_by": "Pape Alioune Sène",
       "approved_on": "2026-12-20"
     }
+  ],
+  "resources": [
+    {
+      "id": "resource-register-business-senegal",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "resource-register-business-cote-divoire",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "resource-register-business-ghana",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "resource-register-business-nigeria",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "resource-register-business-kenya",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "resource-register-business-cameroon",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "resource-start-business-canada",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "resource-start-business-uk",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "resource-compare-remittance-costs",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "resource-return-senegal-customs",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "resource-connect-ghana-diaspora-office",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "resource-find-work-canada-credentials",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "resource-recognize-diploma-europe",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "resource-start-business-us",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "resource-start-business-france",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "resource-we-speak-nyc",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    },
+    {
+      "id": "resource-migrant-londoners-hub",
+      "approved_by": "Pape Alioune Sène",
+      "approved_on": "2026-12-20"
+    }
   ]
 }

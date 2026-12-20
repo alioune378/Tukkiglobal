@@ -81,7 +81,8 @@ if not SAMPLES:
                              "t": {loc: {"body": a["t"][loc].pop("body"), "disclaimer": a["t"][loc].pop("disclaimer")} for loc in a["t"]}}
         a["nSources"] = len(bodies[a["slug"]]["sources"])
     jsubs["{{ARTICLES_JSON}}"] = json.dumps(articles, ensure_ascii=False).replace("</", "<\\/")
-    resources = [r for c in cols for r in content_import.load_resources(c)]
+    res_ok = content_import.load_resource_approvals()
+    resources = [dict(r, status="published" if r["id"] in res_ok else "in_review") for c in cols for r in content_import.load_resources(c)]
     jsubs["{{RESOURCES_JSON}}"] = json.dumps(resources, ensure_ascii=False).replace("</", "<\\/")
 for k, v in subs.items():
     assert k in html, k
