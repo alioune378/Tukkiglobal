@@ -170,6 +170,7 @@ with sync_playwright() as p:
             ok_aud = (pg.locator(".curated.audience").count() == 1) == bool(a.get("audience"))
             ok_cur = ok_aud and (pg.locator(".curated:not(.watchbox):not(.audience)").count() == 1) == bool(a.get("source_credit") and not a.get("original_interview") and a["section"] != "Play")
             ok_watch = (pg.locator(".watchbox a[target=_blank]").count() == 1) == bool(a.get("external_watch_url"))
+            ok_disc = ok_disc and pg.locator(".change-note").count() == 1 and (("subject to change" if loc == "en" else "peuvent changer") in pg.text_content(".change-note")) and pg.locator(".change-note a[href='#src-title']").count() == 1
             ok_auth = "Contributor" not in txt and "ADUNYAA Editorial" not in txt and (not a.get("external_original_published_at") or ("Originally published" if loc == "en" else "Publication originale") in txt)
             ok_img = (pg.locator("#guide-view figure img").count() == 1) == bool(a.get("photo_asset"))
             ok_lang = all((s["source_language"] != loc) == (pg.locator(f"#src-{i} .src-lang").count() == 2) for i, s in enumerate(a["sources"], 1))
