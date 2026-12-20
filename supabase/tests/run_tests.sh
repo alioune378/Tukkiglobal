@@ -10,6 +10,9 @@ trap 'su postgres -c "$PGBIN/pg_ctl -D $DATA stop -m fast" >/dev/null; rm -rf $D
 P="psql -h /tmp -p $PORT -U postgres -v ON_ERROR_STOP=1 -q"
 $P -c "create database adunyaa"
 $P -d adunyaa -f "$HERE/00_supabase_shim.sql"
-$P -d adunyaa -f "$ROOT/migrations/0001_foundation.sql"
+for m in "$ROOT"/migrations/*.sql; do $P -d adunyaa -f "$m"; done
 $P -d adunyaa -f "$ROOT/seed/0001_reference_data.sql"
 $P -d adunyaa -f "$HERE/10_workflow_and_rls.sql"
+# Editorial imports: apply every generated collection twice to prove idempotency
+for c in "$ROOT"/seed/content/*.sql; do $P -d adunyaa -f "$c" >/dev/null; $P -d adunyaa -f "$c" >/dev/null; done
+$P -d adunyaa -f "$HERE/20_editorial_import.sql"

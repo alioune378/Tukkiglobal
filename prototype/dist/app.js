@@ -2,7 +2,12 @@
 {
 "use strict";
 const T = {
- en:{skip:"Skip to content",protoTag:"Private prototype",protoText:"Everything marked TEST is placeholder content. No real articles, businesses or figures.",homeLabel:"ADUNYAA — home",navLabel:"Main",navGuides:"Guides",navStories:"Stories",navBusinesses:"Businesses",navPlay:"Play",langLabel:"Language",contributeShort:"Contribute",signIn:"Sign in",signInSr:"Sign in or create an account",
+ en:{inReview:"In review",cat_all:"All",cat_mobility:"Settling in",cat_money:"Money",cat_transport:"Transport",cat_housing:"Housing",cat_education:"Education",cat_careers:"Work",cat_business:"Business",cat_health:"Health",catLabel:"Filter guides by topic",
+  revT:"In editorial review — not published",revP:"Researched from official sources on {date}. An ADUNYAA editor must recheck every condition and link before this guide is published.",
+  bylineNone:"Researched from official sources",bylineNone2:"No individual author · awaiting editorial approval",checkedL:"Sources last checked",pubL:"Published",pubNone:"not yet — in review",minRead:"{n} min read",
+  sourcesT:"Official sources",sourcesP:"Each number in the text links to the source below. Links open the official page.",inEN:"page in English",inFR:"page in French",accessed:"accessed {date}",
+  reportBtn:"Report an error",reportT:"Report an error",reportSub:"Tell the editors what is wrong or out of date. Reports go to editorial review, never straight to the article.",reportLabel:"What needs correcting?",reportSend:"Send to editors",reportDemo:"Prototype: in the live site this report goes to the editors’ review queue. Nothing was sent.",reportDraft:"Error reports open once the guide is published.",
+  relatedT:"Related guides",routeFound:"{n} guide(s) for {route} — in editorial review, visible in this private preview only.",searchFound:"{n} guide(s) in review match “{q}”:",photoNoteAirport:"General illustration — not Montréal-Trudeau airport.",skip:"Skip to content",protoTag:"Private prototype",protoText:"Everything marked TEST is placeholder content. No real articles, businesses or figures.",homeLabel:"ADUNYAA — home",navLabel:"Main",navGuides:"Guides",navStories:"Stories",navBusinesses:"Businesses",navPlay:"Play",langLabel:"Language",contributeShort:"Contribute",signIn:"Sign in",signInSr:"Sign in or create an account",
   topicsLabel:"Topics",tPilot:"France · UK · North America",tMobility:"Immigration & relocation",tInfo:"Useful information",tStories:"Stories",tBiz:"Businesses",tPlay:"ADUNYAA Play",tDest:"Destinations",
   heroTitle:"Guides, stories and trusted businesses for Africans everywhere.",tagline:"Connecting Africa and its diaspora.",
   routeLabel:"Find guides for your route",routeTitle:"Find what applies to you",from:"I am from",to:"I live in / moving to",topic:"Topic",topicPh:"Housing, bank account, diploma…",routeGo:"Explore",anyAfrica:"Any country",anyDest:"Anywhere",grpAfrica:"Africa",grpPriority:"Other destinations",grpPilot:"Launch markets",popular:"Start with:",
@@ -22,7 +27,12 @@ const T = {
   creditsTitle:"Photo credits",creditsNote:"Illustrative photos from Pexels and Unsplash. The people shown are not ADUNYAA contributors, members or businesses.",
   back:"← Front page",artTitle:"Sample guide: your first weeks in a new city",artStand:"This page shows how a reviewed guide will look on ADUNYAA. The text below is placeholder copy, not real advice.",artAuthor:"Contributor name",artDate:"Publication date shown after editorial approval · Reviewed by ADUNYAA editors",artKeyT:"In this guide",artKey:"Real guides will open with a short summary of the steps, who they apply to, and when the information was last checked.",artP1:"This paragraph is placeholder text used to test reading comfort: line length, size and spacing on phones and desktops. A real guide will be written by a contributor who has made the journey, and checked by an editor before it is published.",artH2:"What a guide will cover",artL1:"The situation it applies to, such as country of origin and destination.",artL2:"Clear steps, documents and typical timings, with official sources linked.",artL3:"Practical tips from people who have done it, marked as personal experience.",artP2:"Every update to a published guide goes through review again, and the date of the last check appears at the top of the page.",artReview:"Sample article for layout testing only. No real person wrote or approved this text.",
   dlgTitle:"Join ADUNYAA",dlgSub:"Sign in or create an account with a one-time email link. No password to remember.",email:"Email address",dlgNote:"Prototype: accounts connect to the secure database in Milestone A. No email is sent and nothing is stored.",close:"Close",sendLink:"Email me a link",sentDemo:"Prototype only — in Milestone A this sends a secure sign-in link to {email}."},
- fr:{skip:"Aller au contenu",protoTag:"Prototype privé",protoText:"Tout ce qui est marqué TEST est un contenu fictif. Aucun vrai article, entreprise ou chiffre.",homeLabel:"ADUNYAA — accueil",navLabel:"Principal",navGuides:"Guides",navStories:"Récits",navBusinesses:"Entreprises",navPlay:"Play",langLabel:"Langue",contributeShort:"Contribuer",signIn:"Connexion",signInSr:"Se connecter ou créer un compte",
+ fr:{inReview:"En relecture",cat_all:"Tout",cat_mobility:"S’installer",cat_money:"Argent",cat_transport:"Transport",cat_housing:"Logement",cat_education:"Éducation",cat_careers:"Emploi",cat_business:"Entreprise",cat_health:"Santé",catLabel:"Filtrer les guides par thème",
+  revT:"En relecture éditoriale — non publié",revP:"Recherche effectuée à partir de sources officielles le {date}. Un éditeur ADUNYAA doit revérifier chaque condition et chaque lien avant la publication.",
+  bylineNone:"Rédigé à partir de sources officielles",bylineNone2:"Aucun auteur individuel · en attente de validation éditoriale",checkedL:"Sources vérifiées le",pubL:"Publication",pubNone:"pas encore — en relecture",minRead:"{n} min de lecture",
+  sourcesT:"Sources officielles",sourcesP:"Chaque numéro du texte renvoie à la source ci-dessous. Les liens ouvrent la page officielle.",inEN:"page en anglais",inFR:"page en français",accessed:"consultée le {date}",
+  reportBtn:"Signaler une erreur",reportT:"Signaler une erreur",reportSub:"Indiquez aux éditeurs ce qui est faux ou dépassé. Les signalements passent en relecture, jamais directement dans l’article.",reportLabel:"Que faut-il corriger ?",reportSend:"Envoyer aux éditeurs",reportDemo:"Prototype : sur le site réel, ce signalement arrive dans la file de relecture des éditeurs. Rien n’a été envoyé.",reportDraft:"Les signalements seront ouverts une fois le guide publié.",
+  relatedT:"Guides associés",routeFound:"{n} guide(s) pour {route} — en relecture, visibles uniquement dans cet aperçu privé.",searchFound:"{n} guide(s) en relecture correspondent à « {q} » :",photoNoteAirport:"Illustration générale — pas l’aéroport Montréal-Trudeau.",skip:"Aller au contenu",protoTag:"Prototype privé",protoText:"Tout ce qui est marqué TEST est un contenu fictif. Aucun vrai article, entreprise ou chiffre.",homeLabel:"ADUNYAA — accueil",navLabel:"Principal",navGuides:"Guides",navStories:"Récits",navBusinesses:"Entreprises",navPlay:"Play",langLabel:"Langue",contributeShort:"Contribuer",signIn:"Connexion",signInSr:"Se connecter ou créer un compte",
   topicsLabel:"Rubriques",tPilot:"France · Royaume-Uni · Amérique du Nord",tMobility:"Immigration et installation",tInfo:"Infos utiles",tStories:"Récits",tBiz:"Entreprises",tPlay:"ADUNYAA Play",tDest:"Destinations",
   heroTitle:"Guides, récits et entreprises de confiance pour les Africains du monde entier.",tagline:"Connecter l’Afrique et sa diaspora.",
   routeLabel:"Trouver des guides pour votre parcours",routeTitle:"Trouvez ce qui vous concerne",from:"Je viens de",to:"Je vis à / je m’installe à",topic:"Sujet",topicPh:"Logement, compte bancaire, diplôme…",routeGo:"Explorer",anyAfrica:"Tout pays",anyDest:"Partout",grpAfrica:"Afrique",grpPriority:"Autres destinations",grpPilot:"Marchés de lancement",popular:"Commencer par :",
@@ -49,6 +59,11 @@ const AFRICA = [{"iso2": "DZ", "en": "Algeria", "fr": "Algérie"}, {"iso2": "AO"
 const PRIORITY = [{"iso2": "CA", "en": "Canada", "fr": "Canada", "launch": true}, {"iso2": "US", "en": "United States", "fr": "États-Unis", "launch": true}, {"iso2": "FR", "en": "France", "fr": "France", "launch": true}, {"iso2": "GB", "en": "United Kingdom", "fr": "Royaume-Uni", "launch": true}, {"iso2": "ES", "en": "Spain", "fr": "Espagne", "launch": false}, {"iso2": "IT", "en": "Italy", "fr": "Italie", "launch": false}, {"iso2": "CN", "en": "China", "fr": "Chine", "launch": false}, {"iso2": "AE", "en": "United Arab Emirates", "fr": "Émirats arabes unis", "launch": false}, {"iso2": "TR", "en": "Türkiye", "fr": "Turquie", "launch": false}];
 // Licensed illustrative photos (record: docs/photo-rights/photo-manifest.json)
 const PHOTOS = {"relocation-new-home": {"w": 1600, "h": 1067, "pos": "65% 40%", "en": "A man carries a potted plant and a cardboard box into a home.", "fr": "Un homme porte une plante en pot et un carton dans un logement.", "by": "RDNE Stock project", "site": "Pexels", "src": "https://www.pexels.com/photo/man-holding-a-plant-and-a-box-7464679/", "lic": "https://www.pexels.com/license/", "licName": "Pexels License"}, "airport-travel": {"w": 1600, "h": 1067, "pos": "50% 48%", "en": "Travelers with luggage in an airport terminal.", "fr": "Des voyageurs avec leurs bagages dans un terminal d’aéroport.", "by": "Sean Nufer", "site": "Unsplash", "src": "https://unsplash.com/photos/people-with-luggage-in-a-terminal-iD62u_Yy8QY", "lic": "https://unsplash.com/license", "licName": "Unsplash License"}, "relocation-goodbye": {"w": 1067, "h": 1600, "pos": "50% 45%", "en": "Two women embrace beside an open suitcase.", "fr": "Deux femmes s’enlacent près d’une valise ouverte.", "by": "Monstera Production", "site": "Pexels", "src": "https://www.pexels.com/photo/multiracial-women-hugging-while-sitting-near-suitcase-5331016/", "lic": "https://www.pexels.com/license/", "licName": "Pexels License"}, "education-graduation": {"w": 1600, "h": 1067, "pos": "50% 65%", "en": "Graduates in academic robes celebrate outside a building.", "fr": "Des diplômés en tenue universitaire célèbrent devant un bâtiment.", "by": "RUT MIIT", "site": "Unsplash", "src": "https://unsplash.com/photos/group-of-people-in-black-academic-dress-YIdkWynJdSk", "lic": "https://unsplash.com/license", "licName": "Unsplash License"}, "career-desk": {"w": 1600, "h": 1067, "pos": "60% 50%", "en": "A woman works at a laptop beside a window.", "fr": "Une femme travaille sur un ordinateur portable près d’une fenêtre.", "by": "Tima Miroshnichenko", "site": "Pexels", "src": "https://www.pexels.com/photo/woman-at-her-desk-6694486/", "lic": "https://www.pexels.com/license/", "licName": "Pexels License"}, "business-meeting": {"w": 1600, "h": 1068, "pos": "50% 55%", "en": "A group of professionals meets around a conference table.", "fr": "Des professionnels échangent autour d’une table de réunion.", "by": "Christina @ wocintechchat.com M", "site": "Unsplash", "src": "https://unsplash.com/photos/photography-of-people-inside-room-during-daytime-rg1y72eKw6o", "lic": "https://unsplash.com/license", "licName": "Unsplash License"}, "interview-conversation": {"w": 1600, "h": 1067, "pos": "50% 45%", "en": "Two women speak across a table with podcast microphones.", "fr": "Deux femmes échangent autour d’une table équipée de microphones.", "by": "George Milton", "site": "Pexels", "src": "https://www.pexels.com/photo/smiling-woman-interviewing-black-female-guest-and-recording-video-6954174/", "lic": "https://www.pexels.com/license/", "licName": "Pexels License"}, "family-kitchen": {"w": 1600, "h": 1063, "pos": "50% 45%", "en": "A family drinks juice together in a kitchen.", "fr": "Une famille boit du jus ensemble dans une cuisine.", "by": "National Cancer Institute", "site": "Unsplash", "src": "https://unsplash.com/photos/man-woman-and-two-boys-inside-kitchen-P6ID8cthfVA", "lic": "https://unsplash.com/license", "licName": "Unsplash License"}, "community-women": {"w": 1067, "h": 1600, "pos": "50% 40%", "en": "A group of friends sits together on stairs.", "fr": "Un groupe d’amies est assis ensemble sur des marches.", "by": "Joel Muniz", "site": "Unsplash", "src": "https://unsplash.com/photos/group-of-women-laughing-on-stairs-HvZDCuRnSaY", "lic": "https://unsplash.com/license", "licName": "Unsplash License"}, "music-drummer": {"w": 1600, "h": 1067, "pos": "50% 50%", "en": "A drummer performs on stage at a concert in Lagos, Nigeria.", "fr": "Un percussionniste joue sur scène lors d’un concert à Lagos, au Nigeria.", "by": "Ayoola Salako", "site": "Unsplash", "src": "https://unsplash.com/photos/man-in-white-dress-shirt-playing-drum-set--CbZOW9jowM", "lic": "https://unsplash.com/license", "licName": "Unsplash License"}, "culture-textiles": {"w": 1600, "h": 1067, "pos": "50% 50%", "en": "Colorful rolls of patterned textiles in a market in Abidjan, Côte d’Ivoire.", "fr": "Des rouleaux de tissus aux motifs colorés sur un marché à Abidjan, en Côte d’Ivoire.", "by": "Eva Blue", "site": "Unsplash", "src": "https://unsplash.com/photos/assorted-color-textiles-SfPOkp6-2eA", "lic": "https://unsplash.com/license", "licName": "Unsplash License"}, "douala-market": {"w": 1600, "h": 1068, "pos": "50% 60%", "en": "A street cart piled with bananas in Douala, Cameroon.", "fr": "Un chariot rempli de bananes dans une rue de Douala, au Cameroun.", "by": "Aymar Ngahan", "site": "Pexels", "src": "https://www.pexels.com/photo/a-cart-full-of-bananas-on-a-street-in-city-16883920/", "lic": "https://www.pexels.com/license/", "licName": "Pexels License"}, "montreal-city": {"w": 1600, "h": 1067, "pos": "50% 55%", "en": "Montréal’s skyline viewed from Mount Royal Park.", "fr": "La silhouette urbaine de Montréal depuis le parc du Mont-Royal.", "by": "Michael Beener", "site": "Unsplash", "src": "https://unsplash.com/photos/aerial-photo-of-cityscape-during-daytime-nqEzxBB89iA", "lic": "https://unsplash.com/license", "licName": "Unsplash License"}, "nyc-bridge": {"w": 1600, "h": 1067, "pos": "50% 50%", "en": "Brooklyn Bridge and the Manhattan skyline across the East River.", "fr": "Le pont de Brooklyn et la silhouette de Manhattan de l’autre côté de l’East River.", "by": "Kevin Durango", "site": "Pexels", "src": "https://www.pexels.com/photo/a-scenic-new-york-city-skyline-7400294/", "lic": "https://www.pexels.com/license/", "licName": "Pexels License"}};
+// Researched articles (content/collections/*). Only the private staging build includes them;
+// the production build ships an empty list until editors approve and publish through the workflow.
+const ARTICLES = [];
+const REAL = ARTICLES.length > 0;
+const bySlug = s => ARTICLES.find(a => a.slug === s);
 
 // TEST content — sample headlines only; never presented as real articles, people or businesses.
 const FEATURE = {kind:"guide",ph:"relocation-new-home",place:"FR",
@@ -95,6 +110,29 @@ const kick = k => `<span class="kicker">${esc(T[lang][k])} ${test()}</span>`;
 const place = iso => `<div class="meta"><span>${esc(nameOf(iso))}</span></div>`;
 const bizTile = () => `<div class="bph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10h16v10H4zM3 10l2-5h14l2 5M9 20v-5h6v5"/></svg>${esc(T[lang].bizPhoto)}</div>`;
 
+const tt = a => a.t[lang];
+const badge = () => `<span class="inreview">${esc(T[lang].inReview)}</span>`;
+const akick = a => `<span class="kicker">${esc(T[lang]["cat_" + a.category] || a.category)} ${badge()}</span>`;
+const aplace = a => `<div class="meta"><span>${esc([a.city, nameOf(a.country)].filter(Boolean).join(", "))}</span><span>${esc(fmt(T[lang].minRead, {n: tt(a).minutes || 2}))}</span></div>`;
+const href = a => `#guide/${a.slug}`;
+const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-CA", {day:"numeric", month:"long", year:"numeric"});
+function md(src, slug){
+  const inline = x => esc(x).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\[(\d+)\]/g, (_, n) => `<a class="ref" href="#guide/${slug}" data-src="${n}" aria-label="${lang === "fr" ? "Source" : "Source"} ${n}">[${n}]</a>`);
+  const out = []; let list = null, para = [];
+  const flushP = () => { if (para.length) { out.push(`<p>${inline(para.join(" "))}</p>`); para = []; } };
+  const flushL = () => { if (list) { out.push(`<ul>${list.map(li => `<li>${inline(li)}</li>`).join("")}</ul>`); list = null; } };
+  for (const raw of src.split("\n")) {
+    const line = raw.trim();
+    if (!line) { flushP(); flushL(); continue; }
+    if (line.startsWith("## ")) { flushP(); flushL(); out.push(`<h2>${inline(line.slice(3))}</h2>`); continue; }
+    if (line.startsWith("- ")) { flushP(); (list = list || []).push(line.slice(2)); continue; }
+    flushL(); para.push(line);
+  }
+  flushP(); flushL();
+  return out.join("");
+}
+
 function fillSelects(){
   const t = T[lang], from = $("from"), to = $("to");
   const fv = from.value, tv = to.value, byName = (a,b) => a[lang].localeCompare(b[lang], lang);
@@ -102,6 +140,60 @@ function fillSelects(){
   from.innerHTML = `<option value="">${esc(t.anyAfrica)}</option>` + opts(AFRICA);
   to.innerHTML = `<option value="">${esc(t.anyDest)}</option><optgroup label="${esc(t.grpPilot)}">${opts(PRIORITY.filter(c => c.launch))}</optgroup><optgroup label="${esc(t.grpPriority)}">${opts(PRIORITY.filter(c => !c.launch))}</optgroup><optgroup label="${esc(t.grpAfrica)}">${opts(AFRICA)}</optgroup>`;
   from.value = fv; to.value = tv;
+}
+
+let cat = "all";
+function renderReal(){
+  const t = T[lang], A = s => bySlug(s);
+  const lead = A("first-30-days-montreal") || ARTICLES[0];
+  const pic = (a, sizes, eager) => a.photo ? photo(a.photo, sizes, eager) + credit(a.photo) : "";
+  $("featured").innerHTML = `<a class="lead" href="${href(lead)}">${pic(lead, "(max-width:760px) 100vw, (max-width:1080px) 64vw, 620px", true)}${akick(lead)}<h3 class="hl">${esc(tt(lead).title)}</h3><p>${esc(tt(lead).excerpt)}</p>${aplace(lead)}</a>`;
+  $("featured-side").innerHTML = ["open-bank-account-canada","public-transit-montreal-laval"].map(A).filter(Boolean).map(a =>
+    `<a class="mini${a.photo ? "" : " nophoto"}" href="${href(a)}">${a.photo ? photo(a.photo, "(max-width:760px) 104px, 300px") : ""}<div>${akick(a)}<h3 class="hl">${esc(tt(a).title)}</h3>${aplace(a)}</div>${a.photo ? credit(a.photo) : ""}</a>`).join("");
+  const row = a => `<a class="card row${a.photo ? "" : " nophoto"}" href="${href(a)}"><div>${akick(a)}<h3 class="hl">${esc(tt(a).title)}</h3>${aplace(a)}</div>${a.photo ? photo(a.photo, "120px") + credit(a.photo) : ""}</a>`;
+  const cats = ["all", ...new Set(ARTICLES.map(a => a.category))];
+  $("cats").innerHTML = cats.map(c => `<button type="button" data-cat="${c}" aria-pressed="${c === cat}">${esc(t["cat_" + c] || c)}</button>`).join("");
+  if (cat === "all") {
+    const big = A("foreign-diploma-recognition-quebec");
+    $("guides-body").innerHTML =
+      `<a class="card g-big" href="${href(big)}">${pic(big, "(max-width:760px) 100vw, 700px")}${akick(big)}<h3 class="hl">${esc(tt(big).title)}</h3><p>${esc(tt(big).excerpt)}</p>${aplace(big)}</a>` +
+      `<div class="g-list">${["rent-apartment-montreal","enrol-child-school-quebec","find-first-job-montreal","buy-used-car-quebec"].map(A).filter(Boolean).map(row).join("")}</div>`;
+    $("guides-body").className = "guides";
+  } else {
+    $("guides-body").innerHTML = `<div class="list-all">${ARTICLES.filter(a => a.category === cat).map(row).join("")}</div>`;
+    $("guides-body").className = "";
+  }
+  const biz = A("start-small-business-montreal");
+  $("biz-feature").innerHTML = biz ? `<a class="card b-feature" href="${href(biz)}">${pic(biz, "(max-width:760px) 100vw, 400px")}${akick(biz)}<h3 class="hl">${esc(tt(biz).title)}</h3><p class="note" style="margin:4px 0 0">${esc(tt(biz).excerpt)}</p></a>` : "";
+  $("stories").hidden = true;  // no real stories yet: the section stays hidden rather than showing samples
+}
+
+function renderGuide(slug){
+  const a = bySlug(slug), t = T[lang];
+  if (!a) { $("guide-view").innerHTML = ""; return false; }
+  const x = tt(a);
+  const fig = a.photo ? `<figure>${photo(a.photo, "(max-width:760px) 100vw, 720px", true)}<figcaption>${esc(PHOTOS[a.photo][lang])}${a.photo === "airport-travel" ? " " + esc(t.photoNoteAirport) : ""} ${credit(a.photo)}</figcaption></figure>` : "";
+  const srcs = a.sources.map((s, i) => `<li id="src-${i + 1}"><span class="org">${esc(s.organization)}</span> — <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(lang === "fr" ? s.label_fr : s.label_en)}</a>${s.source_language !== lang ? ` <span class="src-lang">(${esc(s.source_language === "en" ? t.inEN : t.inFR)})</span>` : ""} <span class="src-lang">· ${esc(fmt(t.accessed, {date: fmtDate(s.accessed_on)}))}</span></li>`).join("");
+  const rel = a.related.map(bySlug).filter(Boolean).map(b => `<a class="${b.photo ? "" : "nophoto"}" href="${href(b)}"><div>${akick(b)}<h3 class="hl">${esc(tt(b).title)}</h3>${aplace(b)}</div>${b.photo ? photo(b.photo, "96px") : ""}</a>`).join("");
+  $("guide-view").innerHTML = `<div class="art">
+    <div class="crumb"><a href="#home">${esc(t.back)}</a> · <span>${esc(t["cat_" + a.category] || a.category)}</span> · <span>${esc([a.city, nameOf(a.country)].filter(Boolean).join(", "))}</span></div>
+    <div class="review-banner" role="note"><b>${esc(t.revT)}</b>${esc(fmt(t.revP, {date: fmtDate(a.checked)}))}</div>
+    ${akick(a)}
+    <h1 id="guide-title">${esc(x.title)}</h1>
+    <p class="standfirst">${esc(x.excerpt)}</p>
+    <div class="byline"><div class="avatar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5h11l5 5v9z"/><path d="M14 5v6h6"/></svg></div><div><b>${esc(t.bylineNone)}</b><span>${esc(t.bylineNone2)}</span>
+      <div class="dates"><span>${esc(t.checkedL)} <b>${esc(fmtDate(a.checked))}</b></span><span>${esc(t.pubL)}: <b>${esc(a.published ? fmtDate(a.published) : t.pubNone)}</b></span><span>${esc(fmt(t.minRead, {n: x.minutes || 2}))}</span></div></div></div>
+    ${fig}
+    <div class="body">${md(x.body, a.slug)}</div>
+    <section class="sources" aria-labelledby="src-title"><h2 id="src-title">${esc(t.sourcesT)}</h2><p class="checked">${esc(t.sourcesP)} ${esc(t.checkedL)} ${esc(fmtDate(a.checked))}.</p><ol>${srcs}</ol></section>
+    <p class="disclaimer">${esc(x.disclaimer)}</p>
+    <div class="report"><button class="btn" type="button" id="report-btn">${esc(t.reportBtn)}</button><span>${esc(a.published ? "" : t.reportDraft)}</span></div>
+    ${rel ? `<section class="related" aria-labelledby="rel-title"><h2 id="rel-title">${esc(t.relatedT)}</h2>${rel}</section>` : ""}
+  </div>`;
+  $("report-btn").addEventListener("click", () => { $("report-status").textContent = ""; openDlg($("report")); });
+  $("guide-view").querySelectorAll("a.ref").forEach(l => l.addEventListener("click", e => {
+    e.preventDefault(); const li = $("src-" + l.dataset.src); li.scrollIntoView({block:"center"}); li.classList.add("flash"); setTimeout(() => li.classList.remove("flash"), 1600); }));
+  return true;
 }
 
 function render(){
@@ -132,9 +224,11 @@ function render(){
     group("", t.regEurope, ["ES","IT"].map(P).sort(byN).map(c => dest(c))) +
     group("", t.regAsia, ["AE","TR","CN"].map(P).sort(byN).map(c => dest(c))) +
     group("", t.regAfrica, ["rN","rW","rC","rE","rS"].map(k => `<li><button type="button" class="dest" data-region="${k}">${esc(t[k])}</button></li>`));
+  if (REAL) renderReal();
   document.querySelectorAll(".quick [data-name]").forEach(b => { b.textContent = nameOf(b.dataset.to); });
   $("art-figure").innerHTML = `${photo(FEATURE.ph, "(max-width:760px) 100vw, 720px", document.body.classList.contains("reading"))}<figcaption>${esc(PHOTOS[FEATURE.ph][lang])} ${credit(FEATURE.ph)}</figcaption>`;
-  const used = [...new Set([FEATURE.ph, ...SIDE.map(x => x.ph), ...GUIDES.map(x => x.ph), ...STORIES.map(x => x.ph), BIZ_FEATURE.ph, ...PLAY.map(x => x.ph)])];
+  const used = REAL ? [...new Set([...ARTICLES.map(a => a.photo).filter(Boolean), FEATURE.ph, ...PLAY.map(x => x.ph)])]
+                    : [...new Set([FEATURE.ph, ...SIDE.map(x => x.ph), ...GUIDES.map(x => x.ph), ...STORIES.map(x => x.ph), BIZ_FEATURE.ph, ...PLAY.map(x => x.ph)])];
   $("credits-list").innerHTML = used.map(id => { const p = PHOTOS[id];
     return `<li>${esc(p[lang])} — ${esc(p.by)}, <a href="${esc(p.src)}" target="_blank" rel="noopener noreferrer">${esc(p.site)}</a> (<a href="${esc(p.lic)}" target="_blank" rel="noopener noreferrer">${esc(p.licName)}</a>)</li>`; }).join("");
   bindSignin();
@@ -144,13 +238,15 @@ function apply(){
   const t = T[lang];
   document.documentElement.lang = lang;
   const base = lang === "fr" ? "ADUNYAA — Prototype privé" : "ADUNYAA — Private prototype";
-  document.title = document.body.classList.contains("reading") ? `${t.artTitle} · ${base}` : base;
+  const gs = location.hash.startsWith("#guide/") && bySlug(location.hash.slice(7));
+  document.title = gs ? `${gs.t[lang].title} · ADUNYAA` : document.body.classList.contains("reading") ? `${t.artTitle} · ${base}` : base;
   document.querySelectorAll("[data-i18n]").forEach(el => { const v = t[el.dataset.i18n]; if (v != null) el.textContent = v; });
   document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t[el.dataset.i18nHtml]; });
   document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t[el.dataset.i18nAria]));
   document.querySelectorAll("[data-i18n-ph]").forEach(el => el.setAttribute("placeholder", t[el.dataset.i18nPh]));
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   fillSelects(); render();
+  if (gs) renderGuide(gs.slug);
   $("route-status").textContent = "";
 }
 
@@ -166,27 +262,40 @@ $("open-menu").addEventListener("click", () => openDlg($("menu")));
 $("menu").addEventListener("click", e => { if (e.target.closest("a") || e.target === $("menu")) $("menu").close(); });
 $("open-search").addEventListener("click", () => { $("search-status").textContent = ""; openDlg($("search")); $("sq").focus(); });
 $("search").addEventListener("click", e => { if (e.target === $("search")) $("search").close(); });
-$("search-form").addEventListener("submit", e => { e.preventDefault(); const q = $("sq").value.trim(); if (q) $("search-status").textContent = fmt(T[lang].searchNone, {q}); });
+$("search-form").addEventListener("submit", e => { e.preventDefault(); const q = $("sq").value.trim(); if (!q) return;
+  const found = REAL ? ARTICLES.filter(a => matches(a, q)) : [];
+  $("search-status").innerHTML = found.length ? `${esc(fmt(T[lang].searchFound, {n: found.length, q}))}<ul class="route-results">${resultItems(found)}</ul>` : esc(fmt(T[lang].searchNone, {q})); });
+$("search").addEventListener("click", e => { if (e.target.closest("#search-status a")) $("search").close(); });
+$("report-form").addEventListener("submit", e => { e.preventDefault(); const m = $("report-msg"); if (!m.checkValidity()) { m.reportValidity(); return; } $("report-status").textContent = T[lang].reportDemo; });
+document.addEventListener("click", e => { const c = e.target.closest("[data-cat]"); if (c) { cat = c.dataset.cat; renderReal(); } });
 function openSignin(){ if ($("menu").open) $("menu").close(); $("signin-status").textContent = ""; openDlg(dlg); $("email").focus(); }
 function bindSignin(){ document.querySelectorAll("[data-open-signin]").forEach(b => { if (!b.dataset.bound) { b.dataset.bound = "1"; b.addEventListener("click", openSignin); } }); }
 
 // Hash routing: #article shows the sample article; anything else shows the front page.
 function route(){
   const reading = location.hash === "#article";
-  const was = document.body.classList.contains("reading");
+  const g = location.hash.startsWith("#guide/") ? bySlug(location.hash.slice(7)) : null;
+  const was = document.body.classList.contains("reading") || document.body.classList.contains("guide");
   document.body.classList.toggle("reading", reading);
+  document.body.classList.toggle("guide", !!g);
+  if (g) { apply(); window.scrollTo(0, 0); return; }
   if (reading !== was) { apply(); window.scrollTo(0, 0); }
   if (!reading) {
     const target = location.hash && location.hash !== "#home" ? document.querySelector(location.hash) : null;
-    if (target) target.scrollIntoView(); else if (was || location.hash === "#home") window.scrollTo(0, 0);
+    if (target) { if (was) apply(); target.scrollIntoView(); } else if (was || location.hash === "#home") window.scrollTo(0, 0);
   }
 }
 addEventListener("hashchange", route);
 
+const matches = (a, q) => !q || [a.t.en.title, a.t.fr.title, a.t.en.excerpt, a.t.fr.excerpt, a.t.en.body, a.t.fr.body].join(" ").toLowerCase().includes(q.toLowerCase());
+const resultItems = list => list.map(a => `<li><a href="${href(a)}">${esc(tt(a).title)}<span>${esc(T[lang]["cat_" + a.category] || a.category)} · ${esc(T[lang].inReview)}</span></a></li>`).join("");
 function routeSearch(){
-  const f = $("from"), to = $("to");
+  const f = $("from"), to = $("to"), q = $("q").value.trim();
   const r = (f.value ? f.options[f.selectedIndex].text : T[lang].anyAfrica) + " → " + (to.value ? to.options[to.selectedIndex].text : T[lang].anyDest);
-  $("route-status").textContent = fmt(T[lang].routeNone, {route: r});
+  const dest = to.value.slice(0, 2);
+  const found = REAL ? ARTICLES.filter(a => (!dest || a.country === dest) && matches(a, q)) : [];
+  $("route-status").textContent = found.length ? fmt(T[lang].routeFound, {n: found.length, route: r}) : fmt(T[lang].routeNone, {route: r});
+  $("route-results").innerHTML = resultItems(found);
 }
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
   lang = b.dataset.lang; try { localStorage.setItem("adunyaa.lang", lang); } catch (e) {} apply();

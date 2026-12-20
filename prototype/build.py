@@ -1,7 +1,10 @@
 """Builds prototype/dist/index.html from the template, the approved ADUNYAA logo SVGs
 (copied unchanged from the ADUNYAA V1.0 brand kit) and the reference-data seed file.
 Usage: python3 prototype/build.py"""
-import base64, json, pathlib, re, shutil
+import base64, json, pathlib, re, shutil, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "tools"))
+import content_import
+STAGING = "--staging" in sys.argv  # private preview: includes articles still in editorial review
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BRAND = ROOT / "brand" / "SVG"
@@ -51,7 +54,14 @@ jsubs = {
     "{{AFRICA_JSON}}": json.dumps(africa, ensure_ascii=False),
     "{{PRIORITY_JSON}}": json.dumps(priority, ensure_ascii=False),
     "{{PHOTOS_JSON}}": json.dumps(photos, ensure_ascii=False),
+    "{{ARTICLES_JSON}}": "[]",
 }
+if STAGING:
+    cols = content_import.load_collections()
+    for c in cols:
+        content_import.validate(c)
+    articles = content_import.frontend_articles(cols)
+    jsubs["{{ARTICLES_JSON}}"] = json.dumps(articles, ensure_ascii=False).replace("</", "<\\/")
 for k, v in subs.items():
     assert k in html, k
     html = html.replace(k, v)
@@ -59,7 +69,7 @@ for k, v in jsubs.items():
     assert k in js, k
     js = js.replace(k, v)
 assert "{{" not in html and "{{" not in js
-out = ROOT / "prototype" / "dist" / "index.html"
+out = ROOT / "prototype" / ("dist-staging" if STAGING else "dist") / "index.html"
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(html, encoding="utf-8")
 (out.parent / "app.js").write_text(js, encoding="utf-8")
@@ -83,4 +93,4 @@ manifest = {
     ],
 }
 (out.parent / "manifest.webmanifest").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-print(f"built {out} ({len(html)//1024} KB html, {len(js)//1024} KB js), {len(photos)} photos, {len(africa)} African countries, {len(priority)} priority destinations")
+print(f"built {'STAGING (includes drafts in review)' if STAGING else 'PRODUCTION (published content only)'} {out} ({len(html)//1024} KB html, {len(js)//1024} KB js), {len(photos)} photos, {len(africa)} African countries, {len(priority)} priority destinations")

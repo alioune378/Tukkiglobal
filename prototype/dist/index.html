@@ -338,6 +338,7 @@ body.hide-empty-ads .biz-wrap{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
         <div class="go"><button class="btn solid" type="submit" data-i18n="routeGo">Explore</button></div></div>
       </form>
       <p class="route-status" id="route-status" role="status" aria-live="polite"></p>
+      <ul class="route-results" id="route-results"></ul>
       <div class="quick"><span data-i18n="popular">Start with:</span>
         <button type="button" data-to="FR" data-name></button>
         <button type="button" data-to="GB" data-name></button>
@@ -358,7 +359,8 @@ body.hide-empty-ads .biz-wrap{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
 
   <section class="sec" id="guides" aria-labelledby="guides-title">
     <div class="wrap">
-      <div class="sec-head"><h2 id="guides-title" data-i18n="guidesTitle">Practical guides</h2><a class="more" href="#article" data-i18n="allGuides">All guides</a></div>
+      <div class="sec-head"><h2 id="guides-title" data-i18n="guidesTitle">Practical guides</h2><a class="more" href="#guides" id="all-guides" data-i18n="allGuides">All guides</a></div>
+      <div class="cats" id="cats" role="group" data-i18n-aria="catLabel" aria-label="Filter guides by topic"></div>
       <div class="guides" id="guides-body"></div>
     </div>
   </section>
@@ -434,9 +436,51 @@ body.hide-empty-ads .biz-wrap{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
 </div>
 
 <style>
-#article{display:none;background:var(--wh)}
-body.reading #home{display:none}
+#article,#guide-view{display:none;background:var(--wh)}
+body.reading #home,body.guide #home{display:none}
 body.reading #article{display:block}
+body.guide #guide-view{display:block}
+.review-banner{font-family:var(--sans);background:#FFF4E5;border:1px solid #E8C58F;border-left:4px solid #B7791F;padding:10px 14px;font-size:14.5px;line-height:1.45;margin:0 0 16px}
+.review-banner b{display:block;font-size:15px}
+.dates{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px;color:var(--muted);margin-top:2px}
+.dates b{color:var(--ch);font-weight:600}
+.body a.ref{font-family:var(--sans);font-size:.62em;font-weight:700;vertical-align:super;line-height:0;color:var(--tc-ink);text-decoration:none;padding:0 1px}
+.body a.ref:hover{text-decoration:underline}
+.body ul{padding-left:1.2em;margin:0 0 1.1em}
+.sources{font-family:var(--sans);border-top:3px solid var(--ch);padding-top:10px;margin-top:28px}
+.sources h2{font-size:20px;font-weight:800;margin:0 0 4px}
+.sources .checked{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+.sources ol{margin:0;padding-left:1.4em;font-size:15px;line-height:1.45}
+.sources li{margin:0 0 10px;padding-left:2px}
+.sources li:target,.sources li.flash{background:#FFF4E5}
+.sources .org{font-weight:700}
+.sources a{color:var(--tc-ink);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.sources .src-lang{font-size:12.5px;color:var(--muted)}
+.disclaimer{font-family:var(--sans);font-size:14px;color:#3d403c;background:var(--iv);padding:12px 14px;margin:20px 0 12px}
+.report{font-family:var(--sans);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:8px}
+.related{font-family:var(--sans);margin-top:28px;border-top:3px solid var(--ch);padding-top:10px}
+.related h2{font-size:20px;font-weight:800;margin:0 0 8px}
+.related a{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:12px;padding:12px 0;border-top:1px solid var(--rule)}
+.related a.nophoto{grid-template-columns:1fr}
+.related a:first-of-type{border-top:none}
+.related .ph{aspect-ratio:3/2}
+.related h3{font-size:17px;margin:3px 0}
+.inreview{display:inline-block;font:700 10px/1 var(--sans);letter-spacing:.05em;text-transform:uppercase;color:#7A4B00;background:#FFF4E5;border:1px solid #E8C58F;padding:2px 4px;border-radius:var(--r);vertical-align:2px}
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 16px}
+.cats button{all:unset;cursor:pointer;font-size:14px;font-weight:600;padding:0 12px;min-height:36px;display:inline-flex;align-items:center;border:1px solid #BDB5A9;border-radius:999px}
+.cats button[aria-pressed="true"]{background:var(--ch);border-color:var(--ch);color:var(--wh)}
+.cats button:focus-visible{outline:3px solid var(--tc)}
+.cats:empty{display:none}
+.route-results{list-style:none;margin:8px 0 0;padding:0}
+.route-results:empty{display:none}
+.route-results li{border-top:1px solid var(--rule)}
+.route-results a{display:block;padding:8px 0;font-weight:700;font-size:15px}
+.route-results a span{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
+.mini.nophoto,.row.nophoto{grid-template-columns:1fr}
+.row.nophoto > div{grid-column:1}
+.list-all{display:flex;flex-direction:column}
+.list-all .row:first-child{border-top:1px solid var(--rule);padding-top:14px}
+@media (max-width:640px){.cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.cats::-webkit-scrollbar{display:none}.cats button{flex:none}.related a{grid-template-columns:minmax(0,1fr) 88px}}
 .art{width:min(720px, 100% - 32px);margin-inline:auto;padding:24px 0 40px}
 .crumb{font-size:13.5px;color:var(--muted);margin-bottom:14px}
 .crumb a{color:var(--tc-ink);font-weight:700}
@@ -451,7 +495,7 @@ body.reading #article{display:block}
 .art figcaption{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.4}
 .body{font-family:var(--serif);font-size:19px;line-height:1.65;color:#262826}
 .body p{margin:0 0 1.1em}
-.body h2{font-family:var(--sans);font-size:23px;font-weight:800;margin:1.4em 0 .5em;letter-spacing:-.01em}
+.body h2{font-family:var(--sans);font-size:23px;font-weight:800;line-height:1.2;margin:1.4em 0 .5em;letter-spacing:-.01em}
 .body ol{padding-left:1.2em;margin:0 0 1.1em}
 .body li{margin-bottom:.4em}
 .keybox{font-family:var(--sans);font-size:16px;line-height:1.5;background:var(--iv);border-left:3px solid var(--tc);padding:14px 16px;margin:0 0 1.4em}
@@ -490,6 +534,8 @@ body.reading #article{display:block}
     </div>
   </div>
 </article>
+
+<article id="guide-view" aria-live="polite"></article>
 
 <section class="wrap credits" id="credits" aria-labelledby="credits-title">
   <details><summary id="credits-title" data-i18n="creditsTitle">Photo credits</summary>
@@ -590,6 +636,16 @@ dialog.search-dlg{margin:0 auto;top:0;width:100%;max-width:100%;border-bottom:3p
     <div class="drawer-top"><h2 id="search-title" data-i18n="searchLabel">Search</h2><button class="icon-only" type="button" data-close data-i18n-aria="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="search-row"><label class="sr-only" for="sq" data-i18n="searchLabel">Search</label><input type="search" id="sq" data-i18n-ph="searchPh" placeholder="Guides, stories, businesses…"><button class="btn solid" type="submit" data-i18n="searchLabel">Search</button></div>
     <p class="status" id="search-status" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
+
+<dialog id="report" aria-labelledby="report-title">
+  <form class="dlg" id="report-form">
+    <h2 id="report-title" data-i18n="reportT">Report an error</h2>
+    <p style="margin:0;color:var(--muted)" data-i18n="reportSub">Tell the editors what is wrong or out of date. Reports go to editorial review, never straight to the article.</p>
+    <div class="row"><label for="report-msg" data-i18n="reportLabel">What needs correcting?</label><textarea id="report-msg" rows="4" required minlength="5" maxlength="2000" style="width:100%;font:16px var(--sans);border:1px solid #BDB5A9;border-radius:var(--r);padding:8px"></textarea></div>
+    <p class="status" id="report-status" role="status" aria-live="polite"></p>
+    <div class="actions"><button class="btn" type="button" data-close data-i18n="close">Close</button><button class="btn solid" type="submit" data-i18n="reportSend">Send to editors</button></div>
   </form>
 </dialog>
 

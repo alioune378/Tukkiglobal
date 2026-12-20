@@ -1,6 +1,41 @@
 # ADUNYAA — Development changelog
 (Formerly TUKKI GLOBAL. Entries below 2026-12-20 use the old name and are kept as history.)
 
+## 2026-12-20 — Montréal founding guides imported (private staging only, all in editorial review)
+
+### Added
+- `content/collections/montreal-founding-v1/`: the founder's researched collection, unchanged
+  (9 guides x EN/FR = 18 locale versions, 43 source citations, checked 2026-12-20).
+- Reusable pipeline for any city/country: `content/schema/article.schema.json`,
+  `tools/content_import.py` (validate + SQL generation), `docs/CONTENT_IMPORT.md`.
+- `supabase/migrations/0002_editorial_import.sql`: per-locale items linked by stable id,
+  import origin with no invented author, source-check date / review interval / priority,
+  `content_sources` (versioned history), `content_corrections` (reader reports → review queue),
+  service-role-only `import_editorial_revision()` (idempotent; never overwrites text under
+  review or live text), `report_correction()`, richer `published_content` view.
+- `supabase/seed/content/montreal-founding-v1.sql` (generated).
+- Guide page (`#guide/<slug>`): "In editorial review — not published" banner, category and
+  location, "Researched from official sources · no individual author", source-check date shown
+  separately from publication date, captioned illustrative photo (or text-only), numbered
+  references that jump to an "Official sources" list with publisher, label, exact URL,
+  source-language note and access date, disclaimer, "Report an error", 3 related guides.
+- Front page (staging): 30-day guide as lead; banking/transit beside it; diploma, housing,
+  school, job, car in Guides with topic filter chips; small-business guide in Business;
+  sample stories hidden. Route finder and search now return matching guides.
+- `prototype/build.py --staging` → `prototype/dist-staging/` (git-ignored). The production build
+  ships an empty article list, so drafts can't reach the public site.
+
+### Test results (actual)
+- Staging: 40 passed, 0 failed (all 9 guides x EN/FR: titles, exact source URLs, references,
+  check date, disclaimer, banner, related, no invented author, photo rule; filters; search;
+  production build contains no draft text). First full run passed after fixing two display bugs
+  found on screenshots (source-language notes borrowed the language-toggle border; heading spacing).
+- Production regression: 116 passed, 0 failed. Database: 45 + 27 (new import/review tests) passed.
+
+### Not done (needs founder decision)
+- Nothing published or deployed. Editors must review each locale before publication.
+- Photo for the transit guide is the general airport photo, captioned as not Montréal-Trudeau.
+
 ## 2026-12-20 — Final visual refinements
 
 ### Changed
