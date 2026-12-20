@@ -31,7 +31,7 @@
 }
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:120px}
-body{margin:0;background:var(--iv);color:var(--ch);font:16px/1.5 var(--sans);overflow-x:clip}
+body{margin:0;background:var(--wh);color:var(--ch);font:16px/1.5 var(--sans);overflow-x:clip}
 a{color:inherit;text-decoration:none}
 img,svg{display:block}
 button{font:inherit}
@@ -43,11 +43,11 @@ h1,h2,h3{font-family:var(--sans);margin:0}
 .skip:focus{top:12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* type scale: 12 · 13.5 · 15 · 17 · 20 · 24 · 30 · 40 */
-.kicker{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tc-ink)}
+.kicker{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--tc-ink)}
 .hl{font-weight:700;letter-spacing:-.01em;line-height:1.15}
 .meta{font-size:13.5px;color:var(--muted)}
 .meta span + span::before{content:"·";margin:0 6px}
-.credit{font-size:11.5px;line-height:1.35;color:var(--muted)}
+.credit{font-size:11px;line-height:1.3;color:#767873;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:4px 0 0}
 .test{display:inline-block;font:700 10px/1 var(--sans);letter-spacing:.05em;color:var(--ch);background:#F1E3D8;border:1px dashed var(--tc);padding:2px 4px;border-radius:var(--r);vertical-align:2px;text-transform:uppercase}
 .sponsor{display:inline-block;font:700 10px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;background:var(--ch);color:var(--wh);padding:3px 5px;border-radius:var(--r)}
 .ph{position:relative;overflow:hidden;background:var(--soft);border-radius:var(--r)}
@@ -68,8 +68,8 @@ select:focus,input:focus{border-color:var(--tc);outline:none;box-shadow:0 0 0 2p
 .proto{background:var(--ch);color:#EDE8E0;font-size:12.5px}
 .proto .wrap{display:flex;gap:10px;align-items:center;min-height:28px;padding:4px 0}
 .proto b{flex:none;color:var(--wh);font-size:11px;border:1px solid #6b6e6b;padding:1px 6px;border-radius:var(--r);font-weight:700}
-header.site{background:var(--iv);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--ch)}
-.bar{display:flex;align-items:center;gap:22px;min-height:64px}
+header.site{background:var(--wh);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--ch)}
+.bar{display:flex;align-items:center;gap:16px;min-height:64px}
 .brand{flex:none}
 .brand svg{height:42px;width:auto}
 nav.primary{display:flex;align-self:stretch}
@@ -82,6 +82,10 @@ nav.primary a.play{color:var(--tc-ink)}
 .lang button[aria-pressed="true"]{background:var(--ch);color:var(--wh)}
 .lang button:focus-visible{outline:3px solid var(--tc);outline-offset:-3px}
 .icon-btn{padding:0 12px}
+.icon-only{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border-radius:var(--r);flex:none}
+.icon-only svg{width:22px;height:22px}
+.icon-only:hover{background:var(--soft)}
+.icon-only:focus-visible{outline:3px solid var(--tc);outline-offset:0}
 .topics{border-top:1px solid var(--rule);background:var(--wh)}
 .topics .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .topics .wrap::-webkit-scrollbar{display:none}
@@ -90,16 +94,18 @@ nav.primary a.play{color:var(--tc-ink)}
 .topics a.pilot{color:var(--tc-ink)}
 .topics a.pilot::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--tc);margin-right:7px;vertical-align:1px}
 @media (max-width:900px){
-  nav.primary,.signin-label,.contribute-top{display:none}
+  nav.primary,.signin-label,.contribute-top,.signin-top{display:none}
   .brand svg{height:38px}
-  .bar{min-height:56px;gap:10px}
+  .bar{min-height:56px;gap:6px}
+  .tools{gap:4px}
 }
 </style>
 <div class="proto" role="note">
-  <div class="wrap"><b data-i18n="protoTag">Private prototype</b><span data-i18n="protoText">Everything marked TEST is placeholder content. No real articles, businesses or figures.</span></div>
+  <div class="wrap"><b data-i18n="protoTag">Private prototype</b><span class="proto-long" data-i18n="protoText">Everything marked TEST is placeholder content. No real articles, businesses or figures.</span></div>
 </div>
 <header class="site">
   <div class="wrap bar">
+    <button class="icon-only" type="button" id="open-menu" aria-haspopup="dialog" data-i18n-aria="menuLabel" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     <a class="brand" href="#home" data-i18n-aria="homeLabel" aria-label="ADUNYAA — home"><span aria-hidden="true">{{LOGO_PRIMARY}}</span></a>
     <nav class="primary" data-i18n-aria="navLabel" aria-label="Main">
       <a href="#guides" data-i18n="navGuides">Guides</a>
@@ -108,12 +114,13 @@ nav.primary a.play{color:var(--tc-ink)}
       <a href="#play" class="play" data-i18n="navPlay">Play</a>
     </nav>
     <div class="tools">
+      <button class="icon-only" type="button" id="open-search" aria-haspopup="dialog" data-i18n-aria="searchLabel" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
       <div class="lang" role="group" data-i18n-aria="langLabel" aria-label="Language">
         <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
         <button type="button" data-lang="fr" aria-pressed="false" lang="fr">FR</button>
       </div>
       <button class="btn solid contribute-top" type="button" data-open-signin><span data-i18n="contributeShort">Contribute</span></button>
-      <button class="btn dark icon-btn" type="button" data-open-signin><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="signin-label" data-i18n="signIn">Sign in</span><span class="sr-only" data-i18n="signInSr">Sign in or create an account</span></button>
+      <button class="btn dark icon-btn signin-top" type="button" data-open-signin><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="signin-label" data-i18n="signIn">Sign in</span><span class="sr-only" data-i18n="signInSr">Sign in or create an account</span></button>
     </div>
   </div>
   <nav class="topics" data-i18n-aria="topicsLabel" aria-label="Topics">
@@ -132,9 +139,9 @@ nav.primary a.play{color:var(--tc-ink)}
 <main id="main" tabindex="-1">
 <div id="home">
 <style>
-.sec{padding:28px 0}
+.sec{padding:32px 0}
 .sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;border-top:3px solid var(--ch);padding-top:10px;margin-bottom:18px}
-.sec-head h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sec-head h2{font-size:22px;font-weight:800;letter-spacing:-.01em}
 .more{font-weight:700;font-size:14.5px;color:var(--tc-ink);white-space:nowrap}
 .more::after{content:" →"}
 .more:hover{text-decoration:underline}
@@ -142,20 +149,22 @@ nav.primary a.play{color:var(--tc-ink)}
 .col-left{display:flex;flex-direction:column;gap:16px}
 .col-left > * + *{border-top:1px solid var(--rule);padding-top:16px}
 .lead{display:block}
-.lead .ph{aspect-ratio:3/2}
-.lead .credit{margin-top:6px}
-.lead .kicker{margin-top:12px;display:block}
-.lead h3{font-size:clamp(26px,2.9vw,40px);font-weight:800;line-height:1.08;letter-spacing:-.015em;margin:6px 0 10px}
-.lead p{margin:0 0 8px;font-size:17px;color:#33362f}
+.lead .ph{aspect-ratio:16/10}
+.lead .kicker{margin-top:10px;display:block}
+.lead h3{font-size:clamp(28px,3vw,42px);font-weight:800;line-height:1.06;letter-spacing:-.02em;margin:4px 0 10px}
+.lead p{margin:0 0 8px;font-size:17px;line-height:1.45;color:#3d403c}
 .mini{display:block}
-.mini .ph{aspect-ratio:3/2;margin-bottom:8px}
-.mini h3{font-size:18px;margin:4px 0}
-.mini .credit{margin-top:4px}
+.mini .ph{aspect-ratio:16/10}
+.mini .kicker{display:block;margin-top:8px}
+.mini h3{font-size:19px;font-weight:700;margin:3px 0 4px}
 h1.intro{font-size:15px;font-weight:600;color:var(--muted);margin:0 0 10px;line-height:1.35}
-form.route{background:var(--ch);color:var(--wh);padding:16px;border-radius:var(--r);display:grid;gap:10px}
-form.route h2{font-size:17px;font-weight:800}
-form.route label{display:block;font-size:12.5px;font-weight:600;margin:0 0 4px;color:#E6E0D6}
-form.route .btn{width:100%}
+form.route{background:var(--iv);border-top:3px solid var(--tc);padding:12px;border-radius:0;display:grid;gap:8px}
+form.route h2{font-size:15px;font-weight:800;letter-spacing:.01em}
+form.route label{display:block;font-size:12px;font-weight:600;margin:0 0 3px;color:var(--muted)}
+form.route .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+form.route .go-row{grid-template-columns:minmax(0,1fr) auto}
+form.route select,form.route input{min-height:40px;font-size:15px}
+form.route .btn{min-height:40px}
 .route-status{margin:10px 0 0;font-size:14px}
 .route-status:empty{display:none}
 .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
@@ -168,29 +177,37 @@ form.route .btn{width:100%}
 .ad b{color:var(--ch);font-size:14px}
 .ad a{color:var(--tc-ink);font-weight:700;text-decoration:underline}
 .ad.mpu{aspect-ratio:6/5;margin-top:18px}
+.side-index{margin-top:18px;border-top:3px solid var(--ch);padding-top:8px}
+.side-index h2{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+.side-index a{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule);font-weight:700;font-size:15.5px}
+.side-index a::after{content:"→";color:var(--tc-ink)}
+.side-index a:hover span{text-decoration:underline}
 .ad.board{min-height:110px;margin:6px 0}
+body.hide-empty-ads .ad:not(.filled){display:none}
+body.hide-empty-ads .biz-wrap{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
 .guides{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--g)}
 .g-big .ph{aspect-ratio:16/9}
-.g-big .credit{margin-top:6px}
-.g-big h3{font-size:28px;font-weight:800;margin:8px 0 6px;line-height:1.1}
+.g-big .kicker{display:block;margin-top:8px}
+.g-big h3{font-size:26px;font-weight:800;margin:3px 0 6px;line-height:1.1;letter-spacing:-.015em}
 .g-big p{margin:0 0 6px;font-size:16.5px;color:#33362f}
 .g-list{display:flex;flex-direction:column}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:6px 14px;padding:14px 0;border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:2px 14px;padding:14px 0;border-top:1px solid var(--rule)}
 .row:first-child{border-top:none;padding-top:0}
-.row .ph{aspect-ratio:4/3;grid-column:2;grid-row:1}
-.row h3{font-size:18px;margin:4px 0}
-.row .credit{grid-column:1/-1}
+.row .ph{aspect-ratio:3/2;grid-column:2;grid-row:1}
+.row h3{font-size:17px;margin:3px 0}
+.row .credit{grid-column:2;grid-row:2;margin:0}
 .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
 .col-item{display:block}
-.col-item .ph{aspect-ratio:4/3;margin-bottom:8px}
-.col-item h3{font-size:20px;margin:6px 0}
+.col-item .ph{aspect-ratio:3/2}
+.col-item .kicker{display:block;margin-top:8px}
+.col-item h3{font-size:20px;margin:3px 0 6px}
 .col-item p{margin:0 0 6px;color:#33362f;font-size:15.5px}
 .cols3 > .col-item:not(:first-child){padding-left:var(--g);border-left:1px solid var(--rule);margin-left:calc(var(--g) * -.5)}
 .biz-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:var(--g)}
 .b-feature{display:block}
 .b-feature .ph{aspect-ratio:3/2}
-.b-feature .credit{margin-top:6px}
-.b-feature h3{font-size:21px;margin:8px 0 4px}
+.b-feature .kicker{display:block;margin-top:8px}
+.b-feature h3{font-size:20px;margin:3px 0 4px}
 .note{font-size:13.5px;color:var(--muted);margin:0 0 12px}
 .biz{display:flex;flex-direction:column}
 .bcard{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
@@ -213,22 +230,23 @@ form.route .btn{width:100%}
 .tile{display:block}
 .tile .ph{aspect-ratio:16/9;background:#2a2d2b}
 .tile .ph::after{content:"";position:absolute;left:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:rgba(23,25,24,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='white'/%3E%3C/svg%3E") center/22px no-repeat;border:1.5px solid rgba(255,255,255,.7)}
-.tile .kicker{color:#F0A487;display:block;margin-top:10px}
+.tile .kicker{color:#F0A487;display:block;margin-top:8px}
 .tile h3{font-size:18px;color:var(--wh);margin:4px 0}
-.tile .credit,.tile .meta{color:#A9A39A}
+.tile .credit,.tile .meta{color:#8f8a82}
 .tile .test{background:#3a2a22;color:var(--wh)}
 .tile.big h3{font-size:24px}
 .soon{align-self:start;border:1px solid #3a3d3b;padding:18px;display:flex;flex-direction:column;justify-content:center;gap:6px}
 .soon b{color:var(--wh);font-size:17px}
 .soon p{margin:0;font-size:14.5px;color:#B9B3A9}
-.dests{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
-.dest{all:unset;cursor:pointer;padding:12px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:2px;background:var(--wh)}
-.dest:hover{background:var(--soft)}
-.dest:focus-visible{outline:3px solid var(--tc);outline-offset:-3px}
-.dest b{font-size:15px}
-.dest small{color:var(--tc-ink);font-size:12px;font-weight:700}
-.dest.pilot{box-shadow:inset 0 3px 0 var(--tc)}
-.contrib{background:var(--wh);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.regions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 var(--g)}
+.region{border-top:1px solid var(--rule);padding:10px 0 12px}
+.region h3{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.region.launch h3{color:var(--tc-ink)}
+.region ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 14px}
+.dest{all:unset;cursor:pointer;font-size:15.5px;font-weight:700;padding:4px 0;min-height:32px;display:inline-flex;align-items:center;border-bottom:1.5px solid transparent}
+.dest:hover{border-bottom-color:var(--ch)}
+.dest:focus-visible{outline:3px solid var(--tc);outline-offset:2px}
+.contrib{background:var(--iv);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .contrib-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center;padding:36px 0}
 .contrib h2{font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.08;margin:0 0 10px}
 .contrib p{margin:0 0 16px;color:#33362f;max-width:34em}
@@ -251,30 +269,42 @@ form.route .btn{width:100%}
   .col-left > * + *{border-top:none;padding-top:0;border-left:1px solid var(--rule);padding-left:16px}
   .biz-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .biz-wrap .ad{grid-column:1/-1;aspect-ratio:auto;min-height:110px}
-  .dests{grid-template-columns:repeat(5,minmax(0,1fr))}
+  body.hide-empty-ads .biz-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .regions{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:760px){
   .front{display:flex;flex-direction:column;padding-top:14px;gap:18px}
-  .col-right{order:-1}
+  .col-lead{order:0}
+  .col-right{order:1}
   .col-left{order:2}
-  .col-right .ad{display:none}
+  .col-right .ad,.side-index{display:none}
   .col-left{flex-direction:column}
   .col-left > * + *{border-left:none;padding-left:0;border-top:1px solid var(--rule);padding-top:14px}
-  .mini{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:4px 12px}
-  .mini .ph{grid-column:2;grid-row:1;margin:0;aspect-ratio:1/1}
-  .mini .credit{grid-column:1/-1;margin:0}
+  .mini{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:0 12px}
+  .mini .ph{grid-column:2;grid-row:1;aspect-ratio:1/1}
+  .mini .credit{grid-column:2;grid-row:2;font-size:10px}
+  .mini > div{grid-column:1;grid-row:1 / span 2}
+  .mini .kicker{margin-top:0}
+  .mini h3{font-size:17px}
   .guides{grid-template-columns:1fr}
   .g-big h3{font-size:24px}
-  .row{grid-template-columns:minmax(0,1fr) 112px}
+  .row{grid-template-columns:minmax(0,1fr) 104px}
+  .row .ph{aspect-ratio:1/1}
+  .row .credit{font-size:10px}
   .cols3{grid-template-columns:1fr;gap:16px}
   .cols3 > .col-item:not(:first-child){border-left:none;padding-left:0;margin-left:0;border-top:1px solid var(--rule);padding-top:16px}
-  .col-item{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:2px 12px;align-content:start}
-  .col-item .ph{grid-column:2;grid-row:1 / span 3;aspect-ratio:1/1;margin:0}
-  .col-item .credit{grid-column:1/-1;margin-top:4px}
+  .col-item{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:0 12px;align-content:start}
+  .col-item .ph{grid-column:2;grid-row:1 / span 3;aspect-ratio:1/1}
+  .col-item .credit{grid-column:2;grid-row:4;font-size:10px}
+  .col-item .kicker{grid-column:1;margin-top:0}
+  .col-item h3{grid-column:1;font-size:17px}
+  .col-item .meta{grid-column:1}
   .col-item p{display:none}
-  .biz-wrap{grid-template-columns:1fr}
+  .biz-wrap,body.hide-empty-ads .biz-wrap{grid-template-columns:1fr}
   .play-grid{grid-template-columns:1fr}
-  .dests{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .regions{grid-template-columns:1fr}
+  .region{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px;align-items:baseline;padding:8px 0}
+  .region h3{margin:0;font-size:11px}
   .contrib-grid{grid-template-columns:1fr;gap:20px;padding:28px 0}
   .how{grid-template-columns:1fr;gap:12px}
   .flow{grid-template-columns:1fr;gap:12px}
@@ -282,16 +312,16 @@ form.route .btn{width:100%}
 }
 @media (max-width:640px){
   .wrap{width:calc(100% - 32px)}
-  .proto .wrap{font-size:11.5px}
+  .proto .wrap{font-size:11.5px;min-height:24px;padding:3px 0}
+  .proto-long{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .sec{padding:22px 0}
   .sec-head h2{font-size:21px}
-  .lead h3{font-size:26px}
+  .lead h3{font-size:27px}
   .lead p{font-size:16px}
   .quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
   .quick::-webkit-scrollbar{display:none}
   .quick button{flex:none}
-  form.route{grid-template-columns:1fr 1fr;padding:12px}
-  form.route h2,form.route .topic,form.route .go{grid-column:1/-1}
+  form.route{padding:10px}
   .formats div{padding:10px;font-size:14px}
 }
 </style>
@@ -299,13 +329,13 @@ form.route .btn{width:100%}
     <div class="col-left" id="featured-side"></div>
     <div class="col-lead" id="featured"></div>
     <div class="col-right">
-      <h1 class="intro" data-i18n="heroTitle">Guides, stories and trusted businesses for Africans everywhere.</h1>
+      <h1 class="intro sr-only" data-i18n="heroTitle">Guides, stories and trusted businesses for Africans everywhere.</h1>
       <form class="route" id="route" role="search" data-i18n-aria="routeLabel" aria-label="Find guides for your route">
         <h2 data-i18n="routeTitle">Find what applies to you</h2>
-        <div><label for="from" data-i18n="from">I am from</label><select id="from" name="from"></select></div>
-        <div><label for="to" data-i18n="to">I live in / moving to</label><select id="to" name="to"></select></div>
-        <div class="topic"><label for="q" data-i18n="topic">Topic</label><input type="search" id="q" name="q" data-i18n-ph="topicPh" placeholder="Housing, bank account, diploma…"></div>
-        <div class="go"><button class="btn solid" type="submit" data-i18n="routeGo">Explore</button></div>
+        <div class="pair"><div><label for="from" data-i18n="from">I am from</label><select id="from" name="from"></select></div>
+        <div><label for="to" data-i18n="to">I live in / moving to</label><select id="to" name="to"></select></div></div>
+        <div class="pair go-row"><div class="topic"><label class="sr-only" for="q" data-i18n="topic">Topic</label><input type="search" id="q" name="q" data-i18n-ph="topicPh" placeholder="Housing, bank account, diploma…"></div>
+        <div class="go"><button class="btn solid" type="submit" data-i18n="routeGo">Explore</button></div></div>
       </form>
       <p class="route-status" id="route-status" role="status" aria-live="polite"></p>
       <div class="quick"><span data-i18n="popular">Start with:</span>
@@ -314,6 +344,14 @@ form.route .btn{width:100%}
         <button type="button" data-to="US" data-name></button>
         <button type="button" data-to="CA" data-name></button>
       </div>
+      <nav class="side-index" data-i18n-aria="mSections" aria-label="Sections">
+        <h2 data-i18n="mSections">Sections</h2>
+        <a href="#guides"><span data-i18n="tMobility">Immigration &amp; relocation</span></a>
+        <a href="#guides"><span data-i18n="tInfo">Useful information</span></a>
+        <a href="#stories"><span data-i18n="tStories">Stories</span></a>
+        <a href="#businesses"><span data-i18n="tBiz">Businesses</span></a>
+        <a href="#play"><span data-i18n="tPlay">ADUNYAA Play</span></a>
+      </nav>
       <aside class="ad mpu" data-i18n-aria="adLabel" aria-label="Advertisement"><span class="lbl" data-i18n="adTag">Advertisement</span><b data-i18n="adFree">Ad space available</b><span data-i18n="adRule">Reviewed and clearly labelled</span><a href="#businesses" data-i18n="adCta">Advertise with ADUNYAA</a></aside>
     </div>
   </div>
@@ -360,8 +398,8 @@ form.route .btn{width:100%}
 
   <section class="sec" id="destinations" aria-labelledby="dest-title">
     <div class="wrap">
-      <div class="sec-head"><h2 id="dest-title" data-i18n="destTitle">Explore by destination</h2></div>
-      <div class="dests" id="dests"></div>
+      <div class="sec-head"><h2 id="dest-title" data-i18n="destTitle">Explore by region</h2></div>
+      <div class="regions" id="dests"></div>
     </div>
   </section>
 
@@ -472,7 +510,7 @@ footer.site{background:var(--ch);color:#DCD6CC;padding:40px 0 24px;font-size:14p
 .foot a:hover{text-decoration:underline}
 .legal{margin-top:28px;padding-top:16px;border-top:1px solid #3a3d3b;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#BDB6AB}
 nav.tabbar{display:none}
-dialog{border:none;border-radius:var(--r);padding:0;width:min(440px,calc(100% - 32px));color:var(--ch);background:var(--iv)}
+dialog{border:none;border-radius:var(--r);padding:0;width:min(440px,calc(100% - 32px));color:var(--ch);background:var(--wh)}
 dialog::backdrop{background:rgba(32,35,33,.55)}
 .dlg{padding:24px}
 .dlg h2{font-size:26px;font-weight:800;margin:0 0 6px}
@@ -481,6 +519,17 @@ dialog::backdrop{background:rgba(32,35,33,.55)}
 .dlg .pnote{font-size:13px;background:#F1E3D8;border-left:3px solid var(--tc);padding:10px 12px;margin-top:16px}
 .dlg .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
 .status{min-height:1.4em;font-size:14px;margin-top:10px}
+dialog.drawer{margin:0;height:100%;max-height:100%;width:min(340px,88vw);border-right:1px solid var(--rule)}
+.drawer-in{padding:14px 20px 28px}
+.drawer-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.drawer-top h2{font-size:20px;font-weight:800}
+.drawer nav{display:flex;flex-direction:column}
+.drawer nav h3{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:18px 0 4px}
+.drawer nav a,.drawer .linkish{all:unset;cursor:pointer;font-size:17px;font-weight:600;padding:9px 0;border-bottom:1px solid var(--soft)}
+.drawer nav a:focus-visible,.drawer .linkish:focus-visible{outline:3px solid var(--tc)}
+dialog.search-dlg{margin:0 auto;top:0;width:100%;max-width:100%;border-bottom:3px solid var(--tc)}
+.search-dlg .dlg{width:min(760px,100% - 32px);margin:0 auto;padding:14px 0 18px}
+.search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 @media (max-width:900px){
   nav.tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--wh);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom)}
   nav.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;font-size:11px;font-weight:600;color:#3a3d3b;text-align:center}
@@ -511,6 +560,38 @@ dialog::backdrop{background:rgba(32,35,33,.55)}
   <a href="#play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M10 9l5 3-5 3z"/></svg><span>Play</span></a>
   <a href="#contribute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="tabContribute">Contribute</span></a>
 </nav>
+
+<dialog id="menu" class="drawer" aria-labelledby="menu-title">
+  <div class="drawer-in">
+    <div class="drawer-top"><h2 id="menu-title" data-i18n="menuLabel">Menu</h2><button class="icon-only" type="button" data-close data-i18n-aria="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <nav data-i18n-aria="navLabel" aria-label="Main">
+      <h3 data-i18n="mSections">Sections</h3>
+      <a href="#home" data-i18n="tabHome">Front page</a>
+      <a href="#guides" data-i18n="tMobility">Immigration &amp; relocation</a>
+      <a href="#guides" data-i18n="tInfo">Useful information</a>
+      <a href="#stories" data-i18n="tStories">Stories</a>
+      <a href="#businesses" data-i18n="tBiz">Businesses</a>
+      <a href="#play" data-i18n="tPlay">ADUNYAA Play</a>
+      <a href="#destinations" data-i18n="tDest">Destinations</a>
+      <h3 data-i18n="fTake">Take part</h3>
+      <a href="#contribute" data-i18n="contributeShort">Contribute</a>
+      <a href="#businesses" data-i18n="listCta">List your business</a>
+      <button type="button" class="linkish" data-open-signin data-i18n="signIn">Sign in</button>
+      <h3 data-i18n="fPolicies">Policies</h3>
+      <a href="#how" data-i18n="pPrivacy">Privacy policy</a>
+      <a href="#how" data-i18n="pEditorial">Editorial policy</a>
+      <a href="#how" data-i18n="pAds">Advertising policy</a>
+    </nav>
+  </div>
+</dialog>
+
+<dialog id="search" class="search-dlg" aria-labelledby="search-title">
+  <form class="dlg" id="search-form" role="search">
+    <div class="drawer-top"><h2 id="search-title" data-i18n="searchLabel">Search</h2><button class="icon-only" type="button" data-close data-i18n-aria="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="search-row"><label class="sr-only" for="sq" data-i18n="searchLabel">Search</label><input type="search" id="sq" data-i18n-ph="searchPh" placeholder="Guides, stories, businesses…"><button class="btn solid" type="submit" data-i18n="searchLabel">Search</button></div>
+    <p class="status" id="search-status" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
 
 <dialog id="signin" aria-labelledby="signin-title">
   <form class="dlg" method="dialog" id="signin-form">

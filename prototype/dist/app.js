@@ -12,7 +12,7 @@ const T = {
   bizTitle:"Screened businesses",bizAll:"Open the directory",bizNote:"Every listing is checked by a reviewer before it appears. Screening never depends on advertising.",screened:"Screened",sponsored:"Sponsored",bizPhoto:"Photo from the business after screening",
   listT:"Own a business?",listP:"Get a free listing. A reviewer checks it before it goes live.",listCta:"List your business",
   playNote:"Preview of the future video section. Nothing streams yet.",soonT:"More formats later",soonP:"Documentaries, podcasts and comedy will be added once rights-cleared content exists.",
-  destTitle:"Explore by destination",pilotLabel:"Launch market",
+  destTitle:"Explore by region",pilotLabel:"Launch market",regLaunch:"Launch markets",regEurope:"Europe",regAsia:"Middle East & Asia",regAfrica:"From Africa",rN:"North Africa",rW:"West Africa",rC:"Central Africa",rE:"East Africa",rS:"Southern Africa",menuLabel:"Menu",mSections:"Sections",searchLabel:"Search",searchPh:"Guides, stories, businesses…",searchNone:"No published results yet for “{q}”. Search connects to reviewed content once it exists.",
   contribTitle:"Your experience can save someone months.",contribText:"Share a guide, your story or what you know about your city. Our editors help you get it right before it is published.",contribCta:"Become a contributor",bizCta:"Register a business",
   fmt1:"Guide<small>How-to, step by step</small>",fmt2:"Story<small>Your own journey</small>",fmt3:"Interview<small>Text or video</small>",fmt4:"Local info<small>Your city, your community</small>",fmt5:"Video<small>Approved media only</small>",fmt6:"Business<small>Free listing</small>",
   howTitle:"How ADUNYAA stays trustworthy",howSub:"Community-powered, editor-checked. Nothing goes live on its own.",s1t:"The community writes",s1p:"Members share guides, experiences, interviews and local information.",s2t:"Editors review",s2p:"Every submission is checked, corrected or sent back. Updates are reviewed again.",s3t:"Then it is published",s3p:"Sponsored content is always labelled. Business screening never depends on advertising.",
@@ -32,7 +32,7 @@ const T = {
   bizTitle:"Entreprises vérifiées",bizAll:"Ouvrir l’annuaire",bizNote:"Chaque fiche est vérifiée par un examinateur avant d’apparaître. La vérification ne dépend jamais de la publicité.",screened:"Vérifiée",sponsored:"Sponsorisé",bizPhoto:"Photo de l’entreprise après vérification",
   listT:"Vous avez une entreprise ?",listP:"Obtenez une fiche gratuite. Un examinateur la vérifie avant sa mise en ligne.",listCta:"Inscrire mon entreprise",
   playNote:"Aperçu de la future rubrique vidéo. Aucune diffusion pour l’instant.",soonT:"D’autres formats plus tard",soonP:"Documentaires, podcasts et humour seront ajoutés lorsque des contenus avec droits seront disponibles.",
-  destTitle:"Explorer par destination",pilotLabel:"Marché de lancement",
+  destTitle:"Explorer par région",pilotLabel:"Marché de lancement",regLaunch:"Marchés de lancement",regEurope:"Europe",regAsia:"Moyen-Orient et Asie",regAfrica:"Depuis l’Afrique",rN:"Afrique du Nord",rW:"Afrique de l’Ouest",rC:"Afrique centrale",rE:"Afrique de l’Est",rS:"Afrique australe",menuLabel:"Menu",mSections:"Rubriques",searchLabel:"Rechercher",searchPh:"Guides, récits, entreprises…",searchNone:"Aucun résultat publié pour « {q} » pour l’instant. La recherche portera sur les contenus relus dès qu’ils existeront.",
   contribTitle:"Votre expérience peut faire gagner des mois à quelqu’un.",contribText:"Partagez un guide, votre parcours ou ce que vous savez de votre ville. Nos éditeurs vous aident avant la publication.",contribCta:"Devenir contributeur",bizCta:"Inscrire une entreprise",
   fmt1:"Guide<small>Pas à pas</small>",fmt2:"Récit<small>Votre parcours</small>",fmt3:"Entretien<small>Texte ou vidéo</small>",fmt4:"Info locale<small>Votre ville, votre communauté</small>",fmt5:"Vidéo<small>Médias approuvés</small>",fmt6:"Entreprise<small>Fiche gratuite</small>",
   howTitle:"Comment ADUNYAA reste fiable",howSub:"Porté par la communauté, vérifié par des éditeurs. Rien n’est publié tout seul.",s1t:"La communauté écrit",s1p:"Les membres partagent guides, expériences, entretiens et infos locales.",s2t:"Les éditeurs relisent",s2p:"Chaque contribution est vérifiée, corrigée ou renvoyée. Les mises à jour sont relues à nouveau.",s3t:"Puis c’est publié",s3p:"Le contenu sponsorisé est toujours signalé. La vérification des entreprises ne dépend jamais de la publicité.",
@@ -124,10 +124,14 @@ function render(){
     `<a class="card tile${p.big ? " big" : ""}" href="#play">${photo(p.ph, p.big ? "(max-width:760px) 100vw, 620px" : "(max-width:760px) 100vw, 300px")}${kick("video")}<h3 class="hl">${esc(p[lang])}</h3>${credit(p.ph)}</a>`).join("") +
     `<div class="soon"><b>${esc(t.soonT)}</b><p>${esc(t.soonP)}</p></div>`;
   const byN = (a,b) => a[lang].localeCompare(b[lang],lang);
-  const dests = PRIORITY.filter(c => c.launch).sort(byN).map(c => ({v:c.iso2,n:c[lang],s:t.pilotLabel,pilot:true}))
-    .concat(PRIORITY.filter(c => !c.launch).sort(byN).map(c => ({v:c.iso2,n:c[lang],s:""})));
-  $("dests").innerHTML = dests.map(d =>
-    `<button type="button" class="dest${d.pilot ? " pilot" : ""}" data-to="${d.v}"><b>${esc(d.n)}</b>${d.s ? `<small>${esc(d.s)}</small>` : ""}</button>`).join("");
+  const P = iso => PRIORITY.find(c => c.iso2 === iso);
+  const group = (cls, title, items) => `<div class="region ${cls}"><h3>${esc(title)}</h3><ul>${items.join("")}</ul></div>`;
+  const dest = (c, launch) => `<li><button type="button" class="dest${launch ? " pilot" : ""}" data-to="${c.iso2}">${esc(c[lang])}</button></li>`;
+  $("dests").innerHTML =
+    group("launch", t.regLaunch, PRIORITY.filter(c => c.launch).sort(byN).map(c => dest(c, true))) +
+    group("", t.regEurope, ["ES","IT"].map(P).sort(byN).map(c => dest(c))) +
+    group("", t.regAsia, ["AE","TR","CN"].map(P).sort(byN).map(c => dest(c))) +
+    group("", t.regAfrica, ["rN","rW","rC","rE","rS"].map(k => `<li><button type="button" class="dest" data-region="${k}">${esc(t[k])}</button></li>`));
   document.querySelectorAll(".quick [data-name]").forEach(b => { b.textContent = nameOf(b.dataset.to); });
   $("art-figure").innerHTML = `${photo(FEATURE.ph, "(max-width:760px) 100vw, 720px", document.body.classList.contains("reading"))}<figcaption>${esc(PHOTOS[FEATURE.ph][lang])} ${credit(FEATURE.ph)}</figcaption>`;
   const used = [...new Set([FEATURE.ph, ...SIDE.map(x => x.ph), ...GUIDES.map(x => x.ph), ...STORIES.map(x => x.ph), BIZ_FEATURE.ph, ...PLAY.map(x => x.ph)])];
@@ -150,8 +154,20 @@ function apply(){
   $("route-status").textContent = "";
 }
 
+// Empty ad placements are shown only in previews; production hides them until a reviewed campaign fills one.
+const adsParam = new URLSearchParams(location.search).get("ads");
+const PRODUCTION = /^(www\.)?adunyaa\.(netlify\.app|com)$/.test(location.hostname);
+document.body.classList.toggle("hide-empty-ads", adsParam === "hide" || (PRODUCTION && adsParam !== "show"));
+
 const dlg = $("signin");
-function openSignin(){ $("signin-status").textContent = ""; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); $("email").focus(); }
+const openDlg = d => { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); };
+document.querySelectorAll("dialog [data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
+$("open-menu").addEventListener("click", () => openDlg($("menu")));
+$("menu").addEventListener("click", e => { if (e.target.closest("a") || e.target === $("menu")) $("menu").close(); });
+$("open-search").addEventListener("click", () => { $("search-status").textContent = ""; openDlg($("search")); $("sq").focus(); });
+$("search").addEventListener("click", e => { if (e.target === $("search")) $("search").close(); });
+$("search-form").addEventListener("submit", e => { e.preventDefault(); const q = $("sq").value.trim(); if (q) $("search-status").textContent = fmt(T[lang].searchNone, {q}); });
+function openSignin(){ if ($("menu").open) $("menu").close(); $("signin-status").textContent = ""; openDlg(dlg); $("email").focus(); }
 function bindSignin(){ document.querySelectorAll("[data-open-signin]").forEach(b => { if (!b.dataset.bound) { b.dataset.bound = "1"; b.addEventListener("click", openSignin); } }); }
 
 // Hash routing: #article shows the sample article; anything else shows the front page.
@@ -177,6 +193,9 @@ document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click
 }));
 $("route").addEventListener("submit", e => { e.preventDefault(); routeSearch(); });
 document.addEventListener("click", e => {
+  const rg = e.target.closest("[data-region]");
+  if (rg) { $("from").value = ""; if (location.hash === "#article") location.hash = "#home"; $("discover").scrollIntoView({behavior:"smooth", block:"start"});
+    $("route-status").textContent = fmt(T[lang].routeNone, {route: T[lang][rg.dataset.region] + " → " + (($("to").value && $("to").options[$("to").selectedIndex].text) || T[lang].anyDest)}); return; }
   const b = e.target.closest("[data-to]"); if (!b) return;
   $("to").value = b.dataset.to;
   if (location.hash === "#article") location.hash = "#home";

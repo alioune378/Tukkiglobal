@@ -1,6 +1,31 @@
 # ADUNYAA — Development changelog
 (Formerly TUKKI GLOBAL. Entries below 2026-12-20 use the old name and are kept as history.)
 
+## 2026-12-20 — Final visual refinements
+
+### Changed
+- White is now the main background; ivory only for the search module, contributor band,
+  in-article key box and ad placeholders.
+- Search module compacted (desktop 340 → ~165 px; mobile ~160 px): two selects side by side,
+  topic + Explore on one row; the page title is kept for screen readers only.
+- Mobile order: featured story (photo + headline above the fold) → search → secondary stories.
+- Headline scale: lead 42/800 → secondary 19–26 → list rows 17; tighter kickers.
+- Header: menu icon (opens a section drawer with sections, take part, policies, sign-in) and
+  search icon (opens a search panel that answers honestly while nothing is published).
+  On phones the sign-in icon moves into the menu to keep the 120 px minimum logo width.
+- Country table replaced by "Explore by region": Launch markets, Europe, Middle East & Asia,
+  From Africa (North/West/Central/East/Southern).
+- Images: consistent 16:10 / 16:9 / 3:2 ratios, square thumbnails on phones; credits are now
+  small, right-aligned, single-line under each photo.
+- Right column on desktop gains a "Sections" index.
+- Unfilled ad placements are hidden on the production site (adunyaa.netlify.app / adunyaa.com).
+  Previews still show them; `?ads=show` / `?ads=hide` force either view.
+
+### Test results (actual)
+- Prototype: 116 passed, 0 failed. One test needed fixing: pressing Escape in a search field
+  clears it before closing the panel (normal browser behaviour), so the test uses the close button.
+- Database: unchanged, 45 passed.
+
 ## 2026-12-20 — Editorial redesign + licensed photography (branch `photos/editorial`, private staging only)
 
 Founder briefs: "ADUNYAA website photography package" and "Editorial design refinement".
