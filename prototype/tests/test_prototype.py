@@ -4,7 +4,12 @@ import pathlib, sys
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-URL = (ROOT / "dist" / "index.html").as_uri()
+import http.server, threading, functools
+_srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT / "dist")))
+_srv.RequestHandlerClass.log_message = lambda *a: None
+threading.Thread(target=_srv.serve_forever, daemon=True).start()
+URL = f"http://127.0.0.1:{_srv.server_address[1]}/index.html"
+EXTERNAL_OK = ("fonts.googleapis.com", "fonts.gstatic.com", "ERR_TUNNEL_CONNECTION_FAILED")  # sandbox has no internet
 SHOTS = ROOT / "tests" / "shots"; SHOTS.mkdir(exist_ok=True)
 results = []
 def check(name, cond, detail=""):
@@ -26,7 +31,8 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     for name, vw, vh in [("desktop", 1440, 900), ("tablet", 820, 1100), ("mobile", 390, 844), ("mobile375", 375, 667)]:
         pg = b.new_page(viewport={"width": vw, "height": vh}, locale="en-US")
-        errors = []; pg.on("pageerror", lambda e: errors.append(str(e))); pg.on("console", lambda m: m.type == "error" and errors.append(m.text))
+        errors = []; pg.on("pageerror", lambda e: errors.append(str(e))); pg.on("console", lambda m: m.type == "error" and not any(x in m.text for x in EXTERNAL_OK) and errors.append(m.text))
+        pg.on("requestfailed", lambda rq: not any(x in rq.url for x in EXTERNAL_OK) and errors.append("failed " + rq.url))
         pg.goto(URL); pg.wait_for_load_state("load")
         check(f"{name}: no JS errors", not errors, "; ".join(errors))
         sw = pg.evaluate("document.documentElement.scrollWidth"); check(f"{name}: no horizontal overflow ({sw}px ≤ {vw}px)", sw <= vw)
@@ -60,10 +66,27 @@ with sync_playwright() as p:
     check("to list has 4 launch + 5 other + 54 Africa + 'any'", pg.locator("#to option").count() == 64)
     check("launch markets group = France, UK, Canada, US", sorted(pg.eval_on_selector_all("#to optgroup:first-of-type option", "o=>o.map(x=>x.value)")) == ["CA","FR","GB","US"])
     check("4 destination tiles marked launch market", pg.locator(".dest.pilot").count() == 4)
-    n_content = pg.locator(".lead, .mini, .card, .bcard").count()
-    n_test = pg.locator(".lead .test, .mini .test, .card .test, .bcard .test").count()
-    check(f"every content/business card labelled TEST ({n_test}/{n_content})", n_content == 14 and n_test == n_content)
-    check("every image area labelled as pending approved photo", pg.locator(".ph").count() == pg.locator(".ph .ph-tag").count() == 14)
+    n_content = pg.locator("#home .lead, #home .mini, #home .card, #home .bcard").count()
+    n_test = pg.evaluate("[...document.querySelectorAll('#home .lead, #home .mini, #home .card, #home .bcard')].filter(e=>e.querySelector('.test')).length")
+    check(f"every content/business item labelled TEST ({n_test}/{n_content})", n_content == 17 and n_test == n_content)
+    for _y in range(0, 9000, 600): pg.evaluate(f"window.scrollTo(0,{_y})"); pg.wait_for_timeout(40)
+    pg.wait_for_timeout(500); pg.evaluate("window.scrollTo(0,0)")
+    imgs = pg.evaluate("[...document.querySelectorAll('#home .ph img')].map(i=>({ok:i.complete&&i.naturalWidth>0,w:i.getAttribute('width'),h:i.getAttribute('height'),alt:i.alt,lazy:i.loading,prio:i.getAttribute('fetchpriority'),cred:!!i.closest('a').querySelector('.credit')}))")
+    check(f"14 real photos on the front page, all loaded (no broken images)", len(imgs) == 14 and all(i["ok"] for i in imgs), str([i for i in imgs if not i["ok"]]))
+    check("every photo has width/height (no layout shift) and alt text", all(i["w"] and i["h"] and len(i["alt"]) > 10 for i in imgs))
+    check("every photo has a visible 'Illustrative photo · photographer / source' credit", all(i["cred"] for i in imgs))
+    check("only the lead photo loads eagerly (high priority); the rest lazy-load", sum(1 for i in imgs if i["prio"] == "high") == 1 and pg.locator(".lead img[fetchpriority=high]").count() == 1 and sum(1 for i in imgs if i["lazy"] == "lazy") == 13, str([(i["prio"], i["lazy"]) for i in imgs]))
+    check("no abstract placeholder art or 'photo slot' labels left", pg.locator(".ph-tag").count() == 0 and "photo slot" not in pg.evaluate("document.body.innerText").lower())
+    check("business listings use a neutral 'photo from the business' tile, not stock photos", pg.locator(".bcard img").count() == 0 and pg.locator(".bcard .bph").count() == 3)
+    ads = pg.evaluate("[...document.querySelectorAll('#home .ad')].map(a=>a.querySelector('.lbl').innerText.trim())")
+    check(f"{len(ads)} ad spaces, each labelled 'Advertisement', none showing a fake advertiser", len(ads) >= 3 and all(a.lower() == "advertisement" for a in ads))
+    bg = pg.evaluate("getComputedStyle(document.querySelector('.play-band')).backgroundColor")
+    check(f"ADUNYAA Play uses a distinct dark theme ({bg})", bg == "rgb(23, 25, 24)")
+    check("Play says nothing streams yet", "Nothing streams yet" in pg.evaluate("document.getElementById('play').innerText"))
+    fnt = pg.evaluate("(async()=>{await document.fonts.ready;return document.fonts.check('700 20px \"Source Sans 3\"')})()")
+    check("Source Sans 3 served from the site itself and loaded", fnt and pg.evaluate("getComputedStyle(document.querySelector('.lead h3')).fontFamily").startswith('"Source Sans 3"'))
+    credits = pg.evaluate("document.querySelectorAll('#credits-list li').length")
+    check(f"photo credits list names photographer, source page and licence for each photo ({credits})", credits == 14 and pg.locator("#credits-list a[href*='pexels.com/photo'], #credits-list a[href*='unsplash.com/photos']").count() == 14)
     check("sponsored disclosure shown on sponsored test card", pg.locator(".bcard .sponsor").count() == 1)
     check("no numbers posing as engagement stats", not pg.evaluate("/\\b\\d[\\d,.]*\\s*(readers|members|views|users|lecteurs|membres|vues)\\b/i.test(document.body.innerText)"))
     check("mobile bottom navigation visible", pg.locator("nav.tabbar").is_visible())
@@ -76,7 +99,7 @@ with sync_playwright() as p:
     check("destination tile sets destination", pg.input_value("#to") == "FR")
     pg.click("button[data-lang=fr]")
     check("FR: html lang=fr", pg.get_attribute("html", "lang") == "fr")
-    check("FR: tagline translated", "Connecter l’Afrique et sa diaspora." in pg.text_content(".intro .tag"))
+    check("FR: tagline translated", "Connecter l’Afrique et sa diaspora." in pg.text_content("footer p[data-i18n=tagline]"))
     check("FR: country names translated", pg.locator("#from option[value=SN]").text_content() == "Sénégal")
     check("FR: selections kept after switching", pg.input_value("#from") == "SN" and pg.input_value("#to") == "FR")
     untranslated = pg.evaluate("""(()=>{const en=['Sign in','Practical guides','Become a contributor','Screened businesses','Featured','Photo slot','Photo pending','Explore by destination','Stories from the diaspora'];
@@ -94,10 +117,26 @@ with sync_playwright() as p:
     check("dialog states that no email is sent (prototype)", "Prototype only" in pg.text_content("#signin-status"))
     pg.keyboard.press("Escape"); check("Escape closes dialog", not pg.locator("dialog#signin").is_visible())
     pg.click(".list-cta .btn"); check("business-listing CTA opens sign-in", pg.locator("dialog#signin").is_visible()); pg.keyboard.press("Escape")
-    pg.reload(); pg.keyboard.press("Tab"); check("first Tab reaches skip link", pg.evaluate("document.activeElement.className") == "skip")
+    pg.goto(URL); pg.reload(); pg.keyboard.press("Tab"); check("first Tab reaches skip link", pg.evaluate("document.activeElement.className") == "skip")
     check("home link has accessible name 'ADUNYAA — home'", pg.get_attribute(".brand", "aria-label") == "ADUNYAA — home")
     check("page title is ADUNYAA", pg.title() == "ADUNYAA — Private prototype")
-    check("one h1 on page", pg.locator("h1").count() == 1)
+    pg.goto(URL); pg.wait_for_timeout(200)
+    check("one visible h1 on the front page", pg.locator("h1:visible").count() == 1)
+    # --- sample article page ---
+    pg.goto(URL + "#article"); pg.wait_for_timeout(300)
+    check("article page: front page hidden, article shown", pg.locator("#article").is_visible() and not pg.locator("#home").is_visible())
+    check("article page: one visible h1 = headline", pg.locator("h1:visible").count() == 1 and "first weeks" in pg.text_content("h1#art-title"))
+    check("article page: standfirst, byline placeholder (no invented author) and approval-dated note", pg.locator(".standfirst").is_visible() and pg.text_content(".byline b") == "Contributor name")
+    check("article page: image with caption and photo credit", pg.locator("#art-figure img").count() == 1 and "Illustrative photo" in pg.text_content("#art-figure figcaption"))
+    body_font = pg.evaluate("getComputedStyle(document.querySelector('.body p')).fontFamily")
+    body_size = pg.evaluate("parseFloat(getComputedStyle(document.querySelector('.body p')).fontSize)")
+    check(f"article body set in Source Serif 4 at a comfortable size ({body_size}px)", body_font.startswith('"Source Serif 4"') and body_size >= 18)
+    measure = pg.evaluate("document.querySelector('.body p').getBoundingClientRect().width")
+    check(f"article line length readable on phone ({measure:.0f}px)", 300 <= measure <= 720)
+    check("article page: in-article ad clearly labelled", pg.locator(".body .ad .lbl").inner_text().lower() == "advertisement")
+    check("article page: sample disclaimer present", "No real person wrote" in pg.text_content(".review-note"))
+    pg.click(".crumb a"); pg.wait_for_timeout(200)
+    check("back link returns to the front page", pg.locator("#home").is_visible())
     check("noindex set (private)", pg.get_attribute("meta[name=robots]", "content") == "noindex, nofollow")
     # --- rebrand checks ---
     html = pg.content()

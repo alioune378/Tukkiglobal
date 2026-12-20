@@ -1,6 +1,56 @@
 # ADUNYAA — Development changelog
 (Formerly TUKKI GLOBAL. Entries below 2026-12-20 use the old name and are kept as history.)
 
+## 2026-12-20 — Editorial redesign + licensed photography (branch `photos/editorial`, private staging only)
+
+Founder briefs: "ADUNYAA website photography package" and "Editorial design refinement".
+
+### Added
+- 14 licensed illustrative photos (Pexels/Unsplash) from the founder's package in
+  `prototype/assets/photos/` — original 1600 px WebP + 800 px versions for `srcset`.
+  Only photos actually used are in the repo. Full rights record kept in
+  `docs/photo-rights/photo-manifest.json|csv` (photographer, source page, licence, alt text).
+- Every photo shows "Illustrative photo · photographer / source" (FR: "Photo d’illustration"),
+  bilingual alt text, manifest focal point; a Photo credits section links each source and licence.
+- Source Sans 3 self-hosted (subset, 58 KB variable WOFF, OFL licence included) for headlines,
+  navigation, buttons and metadata. Source Serif 4 for article body via Google Fonts
+  (not available locally to self-host yet).
+- Sample article page (`#article`): headline, standfirst, placeholder byline
+  ("Contributor name"), date-after-approval note, captioned photo with credit, Source Serif 4
+  body at 18–19 px, in-article labelled ad, sample disclaimer.
+- Labelled advertising spaces: front-page MPU, leaderboard between sections, business-section MPU,
+  in-article slot. All say "Advertisement / Publicité — Ad space available"; no fake advertisers.
+- ADUNYAA Play preview band in a restrained dark theme ("Nothing streams yet").
+
+### Changed
+- Front page restructured like a news site: secondary stories | lead story | route finder + ad;
+  then guides (one large + list), stories (three columns with dividers), businesses
+  (editorial + directory + ad), Play, destinations, contribute, trust explanation, credits.
+- Minimal radii (2 px), thin rules, section heads with a heavy top rule; no shadows/gradients.
+- Mobile: route finder, then lead story, then compact list rows with square thumbnails;
+  bottom bar now Front page · Guides · Businesses · Play · Contribute.
+- Page JavaScript moved into `app.js` (built from `src/app.template.js`).
+- Tests now run against a local web server (needed for self-hosted fonts).
+
+### Rules respected
+- Business listings show a neutral "Photo from the business after screening" tile, never stock
+  photos. The Douala photo on the return story says it does not show the story's subject.
+- No invented articles, people, businesses, dates or figures; all items still labelled TEST.
+- Brand, colours, EN/FR, database, workflows and access rules unchanged.
+
+### Test results (actual)
+- Prototype: 100 passed, 0 failed (1440, 820, 390, 375 px; EN + FR; front page + article).
+  During the work 2 failures were fixed: an outdated test selector, and a test that assumed the
+  lead photo is first in page order.
+- Database: 45 passed, 0 failed.
+- Mobile first view (390 px, 3x screen): 15 requests, ~1.0 MB (0.87 MB images).
+
+### Open
+- Google Fonts is blocked in this build environment, so screenshots show a fallback serif for
+  article text; the live page loads Source Serif 4. Self-hosting it is recommended for GDPR.
+- Not yet merged or deployed. GitHub repo is public: the photos and rights record would become
+  publicly visible there once pushed.
+
 ## 2026-12-20 — Rebrand to ADUNYAA (branch `rebrand/adunyaa`, not merged, not deployed)
 
 Founder selected ADUNYAA Version 01; brand kit V1.0 is authoritative.

@@ -1,7 +1,7 @@
 """Builds prototype/dist/index.html from the template, the approved ADUNYAA logo SVGs
 (copied unchanged from the ADUNYAA V1.0 brand kit) and the reference-data seed file.
 Usage: python3 prototype/build.py"""
-import base64, json, pathlib, re
+import base64, json, pathlib, re, shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BRAND = ROOT / "brand" / "SVG"
@@ -25,24 +25,50 @@ assert len(launch) == 4, launch
 assert len(africa) == 54, len(africa)
 assert len(priority) == 9, len(priority)
 
+# Licensed illustrative photos actually shipped (prototype/assets/photos), with credits from the manifest.
+import urllib.parse
+ASSETS = ROOT / "prototype" / "assets"
+manifest_rows = json.loads((ROOT / "docs" / "photo-rights" / "photo-manifest.json").read_text(encoding="utf-8"))
+photos = {}
+for row in manifest_rows:
+    pid = pathlib.Path(row["file"]).stem
+    if (ASSETS / "photos" / f"{pid}.webp").exists():
+        host = urllib.parse.urlparse(row["source_page"]).netloc
+        photos[pid] = {"w": row["width"], "h": row["height"], "pos": row["object_position"],
+                       "en": row["alt_en"], "fr": row["alt_fr"], "by": row["photographer"],
+                       "site": "Pexels" if "pexels" in host else "Unsplash" if "unsplash" in host else host,
+                       "src": row["source_page"], "lic": row["license_url"], "licName": row["license"]}
+assert photos, "no photos found"
+
 html = (ROOT / "prototype" / "src" / "index.template.html").read_text(encoding="utf-8")
+js = (ROOT / "prototype" / "src" / "app.template.js").read_text(encoding="utf-8")
 subs = {
     "{{LOGO_PRIMARY}}": svg("01_ADUNYAA_Primary.svg"),
     "{{LOGO_REVERSE}}": svg("02_ADUNYAA_Reverse.svg"),
     "{{FAVICON_B64}}": base64.b64encode((WEB / "favicon.svg").read_bytes()).decode(),
+}
+jsubs = {
     "{{AFRICA_JSON}}": json.dumps(africa, ensure_ascii=False),
     "{{PRIORITY_JSON}}": json.dumps(priority, ensure_ascii=False),
+    "{{PHOTOS_JSON}}": json.dumps(photos, ensure_ascii=False),
 }
 for k, v in subs.items():
     assert k in html, k
     html = html.replace(k, v)
-assert "{{" not in html
+for k, v in jsubs.items():
+    assert k in js, k
+    js = js.replace(k, v)
+assert "{{" not in html and "{{" not in js
 out = ROOT / "prototype" / "dist" / "index.html"
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(html, encoding="utf-8")
+(out.parent / "app.js").write_text(js, encoding="utf-8")
+for sub in ("photos", "fonts"):
+    if (out.parent / sub).exists():
+        shutil.rmtree(out.parent / sub)
+    shutil.copytree(ASSETS / sub, out.parent / sub)
 
 # Favicon / app icons copied unchanged from the approved kit, plus a PWA manifest.
-import shutil
 for name in ["favicon.svg", "favicon.ico", "apple-touch-icon.png", "app-icon-192.png", "app-icon-512.png"]:
     shutil.copyfile(WEB / name, out.parent / name)
 manifest = {
@@ -57,4 +83,4 @@ manifest = {
     ],
 }
 (out.parent / "manifest.webmanifest").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-print(f"built {out} ({len(html)//1024} KB), {len(africa)} African countries, {len(priority)} priority destinations")
+print(f"built {out} ({len(html)//1024} KB html, {len(js)//1024} KB js), {len(photos)} photos, {len(africa)} African countries, {len(priority)} priority destinations")
