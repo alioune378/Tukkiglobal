@@ -1,6 +1,18 @@
 # ADUNYAA — Development changelog
 (Formerly TUKKI GLOBAL. Entries below 2026-12-20 use the old name and are kept as history.)
 
+## 2026-12-20 — Founding-partner forms (Netlify Forms) and events
+
+- Live bilingual forms for businesses (incl. professional services), organizations (incl. places of
+  worship, student and professional associations) and events, cities limited to Montréal/Laval;
+  plus a correction/removal form. Posted to Netlify Forms: submissions wait privately in the
+  founder's Netlify account. Opportunities and community requests stay closed for now.
+- Private fields (owner, role, phone, email, NEQ/registration, how they heard) and the consent
+  record stay in Netlify. `tools/listing_from_submission.py` publishes an approved submission with
+  public fields only (address only if the owner ticked "show"). Real estate and health services are
+  not offered in the pilot form; construction and professional services need a licence number.
+- Screened events (upcoming only) appear under Community and on Home, with their own page.
+
 ## 2026-12-20 — Montréal/Laval pilot: screened listings by hand
 
 - `content/listings/*.json` (public fields only; the repository is public) + `tools/listings.py`

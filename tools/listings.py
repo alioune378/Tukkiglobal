@@ -13,10 +13,11 @@ import json, pathlib, re, sys, datetime
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIR = ROOT / "content" / "listings"
 BIZ_CATS = {"grocery", "restaurant", "beauty", "fashion", "pro", "construction", "realestate", "travel", "health", "training", "tech", "other"}
-ORG_TYPES = {"student", "professional", "cultural", "worship", "support", "education"}
+ORG_TYPES = {"student", "professional", "cultural", "worship", "charity", "support", "education"}
+EV_TYPES = {"cultural", "networking", "religious", "education", "family"}
 REGULATED = {"realestate", "health", "construction", "pro"}
 ALLOWED = {"id", "kind", "cat", "type", "name", "desc", "services", "country", "city", "area", "address", "langs", "contact",
-           "hours", "licence", "screened_on", "consent_on", "founder_related"}
+           "hours", "licence", "screened_on", "consent_on", "founder_related", "date", "time", "venue", "org", "price", "link"}
 CONTACT = {"whatsapp", "phone", "email", "website", "instagram", "facebook"}
 PRIVATE_HINT = re.compile(r"owner|neq|private|personal|consent_text|notes", re.I)
 BLOCKED_WORDS = re.compile(r"\b(visa|immigration consult|loan|prêt|crédit rapide|invest(ment|issement)|transfert d.argent|money transfer|donat|collecte de fonds|fundrais)", re.I)
@@ -32,7 +33,7 @@ def load(path=None):
 
 def validate(listings):
     errs, ids = [], set()
-    today = datetime.date.today()
+    today = datetime.date.today() + datetime.timedelta(days=1)   # submissions are stamped in UTC
     for x in listings:
         tag = x.get("id", "?")
         for k in x:
@@ -43,21 +44,29 @@ def validate(listings):
         if tag in ids:
             errs.append(f"{tag}: duplicate id")
         ids.add(tag)
-        if x.get("kind") not in ("biz", "org"):
-            errs.append(f"{tag}: kind must be biz or org")
+        if x.get("kind") not in ("biz", "org", "event"):
+            errs.append(f"{tag}: kind must be biz, org or event")
+        if x.get("kind") == "event":
+            if x.get("type") not in EV_TYPES:
+                errs.append(f"{tag}: unknown event type {x.get('type')}")
+            for k in ("date", "venue", "org"):
+                if not x.get(k):
+                    errs.append(f"{tag}: event needs '{k}'")
+            if x.get("link") and not str(x["link"]).startswith("https://"):
+                errs.append(f"{tag}: link must be https")
         if x.get("kind") == "biz" and x.get("cat") not in BIZ_CATS:
             errs.append(f"{tag}: unknown category {x.get('cat')}")
         if x.get("kind") == "org" and x.get("type") not in ORG_TYPES:
             errs.append(f"{tag}: unknown organization type {x.get('type')}")
         if x.get("cat") in REGULATED and not x.get("licence"):
             errs.append(f"{tag}: regulated category needs the public licence or registration number")
-        for k in ("name", "country", "city", "langs", "screened_on", "consent_on"):
+        for k in ("name", "country", "city", "screened_on", "consent_on") + (("langs",) if x.get("kind") != "event" else ()):
             if not x.get(k):
                 errs.append(f"{tag}: '{k}' is required")
         if not isinstance(x.get("desc"), dict) or not any(x["desc"].get(l) for l in ("en", "fr")):
             errs.append(f"{tag}: desc needs en and/or fr")
         c = x.get("contact") or {}
-        if not any(c.get(k) for k in CONTACT):
+        if x.get("kind") != "event" and not any(c.get(k) for k in CONTACT):
             errs.append(f"{tag}: at least one public contact")
         for k, v in c.items():
             if k not in CONTACT:

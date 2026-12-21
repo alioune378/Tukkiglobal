@@ -90,6 +90,12 @@ en: {
   j1:"A newcomer from Senegal arriving in Montréal", j2:"A student from Cameroon starting in Paris", j3:"A consumer looking for a braiding salon in Laval", j4:"A business owner and an association adding themselves",
   jStart:"Start this journey",
   screenedMark:"Screened", screenedOn:"Screened by ADUNYAA on {date}. Free listing; ADUNYAA does not rank by payment.", greet:"Hi, I found you on ADUNYAA.", c_whatsapp:"WhatsApp", c_phone:"Call", c_email:"Email", c_website:"Website", c_instagram:"Instagram", c_facebook:"Facebook", address:"Address", contactT:"Contact",
+  privTag:"private", pilotNote:"Founding partners: Montréal and Laval for now. Free. Every profile is reviewed by a person before it appears.", later:"opens later", k_correction:"Correction or removal request", kp_correction:"Ask us to correct or remove a profile or event, or report a problem. We answer by email.",
+  f_whatsapp:"WhatsApp number", f_intl:"International format, e.g. +1 514 555 1234.", f_address:"Street address (optional)", f_addressPublic:"Show this address on the public profile", f_photosLater:"Logo and photos: after approval we will ask you for images you own or may use.",
+  privT:"Private — for screening only", privP:"Never shown on ADUNYAA and never sold.", f_ownerName:"Your name", f_ownerRole:"Your role (owner, president, manager…)", f_ownerPhone:"Your phone", f_neq:"Québec enterprise number (NEQ), if registered", f_neqHelp:"Used only to check the business exists.", f_registration:"Registration number, if registered", f_registrationHelp:"Used only to check the organization exists.", f_heard:"How did you hear about ADUNYAA?",
+  consentT:"Consent", consentText:"I confirm that I own this business or organization, or am authorized to represent it. I allow ADUNYAA to publish, free of charge, the information above that is not marked private, and later the photos I own or may use. Private information is used only for screening and is never published or sold. I will report changes, and I can ask for the profile to be corrected or removed at any time through ADUNYAA’s correction form; it will be removed within 7 days. ADUNYAA may refuse or remove a profile that breaks its rules. The profile is free and no payment improves its ranking.",
+  f_consent:"I agree", needContact:"Add at least one public contact: WhatsApp, phone, email, website or social page.", submittedLive:"Thank you. A person at ADUNYAA will review it, usually within a few days, and contact you by email. Nothing is public until it is approved.", sendErr:"It could not be sent. Check your connection and try again.",
+  f_profile:"Profile or event (name or link)", f_requestType:"Request", rq_correction:"Correct information", rq_removal:"Remove the profile or event", rq_report:"Report a problem", f_details:"Details", f_replyEmail:"Your email, for our answer (private)", corrReceived:"Request received.", corrReceivedP:"We will answer by email. Removals are done within 7 days.",
   liveTag:"BETA", liveText:"ADUNYAA is opening city by city. The directory and opportunities fill up as listings are screened.",
   closedT:"Submissions open soon", closedP:"We are preparing screening with our first partners in Montréal/Laval, the United States and Dakar. This form shows what we will ask; nothing you type here is sent or stored yet.",
   footLive:"ADUNYAA — Your roots. Your world. Your community. Guides researched from official sources; listings appear only after screening; sponsored content is always labelled.",
@@ -153,6 +159,12 @@ fr: {
   j1:"Un nouvel arrivant du Sénégal qui s’installe à Montréal", j2:"Une étudiante camerounaise qui commence à Paris", j3:"Une personne qui cherche un salon de tresses à Laval", j4:"Une entrepreneure et une association qui s’inscrivent",
   jStart:"Commencer ce parcours",
   screenedMark:"Vérifiée", screenedOn:"Vérifiée par ADUNYAA le {date}. Fiche gratuite ; ADUNYAA ne classe pas selon un paiement.", greet:"Bonjour, je vous ai trouvé sur ADUNYAA.", c_whatsapp:"WhatsApp", c_phone:"Appeler", c_email:"Courriel", c_website:"Site web", c_instagram:"Instagram", c_facebook:"Facebook", address:"Adresse", contactT:"Contact",
+  privTag:"privé", pilotNote:"Partenaires fondateurs : Montréal et Laval pour l’instant. Gratuit. Chaque fiche est relue par une personne avant d’apparaître.", later:"ouvre plus tard", k_correction:"Demande de correction ou de retrait", kp_correction:"Demandez-nous de corriger ou de retirer une fiche ou un événement, ou signalez un problème. Nous répondons par courriel.",
+  f_whatsapp:"Numéro WhatsApp", f_intl:"Format international, ex. +1 514 555 1234.", f_address:"Adresse (facultatif)", f_addressPublic:"Afficher cette adresse sur la fiche publique", f_photosLater:"Logo et photos : après approbation, nous vous demanderons des images qui vous appartiennent ou que vous pouvez utiliser.",
+  privT:"Privé — pour la vérification seulement", privP:"Jamais affiché sur ADUNYAA et jamais vendu.", f_ownerName:"Votre nom", f_ownerRole:"Votre rôle (propriétaire, président, gérant…)", f_ownerPhone:"Votre téléphone", f_neq:"Numéro d’entreprise du Québec (NEQ), si immatriculée", f_neqHelp:"Sert uniquement à vérifier que l’entreprise existe.", f_registration:"Numéro d’enregistrement, s’il y en a un", f_registrationHelp:"Sert uniquement à vérifier que l’organisation existe.", f_heard:"Comment avez-vous connu ADUNYAA ?",
+  consentT:"Consentement", consentText:"Je confirme être propriétaire de cette entreprise ou organisation, ou autorisé(e) à la représenter. J’autorise ADUNYAA à publier gratuitement les informations ci-dessus qui ne sont pas marquées privées, et plus tard les photos qui m’appartiennent ou que je peux utiliser. Les informations privées servent uniquement à la vérification et ne sont jamais publiées ni vendues. Je signalerai tout changement, et je peux demander la correction ou le retrait de la fiche à tout moment grâce au formulaire de correction d’ADUNYAA ; elle sera retirée sous 7 jours. ADUNYAA peut refuser ou retirer une fiche qui ne respecte pas ses règles. La fiche est gratuite et aucun paiement n’en améliore le classement.",
+  f_consent:"J’accepte", needContact:"Ajoutez au moins un contact public : WhatsApp, téléphone, courriel, site ou page sociale.", submittedLive:"Merci. Une personne d’ADUNYAA va l’examiner, en général sous quelques jours, et vous contactera par courriel. Rien n’est public avant l’approbation.", sendErr:"L’envoi a échoué. Vérifiez votre connexion et réessayez.",
+  f_profile:"Fiche ou événement (nom ou lien)", f_requestType:"Demande", rq_correction:"Corriger une information", rq_removal:"Retirer la fiche ou l’événement", rq_report:"Signaler un problème", f_details:"Détails", f_replyEmail:"Votre courriel, pour notre réponse (privé)", corrReceived:"Demande reçue.", corrReceivedP:"Nous vous répondrons par courriel. Les retraits sont faits sous 7 jours.",
   liveTag:"BÊTA", liveText:"ADUNYAA ouvre ville par ville. L’annuaire et les opportunités se remplissent au fil des fiches vérifiées.",
   closedT:"Les inscriptions ouvrent bientôt", closedP:"Nous préparons la vérification avec nos premiers partenaires à Montréal/Laval, aux États-Unis et à Dakar. Ce formulaire montre ce que nous demanderons ; rien de ce que vous saisissez n’est envoyé ni conservé pour l’instant.",
   footLive:"ADUNYAA — Vos racines. Votre monde. Votre communauté. Guides documentés à partir de sources officielles ; fiches publiées seulement après vérification ; contenu sponsorisé toujours indiqué.",
@@ -230,11 +242,11 @@ const examples = () => illusOn ? EXAMPLES.filter(x => x.kind !== "event" || x.da
 const LISTINGS = [];   // screened listings (content/listings, public fields only)
 
 // --- screened listings ---
-const realIn = (p, f) => LISTINGS.filter(x => inPlace(x, p) && (!f || f(x)));
+const realIn = (p, f) => LISTINGS.filter(x => (x.kind !== "event" || x.date >= TODAY) && inPlace(x, p) && (!f || f(x)));
 const nBiz = (c, p) => realIn(p, x => x.kind === "biz" && (!c || x.cat === c)).length;
 const nOrg = (o, p) => realIn(p, x => x.kind === "org" && (!o || x.type === o)).length;
 const ltx = (x, k) => x[k] ? (x[k][lang] || x[k].en || x[k].fr) : null;
-const realItem = x => `<li><a class="item" href="#biz/${x.id}"><span class="type ${x.kind === "biz" ? "biz" : "org"}">${esc(t(x.kind === "biz" ? "listing" : "org"))}</span><b>${esc(x.name)}</b><span class="meta"><span>${esc([x.city, nameOf(x.country)].join(", "))}</span><span>${esc(x.kind === "biz" ? t("cat_" + x.cat) : t("org_" + x.type))}</span><span class="lab">${esc(t("screenedMark"))}</span></span></a></li>`;
+const realItem = x => `<li><a class="item" href="#biz/${x.id}"><span class="type ${x.kind}">${esc(t(x.kind === "biz" ? "listing" : x.kind))}</span><b>${esc(x.name)}</b><span class="meta"><span>${esc([x.city, nameOf(x.country)].join(", "))}</span><span>${esc(x.kind === "biz" ? t("cat_" + x.cat) : x.kind === "event" ? fmtDate(x.date) : t("org_" + x.type))}</span><span class="lab">${esc(t("screenedMark"))}</span></span></a></li>`;
 
 // --- geography ------------------------------------------------------------------------------
 function applies(a, p){
@@ -302,6 +314,7 @@ function vHome(){
   </div>
   <section class="sec">${secH(t("commT"), "#community")}
     ${emptyBox(t("commEmpty"), t("commEmptyP"), submitBtn("organization", t("addOrg"), true) + submitBtn("event", t("addEvent")))}
+    ${realIn(p, x => x.kind !== "biz").length ? `<ul class="list">${realIn(p, x => x.kind !== "biz").sort((a, b) => (a.kind === "event" ? 0 : 1) - (b.kind === "event" ? 0 : 1) || String(a.date || "").localeCompare(String(b.date || ""))).slice(0, 6).map(realItem).join("")}</ul>` : ""}
     ${exEv.length ? `<ul class="list">${exEv.map(exItem).join("")}</ul>` : ""}</section>
   <div class="cols">
   <section class="sec">${secH(t("storiesT"), "#play")}<ul class="list">${stories.map(guideItem).join("")}</ul></section>
@@ -373,14 +386,15 @@ function vBiz(id){
   const buttons = [c.whatsapp && btn("whatsapp", `https://wa.me/${c.whatsapp.replace(/\D/g, "")}?text=${msg}`, true), c.phone && btn("phone", `tel:${c.phone}`), c.email && btn("email", `mailto:${c.email}?subject=ADUNYAA&body=${msg}`, !c.whatsapp),
     c.website && btn("website", c.website), c.instagram && btn("instagram", c.instagram), c.facebook && btn("facebook", c.facebook)].filter(Boolean).join("");
   const services = ltx(x, "services");
-  return `<div class="wrap"><article class="art"><div class="kick"><a href="${x.kind === "biz" ? "#find/" + x.cat : "#community/" + x.type}">← ${esc(x.kind === "biz" ? t("cat_" + x.cat) : t("org_" + x.type))}</a></div>
-  <h1>${esc(x.name)}</h1><p class="lede">${esc(ltx(x, "desc"))}</p>
+  const evLine = x.kind === "event" ? `<p class="lede" style="font-weight:700">${esc(fmtDate(x.date))}${x.time ? " · " + esc(x.time) : ""} · ${esc(x.venue)}</p><p><b>${esc(t("f_org"))}:</b> ${esc(x.org)}${x.price ? ` · <b>${esc(t("f_price").split(" (")[0])}:</b> ${esc(x.price)}` : ""}</p>${x.link ? `<p><a class="btn tc" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${esc(t("f_link").split(" ")[0])} ↗</a></p>` : ""}` : "";
+  return `<div class="wrap"><article class="art"><div class="kick"><a href="${x.kind === "biz" ? "#find/" + x.cat : "#community" + (x.kind === "org" ? "/" + x.type : "")}">← ${esc(x.kind === "biz" ? t("cat_" + x.cat) : x.kind === "event" ? t("ev_" + x.type) : t("org_" + x.type))}</a></div>
+  <h1>${esc(x.name)}</h1>${evLine}<p class="lede">${esc(ltx(x, "desc"))}</p>
   <div class="meta"><span>${esc([x.area || x.city, nameOf(x.country)].join(", "))}</span><span class="lab">${esc(t("screenedMark"))}</span></div>
-  <h2 style="font-size:19px;margin-top:18px">${esc(t("contactT"))}</h2><div class="btns" style="margin:8px 0 14px">${buttons}</div>
+  ${buttons ? `<h2 style="font-size:19px;margin-top:18px">${esc(t("contactT"))}</h2><div class="btns" style="margin:8px 0 14px">${buttons}</div>` : ""}
   <div class="btns">${saveBtn("listing", x.id)}<button class="btn" type="button" data-share>${esc(t("share"))}</button></div>
   ${services ? `<h2 style="font-size:19px;margin-top:18px">${esc(t("services"))}</h2><ul>${services.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
   ${x.address ? `<p><b>${esc(t("address"))}:</b> ${esc(x.address)}</p>` : ""}${x.langs ? `<p><b>${esc(t("languages"))}:</b> ${esc(x.langs)}</p>` : ""}${ltx(x, "hours") ? `<p><b>${esc(t("hours"))}:</b> ${esc(ltx(x, "hours"))}</p>` : ""}${x.licence ? `<p><b>${esc(t("quals"))}:</b> ${esc(x.licence)}</p>` : ""}
-  <p class="muted">${esc(fmt(t("screenedOn"), {date: fmtDate(x.screened_on)}))}</p></article></div>`;
+  ${x.kind === "event" ? "" : ""}<p class="muted">${esc(fmt(t("screenedOn"), {date: fmtDate(x.screened_on)}))} <a href="#submit/correction" style="text-decoration:underline">${esc(t("k_correction"))}</a></p></article></div>`;
 }
 
 function vOpps(type){
@@ -397,7 +411,7 @@ function vCommunity(type){
   const p = place, ex = examples().filter(x => (x.kind === "org" || x.kind === "event") && inPlace(x, p) && (!type || x.type === type));
   return `<div class="wrap"><section class="hero"><div class="kick">${esc(placeName(p))}</div><h1 class="big">${esc(type ? t("org_" + type) : t("commT"))}</h1></section>
   <div class="chips" role="group">${["", ...ORG_TYPES].map(c => `<button type="button" data-go="#community${c ? "/" + c : ""}" aria-pressed="${(c || "") === (type || "")}">${esc(c ? t("org_" + c) : t("seeAll"))}</button>`).join("")}</div>
-  ${(() => { const real = realIn(p, x => x.kind === "org" && (!type || x.type === type)); return real.length ? `<ul class="list">${real.map(realItem).join("")}</ul><div class="btns" style="margin:12px 0">${submitBtn("organization", t("addOrg"))}${submitBtn("event", t("addEvent"))}</div>` : emptyBox(t("commEmpty"), t("commEmptyP"), submitBtn("organization", t("addOrg"), true) + submitBtn("event", t("addEvent"))); })()}
+  ${(() => { const real = realIn(p, x => (x.kind === "org" && (!type || x.type === type)) || (!type && x.kind === "event")).sort((a, b) => (a.kind === "event" ? 0 : 1) - (b.kind === "event" ? 0 : 1) || String(a.date || "").localeCompare(String(b.date || ""))); return real.length ? `<ul class="list">${real.map(realItem).join("")}</ul><div class="btns" style="margin:12px 0">${submitBtn("organization", t("addOrg"))}${submitBtn("event", t("addEvent"))}</div>` : emptyBox(t("commEmpty"), t("commEmptyP"), submitBtn("organization", t("addOrg"), true) + submitBtn("event", t("addEvent"))); })()}
   ${ex.length ? `<ul class="list">${ex.map(exItem).join("")}</ul>` : ""}
   <section class="sec">${secH(t("guide") + "s", null)}<ul class="list">${guidesFor(p, a => a.pack === "community" || a.section === "stories").slice(0, 6).map(guideItem).join("")}</ul></section></div>`;
 }
@@ -495,7 +509,7 @@ function vMe(flash){
 function field(name, label, type, opt){
   opt = opt || {};
   const req = opt.req ? ` required aria-required="true"` : "";
-  const lab = `<label for="f-${name}">${esc(label)}${opt.req ? " *" : ""}${opt.private ? ` <span class="private">private</span>` : ""}</label>`;
+  const lab = `<label for="f-${name}">${esc(label)}${opt.req ? " *" : ""}${opt.private ? ` <span class="private">${esc(t("privTag"))}</span>` : ""}</label>`;
   const help = opt.help ? `<small>${esc(opt.help)}</small>` : "";
   if (type === "select") return `<div class="f">${lab}<select id="f-${name}" name="${name}"${req}><option value=""></option>${opt.options.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("")}</select>${help}</div>`;
   if (type === "textarea") return `<div class="f">${lab}<textarea id="f-${name}" name="${name}" maxlength="${opt.max || 2000}"${req}></textarea>${help}</div>`;
@@ -503,24 +517,50 @@ function field(name, label, type, opt){
 }
 const countrySel = () => ALL.slice().sort((a, b) => a[lang].localeCompare(b[lang], lang)).map(c => [c.iso2, c[lang]]);
 const check = (name, label) => `<label class="chk"><input type="checkbox" name="${name}" required> <span>${esc(label)} *</span></label>`;
+// Founding-partner forms (Montréal/Laval pilot). On the live site they post to Netlify Forms: the
+// submission waits privately in the founder's Netlify account; nothing is public until he approves it
+// and the public fields are published (tools/listing_from_submission.py). Private fields never reach
+// the public site or the repository.
+const PILOT = ["business", "organization", "event", "correction"];
+const PILOT_CITIES = ["Montréal", "Laval"];
 function vSubmit(kind){
-  if (!kind) return `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("addT"))}</h1><p class="lede">${esc(t("addP"))}</p></section><ul class="list">${["business","organization","event","opportunity","request"].map(k => `<li><a class="item" href="#submit/${k}"><b>${esc(t("k_" + k))} →</b><span class="meta">${esc(t("kp_" + k))}</span></a></li>`).join("")}</ul></div>`;
-  const C = countrySel(), common = field("country", t("f_country"), "select", {req: 1, options: C}) + field("city", t("f_city"), "text", {req: kind !== "request"});
+  const open = k => !LIVE || PILOT.includes(k);
+  if (!kind) return `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("addT"))}</h1><p class="lede">${esc(t("addP"))}</p>${LIVE ? `<p class="muted">${esc(t("pilotNote"))}</p>` : ""}</section><ul class="list">${["business","organization","event","opportunity","request"].map(k => `<li><a class="item" href="#submit/${k}"><b>${esc(t("k_" + k))} →</b><span class="meta">${esc(t("kp_" + k))}${open(k) ? "" : " · " + esc(t("later"))}</span></a></li>`).join("")}</ul>
+    <p style="margin-top:18px"><a class="btn" href="#submit/correction">${esc(t("k_correction"))}</a></p></div>`;
+  const C = countrySel();
+  const place = LIVE && PILOT.includes(kind) ? field("city", t("f_city"), "select", {req: 1, options: PILOT_CITIES.map(c => [c, c])}) + `<input type="hidden" name="country" value="CA">`
+    : field("country", t("f_country"), "select", {req: 1, options: C}) + field("city", t("f_city"), "text", {req: kind !== "request"});
+  const common = place;
+  const contacts = field("whatsapp", t("f_whatsapp"), "tel", {help: t("f_intl")}) + field("phone", t("f_phone"), "tel", {help: t("f_intl")}) + field("email_public", t("f_email"), "email")
+    + field("website", t("f_site"), "url") + field("instagram", "Instagram", "url") + field("facebook", "Facebook", "url");
+  const address = field("address", t("f_address"), "text") + `<label class="chk"><input type="checkbox" name="address_public" value="yes"> <span>${esc(t("f_addressPublic"))}</span></label>`;
+  const privateBlock = (reg) => `<h2 style="font-size:19px;margin:22px 0 4px">${esc(t("privT"))}</h2><p class="muted" style="margin:0">${esc(t("privP"))}</p>`
+    + field("owner_name", t("f_ownerName"), "text", {req: 1, private: 1}) + field("owner_role", t("f_ownerRole"), "text", {private: 1}) + field("owner_email", t("f_contact"), "email", {req: 1, private: 1}) + field("owner_phone", t("f_ownerPhone"), "tel", {private: 1})
+    + (reg ? field(reg, t("f_" + reg), "text", {private: 1, help: t("f_" + reg + "Help")}) : "") + field("heard", t("f_heard"), "text", {private: 1});
+  const consent = `<div class="note" style="font-size:14.5px"><b>${esc(t("consentT"))}</b><br>${esc(t("consentText"))}</div><input type="hidden" name="consent_version" value="pilot-2026-12-20-${lang}"><label class="chk"><input type="checkbox" name="consent" value="yes" required> <span>${esc(t("f_consent"))} *</span></label>`;
   let body = "";
-  if (kind === "business") body = field("name", t("f_name"), "text", {req: 1}) + field("category", t("f_category"), "select", {req: 1, options: BIZ_CATS.map(c => [c, t("cat_" + c)])}) + `<div class="risk" id="reg-note" hidden>${esc(t("r_quals"))}</div>` + field("quals", t("f_quals"), "text", {help: t("regulated")})
-    + field("desc", t("f_desc"), "textarea", {req: 1, max: 2000}) + common + field("area", t("f_area"), "text") + field("services", t("f_services"), "text") + field("langs", t("f_langs"), "text") + field("site", t("f_site"), "url") + field("phone", t("f_phone"), "tel") + field("pubemail", t("f_email"), "email") + field("hours", t("f_hours"), "text")
-    + `<div class="f"><label>${esc(t("f_photos"))}</label><input type="file" disabled aria-describedby="ph-n"><small id="ph-n">${esc(t("f_photosNote"))}</small></div>` + field("contact", t("f_contact"), "email", {req: 1, private: 1}) + check("owner", t("f_owner")) + check("accurate", t("f_accurate"));
-  if (kind === "organization") body = field("name", t("f_name"), "text", {req: 1}) + field("type", t("f_type"), "select", {req: 1, options: ORG_TYPES.map(c => [c, t("org_" + c)])}) + field("desc", t("f_desc"), "textarea", {req: 1}) + common + field("activities", t("f_activities"), "text") + field("links", t("f_links"), "text")
-    + `<div class="risk">${esc(t("r_nofund"))}</div>` + field("contact", t("f_contact"), "email", {req: 1, private: 1}) + check("owner", t("f_owner")) + check("accurate", t("f_accurate"));
-  if (kind === "event") body = field("name", t("f_title"), "text", {req: 1}) + field("org", t("f_org"), "text", {req: 1}) + field("type", t("f_type"), "select", {req: 1, options: EV_TYPES.map(c => [c, t("ev_" + c)])}) + `<div class="f row"><div>${field("date", t("f_date"), "date", {req: 1, min: TODAY})}</div><div>${field("time", t("f_time"), "time")}</div></div>`
-    + common + field("venue", t("f_venue"), "text", {req: 1}) + field("desc", t("f_desc"), "textarea", {req: 1}) + field("price", t("f_price"), "text") + field("link", t("f_link"), "url") + field("contact", t("f_contact"), "email", {req: 1, private: 1}) + check("accurate", t("f_accurate"));
+  if (kind === "business") body = field("name", t("f_name"), "text", {req: 1}) + field("category", t("f_category"), "select", {req: 1, options: BIZ_CATS.filter(c => c !== "realestate" && c !== "health").map(c => [c, t("cat_" + c)])})
+    + `<div id="reg-note" hidden><div class="risk">${esc(t("r_quals"))}</div>${field("licence", t("f_quals"), "text", {help: t("regulated")})}</div>`
+    + field("desc", t("f_desc"), "textarea", {req: 1, max: 600}) + place + field("area", t("f_area"), "text") + address + field("services", t("f_services"), "text", {req: 1}) + field("langs", t("f_langs"), "text", {req: 1})
+    + contacts + field("hours", t("f_hours"), "text") + `<div class="f"><label>${esc(t("f_photos"))}</label><small>${esc(t("f_photosLater"))}</small></div>`
+    + privateBlock("neq") + check("owner", t("f_owner")) + consent;
+  if (kind === "organization") body = field("name", t("f_name"), "text", {req: 1}) + field("type", t("f_type"), "select", {req: 1, options: ORG_TYPES.map(c => [c, t("org_" + c)])}) + field("desc", t("f_desc"), "textarea", {req: 1, max: 600})
+    + place + field("area", t("f_area"), "text") + address + field("activities", t("f_activities"), "text", {req: 1}) + field("langs", t("f_langs"), "text", {req: 1}) + contacts
+    + `<div class="risk">${esc(t("r_nofund"))}</div>` + privateBlock("registration") + check("owner", t("f_owner")) + consent;
+  if (kind === "event") body = field("name", t("f_title"), "text", {req: 1}) + field("org", t("f_org"), "text", {req: 1}) + field("type", t("f_type"), "select", {req: 1, options: EV_TYPES.map(c => [c, t("ev_" + c)])})
+    + `<div class="f row"><div>${field("date", t("f_date"), "date", {req: 1, min: TODAY})}</div><div>${field("time", t("f_time"), "time")}</div></div>` + place + field("venue", t("f_venue"), "text", {req: 1})
+    + field("desc", t("f_desc"), "textarea", {req: 1, max: 600}) + field("price", t("f_price"), "text") + field("link", t("f_link"), "url") + field("langs", t("f_langs"), "text")
+    + privateBlock(null) + consent;
+  if (kind === "correction") body = field("profile", t("f_profile"), "text", {req: 1}) + field("request", t("f_requestType"), "select", {req: 1, options: [["correction", t("rq_correction")], ["removal", t("rq_removal")], ["report", t("rq_report")]]})
+    + field("details", t("f_details"), "textarea", {req: 1, max: 1500}) + field("owner_email", t("f_replyEmail"), "email", {req: 1, private: 1});
   if (kind === "opportunity") body = `<div class="risk">${esc(t("r_blocked"))}</div>` + field("type", t("f_type"), "select", {req: 1, options: OPP_TYPES.filter(x => x !== "request").map(c => [c, t("opp_" + c)])}) + field("name", t("f_title"), "text", {req: 1}) + field("desc", t("f_desc"), "textarea", {req: 1}) + common
     + field("elig", t("f_elig"), "text") + field("comp", t("f_comp"), "text") + field("apply", t("f_apply"), "text", {req: 1}) + field("expiry", t("f_expiry"), "date", {req: 1, min: TODAY}) + field("contact", t("f_contact"), "email", {req: 1, private: 1}) + check("nondisc", t("f_nondisc")) + check("accurate", t("f_accurate"));
   if (kind === "request") body = field("name", t("f_need"), "text", {req: 1}) + field("type", t("f_category"), "select", {req: 1, options: [...BIZ_CATS.map(c => ["biz-" + c, t("cat_" + c)]), ...ORG_TYPES.map(c => ["org-" + c, t("org_" + c)]), ["mentorship", t("opp_mentorship")], ["space", t("opp_space")]]}) + field("desc", t("f_desc"), "textarea", {req: 1, max: 1000}) + common
     + field("expiry", t("f_expiry"), "date", {req: 1, min: TODAY}) + field("contact", t("f_contact"), "email", {req: 1, private: 1}) + `<div class="risk">${esc(t("r_blocked"))}</div>` + check("nondisc", t("f_nondisc")) + check("accurate", t("f_accurate"));
-  return `<div class="wrap"><section class="hero"><div class="kick"><a href="#submit">← ${esc(t("addT"))}</a></div><h1 class="big">${esc(t("k_" + kind))}</h1><p class="lede">${esc(t("addP"))}</p></section>
-  ${LIVE ? `<div class="empty" role="note"><b>${esc(t("closedT"))}</b><p>${esc(t("closedP"))}</p></div>` : ""}
-  <form class="sub" data-submit="${kind}" novalidate${LIVE ? ` aria-describedby="closed"` : ""}>${body}<p class="muted" style="font-size:13.5px">* ${esc(t("required"))}</p><div class="btns"><button class="btn solid" type="submit"${LIVE ? " disabled" : ""}>${esc(LIVE ? t("closedT") : t("submit"))}</button></div><div id="form-err" class="err" role="alert"></div></form></div>`;
+  const closed = LIVE && !PILOT.includes(kind);
+  return `<div class="wrap"><section class="hero"><div class="kick"><a href="#submit">← ${esc(t("addT"))}</a></div><h1 class="big">${esc(t("k_" + kind))}</h1><p class="lede">${esc(kind === "correction" ? t("kp_correction") : t("addP"))}</p>${LIVE && !closed && kind !== "correction" ? `<p class="muted">${esc(t("pilotNote"))}</p>` : ""}</section>
+  ${closed ? `<div class="empty" role="note"><b>${esc(t("closedT"))}</b><p>${esc(t("closedP"))}</p></div>` : ""}
+  <form class="sub" name="${LIVE ? "partner-" + kind : kind}" data-submit="${kind}" novalidate><input type="hidden" name="form-name" value="partner-${kind}"><input type="hidden" name="lang" value="${lang}"><p hidden><label>Leave empty <input name="bot-field"></label></p>${body}<p class="muted" style="font-size:13.5px">* ${esc(t("required"))}</p><div class="btns"><button class="btn solid" type="submit"${closed ? " disabled" : ""}>${esc(closed ? t("closedT") : kind === "correction" ? t("send") : t("submit"))}</button></div><div id="form-err" class="err" role="alert"></div></form></div>`;
 }
 
 function vJourneys(){
@@ -600,11 +640,23 @@ document.addEventListener("submit", e => {
   if (f.dataset.place !== undefined) { setPlace(f.country.value, f.city.value.trim()); go("#home"); return; }
   if (f.dataset.inq !== undefined || f.dataset.rep !== undefined) { if (!f.reportValidity()) return; $("dlg-in").innerHTML = `<h2>${esc(t(f.dataset.inq !== undefined ? "inqT" : "repT"))}</h2><p>${esc(t("previewSent"))}</p><button class="btn solid" type="button" data-close>${esc(t("close"))}</button>`; return; }
   if (f.dataset.me !== undefined) { me = {origin: f.origin.value, dest: f.dest.value, city: f.city.value.trim(), situation: (f.situation && f.situation.value) || "", interests: []}; store.set("adunyaa.v2.me", me); if (me.dest) setPlace(me.dest, me.city); render(t("prefsSaved")); window.scrollTo(0, 0); return; }
-  if (f.dataset.submit && LIVE) return;
+  if (f.dataset.submit && LIVE && !PILOT.includes(f.dataset.submit)) return;
   if (f.dataset.submit) {
     const err = $("form-err"); err.textContent = "";
     if (!f.checkValidity()) { const bad = f.querySelector(":invalid"); err.textContent = `${t("required")}: ${bad && bad.labels && bad.labels[0] ? bad.labels[0].textContent.replace(" *", "").replace(/private$/, "").trim() : ""}`; bad && bad.focus(); return; }
-    if (f.dataset.submit === "business" && REGULATED.has(f.category.value) && !f.quals.value.trim()) { err.textContent = t("r_quals"); f.quals.focus(); return; }
+    if (f.dataset.submit === "business" && REGULATED.has(f.category.value) && !f.licence.value.trim()) { err.textContent = t("r_quals"); f.licence.focus(); return; }
+    if (["business", "organization"].includes(f.dataset.submit) && !["whatsapp", "phone", "email_public", "website", "instagram", "facebook"].some(k => f[k] && f[k].value.trim())) { err.textContent = t("needContact"); f.whatsapp.focus(); return; }
+    const intl = ["whatsapp", "phone", "owner_phone"].find(k => f[k] && f[k].value.trim() && !/^\+\d{8,15}$/.test(f[k].value.replace(/[\s().-]/g, "")));
+    if (intl) { err.textContent = t("f_intl"); f[intl].focus(); return; }
+    if (LIVE) {
+      const btn = f.querySelector("[type=submit]"); btn.disabled = true;
+      fetch("/", {method: "POST", headers: {"Content-Type": "application/x-www-form-urlencoded"}, body: new URLSearchParams(new FormData(f)).toString()})
+        .then(r => { if (!r.ok) throw new Error(r.status);
+          $("view").innerHTML = `<div class="wrap"><section class="hero"><div class="kick">${esc(t("k_" + f.dataset.submit))}</div><h1 class="big" style="font-size:32px">${esc(t(f.dataset.submit === "correction" ? "corrReceived" : "submitted"))}</h1><p class="lede">${esc(t(f.dataset.submit === "correction" ? "corrReceivedP" : "submittedLive"))}</p><div class="btns" style="margin-top:16px"><a class="btn solid" href="#home">${esc(t("navHome"))}</a></div></section></div>`;
+          window.scrollTo(0, 0); })
+        .catch(() => { btn.disabled = false; err.textContent = t("sendErr"); });
+      return;
+    }
     const blocked = /\b(visa|immigration guarantee|garanti|loan|prêt|invest(ment)? return|rendement|money transfer|transfert d'argent)\b/i;
     if ((f.dataset.submit === "opportunity" || f.dataset.submit === "request") && blocked.test(f.name.value + " " + f.desc.value)) { err.textContent = t("r_blocked"); return; }
     subs.push({kind: f.dataset.submit, title: f.name.value.trim(), on: TODAY}); store.set("adunyaa.v2.submissions", subs);

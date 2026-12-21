@@ -1,5 +1,71 @@
-{"note": "TEST FIXTURE ONLY — fictitious listings used by test_v2.py; never built into prototype/dist.",
+{
+ "note": "TEST FIXTURE ONLY — fictitious listings used by test_v2.py; never built into prototype/dist.",
  "listings": [
-  {"id": "test-salon-laval", "kind": "biz", "cat": "beauty", "name": "Test Fixture Salon", "desc": {"en": "Fixture for automated tests.", "fr": "Données de test automatisé."}, "services": {"en": ["Knotless braids"], "fr": ["Tresses sans nœuds"]}, "country": "CA", "city": "Laval", "area": "Laval", "langs": "FR · EN", "contact": {"whatsapp": "+15145550000", "website": "https://example.org"}, "screened_on": "2026-12-20", "consent_on": "2026-12-20", "founder_related": false},
-  {"id": "test-assoc-montreal", "kind": "org", "type": "cultural", "name": "Test Fixture Association", "desc": {"fr": "Données de test automatisé."}, "country": "CA", "city": "Montréal", "langs": "FR", "contact": {"email": "test@example.org"}, "screened_on": "2026-12-20", "consent_on": "2026-12-20", "founder_related": false}
- ]}
+  {
+   "id": "test-salon-laval",
+   "kind": "biz",
+   "cat": "beauty",
+   "name": "Test Fixture Salon",
+   "desc": {
+    "en": "Fixture for automated tests.",
+    "fr": "Données de test automatisé."
+   },
+   "services": {
+    "en": [
+     "Knotless braids"
+    ],
+    "fr": [
+     "Tresses sans nœuds"
+    ]
+   },
+   "country": "CA",
+   "city": "Laval",
+   "area": "Laval",
+   "langs": "FR · EN",
+   "contact": {
+    "whatsapp": "+15145550000",
+    "website": "https://example.org"
+   },
+   "screened_on": "2026-12-20",
+   "consent_on": "2026-12-20",
+   "founder_related": false
+  },
+  {
+   "id": "test-assoc-montreal",
+   "kind": "org",
+   "type": "cultural",
+   "name": "Test Fixture Association",
+   "desc": {
+    "fr": "Données de test automatisé."
+   },
+   "country": "CA",
+   "city": "Montréal",
+   "langs": "FR",
+   "contact": {
+    "email": "test@example.org"
+   },
+   "screened_on": "2026-12-20",
+   "consent_on": "2026-12-20",
+   "founder_related": false
+  },
+  {
+   "id": "test-event-montreal",
+   "kind": "event",
+   "type": "cultural",
+   "name": "Test Fixture Evening",
+   "org": "Test Fixture Association",
+   "date": "2027-03-14",
+   "time": "18:00",
+   "venue": "Montréal (test)",
+   "desc": {
+    "en": "Fixture event.",
+    "fr": "Événement de test."
+   },
+   "country": "CA",
+   "city": "Montréal",
+   "screened_on": "2026-12-20",
+   "consent_on": "2026-12-20",
+   "founder_related": false
+  }
+ ]
+}
