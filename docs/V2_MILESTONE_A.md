@@ -31,8 +31,8 @@ The live site (`main`, adunyaa.netlify.app) is unchanged. Nothing in V2 is deplo
   official resources, with type labels; understands needs ("braids", "mosquée", "contractor") and
   places ("Laval"); paid placement never affects order.
 - **Submissions**: business, organization, event, opportunity and community-request forms with
-  required fields, private contact, consent, regulated-category licence check, fundraising
-  restricted to the organization's own donation page, blocked categories (visas, loans, investment
+  required fields, private contact, consent, regulated-category licence check, no fundraising,
+  blocked categories (visas, loans, investment
   returns, money transfer), non-discrimination pledge, mandatory expiry for opportunities/requests.
 - **Article reader**: same sources, research date, change notice and approval line as the live site.
 
@@ -40,7 +40,7 @@ The live site (`main`, adunyaa.netlify.app) is unchanged. Nothing in V2 is deplo
 All new tables: RLS on, writes only through SECURITY DEFINER functions, every status change logged in
 `workflow_events`, contact details private by default, `is_fixture` for test rows.
 - `organizations` (owner, type: student/professional/cultural/worship/charity/support/education,
-  description, country/city/area, public links, `donation_url` (https, own domain), screening
+  description, country/city/area, public links, screening
   status, `risk_tier`).
 - `businesses` additions: `services text[]`, `service_area`, `languages text[]`, `opening_hours jsonb`
   (only when confirmed), `licence_number` + `licence_checked_at` (required for regulated categories),
@@ -67,7 +67,8 @@ All new tables: RLS on, writes only through SECURITY DEFINER functions, every st
 - **Empty marketplace**: there are no real listings yet; the preview shows honest empty states and,
   optionally, flagged illustrative examples with generic names. Real value needs the founding
   partners recruited in parallel (20 businesses, 10 associations…).
-- **Trust and fraud**: immigration services, finance, property, health and fundraising need stronger
+- **No fundraising** (founder decision 2026-12-20): ADUNYAA hosts no donation campaigns.
+- **Trust and fraud**: immigration services, finance, property and health need stronger
   review. Phase 1 blocks visa/loan/investment/money-transfer listings and residential rentals
   (compliance review first).
 - **Privacy and law**: inquiries and reports hold personal data → retention policy, consent text,
