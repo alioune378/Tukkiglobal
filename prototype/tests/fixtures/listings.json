@@ -66,6 +66,51 @@
    "screened_on": "2026-12-20",
    "consent_on": "2026-12-20",
    "founder_related": false
+  },
+  {
+   "id": "test-job-new-york",
+   "kind": "job",
+   "name": "Test Fixture Cashier",
+   "employer": "Test Fixture Market",
+   "jobtype": "parttime",
+   "pay": "$18–20/hour",
+   "schedule": "Weekends",
+   "langs_req": "English, Wolof",
+   "langs_plus": "French",
+   "desc": {
+    "en": "Fixture for automated tests."
+   },
+   "country": "US",
+   "city": "New York",
+   "area": "Harlem",
+   "contact": {
+    "whatsapp": "+12125550000",
+    "link": "https://example.org/apply"
+   },
+   "expires": "2027-01-31",
+   "screened_on": "2026-12-20",
+   "consent_on": "2026-12-20",
+   "founder_related": false
+  },
+  {
+   "id": "test-job-expired-paris",
+   "kind": "job",
+   "name": "Expired Fixture Job",
+   "employer": "Test Fixture Paris",
+   "jobtype": "fulltime",
+   "pay": "12 €/h",
+   "desc": {
+    "fr": "Test."
+   },
+   "country": "FR",
+   "city": "Paris",
+   "contact": {
+    "email": "t@example.org"
+   },
+   "expires": "2026-12-01",
+   "screened_on": "2026-11-15",
+   "consent_on": "2026-11-15",
+   "founder_related": false
   }
  ]
 }

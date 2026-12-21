@@ -17,8 +17,12 @@ ORG_TYPES = {"student", "professional", "cultural", "worship", "charity", "suppo
 EV_TYPES = {"cultural", "networking", "religious", "education", "family"}
 REGULATED = {"realestate", "health", "construction", "pro"}
 ALLOWED = {"id", "kind", "cat", "type", "name", "desc", "services", "country", "city", "area", "address", "langs", "contact",
-           "hours", "licence", "screened_on", "consent_on", "founder_related", "date", "time", "venue", "org", "price", "link"}
-CONTACT = {"whatsapp", "phone", "email", "website", "instagram", "facebook"}
+           "hours", "licence", "screened_on", "consent_on", "founder_related", "date", "time", "venue", "org", "price", "link",
+           "employer", "jobtype", "pay", "schedule", "langs_req", "langs_plus", "expires"}
+CONTACT = {"whatsapp", "phone", "email", "website", "instagram", "facebook", "link"}
+JOB_TYPES = {"fulltime", "parttime", "temporary", "contract"}
+JOB_CITIES = {("New York", "US"), ("Houston", "US"), ("Montréal", "CA"), ("Laval", "CA"), ("Paris", "FR"), ("London", "GB")}
+JOB_BLOCKED = re.compile(r"\b(only|uniquement|seulement)\b.{0,25}\b(senegal|sénégal|african|africain|muslim|musulman|christian|chrétien|nationals?|citizens?|men|women|hommes|femmes)|nationalit[yé]|application fee|frais (d.inscription|de dossier|de candidature)|pay to apply|deposit", re.I)
 PRIVATE_HINT = re.compile(r"owner|neq|private|personal|consent_text|notes", re.I)
 BLOCKED_WORDS = re.compile(r"\b(visa|immigration consult|loan|prêt|crédit rapide|invest(ment|issement)|transfert d.argent|money transfer|donat|collecte de fonds|fundrais)", re.I)
 
@@ -44,8 +48,23 @@ def validate(listings):
         if tag in ids:
             errs.append(f"{tag}: duplicate id")
         ids.add(tag)
-        if x.get("kind") not in ("biz", "org", "event"):
-            errs.append(f"{tag}: kind must be biz, org or event")
+        if x.get("kind") not in ("biz", "org", "event", "job"):
+            errs.append(f"{tag}: kind must be biz, org, event or job")
+        if x.get("kind") == "job":
+            if x.get("jobtype") not in JOB_TYPES:
+                errs.append(f"{tag}: unknown job type {x.get('jobtype')}")
+            for k in ("employer", "pay", "expires"):
+                if not x.get(k):
+                    errs.append(f"{tag}: job needs '{k}'")
+            if (x.get("city"), x.get("country")) not in JOB_CITIES:
+                errs.append(f"{tag}: jobs pilot cities only (New York, Houston, Montréal, Laval, Paris, London)")
+            try:
+                if (datetime.date.fromisoformat(x.get("expires", "")) - datetime.date.fromisoformat(x.get("screened_on", ""))).days > 61:
+                    errs.append(f"{tag}: a job posting runs 60 days at most")
+            except ValueError:
+                errs.append(f"{tag}: expires must be YYYY-MM-DD")
+            if JOB_BLOCKED.search(json.dumps([x.get("name"), x.get("desc"), x.get("langs_req"), x.get("langs_plus")], ensure_ascii=False)):
+                errs.append(f"{tag}: discriminatory restriction or candidate fee: not allowed")
         if x.get("kind") == "event":
             if x.get("type") not in EV_TYPES:
                 errs.append(f"{tag}: unknown event type {x.get('type')}")
@@ -60,7 +79,7 @@ def validate(listings):
             errs.append(f"{tag}: unknown organization type {x.get('type')}")
         if x.get("cat") in REGULATED and not x.get("licence"):
             errs.append(f"{tag}: regulated category needs the public licence or registration number")
-        for k in ("name", "country", "city", "screened_on", "consent_on") + (("langs",) if x.get("kind") != "event" else ()):
+        for k in ("name", "country", "city", "screened_on", "consent_on") + (("langs",) if x.get("kind") in ("biz", "org") else ()):
             if not x.get(k):
                 errs.append(f"{tag}: '{k}' is required")
         if not isinstance(x.get("desc"), dict) or not any(x["desc"].get(l) for l in ("en", "fr")):
@@ -71,7 +90,7 @@ def validate(listings):
         for k, v in c.items():
             if k not in CONTACT:
                 errs.append(f"{tag}: contact '{k}' not allowed")
-            elif k in ("website", "instagram", "facebook") and not str(v).startswith("https://"):
+            elif k in ("website", "instagram", "facebook", "link") and not str(v).startswith("https://"):
                 errs.append(f"{tag}: {k} must be an https link")
             elif k in ("whatsapp", "phone") and not re.fullmatch(r"\+\d{8,15}", str(v)):
                 errs.append(f"{tag}: {k} must be in international format, e.g. +15145551234")

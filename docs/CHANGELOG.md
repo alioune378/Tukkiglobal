@@ -1,6 +1,24 @@
 # ADUNYAA — Development changelog
 (Formerly TUKKI GLOBAL. Entries below 2026-12-20 use the old name and are kept as history.)
 
+## 2026-12-21 — Jobs pilot: screened job board in six cities
+
+- Founder decision: jobs first, as a screened job board (not a candidate database). Employers post
+  through a free bilingual form (Netlify form `partner-job`) for New York, Houston, Montréal, Laval,
+  Paris and London. Every posting waits privately until the founder approves it.
+- Required: job title, business name, type, city, real pay (amount or range and period), tasks,
+  at least one public way to apply, an end date (60 days max), and three pledges: real paid job
+  under local law; candidates never pay; selection on skills only, languages listed only when the
+  work needs them. Origin/nationality/religion/sex/age restrictions and candidate fees are refused
+  by the form and by the validator; a person still reviews every posting.
+- No job-seeker profiles or CVs are stored. Candidates contact the employer directly; ADUNYAA never
+  asks for immigration or work-permit status. Employer contact person and registration number stay
+  in Netlify; `tools/listing_from_submission.py` publishes public fields only to
+  `content/listings/jobs-pilot.json`.
+- Jobs appear on Home, Find work, Opportunities › Jobs and in search (by city, title or language),
+  each with a job page (pay, languages needed, end date, apply buttons, never-pay warning) and
+  disappear automatically after the end date.
+
 ## 2026-12-20 — Founding-partner forms (Netlify Forms) and events
 
 - Live bilingual forms for businesses (incl. professional services), organizations (incl. places of
