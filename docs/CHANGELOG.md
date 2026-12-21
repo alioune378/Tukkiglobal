@@ -1,6 +1,18 @@
 # ADUNYAA — Development changelog
 (Formerly TUKKI GLOBAL. Entries below 2026-12-20 use the old name and are kept as history.)
 
+## 2026-12-20 — ADUNYAA V2 live (founder approval)
+
+- adunyaa.netlify.app now serves V2: needs-first home (place, universal search, 12 needs),
+  Explore, local directory, Opportunities, Community & events, Play, My ADUNYAA, guide reader.
+- Live mode: no illustrative examples, no review tools, submission forms visible but closed
+  ("Submissions open soon"; nothing sent or stored) until accounts and screening (Milestone B).
+- Addresses from the previous site keep working (#guide/<slug> unchanged; #place/XX → Explore for
+  that country; #contribute-page → Add to ADUNYAA).
+- Previous editorial site kept: `python3 prototype/build.py --v1` (prototype/dist-v1) for tests and
+  rollback. Default build = V2 live; `--v2` = private preview with examples and journeys.
+- Still hidden from search engines (noindex), by founder decision.
+
 ## 2026-12-20 — Platform ready for editorial expansion (no redesign, no new content)
 
 - Header: fixed "France · UK · North America" replaced by "All destinations", which follows the
