@@ -94,5 +94,25 @@ with sync_playwright() as p:
     check("live: article addresses unchanged, sources and approval line shown", lv.locator(".srcs li").count() >= 2 and "Approved by" in lv.inner_text(".byline"))
     check("live: page title carries the tagline; no JS errors", "Your roots. Your world. Your community." in lv.title() or "Moving to Paris" in lv.title())
     check("live: no JS errors", not lerr, str(lerr))
+    # screened listings (fixture build: fictitious data, never published)
+    FX = ROOT / "dist-v2-fixture"
+    if FX.exists():
+        hf = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(FX)); hf.log_message = lambda *a: None
+        srv4 = http.server.ThreadingHTTPServer(("127.0.0.1", 0), hf); threading.Thread(target=srv4.serve_forever, daemon=True).start()
+        X = f"http://127.0.0.1:{srv4.server_address[1]}/"
+        fx = b.new_page(viewport={"width": 390, "height": 844}); ferr = []
+        fx.on("pageerror", lambda e: ferr.append(str(e)))
+        fx.goto(X); fx.click("button[data-lang=en]"); fx.goto(X + "#explore"); fx.select_option("#pl-c", "CA"); fx.fill("#pl-city", "Laval"); fx.click("form[data-place] [type=submit]"); fx.wait_for_timeout(150)
+        check("listings: Laval home shows the screened salon with a 'Screened' mark and real counts", "Test Fixture Salon" in fx.inner_text("#view") and fx.locator(".cats a[href='#find/beauty'] span").last.inner_text() == "1")
+        fx.goto(X + "#search/braids%20Laval"); fx.wait_for_timeout(120)
+        check("listings: search 'braids Laval' finds the screened salon", fx.locator("a[href='#biz/test-salon-laval']").count() >= 1 and "1 screened" in fx.inner_text("#view .empty"))
+        fx.goto(X + "#biz/test-salon-laval"); fx.wait_for_timeout(120)
+        wa = fx.get_attribute("a[href^='https://wa.me/']", "href")
+        check("listing page: WhatsApp opens a message that starts 'Hi, I found you on ADUNYAA.'", wa == "https://wa.me/15145550000?text=Hi%2C%20I%20found%20you%20on%20ADUNYAA.")
+        check("listing page: screening date and 'no ranking by payment' shown; no private fields", "Screened by ADUNYAA on December 20, 2026" in fx.inner_text("#view") and "does not rank by payment" in fx.inner_text("#view"))
+        fx.goto(X + "#community/cultural"); fx.wait_for_timeout(120)
+        check("listings: organizations appear under Community", "Test Fixture Association" in fx.inner_text("#view"))
+        check("listings: no JS errors", not ferr, str(ferr))
+    check("live build carries only the real pilot listings file (no test fixtures)", "Test Fixture" not in LJS)
     b.close()
 print(f"\n{P} passed, {F} failed"); sys.exit(1 if F else 0)

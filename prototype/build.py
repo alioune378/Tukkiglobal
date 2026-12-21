@@ -74,6 +74,10 @@ jsubs = {
 }
 if V2:
     jsubs["{{MODE}}"] = "preview" if V2_PREVIEW else "live"
+    import listings as listings_mod   # tools/listings.py: screened listings, public fields only
+    FIXTURE = "--fixture-listings" in sys.argv   # tests only: fictitious listings, output dist-v2-fixture
+    lst = listings_mod.validate(listings_mod.load(ROOT / "prototype/tests/fixtures/listings.json" if FIXTURE else None))
+    jsubs["{{LISTINGS_JSON}}"] = json.dumps(lst, ensure_ascii=False).replace("</", "<\\/")
 if not SAMPLES:
     cols = content_import.load_collections()
     for c in cols:
@@ -102,7 +106,7 @@ for k, v in jsubs.items():
     assert k in js, k
     js = js.replace(k, v)
 assert "{{" not in html and "{{" not in js
-out = ROOT / "prototype" / ("dist-v2" if V2_PREVIEW else "dist" if V2 else "dist-v1" if V1 else "dist-staging" if STAGING else "dist-samples") / "index.html"
+out = ROOT / "prototype" / ("dist-v2-fixture" if V2 and "--fixture-listings" in sys.argv else "dist-v2" if V2_PREVIEW else "dist" if V2 else "dist-v1" if V1 else "dist-staging" if STAGING else "dist-samples") / "index.html"
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(html, encoding="utf-8")
 (out.parent / "app.js").write_text(js, encoding="utf-8")

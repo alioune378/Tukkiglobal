@@ -1,0 +1,4 @@
+{
+  "note": "Screened listings for the Montréal/Laval pilot. PUBLIC FIELDS ONLY: this repository is public. Owner names, private phones/emails, NEQ and consent messages stay in the founder's private records. Add a listing only after the screening checklist is complete and written consent is on file. Validate with: python3 tools/listings.py",
+  "listings": []
+}

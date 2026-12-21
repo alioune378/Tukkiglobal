@@ -1,6 +1,16 @@
 # ADUNYAA — Development changelog
 (Formerly TUKKI GLOBAL. Entries below 2026-12-20 use the old name and are kept as history.)
 
+## 2026-12-20 — Montréal/Laval pilot: screened listings by hand
+
+- `content/listings/*.json` (public fields only; the repository is public) + `tools/listings.py`
+  validator: refuses private fields, regulated categories without a licence number, non-https
+  links, non-international phone numbers, future dates and blocked categories.
+- V2 shows screened listings with real counts in Home, Explore, Find, Community and search, and a
+  shareable profile page `#biz/<id>`; contact buttons open a message starting "Hi, I found you on
+  ADUNYAA" so owners can count contacts. Pilot kit (outreach, intake, consent, screening, tracker)
+  kept in the founder's ADUNYAA documents.
+
 ## 2026-12-20 — Fundraising removed (founder decision)
 
 - No donation fields, fundraising event type or donation campaigns anywhere on ADUNYAA; organization

@@ -89,6 +89,7 @@ en: {
   jT:"The four journeys", jP:"Each journey starts from a real situation and uses real approved ADUNYAA content. Directory and opportunity results are empty or illustrative until real listings are screened.",
   j1:"A newcomer from Senegal arriving in Montréal", j2:"A student from Cameroon starting in Paris", j3:"A consumer looking for a braiding salon in Laval", j4:"A business owner and an association adding themselves",
   jStart:"Start this journey",
+  screenedMark:"Screened", screenedOn:"Screened by ADUNYAA on {date}. Free listing; ADUNYAA does not rank by payment.", greet:"Hi, I found you on ADUNYAA.", c_whatsapp:"WhatsApp", c_phone:"Call", c_email:"Email", c_website:"Website", c_instagram:"Instagram", c_facebook:"Facebook", address:"Address", contactT:"Contact",
   liveTag:"BETA", liveText:"ADUNYAA is opening city by city. The directory and opportunities fill up as listings are screened.",
   closedT:"Submissions open soon", closedP:"We are preparing screening with our first partners in Montréal/Laval, the United States and Dakar. This form shows what we will ask; nothing you type here is sent or stored yet.",
   footLive:"ADUNYAA — Your roots. Your world. Your community. Guides researched from official sources; listings appear only after screening; sponsored content is always labelled.",
@@ -151,6 +152,7 @@ fr: {
   jT:"Les quatre parcours", jP:"Chaque parcours part d’une situation réelle et utilise du contenu ADUNYAA réel et approuvé. Les résultats d’annuaire et d’opportunités sont vides ou illustratifs tant qu’aucune vraie fiche n’est vérifiée.",
   j1:"Un nouvel arrivant du Sénégal qui s’installe à Montréal", j2:"Une étudiante camerounaise qui commence à Paris", j3:"Une personne qui cherche un salon de tresses à Laval", j4:"Une entrepreneure et une association qui s’inscrivent",
   jStart:"Commencer ce parcours",
+  screenedMark:"Vérifiée", screenedOn:"Vérifiée par ADUNYAA le {date}. Fiche gratuite ; ADUNYAA ne classe pas selon un paiement.", greet:"Bonjour, je vous ai trouvé sur ADUNYAA.", c_whatsapp:"WhatsApp", c_phone:"Appeler", c_email:"Courriel", c_website:"Site web", c_instagram:"Instagram", c_facebook:"Facebook", address:"Adresse", contactT:"Contact",
   liveTag:"BÊTA", liveText:"ADUNYAA ouvre ville par ville. L’annuaire et les opportunités se remplissent au fil des fiches vérifiées.",
   closedT:"Les inscriptions ouvrent bientôt", closedP:"Nous préparons la vérification avec nos premiers partenaires à Montréal/Laval, aux États-Unis et à Dakar. Ce formulaire montre ce que nous demanderons ; rien de ce que vous saisissez n’est envoyé ni conservé pour l’instant.",
   footLive:"ADUNYAA — Vos racines. Votre monde. Votre communauté. Guides documentés à partir de sources officielles ; fiches publiées seulement après vérification ; contenu sponsorisé toujours indiqué.",
@@ -225,7 +227,14 @@ const EXAMPLES = [
   {kind:"opp", id:"ex-mentor", type:"mentorship", country:"FR", city:"Paris", expires:"2027-03-01", name:{en:"Example: mentoring for engineering students", fr:"Exemple : mentorat pour étudiants en ingénierie"}, desc:{en:"Mentorship listing layout: who can apply, how and until when.", fr:"Annonce de mentorat : qui peut postuler, comment et jusqu’à quand."}, kw:"mentor mentorat student étudiant engineering ingénierie"}
 ];
 const examples = () => illusOn ? EXAMPLES.filter(x => x.kind !== "event" || x.date >= TODAY).filter(x => !x.expires || x.expires >= TODAY) : [];
-const LISTINGS = [];   // real screened listings: none yet (they come from the database in Milestone B)
+const LISTINGS = [];   // screened listings (content/listings, public fields only)
+
+// --- screened listings ---
+const realIn = (p, f) => LISTINGS.filter(x => inPlace(x, p) && (!f || f(x)));
+const nBiz = (c, p) => realIn(p, x => x.kind === "biz" && (!c || x.cat === c)).length;
+const nOrg = (o, p) => realIn(p, x => x.kind === "org" && (!o || x.type === o)).length;
+const ltx = (x, k) => x[k] ? (x[k][lang] || x[k].en || x[k].fr) : null;
+const realItem = x => `<li><a class="item" href="#biz/${x.id}"><span class="type ${x.kind === "biz" ? "biz" : "org"}">${esc(t(x.kind === "biz" ? "listing" : "org"))}</span><b>${esc(x.name)}</b><span class="meta"><span>${esc([x.city, nameOf(x.country)].join(", "))}</span><span>${esc(x.kind === "biz" ? t("cat_" + x.cat) : t("org_" + x.type))}</span><span class="lab">${esc(t("screenedMark"))}</span></span></a></li>`;
 
 // --- geography ------------------------------------------------------------------------------
 function applies(a, p){
@@ -284,8 +293,8 @@ function vHome(){
   <section class="sec">${secH(p.country ? fmt(t("startHere"), {place: placeName(p)}) : t("startHereAny"), p.country ? "#explore" : "#need/newhere")}<ul class="list">${starters.map(guideItem).join("")}</ul></section>
   <div class="cols">
   <section class="sec">${secH(p.country ? fmt(t("nearYouIn"), {place: placeName(p)}) : t("nearYou"), "#find")}
-    <div class="cats">${["grocery","restaurant","beauty","pro","construction","training"].map(c => `<a href="#find/${c}"><span>${esc(t("cat_" + c))}</span><span>0</span></a>`).join("")}</div>
-    ${emptyBox(t("dirEmpty"), t("dirEmptyP"), submitBtn("business", t("listBiz"), true) + submitBtn("organization", t("addOrg")))}
+    <div class="cats">${["grocery","restaurant","beauty","pro","construction","training"].map(c => `<a href="#find/${c}"><span>${esc(t("cat_" + c))}</span><span>${nBiz(c, p)}</span></a>`).join("")}</div>
+    ${realIn(p).length ? `<ul class="list">${realIn(p).slice(0, 5).map(realItem).join("")}</ul><div class="btns" style="margin:10px 0">${submitBtn("business", t("listBiz"))}</div>` : emptyBox(t("dirEmpty"), t("dirEmptyP"), submitBtn("business", t("listBiz"), true) + submitBtn("organization", t("addOrg")))}
     ${exBiz.length ? `<ul class="list">${exBiz.slice(0, 2).map(exItem).join("")}</ul>` : ""}</section>
   <section class="sec">${secH(t("oppT"), "#opportunities")}
     ${emptyBox(t("oppEmpty"), t("oppEmptyP"), submitBtn("opportunity", t("postOpp"), true) + submitBtn("request", t("postReq")))}
@@ -310,7 +319,7 @@ function vNeed(k){
   return `<div class="wrap"><section class="hero"><div class="kick"><a href="#home">← ${esc(t("navHome"))}</a> · ${esc(placeName(p))}</div><h1 class="big">${esc(t("n_" + k))}</h1></section>
   ${k === "immigration" ? `<div class="risk">${esc(t("r_blocked"))}</div>` : ""}
   ${guides.length ? `<section class="sec">${secH(t("guide") + "s", null)}<ul class="list">${guides.slice(0, 12).map(guideItem).join("")}</ul></section>` : ""}
-  ${n.biz.length || n.orgs.length ? `<section class="sec">${secH(t("nearYou"), "#find")}<div class="cats">${n.biz.slice(0, 8).map(c => `<a href="#find/${c}"><span>${esc(t("cat_" + c))}</span><span>0</span></a>`).join("")}${n.orgs.map(o => `<a href="#community/${o}"><span>${esc(t("org_" + o))}</span><span>0</span></a>`).join("")}</div>${emptyBox(t("dirEmpty"), t("dirEmptyP"), n.biz.length ? submitBtn("business", t("listBiz"), true) : submitBtn("organization", t("addOrg"), true))}</section>` : ""}
+  ${n.biz.length || n.orgs.length ? `<section class="sec">${secH(t("nearYou"), "#find")}<div class="cats">${n.biz.slice(0, 8).map(c => `<a href="#find/${c}"><span>${esc(t("cat_" + c))}</span><span>${nBiz(c, p)}</span></a>`).join("")}${n.orgs.map(o => `<a href="#community/${o}"><span>${esc(t("org_" + o))}</span><span>${nOrg(o, p)}</span></a>`).join("")}</div>${(() => { const real = realIn(p, x => (x.kind === "biz" && n.biz.includes(x.cat)) || (x.kind === "org" && n.orgs.includes(x.type))); return real.length ? `<ul class="list">${real.map(realItem).join("")}</ul>` : emptyBox(t("dirEmpty"), t("dirEmptyP"), n.biz.length ? submitBtn("business", t("listBiz"), true) : submitBtn("organization", t("addOrg"), true)); })()}</section>` : ""}
   ${n.opps.length || n.events ? `<section class="sec">${secH(n.events && !n.opps.length ? t("commT") : t("oppT"), n.opps.length ? "#opportunities" : "#community")}${emptyBox(n.opps.length ? t("oppEmpty") : t("commEmpty"), n.opps.length ? t("oppEmptyP") : t("commEmptyP"), n.opps.length ? submitBtn("opportunity", t("postOpp"), true) + submitBtn("request", t("postReq")) : submitBtn("event", t("addEvent"), true))}</section>` : ""}
   ${ex.length ? `<ul class="list">${ex.map(exItem).join("")}</ul>` : ""}
   ${k === "housing" ? `<div class="risk">${esc(t("r_housing"))}</div>` : ""}
@@ -322,15 +331,15 @@ function vExplore(){
   const own = p.country ? ARTICLES.filter(a => specific(a, p)) : [];
   const covered = PACKS.filter(k => own.some(a => a.pack === k));
   const opts = list => list.slice().sort((a, b) => a[lang].localeCompare(b[lang], lang)).map(c => `<option value="${c.iso2}"${c.iso2 === p.country ? " selected" : ""}>${esc(c[lang])}</option>`).join("");
-  const cities = [...new Set(ARTICLES.filter(a => a.country === p.country && a.city).map(a => a.city).concat(examples().filter(x => x.country === p.country).map(x => x.city)))].sort();
+  const cities = [...new Set(ARTICLES.filter(a => a.country === p.country && a.city).map(a => a.city).concat(LISTINGS.filter(x => x.country === p.country).map(x => x.city), examples().filter(x => x.country === p.country).map(x => x.city)))].sort();
   return `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("exploreT"))}</h1><p class="lede">${esc(t("exploreP"))}</p>
   <form class="sub" data-place><div class="f row"><div><label for="pl-c">${esc(t("country"))}</label><select id="pl-c" name="country"><option value="">${esc(t("everywhere"))}</option><optgroup label="Africa">${opts(AFRICA)}</optgroup><optgroup label="Diaspora">${opts(PRIORITY.concat(OTHER))}</optgroup></select></div>
   <div><label for="pl-city">${esc(t("city"))}</label><input id="pl-city" name="city" type="text" list="pl-cities" value="${esc(p.city)}"><datalist id="pl-cities">${cities.map(c => `<option value="${esc(c)}">`).join("")}</datalist></div></div>
   <div class="btns"><button class="btn solid" type="submit">${esc(t("apply"))}</button>${p.country ? `<button class="btn" type="button" data-clear-place>${esc(t("clear"))}</button>` : ""}</div></form></section>
   ${p.country ? `<section class="sec"><div class="sec-h"><h2>${esc(placeName(p))}</h2></div><p><b>${esc(fmt(t("cov"), {k: covered.length}))}</b></p>
   <div class="cats" style="grid-template-columns:1fr">${PACKS.map(k => { const g = own.filter(a => a.pack === k); return `<div style="border-bottom:1px solid var(--rule);padding:10px 0"><b>${esc(t("pack_" + k))}</b>${g.length ? `<ul class="list">${g.map(guideItem).join("")}</ul>` : `<div class="muted">${esc(t("packNone"))}</div>`}</div>`; }).join("")}</div></section>` : ""}
-  <section class="sec">${secH(t("nearYou"), "#find")}<div class="cats">${BIZ_CATS.map(c => `<a href="#find/${c}"><span>${esc(t("cat_" + c))}</span><span>0</span></a>`).join("")}</div></section>
-  <section class="sec">${secH(t("commT"), "#community")}<div class="cats">${ORG_TYPES.map(o => `<a href="#community/${o}"><span>${esc(t("org_" + o))}</span><span>0</span></a>`).join("")}</div></section></div>`;
+  <section class="sec">${secH(t("nearYou"), "#find")}<div class="cats">${BIZ_CATS.map(c => `<a href="#find/${c}"><span>${esc(t("cat_" + c))}</span><span>${nBiz(c, p)}</span></a>`).join("")}</div></section>
+  <section class="sec">${secH(t("commT"), "#community")}<div class="cats">${ORG_TYPES.map(o => `<a href="#community/${o}"><span>${esc(t("org_" + o))}</span><span>${nOrg(o, p)}</span></a>`).join("")}</div></section></div>`;
 }
 
 function vFind(cat){
@@ -338,8 +347,7 @@ function vFind(cat){
   return `<div class="wrap"><section class="hero"><div class="kick">${esc(placeName(p))}</div><h1 class="big">${esc(cat ? t("cat_" + cat) : t("n_services"))}</h1></section>
   <div class="chips" role="group">${["", ...BIZ_CATS].map(c => `<button type="button" data-go="#find${c ? "/" + c : ""}" aria-pressed="${(c || "") === (cat || "")}">${esc(c ? t("cat_" + c) : t("seeAll"))}</button>`).join("")}</div>
   ${cat && REGULATED.has(cat) ? `<div class="risk">${esc(t("regulated"))}</div>` : ""}
-  <p class="muted">${esc(fmt(t("screenedN"), {n: 0}))}${ex.length ? " · " + esc(fmt(t("exN"), {n: ex.length})) : ""}</p>
-  ${emptyBox(t("dirEmpty"), t("dirEmptyP"), submitBtn("business", t("listBiz"), true))}
+  ${(() => { const real = realIn(p, x => x.kind === "biz" && (!cat || x.cat === cat)); return `<p class="muted">${esc(fmt(t("screenedN"), {n: real.length}))}${ex.length ? " · " + esc(fmt(t("exN"), {n: ex.length})) : ""}</p>` + (real.length ? `<ul class="list">${real.map(realItem).join("")}</ul><div class="btns" style="margin:12px 0">${submitBtn("business", t("listBiz"))}</div>` : emptyBox(t("dirEmpty"), t("dirEmptyP"), submitBtn("business", t("listBiz"), true))); })()}
   ${ex.length ? `<ul class="list">${ex.map(exItem).join("")}</ul>` : ""}</div>`;
 }
 
@@ -357,6 +365,24 @@ function vListing(id){
   <p class="muted">${esc(t("contactVia"))}</p></article></div>`;
 }
 
+function vBiz(id){
+  const x = LISTINGS.find(l => l.id === id);
+  if (!x) return `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("dirEmpty"))}</h1></section></div>`;
+  const msg = encodeURIComponent(t("greet")), c = x.contact || {};
+  const btn = (k, href, solid) => `<a class="btn${solid ? " tc" : ""}" href="${esc(href)}"${/^https/.test(href) ? ` target="_blank" rel="noopener noreferrer"` : ""}>${esc(t("c_" + k))}</a>`;
+  const buttons = [c.whatsapp && btn("whatsapp", `https://wa.me/${c.whatsapp.replace(/\D/g, "")}?text=${msg}`, true), c.phone && btn("phone", `tel:${c.phone}`), c.email && btn("email", `mailto:${c.email}?subject=ADUNYAA&body=${msg}`, !c.whatsapp),
+    c.website && btn("website", c.website), c.instagram && btn("instagram", c.instagram), c.facebook && btn("facebook", c.facebook)].filter(Boolean).join("");
+  const services = ltx(x, "services");
+  return `<div class="wrap"><article class="art"><div class="kick"><a href="${x.kind === "biz" ? "#find/" + x.cat : "#community/" + x.type}">← ${esc(x.kind === "biz" ? t("cat_" + x.cat) : t("org_" + x.type))}</a></div>
+  <h1>${esc(x.name)}</h1><p class="lede">${esc(ltx(x, "desc"))}</p>
+  <div class="meta"><span>${esc([x.area || x.city, nameOf(x.country)].join(", "))}</span><span class="lab">${esc(t("screenedMark"))}</span></div>
+  <h2 style="font-size:19px;margin-top:18px">${esc(t("contactT"))}</h2><div class="btns" style="margin:8px 0 14px">${buttons}</div>
+  <div class="btns">${saveBtn("listing", x.id)}<button class="btn" type="button" data-share>${esc(t("share"))}</button></div>
+  ${services ? `<h2 style="font-size:19px;margin-top:18px">${esc(t("services"))}</h2><ul>${services.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
+  ${x.address ? `<p><b>${esc(t("address"))}:</b> ${esc(x.address)}</p>` : ""}${x.langs ? `<p><b>${esc(t("languages"))}:</b> ${esc(x.langs)}</p>` : ""}${ltx(x, "hours") ? `<p><b>${esc(t("hours"))}:</b> ${esc(ltx(x, "hours"))}</p>` : ""}${x.licence ? `<p><b>${esc(t("quals"))}:</b> ${esc(x.licence)}</p>` : ""}
+  <p class="muted">${esc(fmt(t("screenedOn"), {date: fmtDate(x.screened_on)}))}</p></article></div>`;
+}
+
 function vOpps(type){
   const p = place, ex = examples().filter(x => x.kind === "opp" && inPlace(x, p) && (!type || x.type === type));
   return `<div class="wrap"><section class="hero"><div class="kick">${esc(placeName(p))}</div><h1 class="big">${esc(type ? t("opp_" + type) : t("oppT"))}</h1></section>
@@ -371,7 +397,7 @@ function vCommunity(type){
   const p = place, ex = examples().filter(x => (x.kind === "org" || x.kind === "event") && inPlace(x, p) && (!type || x.type === type));
   return `<div class="wrap"><section class="hero"><div class="kick">${esc(placeName(p))}</div><h1 class="big">${esc(type ? t("org_" + type) : t("commT"))}</h1></section>
   <div class="chips" role="group">${["", ...ORG_TYPES].map(c => `<button type="button" data-go="#community${c ? "/" + c : ""}" aria-pressed="${(c || "") === (type || "")}">${esc(c ? t("org_" + c) : t("seeAll"))}</button>`).join("")}</div>
-  ${emptyBox(t("commEmpty"), t("commEmptyP"), submitBtn("organization", t("addOrg"), true) + submitBtn("event", t("addEvent")))}
+  ${(() => { const real = realIn(p, x => x.kind === "org" && (!type || x.type === type)); return real.length ? `<ul class="list">${real.map(realItem).join("")}</ul><div class="btns" style="margin:12px 0">${submitBtn("organization", t("addOrg"))}${submitBtn("event", t("addEvent"))}</div>` : emptyBox(t("commEmpty"), t("commEmptyP"), submitBtn("organization", t("addOrg"), true) + submitBtn("event", t("addEvent"))); })()}
   ${ex.length ? `<ul class="list">${ex.map(exItem).join("")}</ul>` : ""}
   <section class="sec">${secH(t("guide") + "s", null)}<ul class="list">${guidesFor(p, a => a.pack === "community" || a.section === "stories").slice(0, 6).map(guideItem).join("")}</ul></section></div>`;
 }
@@ -396,14 +422,18 @@ function vSearch(q){
   const guides = content.length ? ARTICLES.filter(a => applies(a, qp) && content.every(w => hay(a).includes(w) || hay(a).includes(w.replace(/s$/, "")))).sort((x, y) => rank(y, qp) - rank(x, qp)) : [];
   const res = content.length ? RESOURCES.filter(x => content.every(w => f([x.title_en, x.title_fr, x.organization].join(" ")).includes(w))) : [];
   const ex = examples().filter(x => inPlace(x, qp) && content.some(w => f(x.kw + " " + x.name.en + " " + x.name.fr).includes(w)));
+  const lhay = x => f([x.name, JSON.stringify(x.desc || {}), JSON.stringify(x.services || {}), x.kind === "biz" ? T.en["cat_" + x.cat] + " " + T.fr["cat_" + x.cat] : T.en["org_" + x.type] + " " + T.fr["org_" + x.type], x.city, x.area || ""].join(" "));
+  const catQ = Object.keys(INTENT).find(k => INTENT[k].test(f(q))), orgQ = Object.keys(ORG_INTENT).find(k => ORG_INTENT[k].test(f(q)));
+  const real = realIn(qp, x => (catQ && x.cat === catQ) || (orgQ && x.type === orgQ) || (content.length && content.every(w => lhay(x).includes(w))));
   const cat = Object.keys(INTENT).find(k => INTENT[k].test(f(q))), org = Object.keys(ORG_INTENT).find(k => ORG_INTENT[k].test(f(q)));
-  const intent = cat || org ? `<div class="empty" style="border-color:#1f4f7a"><b>${esc(fmt(t("intentBiz"), {cat: cat ? t("cat_" + cat).toLowerCase() : t("org_" + org).toLowerCase(), where: qp.country ? fmt(t("inWhere"), {place: placeName(qp)}) : ""}))}</b><p>${esc(fmt(t("screenedN"), {n: 0}))} · ${esc(t("dirEmptyP"))}</p><div class="btns"><a class="btn solid" href="${cat ? "#find/" + cat : "#community/" + org}" data-setplace="${qp.country || ""}|${qp.city || ""}">${esc(cat ? t("cat_" + cat) : t("org_" + org))} →</a></div></div>` : "";
+  const intent = cat || org ? `<div class="empty" style="border-color:#1f4f7a"><b>${esc(fmt(t("intentBiz"), {cat: cat ? t("cat_" + cat).toLowerCase() : t("org_" + org).toLowerCase(), where: qp.country ? fmt(t("inWhere"), {place: placeName(qp)}) : ""}))}</b><p>${esc(fmt(t("screenedN"), {n: realIn(qp, x => (cat && x.cat === cat) || (org && x.type === org)).length}))} · ${esc(t("dirEmptyP"))}</p><div class="btns"><a class="btn solid" href="${cat ? "#find/" + cat : "#community/" + org}" data-setplace="${qp.country || ""}|${qp.city || ""}">${esc(cat ? t("cat_" + cat) : t("org_" + org))} →</a></div></div>` : "";
   const group = (title, items) => items ? `<section class="sec">${secH(title, null)}<ul class="list">${items}</ul></section>` : "";
-  const none = !guides.length && !res.length && !ex.length && !intent;
+  const none = !guides.length && !res.length && !ex.length && !intent && !real.length;
   return `<div class="wrap"><section class="hero"><h1 class="big" style="font-size:30px">${esc(t("searchT"))}</h1>
   <form class="search" role="search" data-search><label class="sr-only" for="q-s">${esc(t("searchAria"))}</label><input id="q-s" name="q" type="search" value="${esc(q)}" placeholder="${esc(t("searchPh"))}" autocomplete="off"><button type="submit" aria-label="${esc(t("searchAria"))}">→</button></form></section>
   ${q ? `<p><b>${esc(fmt(t("resultsFor"), {q}))}</b>${cityHit ? ` · ${esc(placeName(qp))}` : ""}</p>` : `<p class="muted">${esc(t("searchHint"))}</p>`}
   ${q && none ? `<p>${esc(fmt(t("noResults"), {q}))}</p>` : ""}${intent}
+  ${group(t("nearYou"), real.map(realItem).join(""))}
   ${group(t("guide") + "s", guides.slice(0, 12).map(guideItem).join(""))}
   ${group(t("illusFlag"), ex.map(exItem).join(""))}
   ${group(t("resT"), res.map(resItem).join(""))}
@@ -446,7 +476,7 @@ function vGuide(slug){
 // My ADUNYAA: optional preferences, saved items, my submissions
 function vMe(flash){
   const opts = (list, v) => list.slice().sort((a, b) => a[lang].localeCompare(b[lang], lang)).map(c => `<option value="${c.iso2}"${c.iso2 === v ? " selected" : ""}>${esc(c[lang])}</option>`).join("");
-  const savedHtml = saved.map(s => { if (s.kind === "guide") { const a = ARTICLES.find(x => x.slug === s.id); return a ? guideItem(a) : ""; } const x = EXAMPLES.find(e => e.id === s.id); return x && illusOn ? exItem(x) : ""; }).join("");
+  const savedHtml = saved.map(s => { if (s.kind === "guide") { const a = ARTICLES.find(x => x.slug === s.id); return a ? guideItem(a) : ""; } const real = LISTINGS.find(l => l.id === s.id); if (real) return realItem(real); const x = EXAMPLES.find(e => e.id === s.id); return x && illusOn ? exItem(x) : ""; }).join("");
   return `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("meT"))}</h1><p class="lede">${esc(t("meP"))}</p></section>
   ${flash ? `<div class="empty" role="status"><b>${esc(flash)}</b></div>` : ""}
   <form class="sub" data-me>
@@ -526,9 +556,9 @@ function render(flash){
   if (LIVE && (old === "#journeys" || old.startsWith("#listing/"))) history.replaceState(null, "", "#home");
   const h = decodeURIComponent(location.hash.slice(1) || "home"), [r, a] = [h.split("/")[0], h.split("/").slice(1).join("/")];
   const views = {home: vHome, need: () => vNeed(a), explore: vExplore, find: () => vFind(a), listing: () => vListing(a), opportunities: () => vOpps(a), community: () => vCommunity(a),
-    play: vPlay, search: () => vSearch(a), guide: () => vGuide(a), me: () => vMe(flash), submit: () => vSubmit(a), journeys: vJourneys};
+    play: vPlay, search: () => vSearch(a), guide: () => vGuide(a), biz: () => vBiz(a), me: () => vMe(flash), submit: () => vSubmit(a), journeys: vJourneys};
   $("view").innerHTML = (views[r] || vHome)();
-  const nav = {need: "home", find: "explore", listing: "explore", guide: "home", search: "home", submit: "me", journeys: "home"}[r] || r;
+  const nav = {need: "home", find: "explore", listing: "explore", biz: "explore", guide: "home", search: "home", submit: "me", journeys: "home"}[r] || r;
   document.querySelectorAll("[data-nav]").forEach(x => { if (x.dataset.nav === nav) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); });
   document.querySelectorAll("[data-t]").forEach(x => { x.textContent = t(x.dataset.t); });
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
@@ -536,7 +566,7 @@ function render(flash){
   if (LIVE) { document.querySelector(".pv .wrap").innerHTML = `<b>${esc(t("liveTag"))}</b><span>${esc(t("liveText"))}</span>`; }
   else $("illus-toggle").textContent = illusOn ? t("illusOn") : t("illusOff");
   $("foot").textContent = LIVE ? t("footLive") : t("foot");
-  document.title = (r === "guide" && ARTICLES.find(x => x.slug === a) ? tt(ARTICLES.find(x => x.slug === a)).title + " · " : "") + (LIVE ? "ADUNYAA — " + t("tagline") : "ADUNYAA V2 — preview");
+  document.title = (r === "guide" && ARTICLES.find(x => x.slug === a) ? tt(ARTICLES.find(x => x.slug === a)).title + " · " : r === "biz" && LISTINGS.find(x => x.id === a) ? LISTINGS.find(x => x.id === a).name + " · " : "") + (LIVE ? "ADUNYAA — " + t("tagline") : "ADUNYAA V2 — preview");
   const sel = $("f-category"); if (sel) sel.addEventListener("change", () => { $("reg-note").hidden = !REGULATED.has(sel.value); });
 }
 addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
