@@ -13,6 +13,8 @@ const PHOTOS = {{PHOTOS_JSON}};
 const ARTICLES = {{ARTICLES_JSON}};
 const RESOURCES = {{RESOURCES_JSON}};
 const ALL = AFRICA.concat(PRIORITY, OTHER);
+// "live" on adunyaa.netlify.app: no illustrative examples, no review tools, submissions not yet open.
+const LIVE = "{{MODE}}" === "live";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -26,7 +28,7 @@ let me = store.get("adunyaa.v2.me", {origin: "", dest: "", city: "", situation: 
 let place = store.get("adunyaa.v2.place", {country: me.dest || "", city: me.city || ""});
 let saved = store.get("adunyaa.v2.saved", []);
 let subs = store.get("adunyaa.v2.submissions", []);
-let illusOn = store.get("adunyaa.v2.illus", true);
+let illusOn = !LIVE && store.get("adunyaa.v2.illus", true);
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const T = {
@@ -87,6 +89,9 @@ en: {
   jT:"The four journeys", jP:"Each journey starts from a real situation and uses real approved ADUNYAA content. Directory and opportunity results are empty or illustrative until real listings are screened.",
   j1:"A newcomer from Senegal arriving in Montréal", j2:"A student from Cameroon starting in Paris", j3:"A consumer looking for a braiding salon in Laval", j4:"A business owner and an association adding themselves",
   jStart:"Start this journey",
+  liveTag:"BETA", liveText:"ADUNYAA is opening city by city. The directory and opportunities fill up as listings are screened.",
+  closedT:"Submissions open soon", closedP:"We are preparing screening with our first partners in Montréal/Laval, the United States and Dakar. This form shows what we will ask; nothing you type here is sent or stored yet.",
+  footLive:"ADUNYAA — Your roots. Your world. Your community. Guides researched from official sources; listings appear only after screening; sponsored content is always labelled.",
   foot:"ADUNYAA — Your roots. Your world. Your community. V2 private preview built from the live platform's approved content."
 },
 fr: {
@@ -146,6 +151,9 @@ fr: {
   jT:"Les quatre parcours", jP:"Chaque parcours part d’une situation réelle et utilise du contenu ADUNYAA réel et approuvé. Les résultats d’annuaire et d’opportunités sont vides ou illustratifs tant qu’aucune vraie fiche n’est vérifiée.",
   j1:"Un nouvel arrivant du Sénégal qui s’installe à Montréal", j2:"Une étudiante camerounaise qui commence à Paris", j3:"Une personne qui cherche un salon de tresses à Laval", j4:"Une entrepreneure et une association qui s’inscrivent",
   jStart:"Commencer ce parcours",
+  liveTag:"BÊTA", liveText:"ADUNYAA ouvre ville par ville. L’annuaire et les opportunités se remplissent au fil des fiches vérifiées.",
+  closedT:"Les inscriptions ouvrent bientôt", closedP:"Nous préparons la vérification avec nos premiers partenaires à Montréal/Laval, aux États-Unis et à Dakar. Ce formulaire montre ce que nous demanderons ; rien de ce que vous saisissez n’est envoyé ni conservé pour l’instant.",
+  footLive:"ADUNYAA — Vos racines. Votre monde. Votre communauté. Guides documentés à partir de sources officielles ; fiches publiées seulement après vérification ; contenu sponsorisé toujours indiqué.",
   foot:"ADUNYAA — Vos racines. Votre monde. Votre communauté. Aperçu privé V2 construit avec le contenu approuvé de la plateforme en ligne."
 }};
 const t = k => T[lang][k] ?? T.en[k] ?? k;
@@ -449,7 +457,7 @@ function vMe(flash){
     <div class="btns"><button class="btn solid" type="submit">${esc(t("savePrefs"))}</button><button class="btn" type="button" data-forget>${esc(t("resetPrefs"))}</button></div>
   </form>
   <section class="sec">${secH(t("savedT"), null)}${savedHtml ? `<ul class="list">${savedHtml}</ul>` : `<p class="muted">${esc(t("savedNone"))}</p>`}</section>
-  <section class="sec" id="my-subs">${secH(t("subsT"), null)}${subs.length ? `<ul class="list">${subs.slice().reverse().map(s => `<li class="item"><span class="type opp">${esc(t("k_" + s.kind))}</span><b>${esc(s.title)}</b><span class="meta"><span class="lab">${esc(t("pending"))}</span><span>${esc(fmtDate(s.on))}</span><span>${esc(t("previewOnly"))}</span></span></li>`).join("")}</ul>` : `<p class="muted">${esc(t("subsNone"))}</p>`}
+  <section class="sec" id="my-subs"${LIVE ? " hidden" : ""}>${secH(t("subsT"), null)}${subs.length ? `<ul class="list">${subs.slice().reverse().map(s => `<li class="item"><span class="type opp">${esc(t("k_" + s.kind))}</span><b>${esc(s.title)}</b><span class="meta"><span class="lab">${esc(t("pending"))}</span><span>${esc(fmtDate(s.on))}</span><span>${esc(t("previewOnly"))}</span></span></li>`).join("")}</ul>` : `<p class="muted">${esc(t("subsNone"))}</p>`}
   <div class="btns">${["business","organization","event","opportunity","request"].map(k => submitBtn(k, t("k_" + k))).join("")}</div></section></div>`;
 }
 
@@ -481,7 +489,8 @@ function vSubmit(kind){
   if (kind === "request") body = field("name", t("f_need"), "text", {req: 1}) + field("type", t("f_category"), "select", {req: 1, options: [...BIZ_CATS.map(c => ["biz-" + c, t("cat_" + c)]), ...ORG_TYPES.map(c => ["org-" + c, t("org_" + c)]), ["mentorship", t("opp_mentorship")], ["space", t("opp_space")]]}) + field("desc", t("f_desc"), "textarea", {req: 1, max: 1000}) + common
     + field("expiry", t("f_expiry"), "date", {req: 1, min: TODAY}) + field("contact", t("f_contact"), "email", {req: 1, private: 1}) + `<div class="risk">${esc(t("r_blocked"))}</div>` + check("nondisc", t("f_nondisc")) + check("accurate", t("f_accurate"));
   return `<div class="wrap"><section class="hero"><div class="kick"><a href="#submit">← ${esc(t("addT"))}</a></div><h1 class="big">${esc(t("k_" + kind))}</h1><p class="lede">${esc(t("addP"))}</p></section>
-  <form class="sub" data-submit="${kind}" novalidate>${body}<p class="muted" style="font-size:13.5px">* ${esc(t("required"))}</p><div class="btns"><button class="btn solid" type="submit">${esc(t("submit"))}</button></div><div id="form-err" class="err" role="alert"></div></form></div>`;
+  ${LIVE ? `<div class="empty" role="note"><b>${esc(t("closedT"))}</b><p>${esc(t("closedP"))}</p></div>` : ""}
+  <form class="sub" data-submit="${kind}" novalidate${LIVE ? ` aria-describedby="closed"` : ""}>${body}<p class="muted" style="font-size:13.5px">* ${esc(t("required"))}</p><div class="btns"><button class="btn solid" type="submit"${LIVE ? " disabled" : ""}>${esc(LIVE ? t("closedT") : t("submit"))}</button></div><div id="form-err" class="err" role="alert"></div></form></div>`;
 }
 
 function vJourneys(){
@@ -509,6 +518,12 @@ function vJourneys(){
 // --- router ---------------------------------------------------------------------------------
 function render(flash){
   document.documentElement.lang = lang;
+  // addresses from the previous site keep working
+  const old = location.hash;
+  if (old.startsWith("#place/")) { setPlace(old.slice(7, 9).toUpperCase(), ""); history.replaceState(null, "", "#explore"); }
+  else if (old === "#contribute-page" || old === "#contribute") history.replaceState(null, "", "#submit");
+  else if (["#article", "#guides", "#stories", "#businesses", "#destinations", "#resources", "#how", "#credits"].includes(old)) history.replaceState(null, "", old === "#businesses" ? "#find" : old === "#destinations" ? "#explore" : old === "#stories" ? "#play" : "#home");
+  if (LIVE && (old === "#journeys" || old.startsWith("#listing/"))) history.replaceState(null, "", "#home");
   const h = decodeURIComponent(location.hash.slice(1) || "home"), [r, a] = [h.split("/")[0], h.split("/").slice(1).join("/")];
   const views = {home: vHome, need: () => vNeed(a), explore: vExplore, find: () => vFind(a), listing: () => vListing(a), opportunities: () => vOpps(a), community: () => vCommunity(a),
     play: vPlay, search: () => vSearch(a), guide: () => vGuide(a), me: () => vMe(flash), submit: () => vSubmit(a), journeys: vJourneys};
@@ -518,9 +533,10 @@ function render(flash){
   document.querySelectorAll("[data-t]").forEach(x => { x.textContent = t(x.dataset.t); });
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   $("place-label").textContent = place.country ? placeName(place) : t("choosePlace");
-  $("illus-toggle").textContent = illusOn ? t("illusOn") : t("illusOff");
-  $("foot").textContent = t("foot");
-  document.title = (r === "guide" && ARTICLES.find(x => x.slug === a) ? tt(ARTICLES.find(x => x.slug === a)).title + " · " : "") + "ADUNYAA V2 — preview";
+  if (LIVE) { document.querySelector(".pv .wrap").innerHTML = `<b>${esc(t("liveTag"))}</b><span>${esc(t("liveText"))}</span>`; }
+  else $("illus-toggle").textContent = illusOn ? t("illusOn") : t("illusOff");
+  $("foot").textContent = LIVE ? t("footLive") : t("foot");
+  document.title = (r === "guide" && ARTICLES.find(x => x.slug === a) ? tt(ARTICLES.find(x => x.slug === a)).title + " · " : "") + (LIVE ? "ADUNYAA — " + t("tagline") : "ADUNYAA V2 — preview");
   const sel = $("f-category"); if (sel) sel.addEventListener("change", () => { $("reg-note").hidden = !REGULATED.has(sel.value); });
 }
 addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
@@ -554,6 +570,7 @@ document.addEventListener("submit", e => {
   if (f.dataset.place !== undefined) { setPlace(f.country.value, f.city.value.trim()); go("#home"); return; }
   if (f.dataset.inq !== undefined || f.dataset.rep !== undefined) { if (!f.reportValidity()) return; $("dlg-in").innerHTML = `<h2>${esc(t(f.dataset.inq !== undefined ? "inqT" : "repT"))}</h2><p>${esc(t("previewSent"))}</p><button class="btn solid" type="button" data-close>${esc(t("close"))}</button>`; return; }
   if (f.dataset.me !== undefined) { me = {origin: f.origin.value, dest: f.dest.value, city: f.city.value.trim(), situation: (f.situation && f.situation.value) || "", interests: []}; store.set("adunyaa.v2.me", me); if (me.dest) setPlace(me.dest, me.city); render(t("prefsSaved")); window.scrollTo(0, 0); return; }
+  if (f.dataset.submit && LIVE) return;
   if (f.dataset.submit) {
     const err = $("form-err"); err.textContent = "";
     if (!f.checkValidity()) { const bad = f.querySelector(":invalid"); err.textContent = `${t("required")}: ${bad && bad.labels && bad.labels[0] ? bad.labels[0].textContent.replace(" *", "").replace(/private$/, "").trim() : ""}`; bad && bad.focus(); return; }

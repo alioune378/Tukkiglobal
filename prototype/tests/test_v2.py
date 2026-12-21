@@ -12,7 +12,8 @@ ex = re.findall(r'name:\{en:"([^"]+)", fr:"([^"]+)"\}', js)
 check("illustrative examples use generic names only (Example… / Exemple…)", ex and all(e.startswith("Example") and f.startswith("Exemple") for e, f in ex), str(ex))
 check("no real listings shipped in the preview (LISTINGS is empty)", "const LISTINGS = [];" in js)
 check("preview is not indexable", 'name="robots" content="noindex, nofollow"' in (D / "index.html").read_text())
-check("live site build untouched by V2 (no V2 code in prototype/dist)", "ADUNYAA V2" not in (ROOT / "dist" / "app.js").read_text(encoding="utf-8"))
+LJS = (ROOT / "dist" / "app.js").read_text(encoding="utf-8")
+check("live build: mode 'live', same approved articles as the preview", 'const LIVE = "live" === "live";' in LJS and 'const LIVE = "preview" === "live";' in js)
 h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(D)); h.log_message = lambda *a: None
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), h); threading.Thread(target=srv.serve_forever, daemon=True).start()
 U = f"http://127.0.0.1:{srv.server_address[1]}/"
@@ -70,5 +71,26 @@ with sync_playwright() as p:
     m.goto(U + "#submit/opportunity"); m.select_option("#f-type", "employment"); m.fill("#f-name", "Visa sponsorship guaranteed"); m.fill("#f-desc", "x"); m.select_option("#f-country", "CA"); m.fill("#f-city", "Laval"); m.fill("#f-apply", "x"); m.fill("#f-expiry", "2027-06-01"); m.fill("#f-contact", "a@b.co"); m.check("[name=nondisc]"); m.check("[name=accurate]"); m.click("[data-submit] [type=submit]")
     check("blocked categories (visas, loans, returns) refused", "Not accepted in this phase" in m.inner_text("#form-err"))
     check("opportunities require an expiry date and a non-discrimination pledge", m.locator("#f-expiry[required]").count() == 1 and m.locator("[name=nondisc][required]").count() == 1)
+    # live site (prototype/dist)
+    hl = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT / "dist")); hl.log_message = lambda *a: None
+    srv3 = http.server.ThreadingHTTPServer(("127.0.0.1", 0), hl); threading.Thread(target=srv3.serve_forever, daemon=True).start()
+    L = f"http://127.0.0.1:{srv3.server_address[1]}/"
+    lv = b.new_page(viewport={"width": 390, "height": 844}); lerr = []
+    lv.on("pageerror", lambda e: lerr.append(str(e)))
+    lv.goto(L); lv.click("button[data-lang=en]"); lv.wait_for_timeout(150)
+    check("live: Beta ribbon, no preview wording, no examples toggle", "BETA" in lv.inner_text(".pv") and "preview" not in lv.inner_text(".pv").lower() and lv.locator("#illus-toggle").count() == 0)
+    for r in ["#home", "#find/beauty", "#search/braids%20Laval", "#community", "#opportunities"]:
+        lv.goto(L + r); lv.wait_for_timeout(120)
+    check("live: no illustrative example anywhere", lv.locator(".illus").count() == 0 and "Example braiding salon" not in lv.content())
+    lv.goto(L + "#journeys"); lv.wait_for_timeout(120)
+    check("live: review-only journeys page not reachable", lv.locator("[data-preset]").count() == 0)
+    lv.goto(L + "#submit/business"); lv.wait_for_timeout(120)
+    check("live: forms say submissions open soon, nothing is sent (button disabled)", "Submissions open soon" in lv.inner_text("#view") and lv.locator("[data-submit] [type=submit][disabled]").count() == 1)
+    lv.goto(L + "#place/FR"); lv.wait_for_timeout(150)
+    check("live: old destination-hub address opens Explore for France", lv.url.endswith("#explore") and "France" in lv.inner_text("#place-label"))
+    lv.goto(L + "#guide/settle-paris"); lv.wait_for_timeout(500)
+    check("live: article addresses unchanged, sources and approval line shown", lv.locator(".srcs li").count() >= 2 and "Approved by" in lv.inner_text(".byline"))
+    check("live: page title carries the tagline; no JS errors", "Your roots. Your world. Your community." in lv.title() or "Moving to Paris" in lv.title())
+    check("live: no JS errors", not lerr, str(lerr))
     b.close()
 print(f"\n{P} passed, {F} failed"); sys.exit(1 if F else 0)

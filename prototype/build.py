@@ -6,7 +6,11 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "tools")
 import content_import
 STAGING = "--staging" in sys.argv  # private preview output (prototype/dist-staging)
 SAMPLES = "--samples" in sys.argv
-V2 = "--v2" in sys.argv            # V2 private prototype (prototype/dist-v2): approved content only, new templates  # layout test build with sample content only (prototype/dist-samples)
+V1 = "--v1" in sys.argv            # previous editorial site (prototype/dist-v1), kept for tests and rollback
+# Default build = V2 live site (prototype/dist, published by Netlify). --v2 = V2 private preview (dist-v2).
+# --staging / --samples build the previous site's private staging and layout-test variants.
+V2_PREVIEW = "--v2" in sys.argv
+V2 = V2_PREVIEW or not (V1 or STAGING or SAMPLES)  # layout test build with sample content only (prototype/dist-samples)
 # Production carries only founder-approved articles (content/approvals.json). Drafts in editorial
 # review appear only in the private staging build and the Review Desk: never in the public page,
 # its search, filters, related links or article files. (The 47 founding articles were approved on
@@ -68,6 +72,8 @@ jsubs = {
     "{{ARTICLES_JSON}}": "[]",
     "{{RESOURCES_JSON}}": "[]",
 }
+if V2:
+    jsubs["{{MODE}}"] = "preview" if V2_PREVIEW else "live"
 if not SAMPLES:
     cols = content_import.load_collections()
     for c in cols:
@@ -96,7 +102,7 @@ for k, v in jsubs.items():
     assert k in js, k
     js = js.replace(k, v)
 assert "{{" not in html and "{{" not in js
-out = ROOT / "prototype" / ("dist-v2" if V2 else "dist-staging" if STAGING else "dist-samples" if SAMPLES else "dist") / "index.html"
+out = ROOT / "prototype" / ("dist-v2" if V2_PREVIEW else "dist" if V2 else "dist-v1" if V1 else "dist-staging" if STAGING else "dist-samples") / "index.html"
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(html, encoding="utf-8")
 (out.parent / "app.js").write_text(js, encoding="utf-8")
@@ -126,4 +132,4 @@ manifest = {
     ],
 }
 (out.parent / "manifest.webmanifest").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-print(f"built {'STAGING' if STAGING else 'SAMPLES' if SAMPLES else 'PRODUCTION'}{'' if SAMPLES else ' (all articles, drafts labelled)' if (STAGING or SHOW_IN_REVIEW_LIVE) else ' (approved articles only)'} {len(articles) if not SAMPLES else 0} articles, {out} ({len(html)//1024} KB html, {len(js)//1024} KB js), {len(photos)} photos, {len(africa)} African countries, {len(priority)} priority destinations")
+print(f"built {'V2 PREVIEW' if V2_PREVIEW else 'V2 LIVE' if V2 else 'V1' if V1 else 'STAGING' if STAGING else 'SAMPLES'}{'' if SAMPLES else ' (all articles, drafts labelled)' if (STAGING or SHOW_IN_REVIEW_LIVE) else ' (approved articles only)'} {len(articles) if not SAMPLES else 0} articles, {out} ({len(html)//1024} KB html, {len(js)//1024} KB js), {len(photos)} photos, {len(africa)} African countries, {len(priority)} priority destinations")

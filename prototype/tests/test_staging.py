@@ -22,19 +22,19 @@ SCOPE = {a["slug"]: CI.scope_of(a) for a in ARTS}
 BYSLUG = {a["slug"]: a for a in ARTS}
 
 # production build must not leak drafts
-prod_js = (ROOT / "dist/app.js").read_text(encoding="utf-8") + (ROOT / "dist/index.html").read_text(encoding="utf-8")
+prod_js = (ROOT / "dist-v1/app.js").read_text(encoding="utf-8") + (ROOT / "dist-v1/index.html").read_text(encoding="utf-8")
 _appr = set(CI.load_approvals())
 present = [a["slug"] for a in ARTS if a["translations"]["en"]["title"] in prod_js and a["translations"]["fr"]["title"] in prod_js]
 check(f"production build: carries exactly the {len(_appr)} founder-approved articles, in EN + FR", set(present) == {a["slug"] for a in ARTS if a["id"] in _appr})
 check("production build: no article in editorial review (title, status, file or related link)",
       prod_js.count('"status": "in_review"') == 0 and not any(a["translations"][l]["title"] in prod_js for a in ARTS if a["id"] not in _appr for l in ("en", "fr"))
-      and not any((ROOT / "dist/content" / f"{a['slug']}.json").exists() for a in ARTS if a["id"] not in _appr)
+      and not any((ROOT / "dist-v1/content" / f"{a['slug']}.json").exists() for a in ARTS if a["id"] not in _appr)
       and not any(f'"{a["slug"]}"' in prod_js for a in ARTS if a["id"] not in _appr))
 check("staging build: all 92 articles, drafts labelled in review", all((ROOT / "dist-staging/content" / f"{a['slug']}.json").exists() for a in ARTS))
 
 # article text is split out of the page: one file per article, page index stays light
 check("scale: each article's text ships in its own file, not in the page script",
-      all((ROOT / "dist/content" / f"{a['slug']}.json").exists() for a in ARTS if a["id"] in _appr) and ARTS[0]["translations"]["en"]["body_markdown"][:80] not in prod_js)
+      all((ROOT / "dist-v1/content" / f"{a['slug']}.json").exists() for a in ARTS if a["id"] in _appr) and ARTS[0]["translations"]["en"]["body_markdown"][:80] not in prod_js)
 # photos: only place-matching licensed photos from the approved bank
 photo_ok = all(a.get("photo_asset") in (None, "paris-city.webp", "nyc-bridge.webp") for a in BATCH01) and \
     {a["slug"]: a.get("photo_asset") for a in BATCH01 if a.get("photo_asset")} == {"public-transport-ile-de-france": "paris-city.webp", "public-school-enrollment-nyc": "nyc-bridge.webp"}
@@ -188,7 +188,7 @@ with sync_playwright() as p:
     pg.click(".related a >> nth=0"); pg.wait_for_timeout(200)
     check("related guide link opens another guide", pg.url.split("#guide/")[1] != "public-transit-montreal-laval")
     # production site: approved articles only, nothing in review anywhere
-    srv2 = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT / "dist")))
+    srv2 = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT / "dist-v1")))
     srv2.RequestHandlerClass.log_message = lambda *a: None
     threading.Thread(target=srv2.serve_forever, daemon=True).start()
     PURL = f"http://127.0.0.1:{srv2.server_address[1]}/index.html"

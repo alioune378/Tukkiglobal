@@ -2,788 +2,195 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>ADUNYAA — Community and guides for Africa and the diaspora</title>
-<meta name="claude:search" content="Private bilingual (English/French) prototype of ADUNYAA, a news-style media and community platform of practical guides, stories, screened businesses and a Play video section for Africans and the diaspora. Readers choose where they are from and where they live, scan a front page of photo-led stories, open a sample article and see labelled ad spaces; all content is labelled test material. Editorial design in charcoal, terracotta and ivory with Source Sans and Source Serif type.">
-<meta name="description" content="ADUNYAA — guides, stories and trusted businesses for Africans everywhere. Connecting Africa and its diaspora.">
-<meta property="og:site_name" content="ADUNYAA">
-<meta property="og:title" content="ADUNYAA — Community and guides for Africa and the diaspora">
-<meta property="og:description" content="Connecting Africa and its diaspora. / Connecter l’Afrique et sa diaspora.">
-<meta name="theme-color" content="#202321">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iQURVTllBQSBjaGFyY29hbCBhcHAgdGlsZSI+PHRpdGxlPkFEVU5ZQUEgY2hhcmNvYWwgYXBwIHRpbGU8L3RpdGxlPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHJ4PSIwIiBmaWxsPSIjMjAyMzIxIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTgyLjAwMDAwMCAxODIuMDAwMDAwKSBzY2FsZSgxMC4zMTI1MDAwMCkiPjxwYXRoIGZpbGw9IiNGRkZGRkYiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTMyIDBDNDkuNjcgMCA2NCAxNC4zMyA2NCAzMlY0M0M1Mi45IDQzIDQ2LjEgNDcuNiAzNy44IDU1QzMwLjUgNjEuNSAyNi4xIDY1LjAgMjEuNiA2Mi43QzkuMSA1OC4yIDAgNDYuMSAwIDMyQzAgMTQuMzMgMTQuMzMgMCAzMiAwWiBNMzIgMTZBMTYgMTYgMCAxIDAgMzIgNDhBMTYgMTYgMCAxIDAgMzIgMTZaIi8+PHBhdGggZmlsbD0iI0I2NDkyRiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMzggNjRDNDQgNTQgNTIuMiA0Ni40IDY0IDQ1VjY0WiIvPjwvZz48L3N2Zz4=">
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<title>ADUNYAA — Your roots. Your world. Your community.</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/SourceSans3-wght.woff" as="font" type="font/woff" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" media="print" onload="this.media='all'">
 <style>
 @font-face{font-family:"Source Sans 3";src:url(fonts/SourceSans3-wght.woff) format("woff");font-weight:200 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(fonts/SourceSans3-Italic-wght.woff) format("woff");font-weight:200 900;font-style:italic;font-display:swap}
 :root{
   --tc:#B6492F; --tc-ink:#9E3D26; --ch:#202321; --iv:#F9F6F1; --wh:#FFFFFF;
-  --rule:#DCD5CA; --muted:#5A5D5A; --soft:#EFE9E0; --play:#171918;
+  --rule:#DCD5CA; --muted:#5A5D5A; --soft:#EFE9E0; --play:#171918; --ok:#2F5D3A; --warn:#8A5A00;
   --sans:"Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
-  --wrap:min(1240px, 100% - 40px); --g:24px; --r:2px;
+  --wrap:min(1120px, 100% - 32px);
 }
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:120px}
-body{margin:0;background:var(--wh);color:var(--ch);font:16px/1.5 var(--sans);overflow-x:clip}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;background:var(--wh);color:var(--ch);font:16px/1.5 var(--sans);overflow-x:clip;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 a{color:inherit;text-decoration:none}
 img,svg{display:block}
-button{font:inherit}
-h1,h2,h3{font-family:var(--sans);margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;line-height:1.15}
 .wrap{width:var(--wrap);margin-inline:auto}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:3px solid var(--tc);outline-offset:2px}
-.skip{position:absolute;left:12px;top:-60px;background:var(--ch);color:var(--wh);padding:10px 14px;z-index:30}
-.skip:focus{top:12px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-/* type scale: 12 · 13.5 · 15 · 17 · 20 · 24 · 30 · 40 */
-.kicker{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--tc-ink)}
-.hl{font-weight:700;letter-spacing:-.01em;line-height:1.15}
-.meta{font-size:13.5px;color:var(--muted)}
-.meta span + span::before{content:"·";margin:0 6px}
-.credit{font-size:11px;line-height:1.3;color:#767873;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:4px 0 0}
-.test{display:inline-block;font:700 10px/1 var(--sans);letter-spacing:.05em;color:var(--ch);background:#F1E3D8;border:1px dashed var(--tc);padding:2px 4px;border-radius:var(--r);vertical-align:2px;text-transform:uppercase}
-.sponsor{display:inline-block;font:700 10px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;background:var(--ch);color:var(--wh);padding:3px 5px;border-radius:var(--r)}
-.ph{position:relative;overflow:hidden;background:var(--soft);border-radius:var(--r)}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-a:hover .hl{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px/1 var(--sans);padding:0 16px;border-radius:var(--r);border:1.5px solid var(--ch);background:transparent;color:var(--ch);cursor:pointer;min-height:42px;white-space:nowrap}
-.btn.solid{background:var(--tc);border-color:var(--tc);color:var(--wh)}
-.btn.solid:hover{background:var(--tc-ink);border-color:var(--tc-ink)}
-.btn.dark{background:var(--ch);color:var(--wh)}
-select,input[type=search],input[type=email]{width:100%;font:16px var(--sans);color:var(--ch);background:var(--wh);border:1px solid #BDB5A9;border-radius:var(--r);padding:0 10px;min-height:44px}
-select:focus,input:focus{border-color:var(--tc);outline:none;box-shadow:0 0 0 2px rgba(182,73,47,.35)}
+
+/* preview ribbon */
+.pv{background:var(--ch);color:#fff;font-size:13px}
+.pv .wrap{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;padding:7px 0}
+.pv b{border:1px solid #fff;padding:0 6px;font-size:12px;letter-spacing:.04em}
+.pv a,.pv button{color:#fff;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:var(--wh);border-bottom:1px solid var(--rule)}
+header.top .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
+.brand svg{height:34px;width:auto}
+.place-chip{display:flex;align-items:center;gap:6px;border:0;background:none;padding:6px 4px;cursor:pointer;font-weight:700;font-size:15px;max-width:46vw}
+.place-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.place-chip svg{flex:none;color:var(--tc)}
+.top .sp{flex:1}
+.icon-btn{border:0;background:none;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+.lang{display:flex;border:1px solid var(--ch)}
+.lang button{border:0;background:var(--wh);padding:6px 9px;font-weight:700;font-size:13px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed=true]{background:var(--ch);color:#fff}
+nav.desk{display:none}
+@media (min-width:900px){
+  nav.desk{display:flex;gap:22px;margin-left:18px;font-weight:700;font-size:15px}
+  nav.desk a[aria-current=page]{color:var(--tc-ink);box-shadow:inset 0 -3px 0 var(--tc)}
+  nav.desk a{padding:18px 0}
+  body{padding-bottom:0}
+  nav.tabs{display:none!important}
+}
+
+/* bottom tabs */
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--wh);border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;font-size:11.5px;font-weight:600;color:var(--muted)}
+nav.tabs a[aria-current=page]{color:var(--tc-ink)}
+nav.tabs svg{width:22px;height:22px}
+
+/* type */
+.kick{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tc-ink)}
+.muted{color:var(--muted)}
+.lede{font-size:18px;line-height:1.45;color:#3d403c;margin:8px 0 0}
+h1.big{font-size:clamp(30px,7.4vw,52px);font-weight:800;letter-spacing:-.02em}
+.sec{padding:26px 0 6px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:3px solid var(--ch);padding-top:10px;margin-bottom:12px}
+.sec-h h2{font-size:21px;font-weight:800}
+.sec-h a{font-weight:700;font-size:14px;color:var(--tc-ink);white-space:nowrap}
+
+/* hero */
+.hero{padding:22px 0 8px}
+.hero .tag{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tc-ink);margin-bottom:8px}
+form.search{display:flex;margin-top:16px;border:2px solid var(--ch)}
+form.search input{flex:1;border:0;padding:13px 12px;font-size:17px;background:var(--wh)}
+form.search input:focus{outline:none}
+form.search button{border:0;background:var(--ch);color:#fff;padding:0 16px;font-weight:700;cursor:pointer;min-width:52px}
+.hint{font-size:13.5px;margin-top:6px}
+
+/* needs grid */
+.needs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);border-left:1px solid var(--rule);margin-top:8px}
+@media (min-width:700px){.needs{grid-template-columns:repeat(6,1fr)}}
+.needs a{display:flex;flex-direction:column;gap:8px;padding:14px 10px 12px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);font-weight:700;font-size:15px;line-height:1.2;min-height:88px}
+.needs a svg{width:24px;height:24px;color:var(--tc)}
+.needs a:hover{background:var(--iv)}
+
+/* lists */
+.list{list-style:none;margin:0;padding:0}
+.list > li{border-bottom:1px solid var(--rule)}
+.item{display:block;padding:12px 0}
+.item b{display:block;font-size:17px;line-height:1.25}
+.item .meta,.meta{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13.5px;color:var(--muted);margin-top:3px}
+.meta .lab{font-weight:700;color:var(--tc-ink)}
+.type{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;padding:0 5px;margin-right:6px;vertical-align:2px}
+.type.guide{color:var(--ch)} .type.biz{color:#1f4f7a} .type.org{color:var(--ok)} .type.opp{color:var(--warn)} .type.event{color:#6b3a7a} .type.play{color:var(--ch)} .type.res{color:var(--muted)}
+.cols{display:grid;gap:0 32px}
+@media (min-width:900px){.cols{grid-template-columns:1fr 1fr}}
+
+/* directory categories */
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+@media (min-width:700px){.cats{grid-template-columns:repeat(4,1fr)}}
+.cats a{display:flex;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid var(--rule);font-weight:600}
+.cats a span:last-child{color:var(--muted);font-weight:400}
+
+/* empty states */
+.empty{border-left:3px solid var(--tc);padding:4px 0 4px 14px;margin:10px 0 16px}
+.empty b{display:block;font-size:17px}
+.empty p{margin:4px 0 10px;color:#3d403c}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:2px solid var(--ch);background:var(--wh);font-weight:700;cursor:pointer;font-size:15px}
+.btn.solid{background:var(--ch);color:#fff}
+.btn.tc{background:var(--tc);border-color:var(--tc);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+
+/* illustrative examples */
+.illus{position:relative;background:repeating-linear-gradient(135deg,#fff,#fff 10px,#f6f1e8 10px,#f6f1e8 20px);border:1px dashed var(--warn);padding:12px;margin:10px 0}
+.illus .flag{display:inline-block;background:var(--warn);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:1px 6px;margin-bottom:6px}
+
+/* chips & filters */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--ch);background:var(--wh);padding:6px 12px;font-weight:600;font-size:14px;cursor:pointer;min-height:36px}
+.chips button[aria-pressed=true]{background:var(--ch);color:#fff}
+
+/* article */
+.art{max-width:720px;padding:18px 0 30px}
+.art h1{font-size:clamp(28px,6vw,42px);font-weight:800;letter-spacing:-.01em;margin:6px 0 8px}
+.art .body{font-size:18px;line-height:1.6}
+.art .body h2{font-size:22px;margin:26px 0 8px}
+.art .body a.ref{color:var(--tc-ink);font-weight:700;font-size:.8em;vertical-align:super}
+.note{background:var(--iv);border-left:3px solid var(--tc-ink);padding:10px 14px;margin:14px 0;font-size:15px}
+.byline{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;margin:12px 0;font-size:14.5px}
+.byline b{display:block}
+.srcs{font-size:14.5px}
+.srcs li{margin:6px 0}
+.srcs a{color:var(--tc-ink);font-weight:600;word-break:break-word}
+
+/* forms */
+form.sub{max-width:680px}
+.f{margin:14px 0}
+.f label,.f legend{display:block;font-weight:700;margin-bottom:4px}
+.f small{display:block;color:var(--muted);font-size:13.5px;margin-top:3px}
+.f input[type=text],.f input[type=url],.f input[type=email],.f input[type=tel],.f input[type=date],.f input[type=time],.f select,.f textarea{width:100%;border:1px solid #8c8f8a;padding:10px;background:var(--wh);font-size:16px;min-height:44px}
+.f textarea{min-height:110px}
+.f .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--ch)}
+.risk{background:#fff4e5;border:1px solid #e8c58f;padding:10px 12px;font-size:14.5px;margin:10px 0}
+.err{color:#a1261b;font-weight:700;font-size:14px;margin-top:4px}
+.private{font-size:12.5px;font-weight:700;color:var(--ok);text-transform:uppercase;letter-spacing:.05em}
+fieldset{border:0;padding:0;margin:0}
+.situ{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.situ label{display:flex;gap:8px;align-items:center;border:1px solid var(--rule);padding:10px;font-weight:600;cursor:pointer}
+.situ input{accent-color:var(--ch);width:18px;height:18px}
+
+/* dialog */
+dialog{border:0;padding:0;width:min(560px,100% - 24px);max-height:88vh}
+dialog::backdrop{background:rgba(20,22,21,.55)}
+dialog .in{padding:18px}
+dialog h2{font-size:20px;margin-bottom:6px}
+
+/* journeys */
+.journey{border-top:3px solid var(--ch);padding:12px 0 18px}
+.journey ol{padding-left:20px;margin:8px 0}
+.journey li{margin:6px 0}
+.journey a{color:var(--tc-ink);font-weight:700;text-decoration:underline}
+
+footer.foot{border-top:1px solid var(--rule);margin-top:30px;padding:18px 0 26px;font-size:13.5px;color:var(--muted)}
+.saved-on{color:var(--tc)}
 </style>
 </head>
 <body>
-<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
-
-<style>
-.proto{background:var(--ch);color:#EDE8E0;font-size:12.5px}
-.proto .wrap{display:flex;gap:10px;align-items:center;min-height:28px;padding:4px 0}
-.proto b{flex:none;color:var(--wh);font-size:11px;border:1px solid #6b6e6b;padding:1px 6px;border-radius:var(--r);font-weight:700}
-header.site{background:var(--wh);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--ch)}
-.bar{display:flex;align-items:center;gap:16px;min-height:64px}
-.brand{flex:none}
-.brand svg{height:42px;width:auto}
-nav.primary{display:flex;align-self:stretch}
-nav.primary a{display:flex;align-items:center;font-weight:700;font-size:15.5px;padding:0 12px;border-bottom:3px solid transparent}
-nav.primary a:hover{border-bottom-color:var(--tc)}
-nav.primary a.play{color:var(--tc-ink)}
-.tools{margin-left:auto;display:flex;align-items:center;gap:8px}
-.lang{display:flex;border:1.5px solid var(--ch);border-radius:var(--r);overflow:hidden}
-.lang button{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:0 10px;min-height:38px;display:inline-flex;align-items:center}
-.lang button[aria-pressed="true"]{background:var(--ch);color:var(--wh)}
-.lang button:focus-visible{outline:3px solid var(--tc);outline-offset:-3px}
-.icon-btn{padding:0 12px}
-.icon-only{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border-radius:var(--r);flex:none}
-.icon-only svg{width:22px;height:22px}
-.icon-only:hover{background:var(--soft)}
-.icon-only:focus-visible{outline:3px solid var(--tc);outline-offset:0}
-.topics{border-top:1px solid var(--rule);background:var(--wh)}
-.topics .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-.topics .wrap::-webkit-scrollbar{display:none}
-.topics a{flex:none;font-size:14px;font-weight:600;padding:9px 10px;color:#3a3d3b;border-bottom:2px solid transparent}
-.topics a:hover{border-bottom-color:var(--ch)}
-.topics a.pilot{color:var(--tc-ink)}
-.topics a.pilot::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--tc);margin-right:7px;vertical-align:1px}
-@media (max-width:900px){
-  nav.primary,.signin-label,.contribute-top,.signin-top{display:none}
-  .brand svg{height:38px}
-  .bar{min-height:56px;gap:6px}
-  .tools{gap:4px}
-}
-</style>
-<div class="proto" role="note">
-  <div class="wrap"><b data-i18n="protoTag">Beta</b><span class="proto-long" data-i18n="protoText">Everything marked TEST is placeholder content. No real articles, businesses or figures.</span></div>
-</div>
-<header class="site">
-  <div class="wrap bar">
-    <button class="icon-only" type="button" id="open-menu" aria-haspopup="dialog" data-i18n-aria="menuLabel" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-    <a class="brand" href="#home" data-i18n-aria="homeLabel" aria-label="ADUNYAA — home"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 515 160" focusable="false" aria-label="ADUNYAA primary wordmark"><g transform="translate(6.000000 5.000000) scale(1.00000000)"><path fill="#202321" fill-rule="evenodd" d="M50 43C67.67 43 82 57.33 82 75V107H65V100C61 104.6 55.5 107 50 107C32.33 107 18 92.67 18 75S32.33 43 50 43Z M50 59A16 16 0 1 0 50 91A16 16 0 1 0 50 59ZM134 19H151V107H134V100C130.2 104.8 124.6 107 120 107C102.33 107 88 92.67 88 75S102.33 43 120 43C125.1 43 130.3 45.2 134 49Z M120 59A16 16 0 1 0 120 91A16 16 0 1 0 120 59ZM160 45H177V79C177 87 181.3 91 188 91S199 87 199 79V45H216V80C216 97 205.7 107 188 107S160 97 160 80ZM225 45H242V51C246.2 45.5 252.5 43 259.2 43C273 43 282 52.8 282 69V107H265V71C265 63 261.4 59 254 59C246.6 59 242 64.1 242 72V107H225ZM285 45H304L318 81L332 45H350L315.5 130H297L309 103ZM382 43C399.67 43 414 57.33 414 75V107H397V100C393 104.6 387.5 107 382 107C364.33 107 350 92.67 350 75S364.33 43 382 43Z M382 59A16 16 0 1 0 382 91A16 16 0 1 0 382 59Z"/><g transform="translate(420.000000 43.000000) scale(1.00000000)"><path fill="#202321" fill-rule="evenodd" d="M32 0C49.67 0 64 14.33 64 32V43C52.9 43 46.1 47.6 37.8 55C30.5 61.5 26.1 65.0 21.6 62.7C9.1 58.2 0 46.1 0 32C0 14.33 14.33 0 32 0Z M32 16A16 16 0 1 0 32 48A16 16 0 1 0 32 16Z"/><path fill="#B6492F" fill-rule="evenodd" d="M38 64C44 54 52.2 46.4 64 45V64Z"/></g></g></svg></span></a>
-    <nav class="primary" data-i18n-aria="navLabel" aria-label="Main">
-      <a href="#guides" data-i18n="navGuides">Guides</a>
-      <a href="#stories" data-i18n="navStories">Stories</a>
-      <a href="#businesses" data-i18n="navBusinesses">Businesses</a>
-      <a href="#play" class="play" data-i18n="navPlay">Play</a>
-    </nav>
-    <div class="tools">
-      <button class="icon-only" type="button" id="open-search" aria-haspopup="dialog" data-i18n-aria="searchLabel" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
-      <div class="lang" role="group" data-i18n-aria="langLabel" aria-label="Language">
-        <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
-        <button type="button" data-lang="fr" aria-pressed="false" lang="fr">FR</button>
-      </div>
-      <button class="btn solid contribute-top" type="button" data-open-signin><span data-i18n="contributeShort">Contribute</span></button>
-      <button class="btn dark icon-btn signin-top" type="button" data-open-signin><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="signin-label" data-i18n="signIn">Sign in</span><span class="sr-only" data-i18n="signInSr">Sign in or create an account</span></button>
-    </div>
-  </div>
-  <nav class="topics" data-i18n-aria="topicsLabel" aria-label="Topics">
-    <div class="wrap">
-      <a href="#destinations" class="pilot" data-i18n="tPilot">France · UK · North America</a>
-      <a href="#guides" data-i18n="tMobility">Immigration &amp; relocation</a>
-      <a href="#guides" data-i18n="tInfo">Useful information</a>
-      <a href="#stories" data-i18n="tStories">Stories</a>
-      <a href="#businesses" data-i18n="tBiz">Businesses</a>
-      <a href="#play" data-i18n="tPlay">ADUNYAA Play</a>
-      <a href="#destinations" data-i18n="tDest">Destinations</a>
-    </div>
+<div class="pv" role="note"><div class="wrap"><b>V2 PREVIEW</b><span data-t="pvText">Private prototype for founder review — not the live site.</span><a href="#journeys" data-t="pvJourneys">The 4 journeys</a><button type="button" id="illus-toggle"></button></div></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home" aria-label="ADUNYAA"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 515 160" focusable="false" aria-label="ADUNYAA primary wordmark"><g transform="translate(6.000000 5.000000) scale(1.00000000)"><path fill="#202321" fill-rule="evenodd" d="M50 43C67.67 43 82 57.33 82 75V107H65V100C61 104.6 55.5 107 50 107C32.33 107 18 92.67 18 75S32.33 43 50 43Z M50 59A16 16 0 1 0 50 91A16 16 0 1 0 50 59ZM134 19H151V107H134V100C130.2 104.8 124.6 107 120 107C102.33 107 88 92.67 88 75S102.33 43 120 43C125.1 43 130.3 45.2 134 49Z M120 59A16 16 0 1 0 120 91A16 16 0 1 0 120 59ZM160 45H177V79C177 87 181.3 91 188 91S199 87 199 79V45H216V80C216 97 205.7 107 188 107S160 97 160 80ZM225 45H242V51C246.2 45.5 252.5 43 259.2 43C273 43 282 52.8 282 69V107H265V71C265 63 261.4 59 254 59C246.6 59 242 64.1 242 72V107H225ZM285 45H304L318 81L332 45H350L315.5 130H297L309 103ZM382 43C399.67 43 414 57.33 414 75V107H397V100C393 104.6 387.5 107 382 107C364.33 107 350 92.67 350 75S364.33 43 382 43Z M382 59A16 16 0 1 0 382 91A16 16 0 1 0 382 59Z"/><g transform="translate(420.000000 43.000000) scale(1.00000000)"><path fill="#202321" fill-rule="evenodd" d="M32 0C49.67 0 64 14.33 64 32V43C52.9 43 46.1 47.6 37.8 55C30.5 61.5 26.1 65.0 21.6 62.7C9.1 58.2 0 46.1 0 32C0 14.33 14.33 0 32 0Z M32 16A16 16 0 1 0 32 48A16 16 0 1 0 32 16Z"/><path fill="#B6492F" fill-rule="evenodd" d="M38 64C44 54 52.2 46.4 64 45V64Z"/></g></g></svg></span></a>
+  <nav class="desk" aria-label="Main">
+    <a href="#home" data-nav="home" data-t="navHome">Home</a><a href="#explore" data-nav="explore" data-t="navExplore">Explore</a><a href="#opportunities" data-nav="opportunities" data-t="navOpp">Opportunities</a><a href="#community" data-nav="community" data-t="navCommunity">Community</a><a href="#play" data-nav="play">Play</a><a href="#me" data-nav="me" data-t="navMe">My ADUNYAA</a>
   </nav>
-</header>
-
-<main id="main" tabindex="-1">
-<div id="home">
-<style>
-.sec{padding:32px 0}
-.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;border-top:3px solid var(--ch);padding-top:10px;margin-bottom:18px}
-.sec-head h2{font-size:22px;font-weight:800;letter-spacing:-.01em}
-.more{font-weight:700;font-size:14.5px;color:var(--tc-ink);white-space:nowrap}
-.more::after{content:" →"}
-.more:hover{text-decoration:underline}
-.front{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);gap:var(--g);padding:22px 0 30px;border-bottom:1px solid var(--rule)}
-.col-left{display:flex;flex-direction:column;gap:16px}
-.col-left > * + *{border-top:1px solid var(--rule);padding-top:16px}
-.lead{display:block}
-.lead .ph{aspect-ratio:16/10}
-.lead .kicker{margin-top:10px;display:block}
-.lead h3{font-size:clamp(28px,3vw,42px);font-weight:800;line-height:1.06;letter-spacing:-.02em;margin:4px 0 10px}
-.lead p{margin:0 0 8px;font-size:17px;line-height:1.45;color:#3d403c}
-.mini{display:block}
-.mini .ph{aspect-ratio:16/10}
-.mini .kicker{display:block;margin-top:8px}
-.mini h3{font-size:19px;font-weight:700;margin:3px 0 4px}
-h1.intro{font-size:15px;font-weight:600;color:var(--muted);margin:0 0 10px;line-height:1.35}
-form.route{background:var(--iv);border-top:3px solid var(--tc);padding:12px;border-radius:0;display:grid;gap:8px}
-form.route h2{font-size:15px;font-weight:800;letter-spacing:.01em}
-form.route label{display:block;font-size:12px;font-weight:600;margin:0 0 3px;color:var(--muted)}
-form.route .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-form.route .go-row{grid-template-columns:minmax(0,1fr) auto}
-form.route select,form.route input{min-height:40px;font-size:15px}
-form.route .btn{min-height:40px}
-.route-status{margin:10px 0 0;font-size:14px}
-.route-status:empty{display:none}
-.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
-.quick span{flex:none;font-size:13px;color:var(--muted)}
-.quick button{all:unset;cursor:pointer;font-size:13.5px;font-weight:600;padding:0 10px;min-height:36px;display:inline-flex;align-items:center;border:1px solid #BDB5A9;border-radius:var(--r);background:var(--wh)}
-.quick button:hover{border-color:var(--ch)}
-.quick button:focus-visible{outline:3px solid var(--tc)}
-.ad{border:1px solid var(--rule);background:#F1ECE4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;color:var(--muted);font-size:13px;padding:10px}
-.ad .lbl{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6d706c}
-.ad b{color:var(--ch);font-size:14px}
-.ad a{color:var(--tc-ink);font-weight:700;text-decoration:underline}
-.ad.mpu{aspect-ratio:6/5;margin-top:18px}
-.side-index{margin-top:18px;border-top:3px solid var(--ch);padding-top:8px}
-.side-index h2{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
-.side-index a{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule);font-weight:700;font-size:15.5px}
-.side-index a::after{content:"→";color:var(--tc-ink)}
-.side-index a:hover span{text-decoration:underline}
-.ad.board{min-height:110px;margin:6px 0}
-body.hide-empty-ads .ad:not(.filled){display:none}
-body.hide-empty-ads .biz-wrap{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
-.guides{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--g)}
-.g-big .ph{aspect-ratio:16/9}
-.g-big .kicker{display:block;margin-top:8px}
-.g-big h3{font-size:26px;font-weight:800;margin:3px 0 6px;line-height:1.1;letter-spacing:-.015em}
-.g-big p{margin:0 0 6px;font-size:16.5px;color:#33362f}
-.g-list{display:flex;flex-direction:column}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:2px 14px;padding:14px 0;border-top:1px solid var(--rule)}
-.row:first-child{border-top:none;padding-top:0}
-.row .ph{aspect-ratio:3/2;grid-column:2;grid-row:1}
-.row h3{font-size:17px;margin:3px 0}
-.row .credit{grid-column:2;grid-row:2;margin:0}
-.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
-.col-item{display:block}
-.col-item .ph{aspect-ratio:3/2}
-.col-item .kicker{display:block;margin-top:8px}
-.col-item h3{font-size:20px;margin:3px 0 6px}
-.col-item p{margin:0 0 6px;color:#33362f;font-size:15.5px}
-.cols3 > .col-item:not(:first-child){padding-left:var(--g);border-left:1px solid var(--rule);margin-left:calc(var(--g) * -.5)}
-.biz-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:var(--g)}
-.b-feature{display:block}
-.b-feature .ph{aspect-ratio:3/2}
-.b-feature .kicker{display:block;margin-top:8px}
-.b-feature h3{font-size:20px;margin:3px 0 4px}
-.note{font-size:13.5px;color:var(--muted);margin:0 0 12px}
-.biz{display:flex;flex-direction:column}
-.bcard{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
-.bcard:first-child{border-top:none;padding-top:0}
-.bph{aspect-ratio:1/1;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:6px;color:#5A5D5A;font-size:10.5px;font-weight:600;line-height:1.2;border-radius:var(--r)}
-.bph svg{width:22px;height:22px;color:var(--tc-ink)}
-.bcard h3{font-size:17px;margin:4px 0 2px}
-.badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.screened{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#2f5d3a}
-.screened::before{content:"";width:13px;height:13px;border-radius:50%;background:#2f5d3a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center/11px no-repeat}
-.cat{font-size:13.5px;color:var(--muted)}
-.list-cta{border-top:3px solid var(--tc);padding-top:12px;margin-top:14px}
-.list-cta h3{font-size:19px;margin:0 0 4px}
-.list-cta p{margin:0 0 10px;font-size:14.5px;color:#33362f}
-.play-band{background:var(--play);color:#ECE7DF}
-.play-band .sec-head{border-top-color:var(--tc)}
-.play-band .sec-head h2{color:var(--wh)}
-.play-band .note{color:#B9B3A9}
-.play-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:var(--g)}
-.tile{display:block}
-.tile .ph{aspect-ratio:16/9;background:#2a2d2b}
-.tile .ph::after{content:"";position:absolute;left:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:rgba(23,25,24,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='white'/%3E%3C/svg%3E") center/22px no-repeat;border:1.5px solid rgba(255,255,255,.7)}
-.tile .kicker{color:#F0A487;display:block;margin-top:8px}
-.tile h3{font-size:18px;color:var(--wh);margin:4px 0}
-.tile .credit,.tile .meta{color:#8f8a82}
-.tile .test{background:#3a2a22;color:var(--wh)}
-.tile.big h3{font-size:24px}
-.soon{align-self:start;border:1px solid #3a3d3b;padding:18px;display:flex;flex-direction:column;justify-content:center;gap:6px}
-.soon b{color:var(--wh);font-size:17px}
-.soon p{margin:0;font-size:14.5px;color:#B9B3A9}
-.regions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 var(--g)}
-.region{border-top:1px solid var(--rule);padding:10px 0 12px}
-.region h3{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
-.region.launch h3{color:var(--tc-ink)}
-.region ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 14px}
-.dest{all:unset;cursor:pointer;font-size:15.5px;font-weight:700;padding:4px 0;min-height:32px;display:inline-flex;align-items:center;border-bottom:1.5px solid transparent}
-.dest:hover{border-bottom-color:var(--ch)}
-.dest:focus-visible{outline:3px solid var(--tc);outline-offset:2px}
-.contrib{background:var(--iv);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.contrib-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center;padding:36px 0}
-.contrib h2{font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.08;margin:0 0 10px}
-.contrib p{margin:0 0 16px;color:#33362f;max-width:34em}
-.formats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
-.formats div{padding:12px;font-weight:700;font-size:15px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.formats div small{display:block;font-weight:400;color:var(--muted);font-size:13px}
-.ctas{display:flex;gap:10px;flex-wrap:wrap}
-.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:36px;align-items:start}
-.how h2{font-size:22px;font-weight:800;margin:0 0 6px;line-height:1.15}
-.how > div > p{margin:0;color:var(--muted)}
-.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.flow li{border-top:2px solid var(--ch);padding-top:10px;font-size:15px;color:#33362f}
-.flow li b{display:block;color:var(--ch);font-size:16px;margin-bottom:2px}
-@media (max-width:1080px){
-  .front{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
-  .col-lead{grid-column:1;grid-row:1}
-  .col-right{grid-column:2;grid-row:1 / span 2}
-  .col-left{grid-column:1;grid-row:2;flex-direction:row}
-  .col-left > *{flex:1}
-  .col-left > * + *{border-top:none;padding-top:0;border-left:1px solid var(--rule);padding-left:16px}
-  .biz-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .biz-wrap .ad{grid-column:1/-1;aspect-ratio:auto;min-height:110px}
-  body.hide-empty-ads .biz-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .regions{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:760px){
-  .front{display:flex;flex-direction:column;padding-top:14px;gap:18px}
-  .col-lead{order:0}
-  .col-right{order:1}
-  .col-left{order:2}
-  .col-right .ad,.side-index{display:none}
-  .col-left{flex-direction:column}
-  .col-left > * + *{border-left:none;padding-left:0;border-top:1px solid var(--rule);padding-top:14px}
-  .mini{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:0 12px}
-  .mini .ph{grid-column:2;grid-row:1;aspect-ratio:1/1}
-  .mini .credit{grid-column:2;grid-row:2;font-size:10px}
-  .mini > div{grid-column:1;grid-row:1 / span 2}
-  .mini .kicker{margin-top:0}
-  .mini h3{font-size:17px}
-  .guides{grid-template-columns:1fr}
-  .g-big h3{font-size:24px}
-  .row{grid-template-columns:minmax(0,1fr) 104px}
-  .row .ph{aspect-ratio:1/1}
-  .row .credit{font-size:10px}
-  .cols3{grid-template-columns:1fr;gap:16px}
-  .cols3 > .col-item:not(:first-child){border-left:none;padding-left:0;margin-left:0;border-top:1px solid var(--rule);padding-top:16px}
-  .col-item{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:0 12px;align-content:start}
-  .col-item .ph{grid-column:2;grid-row:1 / span 3;aspect-ratio:1/1}
-  .col-item .credit{grid-column:2;grid-row:4;font-size:10px}
-  .col-item .kicker{grid-column:1;margin-top:0}
-  .col-item h3{grid-column:1;font-size:17px}
-  .col-item .meta{grid-column:1}
-  .col-item p{display:none}
-  .biz-wrap,body.hide-empty-ads .biz-wrap{grid-template-columns:1fr}
-  .play-grid{grid-template-columns:1fr}
-  .regions{grid-template-columns:1fr}
-  .region{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px;align-items:baseline;padding:8px 0}
-  .region h3{margin:0;font-size:11px}
-  .contrib-grid{grid-template-columns:1fr;gap:20px;padding:28px 0}
-  .how{grid-template-columns:1fr;gap:12px}
-  .flow{grid-template-columns:1fr;gap:12px}
-  .ad.board{min-height:100px}
-}
-@media (max-width:640px){
-  .wrap{width:calc(100% - 32px)}
-  .proto .wrap{font-size:11.5px;min-height:24px;padding:3px 0}
-  .proto-long{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .sec{padding:22px 0}
-  .sec-head h2{font-size:21px}
-  .lead h3{font-size:27px}
-  .lead p{font-size:16px}
-  .quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
-  .quick::-webkit-scrollbar{display:none}
-  .quick button{flex:none}
-  form.route{padding:10px}
-  .formats div{padding:10px;font-size:14px}
-}
-</style>
-  <div class="wrap geo-bar" id="geo-bar" role="status" aria-live="polite" hidden></div>
-  <div class="wrap front" id="discover">
-    <div class="col-left" id="featured-side"></div>
-    <div class="col-lead" id="featured"></div>
-    <div class="col-right">
-      <h1 class="intro sr-only" data-i18n="heroTitle">Guides, stories and trusted businesses for Africans everywhere.</h1>
-      <form class="route" id="route" role="search" data-i18n-aria="routeLabel" aria-label="Find guides for your route">
-        <h2 data-i18n="routeTitle">Find what applies to you</h2>
-        <div class="pair"><div><label for="from" data-i18n="from">I am from</label><select id="from" name="from"></select></div>
-        <div><label for="to" data-i18n="to">I live in / moving to</label><select id="to" name="to"></select></div></div>
-        <div class="pair go-row"><div class="topic"><label class="sr-only" for="q" data-i18n="topic">Topic</label><input type="search" id="q" name="q" data-i18n-ph="topicPh" placeholder="Housing, bank account, diploma…"></div>
-        <div class="go"><button class="btn solid" type="submit" data-i18n="routeGo">Explore</button></div></div>
-      </form>
-      <p class="route-status" id="route-status" role="status" aria-live="polite"></p>
-      <ul class="route-results" id="route-results"></ul>
-      <div class="quick"><span data-i18n="popular">Start with:</span>
-        <button type="button" data-to="FR" data-name></button>
-        <button type="button" data-to="GB" data-name></button>
-        <button type="button" data-to="US" data-name></button>
-        <button type="button" data-to="CA" data-name></button>
-      </div>
-      <nav class="side-index" data-i18n-aria="mSections" aria-label="Sections">
-        <h2 data-i18n="mSections">Sections</h2>
-        <a href="#guides"><span data-i18n="tMobility">Immigration &amp; relocation</span></a>
-        <a href="#guides"><span data-i18n="tInfo">Useful information</span></a>
-        <a href="#stories"><span data-i18n="tStories">Stories</span></a>
-        <a href="#businesses"><span data-i18n="tBiz">Businesses</span></a>
-        <a href="#play"><span data-i18n="tPlay">ADUNYAA Play</span></a>
-      </nav>
-      <aside class="ad mpu" data-i18n-aria="adLabel" aria-label="Advertisement"><span class="lbl" data-i18n="adTag">Advertisement</span><b data-i18n="adFree">Ad space available</b><span data-i18n="adRule">Reviewed and clearly labelled</span><a href="#businesses" data-i18n="adCta">Advertise with ADUNYAA</a></aside>
-    </div>
-  </div>
-
-  <section class="sec" id="guides" aria-labelledby="guides-title">
-    <div class="wrap">
-      <div class="sec-head"><h2 id="guides-title" data-i18n="guidesTitle">Practical guides</h2><a class="more" href="#guides" id="all-guides" data-i18n="allGuides">All guides</a></div>
-      <div class="cats" id="cats" role="group" data-i18n-aria="catLabel" aria-label="Filter guides by topic"></div>
-      <div class="guides" id="guides-body"></div>
-    </div>
-  </section>
-
-  <div class="wrap"><aside class="ad board" data-i18n-aria="adLabel" aria-label="Advertisement"><span class="lbl" data-i18n="adTag">Advertisement</span><b data-i18n="adFree">Ad space available</b><a href="#businesses" data-i18n="adCta">Advertise with ADUNYAA</a></aside></div>
-
-  <section class="sec" id="stories" aria-labelledby="stories-title">
-    <div class="wrap">
-      <div class="sec-head"><h2 id="stories-title" data-i18n="storiesTitle">Stories from the diaspora</h2><a class="more" href="#article" data-i18n="allStories">All stories</a></div>
-      <div class="cols3" id="stories-body"></div>
-    </div>
-  </section>
-
-  <section class="sec" id="businesses" aria-labelledby="biz-title">
-    <div class="wrap">
-      <div class="sec-head"><h2 id="biz-title" data-i18n="bizTitle">Screened businesses</h2><a class="more" href="#businesses" data-i18n="bizAll">Open the directory</a></div>
-      <div class="biz-wrap">
-        <div id="biz-feature"></div>
-        <div>
-          <p class="note" data-i18n="bizNote">Every listing is checked by a reviewer before it appears. Screening never depends on advertising.</p>
-          <div class="biz" id="biz"></div>
-          <div class="ctas" id="biz-ctas"></div>
-          <div class="list-cta"><h3 data-i18n="listT">Own a business?</h3><p data-i18n="listP">Get a free listing. A reviewer checks it before it goes live.</p><button class="btn solid" type="button" data-open-signin data-i18n="listCta">List your business</button></div>
-        </div>
-        <aside class="ad mpu" style="margin-top:0" data-i18n-aria="adLabel" aria-label="Advertisement"><span class="lbl" data-i18n="adTag">Advertisement</span><b data-i18n="adFree">Ad space available</b><span data-i18n="adRule">Reviewed and clearly labelled</span><a href="#businesses" data-i18n="adCta">Advertise with ADUNYAA</a></aside>
-      </div>
-    </div>
-  </section>
-
-  <div class="play-band" id="play">
-    <section class="sec" aria-labelledby="play-title">
-      <div class="wrap">
-        <div class="sec-head"><h2 id="play-title">ADUNYAA Play</h2><span class="note" id="play-note" style="margin:0" data-i18n="playNote">Preview of the future video section. Nothing streams yet.</span></div>
-        <div class="play-grid" id="play-body"></div>
-      </div>
-    </section>
-  </div>
-
-  <section class="sec" id="resources" aria-labelledby="res-title" hidden>
-    <div class="wrap">
-      <div class="sec-head"><h2 id="res-title" data-i18n="resT">Official resources</h2><span class="note" style="margin:0" data-i18n="resNote">Public institutions and tools — not ADUNYAA partners, advertisers or screened businesses.</span></div>
-      <div class="res-grid" id="resources-body"></div>
-    </div>
-  </section>
-
-  <section class="sec" id="destinations" aria-labelledby="dest-title">
-    <div class="wrap">
-      <div class="sec-head"><h2 id="dest-title" data-i18n="destTitle">Explore by region</h2></div>
-      <div class="regions" id="dests"></div>
-    </div>
-  </section>
-
-  <section class="contrib" id="contribute" aria-labelledby="contrib-title">
-    <div class="wrap contrib-grid">
-      <div>
-        <h2 id="contrib-title" data-i18n="contribTitle">Your experience can save someone months.</h2>
-        <p data-i18n="contribText">Share a guide, your story or what you know about your city. Our editors help you get it right before it is published.</p>
-        <div class="ctas"><button class="btn solid" type="button" data-open-signin data-i18n="contribCta">Become a contributor</button><a class="btn" href="#contribute-page" data-i18n="contribMore">How contributing works</a></div>
-      </div>
-      <div class="formats">
-        <div data-i18n-html="fmt1">Guide<small>How-to, step by step</small></div>
-        <div data-i18n-html="fmt2">Story<small>Your own journey</small></div>
-        <div data-i18n-html="fmt3">Interview<small>Text or video</small></div>
-        <div data-i18n-html="fmt4">Local info<small>Your city, your community</small></div>
-        <div data-i18n-html="fmt5">Video<small>Approved media only</small></div>
-        <div data-i18n-html="fmt6">Business<small>Free listing</small></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="how" aria-labelledby="how-title">
-    <div class="wrap how">
-      <div><h2 id="how-title" data-i18n="howTitle">How ADUNYAA stays trustworthy</h2><p data-i18n="howSub">Community-powered, editor-checked. Nothing goes live on its own.</p></div>
-      <ol class="flow">
-        <li><b data-i18n="s1t">The community writes</b><span data-i18n="s1p">Members share guides, experiences, interviews and local information.</span></li>
-        <li><b data-i18n="s2t">Editors review</b><span data-i18n="s2p">Every submission is checked, corrected or sent back. Updates are reviewed again.</span></li>
-        <li><b data-i18n="s3t">Then it is published</b><span data-i18n="s3p">Sponsored content is always labelled. Business screening never depends on advertising.</span></li>
-      </ol>
-    </div>
-  </section>
-</div>
-
-<style>
-#article,#guide-view{display:none;background:var(--wh)}
-body.reading #home,body.guide #home{display:none}
-body.reading #article{display:block}
-body.guide #guide-view{display:block}
-#contribute-view{display:none;background:var(--wh)}
-body.cpage #home,body.cpage #article,body.cpage #guide-view{display:none}
-body.cpage #contribute-view{display:block}
-#hub-view{display:none;background:var(--wh)}
-body.hub #home,body.hub #article,body.hub #guide-view,body.hub #contribute-view{display:none}
-body.hub #hub-view{display:block}
-.hub{padding-top:18px;padding-bottom:40px;font-family:var(--sans)}
-.hub h1{font-size:clamp(32px,4vw,48px);font-weight:800;letter-spacing:-.02em;margin:8px 0 6px;line-height:1.05}
-.hub h2{font-size:22px;font-weight:800;margin:30px 0 12px;padding-top:12px;border-top:3px solid var(--ink,#1d1f1c)}
-.hub h3{font-size:15px;font-weight:700;margin:0 0 6px}
-.hub ul{list-style:none;margin:0;padding:0}
-.hub li{padding:8px 0;border-top:1px solid var(--rule)}
-.hub li > a{font-weight:700;font-size:16px;line-height:1.3}
-.hub-cov{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:10px 0 0;font-size:14px}
-.hub-cov .bar{display:block;flex:1;min-width:140px;max-width:320px;height:6px;background:var(--rule);border-radius:3px;overflow:hidden}
-.hub-cov .bar i{display:block;height:100%;background:var(--tc-ink)}
-.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px 24px}
-.pack{border-top:1px solid var(--rule);padding-top:10px}
-.pack.empty h3{color:var(--muted)}
-.pack.empty p{margin:0;font-size:14px;color:var(--muted)}
-.linkish{all:unset;cursor:pointer;color:var(--tc-ink);font-weight:600;text-decoration:underline}
-.hub-cities{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px 24px}
-.geo-actions{display:flex;gap:8px;flex-wrap:wrap}
-.toc{font-family:var(--sans);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;margin:14px 0}
-.toc b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-.toc ol{margin:0;padding-left:20px;font-size:15px;line-height:1.6}
-.toc a{color:var(--tc-ink)}
-.cp-body{font-size:17px;line-height:1.6}
-.cp-body h2{font-size:21px;font-weight:800;margin:24px 0 6px}
-.cp-body ul{padding-left:1.2em}
-.cp-form{margin-top:28px;border-top:3px solid var(--ch);padding-top:10px;display:grid;gap:12px}
-.cp-form label{display:grid;gap:4px;font-size:14px;font-weight:600}
-.cp-form input,.cp-form select,.cp-form textarea{width:100%;font:16px var(--sans);border:1px solid #BDB5A9;border-radius:var(--r);padding:8px 10px;min-height:44px;background:var(--wh)}
-.curated{font-family:var(--sans);background:var(--iv);border-left:3px solid var(--ch);padding:12px 14px;margin:0 0 16px;font-size:15px;line-height:1.5;display:flex;flex-direction:column;gap:6px}
-.curated a{color:var(--tc-ink);font-weight:700;text-decoration:underline}
-.curated.watchbox a.btn{color:var(--wh);text-decoration:none;align-self:flex-start}
-.curated span{color:var(--muted);font-size:14px}
-.tile.text{border-top:1px solid #3a3d3b;padding-top:12px;display:flex;flex-direction:column;gap:6px}
-.tile.text p{margin:0;color:#C9C3B9;font-size:14.5px}
-.tile.text .meta{color:#8f8a82;font-size:12.5px}
-.tile .watch{color:#F0A487;font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;margin-top:auto}
-.play-grid:has(.tile.text){grid-template-columns:repeat(4,minmax(0,1fr))}
-.res-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--g)}
-.res-group{border-top:1px solid var(--rule);padding:10px 0}
-.res-group h3{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
-.res-group ul{list-style:none;margin:0;padding:0}
-.res-group li{padding:6px 0}
-.res-group a{font-weight:700;text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--rule)}
-.res-group span{display:block;font-size:12.5px;color:var(--muted)}
-.res-group .inreview{display:inline-block;margin-top:3px}
-.dir-empty p{margin:0 0 8px;font-size:14.5px;color:#3d403c}
-.dir-empty .empty-line{font-weight:700;color:var(--ch)}
-.biz-guides{margin-top:14px}
-.src-credit{font-style:italic}
-.cols3 > .col-item:nth-child(3n+1){padding-left:0;border-left:none;margin-left:0}
-.cols3{row-gap:28px}
-@media (max-width:1080px){.play-grid:has(.tile.text){grid-template-columns:repeat(2,minmax(0,1fr))}.res-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){.play-grid:has(.tile.text),.res-grid{grid-template-columns:1fr}.col-item.nophoto{display:block}.cols3{row-gap:16px}}
-.review-banner{font-family:var(--sans);display:flex;gap:8px;align-items:center;color:#3d403c;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:8px 0;font-size:13.5px;line-height:1.4;margin:0 0 16px}
-.review-banner svg{flex:none;color:#2f5d3a}
-.dates{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px;color:var(--muted);margin-top:2px}
-.dates b{color:var(--ch);font-weight:600}
-.body a.ref{font-family:var(--sans);font-size:.62em;font-weight:700;vertical-align:super;line-height:0;color:var(--tc-ink);text-decoration:none;padding:0 1px}
-.body a.ref:hover{text-decoration:underline}
-.body ul{padding-left:1.2em;margin:0 0 1.1em}
-.sources{font-family:var(--sans);border-top:3px solid var(--ch);padding-top:10px;margin-top:28px}
-.sources h2{font-size:20px;font-weight:800;margin:0 0 4px}
-.sources .checked{font-size:13.5px;color:var(--muted);margin:0 0 10px}
-.sources ol{margin:0;padding-left:1.4em;font-size:15px;line-height:1.45}
-.sources li{margin:0 0 10px;padding-left:2px}
-.sources li:target,.sources li.flash{background:#FFF4E5}
-.sources .org{font-weight:700}
-.sources a{color:var(--tc-ink);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
-.sources .src-lang{font-size:12.5px;color:var(--muted)}
-.disclaimer{font-family:var(--sans);font-size:14px;color:#3d403c;background:var(--iv);padding:12px 14px;margin:20px 0 12px}
-.report{font-family:var(--sans);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:8px}
-.related{font-family:var(--sans);margin-top:28px;border-top:3px solid var(--ch);padding-top:10px}
-.related h2{font-size:20px;font-weight:800;margin:0 0 8px}
-.related a{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:12px;padding:12px 0;border-top:1px solid var(--rule)}
-.related a.nophoto{grid-template-columns:1fr}
-.related a:first-of-type{border-top:none}
-.related .ph{aspect-ratio:3/2}
-.related h3{font-size:17px;margin:3px 0}
-.inreview{display:inline-block;font:700 10px/1 var(--sans);letter-spacing:.05em;text-transform:uppercase;color:#7A4B00;background:#FFF4E5;border:1px solid #E8C58F;padding:2px 4px;border-radius:var(--r);vertical-align:2px}
-.cats{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 16px}
-.cats button{all:unset;cursor:pointer;font-size:14px;font-weight:600;padding:0 12px;min-height:36px;display:inline-flex;align-items:center;border:1px solid #BDB5A9;border-radius:999px}
-.cats button[aria-pressed="true"]{background:var(--ch);border-color:var(--ch);color:var(--wh)}
-.cats button:focus-visible{outline:3px solid var(--tc)}
-.cats:empty{display:none}
-.route-results{list-style:none;margin:8px 0 0;padding:0}
-/* geography: where an article applies, and the destination currently shown */
-.meta .scope{color:var(--tc-ink);font-weight:600}
-.crumb .scope{color:var(--tc-ink);font-weight:600}
-.geo-bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
-.geo-bar[hidden]{display:none}
-.geo-bar p{margin:0;font-family:var(--sans)}
-.geo-bar b{display:block;font-size:17px}
-.geo-bar span{font-size:13.5px;color:var(--muted)}
-.geo-none{font-family:var(--sans);border-left:3px solid var(--tc-ink);padding:2px 0 2px 14px;margin:0 0 18px}
-.geo-none b{display:block;font-size:18px;line-height:1.3}
-.geo-none p{margin:6px 0 10px;font-size:15px;color:#3d403c}
-.geo-empty-sec{font-family:var(--sans);color:var(--muted);font-size:15px;margin:6px 0}
-.lead.nophoto{border-top:3px solid var(--tc-ink);padding-top:6px}
-.lead.nophoto h3{font-size:clamp(30px,3.4vw,46px)}
-.lead-more{margin-top:18px;border-top:1px solid var(--rule)}
-.lead-more:empty{display:none}
-.lead-more .row{padding:14px 0;border-bottom:1px solid var(--rule)}
-.lead-more .row:last-child{border-bottom:0}
-.g-big.nophoto,.b-feature.nophoto{border-top:3px solid var(--tc-ink);padding-top:6px}
-.dest .n{font-weight:400;font-size:12.5px;color:var(--muted);margin-left:6px}
-.dest.on{border-bottom-color:currentColor}
-.more-btn{margin-top:14px}
-.loading{font-family:var(--sans);color:var(--muted)}
-.change-note{font-family:var(--sans);font-size:14.5px;line-height:1.5;color:#3d403c;background:#f6f4ee;border-left:3px solid var(--tc-ink);padding:10px 14px;margin:14px 0 18px}
-.change-note b{color:var(--ink,#1d1f1c)}
-.change-note a{color:var(--tc-ink);font-weight:700;white-space:nowrap}
-.route-results:empty{display:none}
-.route-results li{border-top:1px solid var(--rule)}
-.route-results a{display:block;padding:8px 0;font-weight:700;font-size:15px}
-.route-results a span{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
-.mini.nophoto,.row.nophoto{grid-template-columns:1fr}
-.row.nophoto > div{grid-column:1}
-.list-all{display:flex;flex-direction:column}
-.list-all .row:first-child{border-top:1px solid var(--rule);padding-top:14px}
-@media (max-width:640px){.cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.cats::-webkit-scrollbar{display:none}.cats button{flex:none}.related a{grid-template-columns:minmax(0,1fr) 88px}}
-.art{width:min(720px, 100% - 32px);margin-inline:auto;padding:24px 0 40px}
-.crumb{font-size:13.5px;color:var(--muted);margin-bottom:14px}
-.crumb a{color:var(--tc-ink);font-weight:700}
-.art h1{font-size:clamp(30px,4.4vw,44px);font-weight:800;line-height:1.06;letter-spacing:-.02em;margin:8px 0 12px}
-.standfirst{font-size:20px;line-height:1.4;color:#33362f;margin:0 0 18px}
-.byline{display:flex;gap:12px;align-items:center;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0;margin-bottom:18px}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--muted);font-weight:700;flex:none}
-.byline b{display:block;font-size:15px}
-.byline span{font-size:13.5px;color:var(--muted)}
-.art figure{margin:0 0 22px}
-.art figure .ph{aspect-ratio:3/2}
-.art figcaption{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.4}
-.body{font-family:var(--serif);font-size:19px;line-height:1.65;color:#262826}
-.body p{margin:0 0 1.1em}
-.body h2{font-family:var(--sans);font-size:23px;font-weight:800;line-height:1.2;margin:1.4em 0 .5em;letter-spacing:-.01em}
-.body ol{padding-left:1.2em;margin:0 0 1.1em}
-.body li{margin-bottom:.4em}
-.keybox{font-family:var(--sans);font-size:16px;line-height:1.5;background:var(--iv);border-left:3px solid var(--tc);padding:14px 16px;margin:0 0 1.4em}
-.keybox b{display:block;margin-bottom:4px}
-.review-note{font-family:var(--sans);font-size:14px;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px;margin-top:10px}
-.body .ad.board{font-family:var(--sans);margin:8px 0 26px}
-@media (max-width:640px){.standfirst{font-size:18px}.body{font-size:18px}}
-.credits{padding:8px 0 8px}
-.credits details{border-top:1px solid var(--rule);padding-top:8px}
-.credits summary{cursor:pointer;font-weight:700;font-size:14.5px;min-height:44px;display:flex;align-items:center}
-.credits ul{list-style:none;padding:0;margin:8px 0 0;columns:2;column-gap:32px;font-size:13.5px;color:#33362f}
-.credits li{break-inside:avoid;margin:0 0 8px}
-.credits a{text-decoration:underline;text-underline-offset:2px}
-@media (max-width:760px){.credits ul{columns:1}}
-</style>
-<article id="article" aria-labelledby="art-title">
-  <div class="art">
-    <div class="crumb"><a href="#home" data-i18n="back">← Front page</a> · <span data-i18n="tMobility">Immigration &amp; relocation</span></div>
-    <span class="kicker"><span data-i18n="guide">Guide</span> <span class="test" data-i18n="test">Test</span></span>
-    <h1 id="art-title" data-i18n="artTitle">Sample guide: your first weeks in a new city</h1>
-    <p class="standfirst" data-i18n="artStand">This page shows how a reviewed guide will look on ADUNYAA. The text below is placeholder copy, not real advice.</p>
-    <div class="byline"><div class="avatar" aria-hidden="true">?</div><div><b data-i18n="artAuthor">Contributor name</b><span data-i18n="artDate">Publication date shown after editorial approval · Reviewed by ADUNYAA editors</span></div></div>
-    <figure id="art-figure"></figure>
-    <div class="body">
-      <div class="keybox"><b data-i18n="artKeyT">In this guide</b><span data-i18n="artKey">Real guides will open with a short summary of the steps, who they apply to, and when the information was last checked.</span></div>
-      <p data-i18n="artP1">This paragraph is placeholder text used to test reading comfort.</p>
-      <h2 data-i18n="artH2">What a guide will cover</h2>
-      <ol>
-        <li data-i18n="artL1">The situation it applies to, such as country of origin and destination.</li>
-        <li data-i18n="artL2">Clear steps, documents and typical timings, with official sources linked.</li>
-        <li data-i18n="artL3">Practical tips from people who have done it, marked as personal experience.</li>
-      </ol>
-      <aside class="ad board" data-i18n-aria="adLabel" aria-label="Advertisement"><span class="lbl" data-i18n="adTag">Advertisement</span><b data-i18n="adFree">Ad space available</b></aside>
-      <p data-i18n="artP2">Every update to a published guide goes through review again.</p>
-      <p class="review-note" data-i18n="artReview">Sample article for layout testing only. No real person wrote or approved this text.</p>
-    </div>
-  </div>
-</article>
-
-<article id="guide-view" aria-live="polite"></article>
-<section id="hub-view" aria-labelledby="hub-title"></section>
-
-<section id="contribute-view" aria-labelledby="cp-title">
-  <div class="art">
-    <div class="crumb"><a href="#home" data-i18n="back">← Front page</a></div>
-    <h1 id="cp-title" data-i18n="cpTitle">Share something that helps someone else</h1>
-    <p class="standfirst" data-i18n="cpLede">Your experience, knowledge and discoveries can help Africans living at home and abroad.</p>
-    <div class="cp-body">
-      <h2 data-i18n="cpWhatT">What you can submit</h2>
-      <ul><li data-i18n="cpW1"></li><li data-i18n="cpW2"></li><li data-i18n="cpW3"></li><li data-i18n="cpW4"></li></ul>
-      <h2 data-i18n="cpBeforeT">Before submitting</h2><p data-i18n="cpBefore"></p>
-      <h2 data-i18n="cpNextT">What happens next</h2><p data-i18n="cpNext"></p>
-      <div class="ctas"><button class="btn solid" type="button" data-open-signin data-i18n="cpSubmit">Submit a contribution</button><a class="btn" href="#how" data-i18n="cpRules">Read editorial guidelines</a></div>
-      <form class="cp-form" id="cp-form">
-        <h2 data-i18n="cpFormT">Your contribution</h2>
-        <label><span data-i18n="cpF1">Title</span><input type="text" maxlength="200"></label>
-        <label><span data-i18n="cpF2">Content category</span><select><option data-i18n="sec_mobility"></option><option data-i18n="sec_info"></option><option data-i18n="sec_careers"></option><option data-i18n="sec_business"></option><option data-i18n="sec_return"></option><option data-i18n="sec_community"></option><option data-i18n="sec_stories"></option></select></label>
-        <label><span data-i18n="cpF3">Country/city</span><input type="text" maxlength="120"></label>
-        <label><span data-i18n="cpF4">Language</span><select><option>English</option><option>Français</option></select></label>
-        <label><span data-i18n="cpF5">Your original text</span><textarea rows="6" maxlength="20000"></textarea></label>
-        <label><span data-i18n="cpF6">Public source links</span><textarea rows="2"></textarea></label>
-        <label><span data-i18n="cpF7">Media credit and permission</span><input type="text"></label>
-        <label><span data-i18n="cpF8">Conflict-of-interest disclosure</span><input type="text"></label>
-        <label><span data-i18n="cpF9">Contact details (private)</span><input type="email" autocomplete="email"></label>
-        <p class="note" data-i18n="cpLegal"></p>
-        <button class="btn solid" type="submit" data-i18n="cpSubmit">Submit a contribution</button>
-        <p class="status" id="cp-status" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<section class="wrap credits" id="credits" aria-labelledby="credits-title">
-  <details><summary id="credits-title" data-i18n="creditsTitle">Photo credits</summary>
-    <p class="credit" data-i18n="creditsNote">Illustrative photos from Pexels and Unsplash. The people shown are not ADUNYAA contributors, members or businesses.</p>
-    <ul id="credits-list"></ul>
-  </details>
-</section>
-</main>
-
-<style>
-footer.site{background:var(--ch);color:#DCD6CC;padding:40px 0 24px;font-size:14px;margin-top:24px}
-.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:32px}
-.foot svg{height:42px;width:auto}
-.foot h3{color:var(--wh);font-size:13px;margin:0 0 10px}
-.foot ul{list-style:none;margin:0;padding:0}
-.foot li{margin:7px 0}
-.foot a{color:#EDE8E0}
-.foot a:hover{text-decoration:underline}
-.legal{margin-top:28px;padding-top:16px;border-top:1px solid #3a3d3b;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#BDB6AB}
-nav.tabbar{display:none}
-dialog{border:none;border-radius:var(--r);padding:0;width:min(440px,calc(100% - 32px));color:var(--ch);background:var(--wh)}
-dialog::backdrop{background:rgba(32,35,33,.55)}
-.dlg{padding:24px}
-.dlg h2{font-size:26px;font-weight:800;margin:0 0 6px}
-.dlg .row{margin-top:16px}
-.dlg label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
-.dlg .pnote{font-size:13px;background:#F1E3D8;border-left:3px solid var(--tc);padding:10px 12px;margin-top:16px}
-.dlg .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
-.status{min-height:1.4em;font-size:14px;margin-top:10px}
-dialog.drawer{margin:0;height:100%;max-height:100%;width:min(340px,88vw);border-right:1px solid var(--rule)}
-.drawer-in{padding:14px 20px 28px}
-.drawer-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.drawer-top h2{font-size:20px;font-weight:800}
-.drawer nav{display:flex;flex-direction:column}
-.drawer nav h3{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:18px 0 4px}
-.drawer nav a,.drawer .linkish{all:unset;cursor:pointer;font-size:17px;font-weight:600;padding:9px 0;border-bottom:1px solid var(--soft)}
-.drawer nav a:focus-visible,.drawer .linkish:focus-visible{outline:3px solid var(--tc)}
-dialog.search-dlg{margin:0 auto;top:0;width:100%;max-width:100%;border-bottom:3px solid var(--tc)}
-.search-dlg .dlg{width:min(760px,100% - 32px);margin:0 auto;padding:14px 0 18px}
-.search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-@media (max-width:900px){
-  nav.tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--wh);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom)}
-  nav.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;font-size:11px;font-weight:600;color:#3a3d3b;text-align:center}
-  nav.tabbar svg{width:22px;height:22px}
-  nav.tabbar a[aria-current="page"]{color:var(--tc-ink)}
-  nav.tabbar a:focus-visible{outline:3px solid var(--tc);outline-offset:-3px}
-  body{padding-bottom:62px}
-  .foot{grid-template-columns:1fr 1fr;gap:24px}
-  .foot > div:first-child{grid-column:1/-1}
-}
-</style>
-<footer class="site">
-  <div class="wrap">
-    <div class="foot">
-      <div><span role="img" aria-label="ADUNYAA"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 515 160" focusable="false" aria-label="ADUNYAA white and terracotta reverse wordmark"><g transform="translate(6.000000 5.000000) scale(1.00000000)"><path fill="#FFFFFF" fill-rule="evenodd" d="M50 43C67.67 43 82 57.33 82 75V107H65V100C61 104.6 55.5 107 50 107C32.33 107 18 92.67 18 75S32.33 43 50 43Z M50 59A16 16 0 1 0 50 91A16 16 0 1 0 50 59ZM134 19H151V107H134V100C130.2 104.8 124.6 107 120 107C102.33 107 88 92.67 88 75S102.33 43 120 43C125.1 43 130.3 45.2 134 49Z M120 59A16 16 0 1 0 120 91A16 16 0 1 0 120 59ZM160 45H177V79C177 87 181.3 91 188 91S199 87 199 79V45H216V80C216 97 205.7 107 188 107S160 97 160 80ZM225 45H242V51C246.2 45.5 252.5 43 259.2 43C273 43 282 52.8 282 69V107H265V71C265 63 261.4 59 254 59C246.6 59 242 64.1 242 72V107H225ZM285 45H304L318 81L332 45H350L315.5 130H297L309 103ZM382 43C399.67 43 414 57.33 414 75V107H397V100C393 104.6 387.5 107 382 107C364.33 107 350 92.67 350 75S364.33 43 382 43Z M382 59A16 16 0 1 0 382 91A16 16 0 1 0 382 59Z"/><g transform="translate(420.000000 43.000000) scale(1.00000000)"><path fill="#FFFFFF" fill-rule="evenodd" d="M32 0C49.67 0 64 14.33 64 32V43C52.9 43 46.1 47.6 37.8 55C30.5 61.5 26.1 65.0 21.6 62.7C9.1 58.2 0 46.1 0 32C0 14.33 14.33 0 32 0Z M32 16A16 16 0 1 0 32 48A16 16 0 1 0 32 16Z"/><path fill="#B6492F" fill-rule="evenodd" d="M38 64C44 54 52.2 46.4 64 45V64Z"/></g></g></svg></span><p style="margin:14px 0 0" data-i18n="tagline">Connecting Africa and its diaspora.</p></div>
-      <div><h3 data-i18n="fPlatform">Platform</h3><ul><li><a href="#guides" data-i18n="navGuides">Guides</a></li><li><a href="#stories" data-i18n="navStories">Stories</a></li><li><a href="#businesses" data-i18n="navBusinesses">Businesses</a></li><li><a href="#play" data-i18n="navPlay">Play</a></li></ul></div>
-      <div><h3 data-i18n="fTake">Take part</h3><ul><li><a href="#contribute" data-i18n="contributeShort">Contribute</a></li><li><a href="#businesses" data-i18n="listCta">List your business</a></li><li><a href="#businesses" data-i18n="adCta">Advertise with ADUNYAA</a></li></ul></div>
-      <div><h3 data-i18n="fPolicies">Policies</h3><ul><li><a href="#how" data-i18n="pPrivacy">Privacy policy</a></li><li><a href="#how" data-i18n="pEditorial">Editorial policy</a></li><li><a href="#how" data-i18n="pAds">Advertising policy</a></li><li><a href="#credits" data-i18n="creditsTitle">Photo credits</a></li></ul></div>
-    </div>
-    <div class="legal"><span data-i18n="legal">© 2026 ADUNYAA</span><span data-i18n="credit">Built by Dalal Technologies</span></div>
-  </div>
-</footer>
-
-<nav class="tabbar" data-i18n-aria="tabLabel" aria-label="Quick navigation">
-  <a href="#home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span data-i18n="tabHome">Front page</span></a>
-  <a href="#guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h7a2 2 0 012 2v13a2 2 0 00-2-2H4zM20 5h-7a2 2 0 00-2 2v13a2 2 0 012-2h7z"/></svg><span data-i18n="tabGuides">Guides</span></a>
-  <a href="#businesses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h16v10H4zM3 10l2-5h14l2 5M9 20v-5h6v5"/></svg><span data-i18n="tabBiz">Businesses</span></a>
-  <a href="#play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M10 9l5 3-5 3z"/></svg><span>Play</span></a>
-  <a href="#contribute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="tabContribute">Contribute</span></a>
+  <button class="place-chip" type="button" id="place-chip" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="place-label"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <span class="sp"></span>
+  <a class="icon-btn" href="#search" aria-label="Search" data-t-aria="searchAria"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></a>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button></div>
+</div></header>
+<main id="view" tabindex="-1"></main>
+<footer class="foot"><div class="wrap" id="foot"></div></footer>
+<nav class="tabs" aria-label="Main">
+  <a href="#home" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9H14v-6h-4v6H3z"/></svg><span data-t="navHome">Home</span></a>
+  <a href="#explore" data-nav="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span data-t="navExplore">Explore</span></a>
+  <a href="#opportunities" data-nav="opportunities"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13"/><path d="M9 7V4h6v3M3 12h18"/></svg><span data-t="navOpp">Opportunities</span></a>
+  <a href="#community" data-nav="community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.5 1.5-4.5 4-4.5 1 0 2 .3 2 .5"/></svg><span data-t="navCommunity">Community</span></a>
+  <a href="#me" data-nav="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span data-t="navMe">My ADUNYAA</span></a>
 </nav>
-
-<dialog id="menu" class="drawer" aria-labelledby="menu-title">
-  <div class="drawer-in">
-    <div class="drawer-top"><h2 id="menu-title" data-i18n="menuLabel">Menu</h2><button class="icon-only" type="button" data-close data-i18n-aria="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <nav data-i18n-aria="navLabel" aria-label="Main">
-      <h3 data-i18n="mSections">Sections</h3>
-      <a href="#home" data-i18n="tabHome">Front page</a>
-      <a href="#guides" data-i18n="tMobility">Immigration &amp; relocation</a>
-      <a href="#guides" data-i18n="tInfo">Useful information</a>
-      <a href="#stories" data-i18n="tStories">Stories</a>
-      <a href="#businesses" data-i18n="tBiz">Businesses</a>
-      <a href="#play" data-i18n="tPlay">ADUNYAA Play</a>
-      <a href="#destinations" data-i18n="tDest">Destinations</a>
-      <h3 data-i18n="fTake">Take part</h3>
-      <a href="#contribute" data-i18n="contributeShort">Contribute</a>
-      <a href="#businesses" data-i18n="listCta">List your business</a>
-      <button type="button" class="linkish" data-open-signin data-i18n="signIn">Sign in</button>
-      <h3 data-i18n="fPolicies">Policies</h3>
-      <a href="#how" data-i18n="pPrivacy">Privacy policy</a>
-      <a href="#how" data-i18n="pEditorial">Editorial policy</a>
-      <a href="#how" data-i18n="pAds">Advertising policy</a>
-    </nav>
-  </div>
-</dialog>
-
-<dialog id="search" class="search-dlg" aria-labelledby="search-title">
-  <form class="dlg" id="search-form" role="search">
-    <div class="drawer-top"><h2 id="search-title" data-i18n="searchLabel">Search</h2><button class="icon-only" type="button" data-close data-i18n-aria="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="search-row"><label class="sr-only" for="sq" data-i18n="searchLabel">Search</label><input type="search" id="sq" data-i18n-ph="searchPh" placeholder="Guides, stories, businesses…"><button class="btn solid" type="submit" data-i18n="searchLabel">Search</button></div>
-    <p class="status" id="search-status" role="status" aria-live="polite"></p>
-  </form>
-</dialog>
-
-<dialog id="report" aria-labelledby="report-title">
-  <form class="dlg" id="report-form">
-    <h2 id="report-title" data-i18n="reportT">Report an error</h2>
-    <p style="margin:0;color:var(--muted)" data-i18n="reportSub">Tell the editors what is wrong or out of date. Reports go to editorial review, never straight to the article.</p>
-    <div class="row"><label for="report-msg" data-i18n="reportLabel">What needs correcting?</label><textarea id="report-msg" rows="4" required minlength="5" maxlength="2000" style="width:100%;font:16px var(--sans);border:1px solid #BDB5A9;border-radius:var(--r);padding:8px"></textarea></div>
-    <p class="status" id="report-status" role="status" aria-live="polite"></p>
-    <div class="actions"><button class="btn" type="button" data-close data-i18n="close">Close</button><button class="btn solid" type="submit" data-i18n="reportSend">Send to editors</button></div>
-  </form>
-</dialog>
-
-<dialog id="signin" aria-labelledby="signin-title">
-  <form class="dlg" method="dialog" id="signin-form">
-    <h2 id="signin-title" data-i18n="dlgTitle">Join ADUNYAA</h2>
-    <p style="margin:0;color:var(--muted)" data-i18n="dlgSub">Sign in or create an account with a one-time email link. No password to remember.</p>
-    <div class="row"><label for="email" data-i18n="email">Email address</label><input type="email" id="email" required autocomplete="email"></div>
-    <div class="pnote" data-i18n="dlgNote">Prototype: accounts connect to the secure database in Milestone A. No email is sent and nothing is stored.</div>
-    <p class="status" id="signin-status" role="status" aria-live="polite"></p>
-    <div class="actions"><button class="btn" value="cancel" formnovalidate data-i18n="close">Close</button><button class="btn solid" type="submit" value="send" id="send-link" data-i18n="sendLink">Email me a link</button></div>
-  </form>
-</dialog>
-
+<dialog id="dlg"><div class="in" id="dlg-in"></div></dialog>
 <script src="app.js"></script>
 </body>
 </html>
