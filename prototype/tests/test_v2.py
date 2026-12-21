@@ -1,0 +1,74 @@
+"""V2 private prototype: journeys, honesty rules, forms, languages, mobile. Run after build.py --v2."""
+import functools, http.server, json, pathlib, re, threading, sys
+from playwright.sync_api import sync_playwright
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+D = ROOT / "dist-v2"
+P = F = 0
+def check(name, ok, info=""):
+    global P, F
+    print(("PASS  " if ok else "FAIL  ") + name + (f"  [{info}]" if info and not ok else "")); P += ok; F += (not ok)
+js = (D / "app.js").read_text(encoding="utf-8")
+ex = re.findall(r'name:\{en:"([^"]+)", fr:"([^"]+)"\}', js)
+check("illustrative examples use generic names only (Example… / Exemple…)", ex and all(e.startswith("Example") and f.startswith("Exemple") for e, f in ex), str(ex))
+check("no real listings shipped in the preview (LISTINGS is empty)", "const LISTINGS = [];" in js)
+check("preview is not indexable", 'name="robots" content="noindex, nofollow"' in (D / "index.html").read_text())
+check("live site build untouched by V2 (no V2 code in prototype/dist)", "ADUNYAA V2" not in (ROOT / "dist" / "app.js").read_text(encoding="utf-8"))
+h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(D)); h.log_message = lambda *a: None
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), h); threading.Thread(target=srv.serve_forever, daemon=True).start()
+U = f"http://127.0.0.1:{srv.server_address[1]}/"
+ROUTES = ["#home", "#need/newhere", "#need/immigration", "#need/study", "#need/africa", "#explore", "#find", "#find/beauty", "#listing/ex-salon", "#opportunities",
+          "#community", "#play", "#search/bank", "#me", "#submit", "#submit/business", "#submit/organization", "#submit/event", "#submit/opportunity", "#submit/request", "#journeys", "#guide/settle-paris"]
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    for lang in ("en", "fr"):
+        m = b.new_page(viewport={"width": 375, "height": 812}); errs = []
+        m.on("pageerror", lambda e: errs.append(str(e)))
+        m.goto(U); m.click(f"button[data-lang={lang}]")
+        over = []
+        for r in ROUTES:
+            m.goto(U + r); m.wait_for_timeout(120)
+            if m.evaluate("document.documentElement.scrollWidth") > 375: over.append(r)
+        check(f"{lang.upper()}: all {len(ROUTES)} screens render on a 375 px phone without errors or sideways scrolling", not errs and not over, str(errs or over))
+        m.goto(U + "#home"); m.wait_for_timeout(100)
+        check(f"{lang.upper()}: home leads with needs (12 tiles) and search, not an article", m.locator(".needs a").count() == 12 and m.locator("form.search").count() == 1 and m.locator("article").count() == 0)
+        m.close()
+    m = b.new_page(viewport={"width": 390, "height": 844}); m.goto(U); m.click("button[data-lang=en]")
+    m.goto(U + "#home")
+    check("tap targets: tabs, tiles and buttons at least 44 px tall", m.evaluate("[...document.querySelectorAll('nav.tabs a,.needs a,.btn')].filter(e=>e.offsetParent).every(e=>e.getBoundingClientRect().height>=44)"))
+    check("empty directory says 0 screened and invites a free listing; no invented counts", "No screened listing here yet." in m.inner_text("#view") and m.evaluate("[...document.querySelectorAll('.cats a span:last-child')].every(s=>s.textContent==='0')"))
+    # journey 1
+    m.goto(U + "#journeys"); m.locator("[data-preset]").nth(0).click(); m.wait_for_timeout(200)
+    first = m.locator(".sec .list").first.locator("a").first.get_attribute("href")
+    check("journey 1 (newcomer SN→Montréal): place set, 'Start here' opens with real Montréal guides", m.inner_text("#place-label") == "Montréal, Canada" and first == "#guide/first-30-days-montreal")
+    m.goto(U + "#guide/first-30-days-montreal"); m.wait_for_timeout(500)
+    check("guide reader: sources, research-date notice and approval line from real records", m.locator(".srcs li").count() >= 3 and "Sources were researched on" in m.inner_text(".note") and "Approved by Pape Alioune Sène on" in m.inner_text(".byline"))
+    m.click("[data-save]"); m.goto(U + "#me"); m.wait_for_timeout(100)
+    check("save a guide → it appears in My ADUNYAA", m.locator(".sec .list a[href='#guide/first-30-days-montreal']").count() == 1)
+    # journey 2
+    m.goto(U + "#journeys"); m.locator("[data-preset]").nth(1).click(); m.wait_for_timeout(200)
+    hrefs = m.evaluate("[...document.querySelectorAll('#view .list a')].map(a=>a.getAttribute('href'))")
+    check("journey 2 (student CM→Paris): study page lists real education guides for France/Europe", "#guide/erasmus-mundus-african-applicants" in hrefs and any(h.startswith("#guide/") for h in hrefs))
+    # journey 3
+    m.goto(U + "#search/braids%20Laval"); m.wait_for_timeout(200)
+    check("journey 3: 'braids Laval' understood as beauty & hair in Laval; honest 0 screened", "beauty & hair in Laval, Canada" in m.inner_text("#view .empty b") and "0 screened" in m.inner_text("#view .empty"))
+    check("illustrative example is flagged on the card", "Illustrative example — not a real listing" in m.locator(".illus .flag").first.text_content())
+    m.goto(U + "#listing/ex-salon"); m.click("[data-inquiry]"); m.fill("#i-n", "A"); m.fill("#i-e", "a@example.com"); m.fill("#i-m", "Hi"); m.click("dialog [type=submit]")
+    check("inquiry flow: preview says nothing was sent", "nothing was sent" in m.inner_text("#dlg-in")); m.click("dialog [data-close]")
+    m.click("#illus-toggle"); m.goto(U + "#search/braids%20Laval"); m.wait_for_timeout(100)
+    check("examples switched off → none shown anywhere", m.locator(".illus").count() == 0); m.click("#illus-toggle")
+    # journey 4
+    m.goto(U + "#submit/business"); m.click("[data-submit] [type=submit]")
+    check("business form: required fields enforced", m.inner_text("#form-err").startswith("Required"))
+    m.fill("#f-name", "Test"); m.select_option("#f-category", "construction"); m.fill("#f-desc", "d"); m.select_option("#f-country", "CA"); m.fill("#f-city", "Laval"); m.fill("#f-contact", "o@example.com")
+    m.check("[name=owner]"); m.check("[name=accurate]"); m.click("[data-submit] [type=submit]")
+    check("regulated category needs a licence number", "regulated" in m.inner_text("#form-err"))
+    m.fill("#f-quals", "RBQ 1"); m.click("[data-submit] [type=submit]"); m.wait_for_timeout(100)
+    check("submission → 'pending screening', preview not sent", "pending screening" in m.inner_text("#view") and "not sent" in m.inner_text("#view"))
+    m.goto(U + "#me"); check("My ADUNYAA lists it as pending screening", "Pending screening" in m.inner_text("#my-subs"))
+    check("private contact field is labelled private", m.goto(U + "#submit/organization") or "private" in m.inner_text("label[for=f-contact]"))
+    check("fundraising: only the organization's own donation page; ADUNYAA holds no money", "does not collect or hold donations" in m.inner_text("#view"))
+    m.goto(U + "#submit/opportunity"); m.select_option("#f-type", "employment"); m.fill("#f-name", "Visa sponsorship guaranteed"); m.fill("#f-desc", "x"); m.select_option("#f-country", "CA"); m.fill("#f-city", "Laval"); m.fill("#f-apply", "x"); m.fill("#f-expiry", "2027-06-01"); m.fill("#f-contact", "a@b.co"); m.check("[name=nondisc]"); m.check("[name=accurate]"); m.click("[data-submit] [type=submit]")
+    check("blocked categories (visas, loans, returns) refused", "Not accepted in this phase" in m.inner_text("#form-err"))
+    check("opportunities require an expiry date and a non-discrimination pledge", m.locator("#f-expiry[required]").count() == 1 and m.locator("[name=nondisc][required]").count() == 1)
+    b.close()
+print(f"\n{P} passed, {F} failed"); sys.exit(1 if F else 0)

@@ -1,0 +1,568 @@
+"use strict";
+// ADUNYAA V2 — private prototype for founder review (Milestone A).
+// Real data: approved guides, official resources, Play selections, reference countries.
+// There are no real business, organization, event or opportunity listings yet: those areas show
+// honest empty states. Illustrative examples (clearly flagged, generic names, never real
+// businesses) can be switched on in the preview ribbon to show layouts; they are never published.
+// Submissions, saves and preferences stay in this browser only (no backend in this preview).
+
+const AFRICA = {{AFRICA_JSON}};
+const PRIORITY = {{PRIORITY_JSON}};
+const OTHER = {{OTHER_JSON}};
+const PHOTOS = {{PHOTOS_JSON}};
+const ARTICLES = {{ARTICLES_JSON}};
+const RESOURCES = {{RESOURCES_JSON}};
+const ALL = AFRICA.concat(PRIORITY, OTHER);
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => o[k] ?? "");
+const store = {
+  get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+let lang = (() => { try { const v = localStorage.getItem("adunyaa.lang"); if (v) return v.replace(/"/g, "") === "fr" ? "fr" : "en"; } catch (e) {} return (navigator.language || "en").slice(0, 2) === "fr" ? "fr" : "en"; })();
+let me = store.get("adunyaa.v2.me", {origin: "", dest: "", city: "", situation: "", interests: []});
+let place = store.get("adunyaa.v2.place", {country: me.dest || "", city: me.city || ""});
+let saved = store.get("adunyaa.v2.saved", []);
+let subs = store.get("adunyaa.v2.submissions", []);
+let illusOn = store.get("adunyaa.v2.illus", true);
+const TODAY = new Date().toISOString().slice(0, 10);
+
+const T = {
+en: {
+  pvText:"Private prototype for founder review — not the live site.", pvJourneys:"The 4 journeys", illusOn:"Illustrative examples: shown", illusOff:"Illustrative examples: hidden",
+  navHome:"Home", navExplore:"Explore", navOpp:"Opportunities", navCommunity:"Community", navMe:"My ADUNYAA", searchAria:"Search",
+  everywhere:"Everywhere", choosePlace:"Your city",
+  tagline:"Your roots. Your world. Your community.", heroIn:"Everything you need to live, connect and succeed in {place}.", heroAny:"Everything you need to live, connect and succeed abroad, and to stay connected with Africa.",
+  searchPh:"Search guides, businesses, organizations, opportunities…", searchHint:"Try “braids Laval”, “bank account”, “scholarship”, “mosque Montréal”.",
+  lookingFor:"What are you looking for today?",
+  n_newhere:"New here", n_immigration:"Immigration", n_housing:"Housing", n_money:"Money & banking", n_study:"Study", n_work:"Find work",
+  n_business:"Start a business", n_services:"Find a business", n_community:"Community & faith", n_events:"Events", n_play:"Culture & Play", n_africa:"Back home in Africa",
+  forYou:"For you", forYouSub:"{situation} · {route}", makeYours:"Make ADUNYAA yours", makeYoursP:"Tell us where you are from, where you live and what you are working on. Your page will show what matters to you. No account needed; it stays on this device.", personalize:"Personalize",
+  startHere:"Start here in {place}", startHereAny:"Start here", seeAll:"See all",
+  nearYou:"Local directory", nearYouIn:"Local directory · {place}",
+  dirEmpty:"No screened listing here yet.", dirEmptyP:"ADUNYAA lists only businesses and organizations that have been screened. Basic listings are free and will never be ranked by payment.", listBiz:"List your business — free", addOrg:"Add your organization",
+  oppT:"Opportunities", oppEmpty:"No opportunity has been posted here yet.", oppEmptyP:"Jobs, contracts, scholarships, mentorship, commercial spaces and community requests appear here after moderation. Each listing has a place, a category and an expiry date.", postOpp:"Post an opportunity", postReq:"Ask the community",
+  commT:"Community & events", commEmpty:"No organization or event is listed here yet.", commEmptyP:"Student and professional associations, cultural associations, places of worship and charities can create a free profile and announce their events.", addEvent:"Announce an event",
+  storiesT:"Stories & Play", resT:"Official resources", resIn:"Official resources · {place}",
+  illusFlag:"Illustrative example — not a real listing", illusNote:"Shown to preview the layout. Generic name; never published.", screenedN:"{n} screened", exN:"{n} illustrative",
+  guide:"Guide", listing:"Business", org:"Organization", opp:"Opportunity", event:"Event", play:"Play", res:"Official resource", story:"Story",
+  minRead:"{n} min read", expires:"Expires {date}", on:"{date}", save:"Save", saved:"Saved", share:"Share", copied:"Link copied",
+  inquiry:"Send an inquiry", report:"Report", website:"Website",
+  services:"Services", area:"Area served", languages:"Languages", hours:"Opening hours", quals:"Licences and qualifications", screening:"Screening", notScreened:"Example only — not screened", contactVia:"Contact goes through ADUNYAA; personal contact details are never shown by default.",
+  inqT:"Send an inquiry", inqP:"Your message goes to the business. Your email is shared only with them.", inqName:"Your name", inqEmail:"Your email (private)", inqMsg:"Message", send:"Send", cancel:"Cancel", close:"Close",
+  previewSent:"Preview only: nothing was sent. In the live version this reaches the business and is counted as an inquiry in its dashboard.",
+  repT:"Report this listing", repP:"Tell moderators what is wrong. Reports are reviewed before any action.", repWhy:"Reason", rep1:"Information is wrong or outdated", rep2:"Scam or suspicious", rep3:"Discriminatory content", rep4:"Other",
+  exploreT:"Explore", exploreP:"Choose a country and, if you like, a city. Everything on ADUNYAA follows your choice.", country:"Country", city:"City (optional)", apply:"Apply", clear:"Show everywhere",
+  packT:"Starter pack", packNone:"Not researched yet", cov:"{k} of 12 starter-pack topics covered",
+  pack_settling:"Moving and settling in", pack_banking:"Bank accounts and money", pack_housing:"Finding accommodation", pack_transport:"Public transport", pack_driving:"Driving and vehicles", pack_health:"Healthcare", pack_education:"Education and schools", pack_work:"Finding work", pack_business:"Starting a business", pack_community:"Community resources", pack_government:"Government services", pack_culture:"Culture and local life",
+  cat_grocery:"African groceries", cat_restaurant:"Restaurants", cat_beauty:"Beauty & hair", cat_fashion:"Fashion & tailoring", cat_pro:"Professional services", cat_construction:"Construction & renovation", cat_realestate:"Real estate", cat_travel:"Travel", cat_health:"Health services", cat_training:"Education & training", cat_tech:"Tech & media", cat_other:"Other",
+  org_student:"Student associations", org_professional:"Professional networks", org_cultural:"Cultural associations", org_worship:"Places of worship", org_charity:"Charities", org_support:"Support groups", org_education:"Educational institutions",
+  opp_employment:"Jobs", opp_contract:"Contracts", opp_space:"Commercial space", opp_partnership:"Partnerships", opp_scholarship:"Scholarships", opp_mentorship:"Mentorship", opp_supplier:"Suppliers", opp_training:"Training", opp_request:"Community requests",
+  ev_cultural:"Cultural", ev_networking:"Networking", ev_religious:"Faith", ev_education:"Education", ev_family:"Family", ev_fundraising:"Fundraising",
+  regulated:"Stronger review: licence or registration checked before publication.",
+  situations:"I am…", s_newcomer:"Newcomer", s_student:"Student", s_entrepreneur:"Entrepreneur", s_jobseeker:"Job seeker", s_professional:"Established professional", s_returning:"Returning to Africa", s_established:"Settled diaspora member",
+  meT:"My ADUNYAA", meP:"Optional. Your choices stay on this device and only change what ADUNYAA shows first; everything remains open to everyone.", origin:"I am originally from", dest:"I live in or plan to move to", interests:"Interests (optional)",
+  savePrefs:"Save my choices", prefsSaved:"Saved. Your home page now shows what matters to you.", resetPrefs:"Forget my choices",
+  savedT:"Saved", savedNone:"Nothing saved yet. Use “Save” on any guide or listing.", subsT:"My submissions", subsNone:"You have not submitted anything yet.",
+  pending:"Pending screening", previewOnly:"Preview: kept on this device, not sent",
+  addT:"Add to ADUNYAA", addP:"Free. Every submission is screened before it appears. Paying never buys a verification badge or a better ranking.",
+  k_business:"Business profile", k_organization:"Organization profile", k_event:"Event", k_opportunity:"Opportunity", k_request:"Community request",
+  kp_business:"Shops, salons, restaurants, contractors, professionals — in Africa or abroad.", kp_organization:"Associations, places of worship, charities, student and professional groups.", kp_event:"Cultural, faith, networking, education or family events.", kp_opportunity:"Jobs, contracts, scholarships, mentorship, commercial space, partnerships.", kp_request:"Tell the community what you need: a space, a contractor, a mentor, an association.",
+  f_name:"Name", f_category:"Category", f_type:"Type", f_desc:"Description", f_country:"Country", f_city:"City", f_area:"Area served", f_services:"Products and services (comma-separated)", f_langs:"Languages spoken", f_site:"Website", f_phone:"Public phone", f_email:"Public email", f_hours:"Opening hours (only if confirmed)", f_quals:"Licence or registration number", f_contact:"Your contact email (private, for screening only)",
+  f_owner:"I own this business or I am authorized to represent it.", f_accurate:"The information is accurate and I may publish it.", f_photos:"Logo and photos", f_photosNote:"Uploads arrive with accounts (Milestone B). Only photos you own or are allowed to use.",
+  f_title:"Title", f_org:"Organizer", f_date:"Date", f_time:"Start time", f_venue:"Venue or online link", f_link:"Link for details or registration", f_price:"Price (e.g. free, 10 $)", f_donation:"Official donation page (optional)", f_donationNote:"Link to the organization's own page. ADUNYAA does not collect or hold donations.",
+  f_activities:"Main activities", f_links:"Public links (website, social pages)", f_expiry:"Expiry date", f_apply:"How to apply or respond", f_comp:"Pay or terms (optional)", f_elig:"Who can apply",
+  f_nondisc:"This listing does not restrict applicants by origin, religion, gender, disability, family status or any other protected ground.", f_need:"What do you need?",
+  r_quals:"This category is regulated. We check the licence or registration with the official register before publishing.", r_fund:"Fundraising: we only link to the organization's official donation page, after screening the organization.",
+  r_blocked:"Not accepted in this phase: listings that promise visas or immigration outcomes, loans, investment returns or money transfers. For immigration help, see official resources or licensed professionals.", r_housing:"Housing rentals open after a compliance review. You can post commercial spaces now.",
+  required:"Required", submit:"Submit for screening", submitted:"Received. It is now pending screening.", submittedP:"Preview only: kept on this device, not sent. In the live version it goes to the moderation queue and nothing is public until a moderator approves it.", viewSubs:"See my submissions",
+  searchT:"Search", resultsFor:"Results for “{q}”", noResults:"Nothing found for “{q}”.", intentBiz:"Looking for {cat}{where}? Browse the local directory", inWhere:" in {place}",
+  labels:"How to read labels: Guide = researched by ADUNYAA from official sources. Business / Organization = screened listing. Opportunity and Event = moderated, with an expiry date. Sponsored = paid placement, always labelled. Nothing on this page is sponsored.",
+  sourcesT:"Sources", changeNote:"Rules, dates and fees can change. Sources were researched on {date}; check the official sources below before you act.",
+  approvedOn:"Approved by {name} on {date}", awaiting:"Awaiting editorial approval", fmt_guide:"Practical guide researched by ADUNYAA from official sources", fmt_business:"Business guide researched by ADUNYAA from official sources", fmt_resource:"Resource guide researched by ADUNYAA", fmt_explainer:"Explainer based on institutional sources", fmt_curated:"Curated summary of reporting by another publication", fmt_interview:"ADUNYAA interview", fmt_play:"ADUNYAA Play selection: watch on the provider’s site",
+  watch:"Watch on the official site", back:"Back", loading:"Loading…", loadErr:"This article could not be loaded.",
+  playT:"ADUNYAA Play", playP:"African cinema, documentaries, interviews and culture. We link to the official providers; nothing is copied or embedded.",
+  jT:"The four journeys", jP:"Each journey starts from a real situation and uses real approved ADUNYAA content. Directory and opportunity results are empty or illustrative until real listings are screened.",
+  j1:"A newcomer from Senegal arriving in Montréal", j2:"A student from Cameroon starting in Paris", j3:"A consumer looking for a braiding salon in Laval", j4:"A business owner and an association adding themselves",
+  jStart:"Start this journey",
+  foot:"ADUNYAA — Your roots. Your world. Your community. V2 private preview built from the live platform's approved content."
+},
+fr: {
+  pvText:"Prototype privé pour validation par le fondateur — pas le site en ligne.", pvJourneys:"Les 4 parcours", illusOn:"Exemples illustratifs : affichés", illusOff:"Exemples illustratifs : masqués",
+  navHome:"Accueil", navExplore:"Explorer", navOpp:"Opportunités", navCommunity:"Communauté", navMe:"Mon ADUNYAA", searchAria:"Rechercher",
+  everywhere:"Partout", choosePlace:"Votre ville",
+  tagline:"Vos racines. Votre monde. Votre communauté.", heroIn:"Tout ce qu’il faut pour vivre, créer des liens et réussir à : {place}.", heroAny:"Tout ce qu’il faut pour vivre, créer des liens et réussir à l’étranger, et rester lié à l’Afrique.",
+  searchPh:"Chercher guides, entreprises, associations, opportunités…", searchHint:"Essayez « tresses Laval », « compte bancaire », « bourse », « mosquée Montréal ».",
+  lookingFor:"Que cherchez-vous aujourd’hui ?",
+  n_newhere:"Nouvel arrivant", n_immigration:"Immigration", n_housing:"Logement", n_money:"Argent et banque", n_study:"Études", n_work:"Trouver un emploi",
+  n_business:"Créer une entreprise", n_services:"Trouver une entreprise", n_community:"Communauté et foi", n_events:"Événements", n_play:"Culture et Play", n_africa:"Retour en Afrique",
+  forYou:"Pour vous", forYouSub:"{situation} · {route}", makeYours:"Faites d’ADUNYAA le vôtre", makeYoursP:"Dites-nous d’où vous venez, où vous vivez et ce que vous préparez. Votre page mettra en avant ce qui compte pour vous. Sans compte ; tout reste sur cet appareil.", personalize:"Personnaliser",
+  startHere:"Commencer ici : {place}", startHereAny:"Pour commencer", seeAll:"Tout voir",
+  nearYou:"Annuaire local", nearYouIn:"Annuaire local · {place}",
+  dirEmpty:"Aucune fiche vérifiée ici pour l’instant.", dirEmptyP:"ADUNYAA ne publie que des entreprises et organisations vérifiées. La fiche de base est gratuite et le classement ne s’achète jamais.", listBiz:"Inscrire votre entreprise — gratuit", addOrg:"Ajouter votre organisation",
+  oppT:"Opportunités", oppEmpty:"Aucune opportunité publiée ici pour l’instant.", oppEmptyP:"Emplois, contrats, bourses, mentorat, locaux commerciaux et demandes de la communauté apparaissent ici après modération. Chaque annonce a un lieu, une catégorie et une date d’expiration.", postOpp:"Publier une opportunité", postReq:"Demander à la communauté",
+  commT:"Communauté et événements", commEmpty:"Aucune organisation ni aucun événement ici pour l’instant.", commEmptyP:"Associations étudiantes et professionnelles, associations culturelles, lieux de culte et organismes caritatifs peuvent créer une fiche gratuite et annoncer leurs événements.", addEvent:"Annoncer un événement",
+  storiesT:"Récits et Play", resT:"Ressources officielles", resIn:"Ressources officielles · {place}",
+  illusFlag:"Exemple illustratif — pas une vraie fiche", illusNote:"Affiché pour montrer la mise en page. Nom générique ; jamais publié.", screenedN:"{n} vérifiée(s)", exN:"{n} illustratif(s)",
+  guide:"Guide", listing:"Entreprise", org:"Organisation", opp:"Opportunité", event:"Événement", play:"Play", res:"Ressource officielle", story:"Récit",
+  minRead:"{n} min de lecture", expires:"Expire le {date}", on:"{date}", save:"Enregistrer", saved:"Enregistré", share:"Partager", copied:"Lien copié",
+  inquiry:"Envoyer une demande", report:"Signaler", website:"Site web",
+  services:"Services", area:"Zone desservie", languages:"Langues", hours:"Horaires", quals:"Permis et qualifications", screening:"Vérification", notScreened:"Exemple seulement — non vérifié", contactVia:"Le contact passe par ADUNYAA ; les coordonnées personnelles ne sont jamais affichées par défaut.",
+  inqT:"Envoyer une demande", inqP:"Votre message est transmis à l’entreprise. Votre courriel n’est communiqué qu’à elle.", inqName:"Votre nom", inqEmail:"Votre courriel (privé)", inqMsg:"Message", send:"Envoyer", cancel:"Annuler", close:"Fermer",
+  previewSent:"Aperçu seulement : rien n’a été envoyé. Dans la version en ligne, la demande parvient à l’entreprise et est comptée dans son tableau de bord.",
+  repT:"Signaler cette fiche", repP:"Expliquez le problème aux modérateurs. Chaque signalement est examiné avant toute mesure.", repWhy:"Motif", rep1:"Information fausse ou périmée", rep2:"Arnaque ou suspect", rep3:"Contenu discriminatoire", rep4:"Autre",
+  exploreT:"Explorer", exploreP:"Choisissez un pays et, si vous le souhaitez, une ville. Tout ADUNYAA suit votre choix.", country:"Pays", city:"Ville (facultatif)", apply:"Appliquer", clear:"Afficher partout",
+  packT:"Les essentiels", packNone:"Pas encore documenté", cov:"{k} thèmes essentiels sur 12 couverts",
+  pack_settling:"S’installer", pack_banking:"Compte bancaire et argent", pack_housing:"Se loger", pack_transport:"Transports en commun", pack_driving:"Conduire et véhicules", pack_health:"Santé", pack_education:"Éducation et écoles", pack_work:"Trouver un emploi", pack_business:"Créer une entreprise", pack_community:"Ressources communautaires", pack_government:"Services publics", pack_culture:"Culture et vie locale",
+  cat_grocery:"Épiceries africaines", cat_restaurant:"Restaurants", cat_beauty:"Beauté et coiffure", cat_fashion:"Mode et couture", cat_pro:"Services professionnels", cat_construction:"Construction et rénovation", cat_realestate:"Immobilier", cat_travel:"Voyages", cat_health:"Services de santé", cat_training:"Éducation et formation", cat_tech:"Tech et médias", cat_other:"Autres",
+  org_student:"Associations étudiantes", org_professional:"Réseaux professionnels", org_cultural:"Associations culturelles", org_worship:"Lieux de culte", org_charity:"Organismes caritatifs", org_support:"Groupes d’entraide", org_education:"Établissements d’enseignement",
+  opp_employment:"Emplois", opp_contract:"Contrats", opp_space:"Locaux commerciaux", opp_partnership:"Partenariats", opp_scholarship:"Bourses", opp_mentorship:"Mentorat", opp_supplier:"Fournisseurs", opp_training:"Formations", opp_request:"Demandes de la communauté",
+  ev_cultural:"Culture", ev_networking:"Réseautage", ev_religious:"Foi", ev_education:"Éducation", ev_family:"Famille", ev_fundraising:"Collecte de fonds",
+  regulated:"Vérification renforcée : permis ou inscription contrôlé avant publication.",
+  situations:"Je suis…", s_newcomer:"Nouvel arrivant", s_student:"Étudiant(e)", s_entrepreneur:"Entrepreneur(e)", s_jobseeker:"En recherche d’emploi", s_professional:"Professionnel(le) établi(e)", s_returning:"De retour en Afrique", s_established:"Membre installé de la diaspora",
+  meT:"Mon ADUNYAA", meP:"Facultatif. Vos choix restent sur cet appareil et changent seulement ce qu’ADUNYAA montre en premier ; tout reste ouvert à tous.", origin:"Je suis originaire de", dest:"Je vis ou je compte m’installer à", interests:"Centres d’intérêt (facultatif)",
+  savePrefs:"Enregistrer mes choix", prefsSaved:"Enregistré. Votre accueil montre maintenant ce qui compte pour vous.", resetPrefs:"Oublier mes choix",
+  savedT:"Enregistrés", savedNone:"Rien d’enregistré pour l’instant. Utilisez « Enregistrer » sur un guide ou une fiche.", subsT:"Mes soumissions", subsNone:"Vous n’avez encore rien soumis.",
+  pending:"En attente de vérification", previewOnly:"Aperçu : conservé sur cet appareil, non envoyé",
+  addT:"Ajouter à ADUNYAA", addP:"Gratuit. Chaque soumission est vérifiée avant d’apparaître. Payer n’achète jamais un badge de vérification ni un meilleur classement.",
+  k_business:"Fiche entreprise", k_organization:"Fiche organisation", k_event:"Événement", k_opportunity:"Opportunité", k_request:"Demande à la communauté",
+  kp_business:"Commerces, salons, restaurants, entrepreneurs, professionnels — en Afrique ou à l’étranger.", kp_organization:"Associations, lieux de culte, organismes caritatifs, groupes étudiants et professionnels.", kp_event:"Événements culturels, religieux, de réseautage, éducatifs ou familiaux.", kp_opportunity:"Emplois, contrats, bourses, mentorat, locaux commerciaux, partenariats.", kp_request:"Dites à la communauté ce dont vous avez besoin : un local, un entrepreneur, un mentor, une association.",
+  f_name:"Nom", f_category:"Catégorie", f_type:"Type", f_desc:"Description", f_country:"Pays", f_city:"Ville", f_area:"Zone desservie", f_services:"Produits et services (séparés par des virgules)", f_langs:"Langues parlées", f_site:"Site web", f_phone:"Téléphone public", f_email:"Courriel public", f_hours:"Horaires (seulement s’ils sont confirmés)", f_quals:"Numéro de permis ou d’inscription", f_contact:"Votre courriel de contact (privé, pour la vérification)",
+  f_owner:"Je suis propriétaire de cette entreprise ou autorisé(e) à la représenter.", f_accurate:"Les informations sont exactes et je peux les publier.", f_photos:"Logo et photos", f_photosNote:"Le téléversement arrive avec les comptes (étape B). Uniquement des photos qui vous appartiennent ou que vous pouvez utiliser.",
+  f_title:"Titre", f_org:"Organisateur", f_date:"Date", f_time:"Heure de début", f_venue:"Lieu ou lien en ligne", f_link:"Lien pour les détails ou l’inscription", f_price:"Prix (ex. gratuit, 10 $)", f_donation:"Page de dons officielle (facultatif)", f_donationNote:"Lien vers la page de l’organisation elle-même. ADUNYAA ne collecte ni ne détient aucun don.",
+  f_activities:"Activités principales", f_links:"Liens publics (site, pages sociales)", f_expiry:"Date d’expiration", f_apply:"Comment postuler ou répondre", f_comp:"Rémunération ou conditions (facultatif)", f_elig:"Qui peut postuler",
+  f_nondisc:"Cette annonce ne restreint pas les candidatures selon l’origine, la religion, le genre, le handicap, la situation familiale ni aucun autre motif protégé.", f_need:"De quoi avez-vous besoin ?",
+  r_quals:"Catégorie réglementée. Nous vérifions le permis ou l’inscription auprès du registre officiel avant publication.", r_fund:"Collecte de fonds : nous renvoyons seulement vers la page de dons officielle de l’organisation, après l’avoir vérifiée.",
+  r_blocked:"Non accepté à ce stade : les annonces promettant des visas ou un résultat d’immigration, des prêts, des rendements d’investissement ou des transferts d’argent. Pour l’immigration, consultez les ressources officielles ou des professionnels agréés.", r_housing:"Les locations résidentielles ouvriront après un examen de conformité. Vous pouvez déjà publier des locaux commerciaux.",
+  required:"Obligatoire", submit:"Soumettre pour vérification", submitted:"Reçu. En attente de vérification.", submittedP:"Aperçu seulement : conservé sur cet appareil, non envoyé. Dans la version en ligne, la soumission part en file de modération et rien n’est public avant l’approbation d’un modérateur.", viewSubs:"Voir mes soumissions",
+  searchT:"Recherche", resultsFor:"Résultats pour « {q} »", noResults:"Aucun résultat pour « {q} ».", intentBiz:"Vous cherchez : {cat}{where} ? Parcourez l’annuaire local", inWhere:" à {place}",
+  labels:"Comment lire les étiquettes : Guide = documenté par ADUNYAA à partir de sources officielles. Entreprise / Organisation = fiche vérifiée. Opportunité et Événement = modérés, avec une date d’expiration. Sponsorisé = placement payé, toujours indiqué. Rien sur cette page n’est sponsorisé.",
+  sourcesT:"Sources", changeNote:"Les règles, dates et frais peuvent changer. Sources consultées le {date} ; vérifiez les sources officielles ci-dessous avant d’agir.",
+  approvedOn:"Approuvé par {name} le {date}", awaiting:"En attente de validation éditoriale", fmt_guide:"Guide pratique documenté par ADUNYAA à partir de sources officielles", fmt_business:"Guide entreprise documenté par ADUNYAA à partir de sources officielles", fmt_resource:"Guide de ressources documenté par ADUNYAA", fmt_explainer:"Article explicatif fondé sur des sources institutionnelles", fmt_curated:"Résumé d’un reportage publié par un autre média", fmt_interview:"Entretien ADUNYAA", fmt_play:"Sélection ADUNYAA Play : à regarder sur le site du diffuseur",
+  watch:"Regarder sur le site officiel", back:"Retour", loading:"Chargement…", loadErr:"Impossible de charger cet article.",
+  playT:"ADUNYAA Play", playP:"Cinéma africain, documentaires, entretiens et culture. Nous renvoyons vers les diffuseurs officiels ; rien n’est copié ni intégré.",
+  jT:"Les quatre parcours", jP:"Chaque parcours part d’une situation réelle et utilise du contenu ADUNYAA réel et approuvé. Les résultats d’annuaire et d’opportunités sont vides ou illustratifs tant qu’aucune vraie fiche n’est vérifiée.",
+  j1:"Un nouvel arrivant du Sénégal qui s’installe à Montréal", j2:"Une étudiante camerounaise qui commence à Paris", j3:"Une personne qui cherche un salon de tresses à Laval", j4:"Une entrepreneure et une association qui s’inscrivent",
+  jStart:"Commencer ce parcours",
+  foot:"ADUNYAA — Vos racines. Votre monde. Votre communauté. Aperçu privé V2 construit avec le contenu approuvé de la plateforme en ligne."
+}};
+const t = k => T[lang][k] ?? T.en[k] ?? k;
+const nameOf = iso => (ALL.find(c => c.iso2 === iso) || {})[lang] || iso || "";
+const placeName = p => p && p.country ? [p.city, nameOf(p.country)].filter(Boolean).join(", ") : t("everywhere");
+const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-CA", {day: "numeric", month: "long", year: "numeric"});
+const tt = a => a.t[lang] || a.t.en;
+const CONT = {CA:"North America",US:"North America",FR:"Europe",GB:"Europe",ES:"Europe",IT:"Europe",TR:"Europe",AE:"Middle East",CN:"Asia"};
+OTHER.forEach(c => { CONT[c.iso2] = CONT[c.iso2] || c.cont; });
+const contOf = iso => !iso ? null : AFRICA.some(c => c.iso2 === iso) ? "Africa" : CONT[iso] || null;
+
+// --- taxonomy -------------------------------------------------------------------------------
+const BIZ_CATS = ["grocery","restaurant","beauty","fashion","pro","construction","realestate","travel","health","training","tech","other"];
+const REGULATED = new Set(["realestate","health","construction","pro"]);
+const ORG_TYPES = ["student","professional","cultural","worship","charity","support","education"];
+const OPP_TYPES = ["employment","contract","space","partnership","scholarship","mentorship","supplier","training","request"];
+const EV_TYPES = ["cultural","networking","religious","education","family","fundraising"];
+const NEEDS = {
+  newhere:   {packs:["settling","banking","housing","transport","health","government"], orgs:["worship","cultural","support"], biz:["grocery"], opps:["request"]},
+  immigration:{packs:["settling","government"], cats:["mobility"], orgs:[], biz:[], opps:[]},
+  housing:   {packs:["housing"], orgs:[], biz:["realestate"], opps:["space","request"]},
+  money:     {packs:["banking"], cats:["money"], subj:["remittance","remittances","bank","credit"], orgs:[], biz:["pro"], opps:[]},
+  study:     {packs:["education"], cats:["education"], orgs:["student","education"], biz:["training"], opps:["scholarship","mentorship","training"]},
+  work:      {packs:["work"], cats:["careers"], orgs:["professional"], biz:[], opps:["employment","contract","training"]},
+  business:  {packs:["business"], cats:["business"], orgs:["professional"], biz:["pro"], opps:["partnership","supplier","space","contract"]},
+  services:  {packs:[], orgs:[], biz:BIZ_CATS, opps:[]},
+  community: {packs:["community"], cats:["community"], orgs:ORG_TYPES, biz:[], opps:["request","mentorship"], events:true},
+  events:    {packs:[], orgs:[], biz:[], opps:[], events:true},
+  play:      {packs:["culture"], sections:["play","stories"], orgs:["cultural"], biz:[], opps:[]},
+  africa:    {packs:[], sections:["return"], africa:true, orgs:[], biz:[], opps:["partnership","supplier"]}
+};
+const NEED_ORDER = {
+  "":           ["newhere","immigration","housing","money","study","work","business","services","community","events","play","africa"],
+  newcomer:     ["newhere","immigration","housing","money","work","community","services","study","events","business","play","africa"],
+  student:      ["study","housing","work","newhere","community","money","events","services","immigration","business","play","africa"],
+  entrepreneur: ["business","services","money","work","community","events","newhere","housing","study","immigration","play","africa"],
+  jobseeker:    ["work","study","newhere","money","housing","community","business","services","events","immigration","play","africa"],
+  professional: ["work","business","community","events","study","money","services","africa","play","housing","newhere","immigration"],
+  returning:    ["africa","business","money","community","work","events","services","play","newhere","study","housing","immigration"],
+  established:  ["community","events","services","play","business","work","africa","money","study","housing","newhere","immigration"]
+};
+const ICON = {
+  newhere:'<path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M10 20v-5h4v5"/>',
+  immigration:'<rect x="5" y="3" width="14" height="18"/><circle cx="12" cy="10" r="3"/><path d="M8.5 17h7"/>',
+  housing:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/>',
+  money:'<rect x="3" y="6" width="18" height="13"/><path d="M3 10h18"/><path d="M7 15h4"/>',
+  study:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+  work:'<rect x="3" y="7" width="18" height="13"/><path d="M9 7V4h6v3"/>',
+  business:'<path d="M4 20V10l8-6 8 6v10"/><path d="M4 14h16"/><path d="M10 20v-6"/>',
+  services:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/>',
+  community:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 14c3.3 0 6 2.7 6 6"/>',
+  events:'<rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  play:'<rect x="3" y="5" width="18" height="14"/><path d="M10 9l5 3-5 3z"/>',
+  africa:'<path d="M9 3c2 0 3 1 5 1l2 3 3 2-1 4-3 3-1 5h-2l-2-6-3-2-2-5 2-3z"/>'
+};
+const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">${ICON[k]}</svg>`;
+
+// Illustrative examples: generic names, flagged, only in this preview, never counted as real.
+const EXAMPLES = [
+  {kind:"biz", id:"ex-salon", cat:"beauty", country:"CA", city:"Laval", name:{en:"Example braiding salon", fr:"Exemple de salon de tresses"}, desc:{en:"Shows what a free business profile looks like: services, area served, languages, hours and contact through ADUNYAA.", fr:"Montre à quoi ressemble une fiche entreprise gratuite : services, zone desservie, langues, horaires et contact via ADUNYAA."}, services:{en:["Knotless braids","Natural hair care","Children's styles"], fr:["Tresses sans nœuds","Soins des cheveux naturels","Coiffures pour enfants"]}, area:{en:"Laval and north Montréal", fr:"Laval et le nord de Montréal"}, langs:"Français · English · Wolof", hours:{en:"Shown only when the owner confirms them", fr:"Affichés seulement si le propriétaire les confirme"}, kw:"braids tresses hair coiffure salon braiding"},
+  {kind:"biz", id:"ex-grocery", cat:"grocery", country:"US", city:"New York City", name:{en:"Example African grocery", fr:"Exemple d’épicerie africaine"}, desc:{en:"Layout example for a grocery: products, delivery area and languages.", fr:"Exemple de mise en page pour une épicerie : produits, zone de livraison et langues."}, services:{en:["West African staples","Spices","Delivery"], fr:["Produits d’Afrique de l’Ouest","Épices","Livraison"]}, area:{en:"Bronx and Harlem", fr:"Bronx et Harlem"}, langs:"English · Français", kw:"grocery épicerie food nourriture market"},
+  {kind:"biz", id:"ex-contractor", cat:"construction", country:"US", city:"Columbus", name:{en:"Example renovation contractor", fr:"Exemple d’entrepreneur en rénovation"}, desc:{en:"Layout example for a regulated trade: licence checked before publication, portfolio and service area.", fr:"Exemple pour un métier réglementé : permis vérifié avant publication, portfolio et zone desservie."}, services:{en:["Kitchens","Bathrooms","Flooring"], fr:["Cuisines","Salles de bain","Planchers"]}, area:{en:"Central Ohio", fr:"Centre de l’Ohio"}, langs:"English · Wolof", kw:"contractor renovation rénovation construction remodeling"},
+  {kind:"biz", id:"ex-tailor", cat:"fashion", country:"SN", city:"Dakar", name:{en:"Example tailor in Dakar", fr:"Exemple de tailleur à Dakar"}, desc:{en:"An Africa-side business reaching diaspora customers: made-to-measure, international shipping.", fr:"Une entreprise côté Afrique qui vise la diaspora : sur mesure, expédition internationale."}, services:{en:["Made-to-measure","Wedding outfits","International shipping"], fr:["Sur mesure","Tenues de mariage","Expédition internationale"]}, area:{en:"Dakar; ships abroad", fr:"Dakar ; expédie à l’étranger"}, langs:"Français · Wolof · English", kw:"tailor tailleur couture fashion mode boubou"},
+  {kind:"org", id:"ex-students", type:"student", country:"FR", city:"Paris", name:{en:"Example African student association", fr:"Exemple d’association d’étudiants africains"}, desc:{en:"Layout example for an organization: activities, events and public links.", fr:"Exemple pour une organisation : activités, événements et liens publics."}, kw:"student étudiant association university université"},
+  {kind:"org", id:"ex-cultural", type:"cultural", country:"CA", city:"Montréal", name:{en:"Example cultural association", fr:"Exemple d’association culturelle"}, desc:{en:"Cultural association profile with membership information and upcoming events.", fr:"Fiche d’association culturelle avec adhésion et événements à venir."}, kw:"association culturelle cultural community communauté"},
+  {kind:"event", id:"ex-welcome", type:"cultural", country:"CA", city:"Montréal", date:"2027-02-13", name:{en:"Example: newcomers' welcome evening", fr:"Exemple : soirée d’accueil des nouveaux arrivants"}, desc:{en:"Event layout: date, place, organizer, price and registration link. Expires after the date.", fr:"Mise en page d’un événement : date, lieu, organisateur, prix et lien d’inscription. Expire après la date."}, kw:"event événement welcome accueil"},
+  {kind:"opp", id:"ex-chair", type:"space", country:"CA", city:"Laval", expires:"2027-01-31", name:{en:"Example: salon chair available to rent", fr:"Exemple : fauteuil de salon à louer"}, desc:{en:"Commercial-space listing layout with expiry date and contact through ADUNYAA.", fr:"Annonce de local commercial avec date d’expiration et contact via ADUNYAA."}, kw:"salon chair fauteuil space local commercial braids tresses"},
+  {kind:"opp", id:"ex-reno", type:"request", country:"US", city:"New York City", expires:"2027-01-15", name:{en:"Example request: looking for a renovation contractor", fr:"Exemple de demande : cherche un entrepreneur en rénovation"}, desc:{en:"Community request layout: the need, the place and an expiry; responses go through ADUNYAA.", fr:"Demande de la communauté : le besoin, le lieu et une expiration ; les réponses passent par ADUNYAA."}, kw:"contractor renovation rénovation request demande"},
+  {kind:"opp", id:"ex-mentor", type:"mentorship", country:"FR", city:"Paris", expires:"2027-03-01", name:{en:"Example: mentoring for engineering students", fr:"Exemple : mentorat pour étudiants en ingénierie"}, desc:{en:"Mentorship listing layout: who can apply, how and until when.", fr:"Annonce de mentorat : qui peut postuler, comment et jusqu’à quand."}, kw:"mentor mentorat student étudiant engineering ingénierie"}
+];
+const examples = () => illusOn ? EXAMPLES.filter(x => x.kind !== "event" || x.date >= TODAY).filter(x => !x.expires || x.expires >= TODAY) : [];
+const LISTINGS = [];   // real screened listings: none yet (they come from the database in Milestone B)
+
+// --- geography ------------------------------------------------------------------------------
+function applies(a, p){
+  if (!p || !p.country) return true;
+  if (a.country === p.country || (a.relatedCountries || []).includes(p.country)) return !p.city || !a.city || a.scope !== "city" || a.city === p.city || a.city.includes(p.city) || p.city.includes(a.city);
+  return a.scope === "global" || (a.scope === "regional" && !a.country && a.region === contOf(p.country));
+}
+const specific = (a, p) => p && p.country && (a.country === p.country || (a.relatedCountries || []).includes(p.country));
+const inPlace = (x, p) => !p || !p.country || (x.country === p.country && (!p.city || !x.city || x.city === p.city || x.city === "Montréal" && p.city === "Laval" || x.city === "Laval" && p.city === "Montréal"));
+const PRI = {high:3, standard:2, low:1};
+const rank = (a, p) => (specific(a, p) ? 10 : 0) + (PRI[a.priority] || 1);
+const guidesFor = (p, f) => ARTICLES.filter(a => applies(a, p) && (!f || f(a))).sort((x, y) => rank(y, p) - rank(x, p));
+function needGuides(k, p){
+  const n = NEEDS[k];
+  return guidesFor(p, a => (n.packs || []).includes(a.pack) || (n.cats || []).includes(a.category) || (n.sections || []).includes(a.section)
+    || (n.subj || []).some(w => (a.subject || []).includes(w)) || (n.africa && contOf(a.country) === "Africa" && a.section !== "play"));
+}
+
+// --- small render helpers -------------------------------------------------------------------
+const isSaved = (kind, id) => saved.some(s => s.kind === kind && s.id === id);
+const saveBtn = (kind, id) => `<button class="btn" type="button" data-save="${kind}:${id}" aria-pressed="${isSaved(kind, id)}">${isSaved(kind, id) ? "✓ " + esc(t("saved")) : esc(t("save"))}</button>`;
+const where = a => a.scope === "global" ? t("everywhere") : a.city && a.scope === "city" ? `${a.city}, ${nameOf(a.country)}` : a.country ? nameOf(a.country) : (a.region || "");
+const guideItem = a => `<li><a class="item" href="#guide/${a.slug}"><span class="type ${a.section === "play" ? "play" : "guide"}">${esc(a.section === "play" ? t("play") : a.format === "curated" ? t("story") : t("guide"))}</span><b>${esc(tt(a).title)}</b><span class="meta"><span>${esc(where(a))}</span><span>${esc(fmt(t("minRead"), {n: tt(a).minutes || 1}))}</span></span></a></li>`;
+const exTitle = x => x.name[lang];
+const exType = x => x.kind === "biz" ? `<span class="type biz">${esc(t("listing"))}</span>` : x.kind === "org" ? `<span class="type org">${esc(t("org"))}</span>` : x.kind === "event" ? `<span class="type event">${esc(t("event"))}</span>` : `<span class="type opp">${esc(t("opp"))}</span>`;
+const exSub = x => x.kind === "biz" ? t("cat_" + x.cat) : x.kind === "org" ? t("org_" + x.type) : x.kind === "event" ? `${t("ev_" + x.type)} · ${fmtDate(x.date)}` : `${t("opp_" + x.type)} · ${fmt(t("expires"), {date: fmtDate(x.expires)})}`;
+const exItem = x => `<li class="illus"><span class="flag">${esc(t("illusFlag"))}</span><a class="item" href="#listing/${x.id}">${exType(x)}<b>${esc(exTitle(x))}</b><span class="meta"><span>${esc([x.city, nameOf(x.country)].join(", "))}</span><span>${esc(exSub(x))}</span></span></a></li>`;
+const resItem = x => `<li><a class="item" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span class="type res">${esc(t("res"))}</span><b>${esc(lang === "fr" ? x.title_fr : x.title_en)} ↗</b><span class="meta"><span>${esc(x.organization)}</span><span>${esc(x.country ? nameOf(x.country) : "")}</span></span></a></li>`;
+const secH = (title, link) => `<div class="sec-h"><h2>${esc(title)}</h2>${link ? `<a href="${link}">${esc(t("seeAll"))} →</a>` : ""}</div>`;
+const emptyBox = (title, p, btns) => `<div class="empty"><b>${esc(title)}</b><p>${esc(p)}</p><div class="btns">${btns}</div></div>`;
+const submitBtn = (kind, label, solid) => `<a class="btn${solid ? " solid" : ""}" href="#submit/${kind}">${esc(label)}</a>`;
+
+// --- views ----------------------------------------------------------------------------------
+function vHome(){
+  const p = place, order = NEED_ORDER[me.situation || ""];
+  const starters = []; const seen = new Set();
+  const packs = me.situation === "student" ? ["education","housing","work","banking","settling","transport"] : me.situation === "entrepreneur" ? ["business","banking","work","settling","housing","transport"] : ["settling","banking","housing","transport","health","work","education","business"];
+  packs.forEach(k => { const g = guidesFor(p, a => a.pack === k && !seen.has(a.slug))[0]; if (g) { seen.add(g.slug); starters.push(g); } });
+  guidesFor(p).forEach(a => { if (starters.length < 5 && !seen.has(a.slug) && a.section !== "play") { seen.add(a.slug); starters.push(a); } });
+  const ex = examples().filter(x => inPlace(x, p));
+  const exBiz = ex.filter(x => x.kind === "biz" || x.kind === "org"), exOpp = ex.filter(x => x.kind === "opp"), exEv = ex.filter(x => x.kind === "event");
+  const stories = guidesFor(p, a => a.section === "play" || a.section === "stories").slice(0, 3);
+  const res = RESOURCES.filter(x => !p.country || !x.country || x.country === p.country).slice(0, 4);
+  const sit = me.situation ? `<section class="sec"><div class="sec-h"><h2>${esc(t("forYou"))}</h2><a href="#me">${esc(t("personalize"))} →</a></div><p class="muted">${esc(fmt(t("forYouSub"), {situation: t("s_" + me.situation), route: [me.origin && nameOf(me.origin), placeName(p)].filter(Boolean).join(" → ")}))}</p></section>`
+    : `<section class="sec"><div class="empty" style="border-color:var(--ch)"><b>${esc(t("makeYours"))}</b><p>${esc(t("makeYoursP"))}</p><a class="btn solid" href="#me">${esc(t("personalize"))}</a></div></section>`;
+  return `<div class="wrap">
+  <section class="hero"><div class="tag">${esc(t("tagline"))}</div>
+    <h1 class="big">${p.country ? esc(placeName(p)) : "adunyaa."}</h1>
+    <p class="lede">${esc(p.country ? fmt(t("heroIn"), {place: placeName(p)}) : t("heroAny"))}</p>
+    <form class="search" role="search" data-search><label class="sr-only" for="q-home">${esc(t("searchAria"))}</label><input id="q-home" name="q" type="search" placeholder="${esc(t("searchPh"))}" autocomplete="off"><button type="submit" aria-label="${esc(t("searchAria"))}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></button></form>
+    <p class="hint muted">${esc(t("searchHint"))}</p>
+  </section>
+  <section class="sec" aria-labelledby="needs-h"><div class="sec-h"><h2 id="needs-h">${esc(t("lookingFor"))}</h2></div>
+    <div class="needs">${order.map(k => `<a href="#need/${k}">${icon(k)}<span>${esc(t("n_" + k))}</span></a>`).join("")}</div></section>
+  ${sit}
+  <section class="sec">${secH(p.country ? fmt(t("startHere"), {place: placeName(p)}) : t("startHereAny"), p.country ? "#explore" : "#need/newhere")}<ul class="list">${starters.map(guideItem).join("")}</ul></section>
+  <div class="cols">
+  <section class="sec">${secH(p.country ? fmt(t("nearYouIn"), {place: placeName(p)}) : t("nearYou"), "#find")}
+    <div class="cats">${["grocery","restaurant","beauty","pro","construction","training"].map(c => `<a href="#find/${c}"><span>${esc(t("cat_" + c))}</span><span>0</span></a>`).join("")}</div>
+    ${emptyBox(t("dirEmpty"), t("dirEmptyP"), submitBtn("business", t("listBiz"), true) + submitBtn("organization", t("addOrg")))}
+    ${exBiz.length ? `<ul class="list">${exBiz.slice(0, 2).map(exItem).join("")}</ul>` : ""}</section>
+  <section class="sec">${secH(t("oppT"), "#opportunities")}
+    ${emptyBox(t("oppEmpty"), t("oppEmptyP"), submitBtn("opportunity", t("postOpp"), true) + submitBtn("request", t("postReq")))}
+    ${exOpp.length ? `<ul class="list">${exOpp.slice(0, 2).map(exItem).join("")}</ul>` : ""}</section>
+  </div>
+  <section class="sec">${secH(t("commT"), "#community")}
+    ${emptyBox(t("commEmpty"), t("commEmptyP"), submitBtn("organization", t("addOrg"), true) + submitBtn("event", t("addEvent")))}
+    ${exEv.length ? `<ul class="list">${exEv.map(exItem).join("")}</ul>` : ""}</section>
+  <div class="cols">
+  <section class="sec">${secH(t("storiesT"), "#play")}<ul class="list">${stories.map(guideItem).join("")}</ul></section>
+  <section class="sec">${secH(p.country ? fmt(t("resIn"), {place: nameOf(p.country)}) : t("resT"), null)}<ul class="list">${res.map(resItem).join("")}</ul></section>
+  </div>
+  <p class="muted" style="font-size:13.5px;margin-top:18px">${esc(t("labels"))}</p>
+  </div>`;
+}
+
+function vNeed(k){
+  const n = NEEDS[k]; if (!n) return vHome();
+  const p = place, guides = needGuides(k, p);
+  const ex = examples().filter(x => inPlace(x, p) && ((x.kind === "biz" && n.biz.includes(x.cat)) || (x.kind === "org" && n.orgs.includes(x.type)) || (x.kind === "opp" && n.opps.includes(x.type)) || (x.kind === "event" && n.events)));
+  const res = RESOURCES.filter(x => (!p.country || x.country === p.country || !x.country)).slice(0, k === "immigration" || k === "newhere" ? 6 : 3);
+  return `<div class="wrap"><section class="hero"><div class="kick"><a href="#home">← ${esc(t("navHome"))}</a> · ${esc(placeName(p))}</div><h1 class="big">${esc(t("n_" + k))}</h1></section>
+  ${k === "immigration" ? `<div class="risk">${esc(t("r_blocked"))}</div>` : ""}
+  ${guides.length ? `<section class="sec">${secH(t("guide") + "s", null)}<ul class="list">${guides.slice(0, 12).map(guideItem).join("")}</ul></section>` : ""}
+  ${n.biz.length || n.orgs.length ? `<section class="sec">${secH(t("nearYou"), "#find")}<div class="cats">${n.biz.slice(0, 8).map(c => `<a href="#find/${c}"><span>${esc(t("cat_" + c))}</span><span>0</span></a>`).join("")}${n.orgs.map(o => `<a href="#community/${o}"><span>${esc(t("org_" + o))}</span><span>0</span></a>`).join("")}</div>${emptyBox(t("dirEmpty"), t("dirEmptyP"), n.biz.length ? submitBtn("business", t("listBiz"), true) : submitBtn("organization", t("addOrg"), true))}</section>` : ""}
+  ${n.opps.length || n.events ? `<section class="sec">${secH(n.events && !n.opps.length ? t("commT") : t("oppT"), n.opps.length ? "#opportunities" : "#community")}${emptyBox(n.opps.length ? t("oppEmpty") : t("commEmpty"), n.opps.length ? t("oppEmptyP") : t("commEmptyP"), n.opps.length ? submitBtn("opportunity", t("postOpp"), true) + submitBtn("request", t("postReq")) : submitBtn("event", t("addEvent"), true))}</section>` : ""}
+  ${ex.length ? `<ul class="list">${ex.map(exItem).join("")}</ul>` : ""}
+  ${k === "housing" ? `<div class="risk">${esc(t("r_housing"))}</div>` : ""}
+  <section class="sec">${secH(t("resT"), null)}<ul class="list">${res.map(resItem).join("")}</ul></section></div>`;
+}
+
+function vExplore(){
+  const p = place, PACKS = ["settling","banking","housing","transport","driving","health","education","work","business","community","government","culture"];
+  const own = p.country ? ARTICLES.filter(a => specific(a, p)) : [];
+  const covered = PACKS.filter(k => own.some(a => a.pack === k));
+  const opts = list => list.slice().sort((a, b) => a[lang].localeCompare(b[lang], lang)).map(c => `<option value="${c.iso2}"${c.iso2 === p.country ? " selected" : ""}>${esc(c[lang])}</option>`).join("");
+  const cities = [...new Set(ARTICLES.filter(a => a.country === p.country && a.city).map(a => a.city).concat(examples().filter(x => x.country === p.country).map(x => x.city)))].sort();
+  return `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("exploreT"))}</h1><p class="lede">${esc(t("exploreP"))}</p>
+  <form class="sub" data-place><div class="f row"><div><label for="pl-c">${esc(t("country"))}</label><select id="pl-c" name="country"><option value="">${esc(t("everywhere"))}</option><optgroup label="Africa">${opts(AFRICA)}</optgroup><optgroup label="Diaspora">${opts(PRIORITY.concat(OTHER))}</optgroup></select></div>
+  <div><label for="pl-city">${esc(t("city"))}</label><input id="pl-city" name="city" type="text" list="pl-cities" value="${esc(p.city)}"><datalist id="pl-cities">${cities.map(c => `<option value="${esc(c)}">`).join("")}</datalist></div></div>
+  <div class="btns"><button class="btn solid" type="submit">${esc(t("apply"))}</button>${p.country ? `<button class="btn" type="button" data-clear-place>${esc(t("clear"))}</button>` : ""}</div></form></section>
+  ${p.country ? `<section class="sec"><div class="sec-h"><h2>${esc(placeName(p))}</h2></div><p><b>${esc(fmt(t("cov"), {k: covered.length}))}</b></p>
+  <div class="cats" style="grid-template-columns:1fr">${PACKS.map(k => { const g = own.filter(a => a.pack === k); return `<div style="border-bottom:1px solid var(--rule);padding:10px 0"><b>${esc(t("pack_" + k))}</b>${g.length ? `<ul class="list">${g.map(guideItem).join("")}</ul>` : `<div class="muted">${esc(t("packNone"))}</div>`}</div>`; }).join("")}</div></section>` : ""}
+  <section class="sec">${secH(t("nearYou"), "#find")}<div class="cats">${BIZ_CATS.map(c => `<a href="#find/${c}"><span>${esc(t("cat_" + c))}</span><span>0</span></a>`).join("")}</div></section>
+  <section class="sec">${secH(t("commT"), "#community")}<div class="cats">${ORG_TYPES.map(o => `<a href="#community/${o}"><span>${esc(t("org_" + o))}</span><span>0</span></a>`).join("")}</div></section></div>`;
+}
+
+function vFind(cat){
+  const p = place, ex = examples().filter(x => x.kind === "biz" && inPlace(x, p) && (!cat || x.cat === cat));
+  return `<div class="wrap"><section class="hero"><div class="kick">${esc(placeName(p))}</div><h1 class="big">${esc(cat ? t("cat_" + cat) : t("n_services"))}</h1></section>
+  <div class="chips" role="group">${["", ...BIZ_CATS].map(c => `<button type="button" data-go="#find${c ? "/" + c : ""}" aria-pressed="${(c || "") === (cat || "")}">${esc(c ? t("cat_" + c) : t("seeAll"))}</button>`).join("")}</div>
+  ${cat && REGULATED.has(cat) ? `<div class="risk">${esc(t("regulated"))}</div>` : ""}
+  <p class="muted">${esc(fmt(t("screenedN"), {n: 0}))}${ex.length ? " · " + esc(fmt(t("exN"), {n: ex.length})) : ""}</p>
+  ${emptyBox(t("dirEmpty"), t("dirEmptyP"), submitBtn("business", t("listBiz"), true))}
+  ${ex.length ? `<ul class="list">${ex.map(exItem).join("")}</ul>` : ""}</div>`;
+}
+
+function vListing(id){
+  const x = EXAMPLES.find(e => e.id === id);
+  if (!x || !illusOn) return `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("dirEmpty"))}</h1></section></div>`;
+  const services = x.services ? x.services[lang] : null;
+  return `<div class="wrap"><article class="art"><div class="illus"><span class="flag">${esc(t("illusFlag"))}</span><div class="muted">${esc(t("illusNote"))}</div></div>
+  <div class="kick">${exType(x)} ${esc(exSub(x))}</div><h1>${esc(exTitle(x))}</h1><p class="lede">${esc(x.desc[lang])}</p>
+  <div class="meta"><span>${esc([x.city, nameOf(x.country)].join(", "))}</span><span class="lab">${esc(t("screening"))}: ${esc(t("notScreened"))}</span></div>
+  ${x.kind === "biz" && REGULATED.has(x.cat) ? `<div class="risk">${esc(t("regulated"))}</div>` : ""}
+  <div class="btns" style="margin:14px 0">${x.kind === "event" || x.kind === "opp" ? "" : `<button class="btn tc" type="button" data-inquiry="${x.id}">${esc(t("inquiry"))}</button>`}${saveBtn("listing", x.id)}<button class="btn" type="button" data-share>${esc(t("share"))}</button><button class="btn" type="button" data-report="${x.id}">${esc(t("report"))}</button></div>
+  ${services ? `<h2 style="font-size:19px;margin-top:18px">${esc(t("services"))}</h2><ul>${services.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
+  ${x.area ? `<p><b>${esc(t("area"))}:</b> ${esc(x.area[lang])}</p>` : ""}${x.langs ? `<p><b>${esc(t("languages"))}:</b> ${esc(x.langs)}</p>` : ""}${x.hours ? `<p><b>${esc(t("hours"))}:</b> ${esc(x.hours[lang])}</p>` : ""}
+  <p class="muted">${esc(t("contactVia"))}</p></article></div>`;
+}
+
+function vOpps(type){
+  const p = place, ex = examples().filter(x => x.kind === "opp" && inPlace(x, p) && (!type || x.type === type));
+  return `<div class="wrap"><section class="hero"><div class="kick">${esc(placeName(p))}</div><h1 class="big">${esc(type ? t("opp_" + type) : t("oppT"))}</h1></section>
+  <div class="chips" role="group">${["", ...OPP_TYPES].map(c => `<button type="button" data-go="#opportunities${c ? "/" + c : ""}" aria-pressed="${(c || "") === (type || "")}">${esc(c ? t("opp_" + c) : t("seeAll"))}</button>`).join("")}</div>
+  ${type === "space" ? `<div class="risk">${esc(t("r_housing"))}</div>` : ""}
+  ${emptyBox(t("oppEmpty"), t("oppEmptyP"), submitBtn("opportunity", t("postOpp"), true) + submitBtn("request", t("postReq")))}
+  ${ex.length ? `<ul class="list">${ex.map(exItem).join("")}</ul>` : ""}
+  <section class="sec">${secH(t("guide") + "s", null)}<ul class="list">${guidesFor(p, a => ["work","education","business"].includes(a.pack)).slice(0, 6).map(guideItem).join("")}</ul></section></div>`;
+}
+
+function vCommunity(type){
+  const p = place, ex = examples().filter(x => (x.kind === "org" || x.kind === "event") && inPlace(x, p) && (!type || x.type === type));
+  return `<div class="wrap"><section class="hero"><div class="kick">${esc(placeName(p))}</div><h1 class="big">${esc(type ? t("org_" + type) : t("commT"))}</h1></section>
+  <div class="chips" role="group">${["", ...ORG_TYPES].map(c => `<button type="button" data-go="#community${c ? "/" + c : ""}" aria-pressed="${(c || "") === (type || "")}">${esc(c ? t("org_" + c) : t("seeAll"))}</button>`).join("")}</div>
+  ${emptyBox(t("commEmpty"), t("commEmptyP"), submitBtn("organization", t("addOrg"), true) + submitBtn("event", t("addEvent")))}
+  ${ex.length ? `<ul class="list">${ex.map(exItem).join("")}</ul>` : ""}
+  <section class="sec">${secH(t("guide") + "s", null)}<ul class="list">${guidesFor(p, a => a.pack === "community" || a.section === "stories").slice(0, 6).map(guideItem).join("")}</ul></section></div>`;
+}
+
+function vPlay(){
+  const items = ARTICLES.filter(a => a.section === "play" || a.section === "stories" || a.format === "explainer");
+  return `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("playT"))}</h1><p class="lede">${esc(t("playP"))}</p></section><ul class="list">${items.map(guideItem).join("")}</ul></div>`;
+}
+
+// universal search: one query across guides, resources, listings, organizations, opportunities, events
+const INTENT = {beauty:/\b(braid|braids|braiding|tresse|tresses|hair|coiff|salon|natural hair)/, grocery:/\b(grocer|épicerie|epicerie|food|market|marché)/, restaurant:/\b(restaurant|resto|dibi|thieb|ceebu)/,
+  construction:/\b(contractor|renovat|rénovat|plumb|electric|construction)/, fashion:/\b(tailor|tailleur|couture|fashion|boubou|wax)/, pro:/\b(account|comptab|lawyer|avocat|notary|notaire|tax|impôt)/};
+const ORG_INTENT = {worship:/\b(mosque|mosquée|mosquee|church|église|eglise|worship|culte|temple)/, student:/\b(student association|association étudiante|students)/};
+function vSearch(q){
+  const p = place, f = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const terms = f(q).split(/\s+/).filter(w => w.length > 1);
+  const cities = [...new Set(ARTICLES.map(a => a.city).filter(Boolean).concat(EXAMPLES.map(x => x.city)))];
+  const cityHit = cities.find(c => terms.includes(f(c)) || f(q).includes(f(c)));
+  const qp = cityHit ? {country: (ARTICLES.find(a => a.city === cityHit) || EXAMPLES.find(x => x.city === cityHit)).country, city: cityHit} : p;
+  const content = terms.filter(w => !cityHit || !f(cityHit).split(/\s+/).includes(w));
+  const hay = a => f([a.t.en.title, a.t.fr.title, a.t.en.excerpt, a.t.fr.excerpt, (a.subject || []).join(" "), a.city || "", nameOf(a.country), a.category, a.pack || ""].join(" "));
+  const guides = content.length ? ARTICLES.filter(a => applies(a, qp) && content.every(w => hay(a).includes(w) || hay(a).includes(w.replace(/s$/, "")))).sort((x, y) => rank(y, qp) - rank(x, qp)) : [];
+  const res = content.length ? RESOURCES.filter(x => content.every(w => f([x.title_en, x.title_fr, x.organization].join(" ")).includes(w))) : [];
+  const ex = examples().filter(x => inPlace(x, qp) && content.some(w => f(x.kw + " " + x.name.en + " " + x.name.fr).includes(w)));
+  const cat = Object.keys(INTENT).find(k => INTENT[k].test(f(q))), org = Object.keys(ORG_INTENT).find(k => ORG_INTENT[k].test(f(q)));
+  const intent = cat || org ? `<div class="empty" style="border-color:#1f4f7a"><b>${esc(fmt(t("intentBiz"), {cat: cat ? t("cat_" + cat).toLowerCase() : t("org_" + org).toLowerCase(), where: qp.country ? fmt(t("inWhere"), {place: placeName(qp)}) : ""}))}</b><p>${esc(fmt(t("screenedN"), {n: 0}))} · ${esc(t("dirEmptyP"))}</p><div class="btns"><a class="btn solid" href="${cat ? "#find/" + cat : "#community/" + org}" data-setplace="${qp.country || ""}|${qp.city || ""}">${esc(cat ? t("cat_" + cat) : t("org_" + org))} →</a></div></div>` : "";
+  const group = (title, items) => items ? `<section class="sec">${secH(title, null)}<ul class="list">${items}</ul></section>` : "";
+  const none = !guides.length && !res.length && !ex.length && !intent;
+  return `<div class="wrap"><section class="hero"><h1 class="big" style="font-size:30px">${esc(t("searchT"))}</h1>
+  <form class="search" role="search" data-search><label class="sr-only" for="q-s">${esc(t("searchAria"))}</label><input id="q-s" name="q" type="search" value="${esc(q)}" placeholder="${esc(t("searchPh"))}" autocomplete="off"><button type="submit" aria-label="${esc(t("searchAria"))}">→</button></form></section>
+  ${q ? `<p><b>${esc(fmt(t("resultsFor"), {q}))}</b>${cityHit ? ` · ${esc(placeName(qp))}` : ""}</p>` : `<p class="muted">${esc(t("searchHint"))}</p>`}
+  ${q && none ? `<p>${esc(fmt(t("noResults"), {q}))}</p>` : ""}${intent}
+  ${group(t("guide") + "s", guides.slice(0, 12).map(guideItem).join(""))}
+  ${group(t("illusFlag"), ex.map(exItem).join(""))}
+  ${group(t("resT"), res.map(resItem).join(""))}
+  <p class="muted" style="font-size:13.5px">${esc(t("labels"))}</p></div>`;
+}
+
+// article reader: same approved content, sources and notices as the live site
+const BODY = {};
+function inline(x, slug){ return esc(x).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\[(\d+)\]/g, (_, n) => `<a class="ref" href="#guide/${slug}" data-src="${n}">[${n}]</a>`); }
+function md(src, slug){
+  const out = []; let list = null, para = [];
+  const fp = () => { if (para.length) { out.push(`<p>${inline(para.join(" "), slug)}</p>`); para = []; } };
+  const fl = () => { if (list) { out.push(`<ul>${list.map(li => `<li>${inline(li, slug)}</li>`).join("")}</ul>`); list = null; } };
+  for (const raw of src.split("\n")) { const l = raw.trim();
+    if (!l) { fp(); fl(); continue; }
+    if (l.startsWith("## ")) { fp(); fl(); out.push(`<h2>${inline(l.slice(3), slug)}</h2>`); continue; }
+    if (l.startsWith("- ")) { fp(); (list = list || []).push(l.slice(2)); continue; }
+    fl(); para.push(l); }
+  fp(); fl(); return out.join("");
+}
+function vGuide(slug){
+  const a = ARTICLES.find(x => x.slug === slug);
+  if (!a) return `<div class="wrap"><p>${esc(t("loadErr"))}</p></div>`;
+  const full = BODY[slug];
+  if (!full) {
+    fetch(`content/${slug}.json`).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { BODY[slug] = d; if (location.hash === "#guide/" + slug) render(); })
+      .catch(() => { const l = document.querySelector(".art .loading"); if (l) l.textContent = t("loadErr"); });
+  }
+  const x = full ? full.t[lang] || full.t.en : null;
+  return `<div class="wrap"><article class="art"><div class="kick"><a href="javascript:history.back()">← ${esc(t("back"))}</a> · ${esc(where(a))}</div>
+  <h1>${esc(tt(a).title)}</h1><p class="lede">${esc(tt(a).excerpt)}</p>
+  <div class="byline"><b>${esc(t("fmt_" + a.format) || "")}</b><span class="muted">${esc(a.status === "published" && a.approvedBy ? fmt(t("approvedOn"), {name: a.approvedBy, date: fmtDate(a.published)}) : t("awaiting"))}</span></div>
+  <div class="btns">${saveBtn("guide", a.slug)}<button class="btn" type="button" data-share>${esc(t("share"))}</button>${a.watchUrl ? `<a class="btn tc" href="${esc(a.watchUrl)}" target="_blank" rel="noopener noreferrer">${esc(t("watch"))} ↗</a>` : ""}</div>
+  <div class="note">${esc(fmt(t("changeNote"), {date: fmtDate(a.checked)}))}</div>
+  ${x ? `<div class="body">${md(x.body, slug)}</div>${x.disclaimer ? `<p class="muted">${esc(x.disclaimer)}</p>` : ""}
+  <h2 style="font-size:20px;margin-top:22px" id="src">${esc(t("sourcesT"))}</h2><ol class="srcs">${full.sources.map(s => `<li id="src-${s.n || ""}"><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(lang === "fr" ? (s.title_fr || s.label_fr || s.title || s.url) : (s.title_en || s.label_en || s.title || s.url))} ↗</a> <span class="muted">${esc(s.organization || s.publisher || "")}</span></li>`).join("")}</ol>` : `<p class="loading muted">${esc(t("loading"))}</p>`}
+  </article></div>`;
+}
+
+// My ADUNYAA: optional preferences, saved items, my submissions
+function vMe(flash){
+  const opts = (list, v) => list.slice().sort((a, b) => a[lang].localeCompare(b[lang], lang)).map(c => `<option value="${c.iso2}"${c.iso2 === v ? " selected" : ""}>${esc(c[lang])}</option>`).join("");
+  const savedHtml = saved.map(s => { if (s.kind === "guide") { const a = ARTICLES.find(x => x.slug === s.id); return a ? guideItem(a) : ""; } const x = EXAMPLES.find(e => e.id === s.id); return x && illusOn ? exItem(x) : ""; }).join("");
+  return `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("meT"))}</h1><p class="lede">${esc(t("meP"))}</p></section>
+  ${flash ? `<div class="empty" role="status"><b>${esc(flash)}</b></div>` : ""}
+  <form class="sub" data-me>
+    <div class="f row"><div><label for="me-o">${esc(t("origin"))}</label><select id="me-o" name="origin"><option value=""></option>${opts(AFRICA, me.origin)}</select></div>
+    <div><label for="me-d">${esc(t("dest"))}</label><select id="me-d" name="dest"><option value=""></option><optgroup label="Diaspora">${opts(PRIORITY.concat(OTHER), me.dest)}</optgroup><optgroup label="Africa">${opts(AFRICA, me.dest)}</optgroup></select></div></div>
+    <div class="f"><label for="me-c">${esc(t("city"))}</label><input id="me-c" name="city" type="text" value="${esc(me.city)}"></div>
+    <fieldset class="f"><legend>${esc(t("situations"))}</legend><div class="situ">${["newcomer","student","entrepreneur","jobseeker","professional","returning","established"].map(s => `<label><input type="radio" name="situation" value="${s}"${me.situation === s ? " checked" : ""}>${esc(t("s_" + s))}</label>`).join("")}</div></fieldset>
+    <div class="btns"><button class="btn solid" type="submit">${esc(t("savePrefs"))}</button><button class="btn" type="button" data-forget>${esc(t("resetPrefs"))}</button></div>
+  </form>
+  <section class="sec">${secH(t("savedT"), null)}${savedHtml ? `<ul class="list">${savedHtml}</ul>` : `<p class="muted">${esc(t("savedNone"))}</p>`}</section>
+  <section class="sec" id="my-subs">${secH(t("subsT"), null)}${subs.length ? `<ul class="list">${subs.slice().reverse().map(s => `<li class="item"><span class="type opp">${esc(t("k_" + s.kind))}</span><b>${esc(s.title)}</b><span class="meta"><span class="lab">${esc(t("pending"))}</span><span>${esc(fmtDate(s.on))}</span><span>${esc(t("previewOnly"))}</span></span></li>`).join("")}</ul>` : `<p class="muted">${esc(t("subsNone"))}</p>`}
+  <div class="btns">${["business","organization","event","opportunity","request"].map(k => submitBtn(k, t("k_" + k))).join("")}</div></section></div>`;
+}
+
+// submission forms (journey 4)
+function field(name, label, type, opt){
+  opt = opt || {};
+  const req = opt.req ? ` required aria-required="true"` : "";
+  const lab = `<label for="f-${name}">${esc(label)}${opt.req ? " *" : ""}${opt.private ? ` <span class="private">private</span>` : ""}</label>`;
+  const help = opt.help ? `<small>${esc(opt.help)}</small>` : "";
+  if (type === "select") return `<div class="f">${lab}<select id="f-${name}" name="${name}"${req}><option value=""></option>${opt.options.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("")}</select>${help}</div>`;
+  if (type === "textarea") return `<div class="f">${lab}<textarea id="f-${name}" name="${name}" maxlength="${opt.max || 2000}"${req}></textarea>${help}</div>`;
+  return `<div class="f">${lab}<input id="f-${name}" name="${name}" type="${type}"${opt.min ? ` min="${opt.min}"` : ""}${type === "url" ? ` pattern="https://.*" placeholder="https://"` : ""}${req}>${help}</div>`;
+}
+const countrySel = () => ALL.slice().sort((a, b) => a[lang].localeCompare(b[lang], lang)).map(c => [c.iso2, c[lang]]);
+const check = (name, label) => `<label class="chk"><input type="checkbox" name="${name}" required> <span>${esc(label)} *</span></label>`;
+function vSubmit(kind){
+  if (!kind) return `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("addT"))}</h1><p class="lede">${esc(t("addP"))}</p></section><ul class="list">${["business","organization","event","opportunity","request"].map(k => `<li><a class="item" href="#submit/${k}"><b>${esc(t("k_" + k))} →</b><span class="meta">${esc(t("kp_" + k))}</span></a></li>`).join("")}</ul></div>`;
+  const C = countrySel(), common = field("country", t("f_country"), "select", {req: 1, options: C}) + field("city", t("f_city"), "text", {req: kind !== "request"});
+  let body = "";
+  if (kind === "business") body = field("name", t("f_name"), "text", {req: 1}) + field("category", t("f_category"), "select", {req: 1, options: BIZ_CATS.map(c => [c, t("cat_" + c)])}) + `<div class="risk" id="reg-note" hidden>${esc(t("r_quals"))}</div>` + field("quals", t("f_quals"), "text", {help: t("regulated")})
+    + field("desc", t("f_desc"), "textarea", {req: 1, max: 2000}) + common + field("area", t("f_area"), "text") + field("services", t("f_services"), "text") + field("langs", t("f_langs"), "text") + field("site", t("f_site"), "url") + field("phone", t("f_phone"), "tel") + field("pubemail", t("f_email"), "email") + field("hours", t("f_hours"), "text")
+    + `<div class="f"><label>${esc(t("f_photos"))}</label><input type="file" disabled aria-describedby="ph-n"><small id="ph-n">${esc(t("f_photosNote"))}</small></div>` + field("contact", t("f_contact"), "email", {req: 1, private: 1}) + check("owner", t("f_owner")) + check("accurate", t("f_accurate"));
+  if (kind === "organization") body = field("name", t("f_name"), "text", {req: 1}) + field("type", t("f_type"), "select", {req: 1, options: ORG_TYPES.map(c => [c, t("org_" + c)])}) + field("desc", t("f_desc"), "textarea", {req: 1}) + common + field("activities", t("f_activities"), "text") + field("links", t("f_links"), "text")
+    + field("donation", t("f_donation"), "url", {help: t("f_donationNote")}) + `<div class="risk">${esc(t("r_fund"))}</div>` + field("contact", t("f_contact"), "email", {req: 1, private: 1}) + check("owner", t("f_owner")) + check("accurate", t("f_accurate"));
+  if (kind === "event") body = field("name", t("f_title"), "text", {req: 1}) + field("org", t("f_org"), "text", {req: 1}) + field("type", t("f_type"), "select", {req: 1, options: EV_TYPES.map(c => [c, t("ev_" + c)])}) + `<div class="f row"><div>${field("date", t("f_date"), "date", {req: 1, min: TODAY})}</div><div>${field("time", t("f_time"), "time")}</div></div>`
+    + common + field("venue", t("f_venue"), "text", {req: 1}) + field("desc", t("f_desc"), "textarea", {req: 1}) + field("price", t("f_price"), "text") + field("link", t("f_link"), "url") + field("contact", t("f_contact"), "email", {req: 1, private: 1}) + check("accurate", t("f_accurate"));
+  if (kind === "opportunity") body = `<div class="risk">${esc(t("r_blocked"))}</div>` + field("type", t("f_type"), "select", {req: 1, options: OPP_TYPES.filter(x => x !== "request").map(c => [c, t("opp_" + c)])}) + field("name", t("f_title"), "text", {req: 1}) + field("desc", t("f_desc"), "textarea", {req: 1}) + common
+    + field("elig", t("f_elig"), "text") + field("comp", t("f_comp"), "text") + field("apply", t("f_apply"), "text", {req: 1}) + field("expiry", t("f_expiry"), "date", {req: 1, min: TODAY}) + field("contact", t("f_contact"), "email", {req: 1, private: 1}) + check("nondisc", t("f_nondisc")) + check("accurate", t("f_accurate"));
+  if (kind === "request") body = field("name", t("f_need"), "text", {req: 1}) + field("type", t("f_category"), "select", {req: 1, options: [...BIZ_CATS.map(c => ["biz-" + c, t("cat_" + c)]), ...ORG_TYPES.map(c => ["org-" + c, t("org_" + c)]), ["mentorship", t("opp_mentorship")], ["space", t("opp_space")]]}) + field("desc", t("f_desc"), "textarea", {req: 1, max: 1000}) + common
+    + field("expiry", t("f_expiry"), "date", {req: 1, min: TODAY}) + field("contact", t("f_contact"), "email", {req: 1, private: 1}) + `<div class="risk">${esc(t("r_blocked"))}</div>` + check("nondisc", t("f_nondisc")) + check("accurate", t("f_accurate"));
+  return `<div class="wrap"><section class="hero"><div class="kick"><a href="#submit">← ${esc(t("addT"))}</a></div><h1 class="big">${esc(t("k_" + kind))}</h1><p class="lede">${esc(t("addP"))}</p></section>
+  <form class="sub" data-submit="${kind}" novalidate>${body}<p class="muted" style="font-size:13.5px">* ${esc(t("required"))}</p><div class="btns"><button class="btn solid" type="submit">${esc(t("submit"))}</button></div><div id="form-err" class="err" role="alert"></div></form></div>`;
+}
+
+function vJourneys(){
+  const j = (n, title, preset, steps) => `<section class="journey"><div class="kick">${n}</div><h2 style="font-size:22px">${esc(title)}</h2><ol>${steps.map(s => `<li>${s}</li>`).join("")}</ol><a class="btn solid" href="#" data-preset="${preset}">${esc(t("jStart"))} →</a></section>`;
+  const L = (h, txt) => `<a href="${h}">${esc(txt)}</a>`;
+  const fr = lang === "fr";
+  return `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("jT"))}</h1><p class="lede">${esc(t("jP"))}</p></section>
+  ${j("1", t("j1"), "SN|CA|Montréal|newcomer|#home", [fr ? "L’accueil s’ouvre sur Montréal : « Commencer ici » propose les vrais guides (30 premiers jours, logement, banque, transport)." : "Home opens on Montréal: “Start here” lists the real guides (first 30 days, housing, bank, transit).",
+    L("#guide/first-30-days-montreal", fr ? "Lire le guide des 30 premiers jours" : "Read the first-30-days guide") + (fr ? " — sources et date de recherche affichées." : " — sources and research date shown."),
+    L("#need/community", fr ? "Communauté et foi" : "Community & faith") + (fr ? " : aucune organisation vérifiée encore ; invitation à s’inscrire ; exemple illustratif signalé." : ": no screened organization yet; invitation to join; flagged illustrative example."),
+    fr ? "Enregistrer un guide, puis le retrouver dans " + L("#me", "Mon ADUNYAA") + "." : "Save a guide, then find it in " + L("#me", "My ADUNYAA") + "."])}
+  ${j("2", t("j2"), "CM|FR|Paris|student|#need/study", [fr ? "Études à Paris : guides réels (diplômes, Erasmus Mundus, France Travail) + bourses et mentorat (vides ou illustratifs)." : "Study in Paris: real guides (diploma recognition, Erasmus Mundus, France Travail) + scholarships and mentorship (empty or illustrative).",
+    L("#opportunities/scholarship", fr ? "Bourses" : "Scholarships") + " · " + L("#opportunities/mentorship", fr ? "Mentorat" : "Mentorship"),
+    L("#need/work", fr ? "Trouver un emploi" : "Find work") + (fr ? " : guides emploi et opportunités d’emploi." : ": work guides and job opportunities.")])}
+  ${j("3", t("j3"), "||||#search/" + encodeURIComponent(fr ? "tresses Laval" : "braids Laval"), [fr ? "Rechercher « tresses Laval » : ADUNYAA comprend le besoin (beauté et coiffure) et le lieu (Laval)." : "Search “braids Laval”: ADUNYAA understands the need (beauty & hair) and the place (Laval).",
+    fr ? "Annuaire : 0 fiche vérifiée, dit honnêtement ; l’exemple illustratif montre une fiche complète." : "Directory: 0 screened listings, said honestly; the illustrative example shows a full profile.",
+    L("#listing/ex-salon", fr ? "Ouvrir la fiche exemple" : "Open the example profile") + (fr ? " : services, langues, zone, demande, enregistrement, partage, signalement." : ": services, languages, area, inquiry, save, share, report.")])}
+  ${j("4", t("j4"), "||||#submit/business", [L("#submit/business", t("k_business")) + (fr ? " : gratuit ; catégories réglementées vérifiées ; coordonnées privées ; consentement." : ": free; regulated categories checked; private contact; consent."),
+    L("#submit/organization", t("k_organization")) + (fr ? " : collecte de fonds seulement vers la page officielle de l’organisation." : ": fundraising only through the organization's own official page."),
+    L("#submit/event", t("k_event")) + " · " + L("#submit/opportunity", t("k_opportunity")) + (fr ? " : date d’expiration obligatoire, non-discrimination, catégories interdites." : ": expiry required, non-discrimination, blocked categories."),
+    fr ? "Après envoi : « En attente de vérification » dans " + L("#me", "Mon ADUNYAA") + " ; rien n’est public avant approbation." : "After submitting: “Pending screening” in " + L("#me", "My ADUNYAA") + "; nothing is public before approval."])}
+  </div>`;
+}
+
+// --- router ---------------------------------------------------------------------------------
+function render(flash){
+  document.documentElement.lang = lang;
+  const h = decodeURIComponent(location.hash.slice(1) || "home"), [r, a] = [h.split("/")[0], h.split("/").slice(1).join("/")];
+  const views = {home: vHome, need: () => vNeed(a), explore: vExplore, find: () => vFind(a), listing: () => vListing(a), opportunities: () => vOpps(a), community: () => vCommunity(a),
+    play: vPlay, search: () => vSearch(a), guide: () => vGuide(a), me: () => vMe(flash), submit: () => vSubmit(a), journeys: vJourneys};
+  $("view").innerHTML = (views[r] || vHome)();
+  const nav = {need: "home", find: "explore", listing: "explore", guide: "home", search: "home", submit: "me", journeys: "home"}[r] || r;
+  document.querySelectorAll("[data-nav]").forEach(x => { if (x.dataset.nav === nav) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); });
+  document.querySelectorAll("[data-t]").forEach(x => { x.textContent = t(x.dataset.t); });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  $("place-label").textContent = place.country ? placeName(place) : t("choosePlace");
+  $("illus-toggle").textContent = illusOn ? t("illusOn") : t("illusOff");
+  $("foot").textContent = t("foot");
+  document.title = (r === "guide" && ARTICLES.find(x => x.slug === a) ? tt(ARTICLES.find(x => x.slug === a)).title + " · " : "") + "ADUNYAA V2 — preview";
+  const sel = $("f-category"); if (sel) sel.addEventListener("change", () => { $("reg-note").hidden = !REGULATED.has(sel.value); });
+}
+addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+
+// --- events ---------------------------------------------------------------------------------
+const go = h => { if (location.hash === h) render(); else location.hash = h; };
+function setPlace(country, city){ place = {country: country || "", city: (country && city) || ""}; store.set("adunyaa.v2.place", place); }
+function dialog(html){ $("dlg-in").innerHTML = html; $("dlg").showModal(); }
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-lang],[data-save],[data-go],[data-preset],[data-inquiry],[data-report],[data-share],[data-close],[data-clear-place],[data-forget],[data-setplace],#place-chip,#illus-toggle");
+  if (!el) return;
+  if (el.dataset.lang) { lang = el.dataset.lang; try { localStorage.setItem("adunyaa.lang", lang); } catch (e2) {} render(); return; }
+  if (el.id === "illus-toggle") { illusOn = !illusOn; store.set("adunyaa.v2.illus", illusOn); render(); return; }
+  if (el.id === "place-chip") { go("#explore"); return; }
+  if (el.dataset.go) { go(el.dataset.go); return; }
+  if (el.dataset.setplace !== undefined) { const [c, ci] = el.dataset.setplace.split("|"); if (c) setPlace(c, ci); return; }
+  if (el.dataset.save) { const [kind, id] = el.dataset.save.split(":"); saved = isSaved(kind, id) ? saved.filter(s => !(s.kind === kind && s.id === id)) : saved.concat({kind, id}); store.set("adunyaa.v2.saved", saved); render(); return; }
+  if (el.dataset.preset) { e.preventDefault(); const [o, d, c, s, h] = el.dataset.preset.split("|");
+    if (d) { me = {origin: o, dest: d, city: c, situation: s, interests: []}; store.set("adunyaa.v2.me", me); setPlace(d, c); }
+    go(h); return; }
+  if (el.dataset.clearPlace !== undefined) { setPlace("", ""); render(); return; }
+  if (el.dataset.forget !== undefined) { me = {origin: "", dest: "", city: "", situation: "", interests: []}; store.set("adunyaa.v2.me", me); render(); return; }
+  if (el.dataset.share !== undefined) { const u = location.href; if (navigator.share) navigator.share({url: u, title: document.title}).catch(() => {}); else navigator.clipboard && navigator.clipboard.writeText(u).then(() => { el.textContent = t("copied"); }); return; }
+  if (el.dataset.close !== undefined) { $("dlg").close(); return; }
+  if (el.dataset.inquiry) { dialog(`<h2>${esc(t("inqT"))}</h2><p class="muted">${esc(t("inqP"))}</p><form data-inq><div class="f"><label for="i-n">${esc(t("inqName"))} *</label><input id="i-n" type="text" required></div><div class="f"><label for="i-e">${esc(t("inqEmail"))} *</label><input id="i-e" type="email" required></div><div class="f"><label for="i-m">${esc(t("inqMsg"))} *</label><textarea id="i-m" required maxlength="1000"></textarea></div><div class="btns"><button class="btn solid" type="submit">${esc(t("send"))}</button><button class="btn" type="button" data-close>${esc(t("cancel"))}</button></div></form>`); return; }
+  if (el.dataset.report) { dialog(`<h2>${esc(t("repT"))}</h2><p class="muted">${esc(t("repP"))}</p><form data-rep><fieldset class="f"><legend>${esc(t("repWhy"))}</legend>${[1,2,3,4].map(i => `<label class="chk"><input type="radio" name="why" value="${i}" required> <span>${esc(t("rep" + i))}</span></label>`).join("")}</fieldset><div class="btns"><button class="btn solid" type="submit">${esc(t("send"))}</button><button class="btn" type="button" data-close>${esc(t("cancel"))}</button></div></form>`); return; }
+});
+document.addEventListener("submit", e => {
+  const f = e.target; e.preventDefault();
+  if (f.dataset.search !== undefined) { const q = f.q.value.trim(); go("#search/" + encodeURIComponent(q)); return; }
+  if (f.dataset.place !== undefined) { setPlace(f.country.value, f.city.value.trim()); go("#home"); return; }
+  if (f.dataset.inq !== undefined || f.dataset.rep !== undefined) { if (!f.reportValidity()) return; $("dlg-in").innerHTML = `<h2>${esc(t(f.dataset.inq !== undefined ? "inqT" : "repT"))}</h2><p>${esc(t("previewSent"))}</p><button class="btn solid" type="button" data-close>${esc(t("close"))}</button>`; return; }
+  if (f.dataset.me !== undefined) { me = {origin: f.origin.value, dest: f.dest.value, city: f.city.value.trim(), situation: (f.situation && f.situation.value) || "", interests: []}; store.set("adunyaa.v2.me", me); if (me.dest) setPlace(me.dest, me.city); render(t("prefsSaved")); window.scrollTo(0, 0); return; }
+  if (f.dataset.submit) {
+    const err = $("form-err"); err.textContent = "";
+    if (!f.checkValidity()) { const bad = f.querySelector(":invalid"); err.textContent = `${t("required")}: ${bad && bad.labels && bad.labels[0] ? bad.labels[0].textContent.replace(" *", "").replace(/private$/, "").trim() : ""}`; bad && bad.focus(); return; }
+    if (f.dataset.submit === "business" && REGULATED.has(f.category.value) && !f.quals.value.trim()) { err.textContent = t("r_quals"); f.quals.focus(); return; }
+    const blocked = /\b(visa|immigration guarantee|garanti|loan|prêt|invest(ment)? return|rendement|money transfer|transfert d'argent)\b/i;
+    if ((f.dataset.submit === "opportunity" || f.dataset.submit === "request") && blocked.test(f.name.value + " " + f.desc.value)) { err.textContent = t("r_blocked"); return; }
+    subs.push({kind: f.dataset.submit, title: f.name.value.trim(), on: TODAY}); store.set("adunyaa.v2.submissions", subs);
+    $("view").innerHTML = `<div class="wrap"><section class="hero"><div class="kick">${esc(t("k_" + f.dataset.submit))}</div><h1 class="big" style="font-size:32px">${esc(t("submitted"))}</h1><p class="lede">${esc(t("submittedP"))}</p><div class="btns" style="margin-top:16px"><a class="btn solid" href="#me">${esc(t("viewSubs"))}</a><a class="btn" href="#home">${esc(t("navHome"))}</a></div></section></div>`;
+    window.scrollTo(0, 0);
+  }
+});
+render();

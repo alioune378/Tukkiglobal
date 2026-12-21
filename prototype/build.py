@@ -5,7 +5,8 @@ import base64, json, pathlib, re, shutil, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "tools"))
 import content_import
 STAGING = "--staging" in sys.argv  # private preview output (prototype/dist-staging)
-SAMPLES = "--samples" in sys.argv  # layout test build with sample content only (prototype/dist-samples)
+SAMPLES = "--samples" in sys.argv
+V2 = "--v2" in sys.argv            # V2 private prototype (prototype/dist-v2): approved content only, new templates  # layout test build with sample content only (prototype/dist-samples)
 # Production carries only founder-approved articles (content/approvals.json). Drafts in editorial
 # review appear only in the private staging build and the Review Desk: never in the public page,
 # its search, filters, related links or article files. (The 47 founding articles were approved on
@@ -51,8 +52,9 @@ for row in manifest_rows:
                        "kind": row.get("kind", "illustrative"), "city": row.get("city"), "country": row.get("country")}
 assert photos, "no photos found"
 
-html = (ROOT / "prototype" / "src" / "index.template.html").read_text(encoding="utf-8")
-js = (ROOT / "prototype" / "src" / "app.template.js").read_text(encoding="utf-8")
+SRC = ROOT / "prototype" / "src" / ("v2" if V2 else "")
+html = (SRC / ("index.html" if V2 else "index.template.html")).read_text(encoding="utf-8")
+js = (SRC / ("app.js" if V2 else "app.template.js")).read_text(encoding="utf-8")
 subs = {
     "{{LOGO_PRIMARY}}": svg("01_ADUNYAA_Primary.svg"),
     "{{LOGO_REVERSE}}": svg("02_ADUNYAA_Reverse.svg"),
@@ -86,13 +88,15 @@ if not SAMPLES:
     resources = [dict(r, status="published" if r["id"] in res_ok else "in_review") for c in cols for r in content_import.load_resources(c)]
     jsubs["{{RESOURCES_JSON}}"] = json.dumps(resources, ensure_ascii=False).replace("</", "<\\/")
 for k, v in subs.items():
+    if V2 and k not in html:
+        continue
     assert k in html, k
     html = html.replace(k, v)
 for k, v in jsubs.items():
     assert k in js, k
     js = js.replace(k, v)
 assert "{{" not in html and "{{" not in js
-out = ROOT / "prototype" / ("dist-staging" if STAGING else "dist-samples" if SAMPLES else "dist") / "index.html"
+out = ROOT / "prototype" / ("dist-v2" if V2 else "dist-staging" if STAGING else "dist-samples" if SAMPLES else "dist") / "index.html"
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(html, encoding="utf-8")
 (out.parent / "app.js").write_text(js, encoding="utf-8")
