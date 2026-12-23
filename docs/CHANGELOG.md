@@ -1,6 +1,15 @@
 # My African Network — Development changelog
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
+## 2026-12-22 — Founder's 500-row directory published as "Unconfirmed"
+
+- Founder decision: publish now, owners confirm later. 487 rows live in `content/listings/seed-directory.json`, each
+  marked "Unconfirmed" / "À confirmer", with a call-before-you-go notice and the claim button. 536 listings in total.
+- Left out: 11 already live, 1 duplicate (Ria counter inside Africa Supermarket), 1 money-transfer business (blocked category).
+- Not shown until checked: website links (one site in the first sheet had become a casino), opening hours, logos, photos.
+- Accounting, insurance and wellness entries warn that no licence was checked. One apartment address is reduced to the borough.
+- Directory: city filter, 30 at a time with "Show more", name matches first in search.
+
 ## 2026-12-22 — Claim your business, initials badges, directory importer
 
 - "Claim this business" on every public listing (Netlify form `partner-claim`). The founder confirms control through the

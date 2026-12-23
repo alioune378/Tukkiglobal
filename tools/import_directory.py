@@ -5,6 +5,7 @@ The repository is public, so unreviewed rows never go into it. The review queue 
 CSV outside the repository; only rows a person marked "publish" reach content/listings/public-directory.json.
 
   python3 tools/import_directory.py queue   Directory.xlsx /private/queue.csv
+  python3 tools/import_directory.py seed    /private/queue.csv 2026-12-22   (every new row, as "unconfirmed")
   python3 tools/import_directory.py publish /private/queue.csv        (then: python3 tools/listings.py)
 
 In the queue, fill: decision = publish | hold | reject, checked_on = YYYY-MM-DD, website_ok = yes when the
@@ -71,6 +72,68 @@ def queue(book, out):
     print(dict(collections.Counter(x.split(":")[0] for r in res for x in r["flags"].split("; ") if x)))
 
 
+# Fixes read off the rows themselves: the workbook's category did not match the listed services.
+RECAT = {"MAN-BIZ-0331": "beauty", "MAN-BIZ-0483": "grocery", "MAN-BIZ-0237": "grocery", "MAN-BIZ-0023": "beauty",
+         "MAN-BIZ-0106": "other", "MAN-BIZ-0107": "beauty", "MAN-BIZ-0108": "other", "MAN-BIZ-0066": "other",
+         "MAN-BIZ-0175": "other", "MAN-BIZ-0122": "pro"}
+HOLD = {"MAN-BIZ-0338": "same shop as Africa Supermarket (0327)", "MAN-BIZ-0337": "money transfer: not listed on the site in this phase"}
+NO_STREET = {"MAN-BIZ-0104": "Bronx, NY"}   # an apartment number: likely a home
+TAGS = {"African goods store": ("African goods", "Produits africains"), "African restaurant": ("African food", "Cuisine africaine"),
+        "West African restaurant": ("West African food", "Cuisine ouest-africaine"), "East African restaurant": ("East African food", "Cuisine est-africaine"),
+        "Ethiopian restaurant": ("Ethiopian food", "Cuisine éthiopienne"), "Eritrean restaurant": ("Eritrean food", "Cuisine érythréenne"),
+        "South African restaurant": ("South African food", "Cuisine sud-africaine"), "Caribbean restaurant": ("Caribbean food", "Cuisine caribéenne"),
+        "Caterer": ("Catering", "Traiteur"), "Catering food and drink supplier": ("Catering", "Traiteur"), "Takeout Restaurant": ("Takeout", "À emporter"),
+        "Halal restaurant": ("Halal food", "Cuisine halal"), "Vegetarian restaurant": ("Vegetarian options", "Options végétariennes"), "Vegan restaurant": ("Vegan options", "Options véganes"),
+        "Grocery store": ("Groceries", "Épicerie"), "Supermarket": ("Groceries", "Épicerie"), "Butcher shop": ("Butcher", "Boucherie"), "Frozen food store": ("Frozen food", "Produits surgelés"),
+        "Spice store": ("Spices", "Épices"), "Seafood market": ("Fish and seafood", "Poissons et fruits de mer"), "Bakery": ("Bakery", "Boulangerie"),
+        "Hair salon": ("Hair salon", "Salon de coiffure"), "Hairdresser": ("Hair salon", "Salon de coiffure"), "Hair extension technician": ("Hair extensions", "Extensions capillaires"),
+        "Hair extensions supplier": ("Hair extensions", "Extensions capillaires"), "Beauty salon": ("Beauty salon", "Salon de beauté"), "Beauty supply store": ("Beauty products", "Produits de beauté"),
+        "Cosmetics store": ("Beauty products", "Produits de beauté"), "Wig shop": ("Wigs", "Perruques"), "Loctician service": ("Locs", "Locks"), "Make-up artist": ("Make-up", "Maquillage"),
+        "Barber shop": ("Barber", "Barbier"), "Nail salon": ("Nails", "Manucure"), "Clothing store": ("Clothing", "Vêtements"), "Boutique": ("Clothing", "Vêtements"),
+        "Fabric store": ("Fabrics", "Tissus"), "Fabric wholesaler": ("Fabrics", "Tissus"), "Tailor": ("Tailoring", "Couture"), "Custom tailor": ("Tailoring", "Couture"),
+        "Clothing alteration service": ("Alterations", "Retouches"), "Jewelry store": ("Jewelry", "Bijoux"), "Gift shop": ("Gifts", "Cadeaux"), "Art gallery": ("Art", "Art"),
+        "Book store": ("Books", "Livres"), "Shipping service": ("Shipping", "Expédition"), "Freight forwarding service": ("Freight", "Fret"), "Logistics service": ("Logistics", "Logistique"),
+        "Vehicle shipping agent": ("Vehicle shipping", "Expédition de véhicules"), "Travel agency": ("Travel agency", "Agence de voyages"), "Event planner": ("Event planning", "Organisation d’événements"),
+        "Wedding planner": ("Wedding planning", "Organisation de mariages"), "Event venue": ("Event space", "Salle d’événements"), "Accounting firm": ("Accounting", "Comptabilité"),
+        "Accountant": ("Accounting", "Comptabilité"), "Tax preparation service": ("Tax preparation", "Déclarations de revenus"), "Tax preparation": ("Tax preparation", "Déclarations de revenus"),
+        "Tax consultant": ("Tax preparation", "Déclarations de revenus"), "Bookkeeping service": ("Bookkeeping", "Tenue de livres"), "Insurance agency": ("Insurance agency", "Agence d’assurance"),
+        "Massage therapist": ("Massage", "Massage"), "Doula": ("Doula", "Doula")}
+SEED_DESC = {"restaurant": ("African restaurant.", "Restaurant africain."), "caterer": ("African food and catering.", "Cuisine africaine et traiteur."),
+             "grocery": ("African groceries and goods.", "Épicerie et produits africains."), "beauty": ("African and Afro hair or beauty.", "Coiffure ou beauté africaine et afro."),
+             "fashion": ("African clothing, fabrics or gifts.", "Vêtements, tissus ou cadeaux africains."), "travel": ("Shipping, freight or travel service.", "Service d’expédition, de fret ou de voyage."),
+             "pro": ("Professional service for African communities.", "Service professionnel pour les communautés africaines."), "health": ("Wellness service for African communities.", "Service de bien-être pour les communautés africaines."),
+             "other": ("Business serving African communities.", "Entreprise au service des communautés africaines.")}
+SEED = ROOT / "content/listings/seed-directory.json"
+
+
+def seed(src, day):
+    """Publish every new row as "unconfirmed" (founder's decision, 22 Dec 2026). Owners confirm or remove later."""
+    datetime.date.fromisoformat(day); out, ids, held = [], {x["id"] for x in json.loads(PUBLIC.read_text(encoding="utf-8"))["listings"]}, collections.Counter()
+    for r in sorted(csv.DictReader(open(src, encoding="utf-8-sig")), key=lambda r: r["business_id"]):
+        b = r["business_id"]
+        if r["priority"].startswith("D"): held["already live"] += 1; continue
+        if b in HOLD: held[HOLD[b]] += 1; continue
+        name = re.sub(r"\s+", " ", re.sub(r"[\u2600-\u27bf\U0001f000-\U0001faff\ufe0f]", "", r["business_name"])).strip()
+        city, cat = METRO.get(r["metro"], r["metro"]), RECAT.get(b, r["cat"])
+        base = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", f"{name} {city}").encode("ascii", "ignore").decode().lower()).strip("-")[:55].strip("-")
+        lid = base if base not in ids else f"{base}-{b[-4:]}"; ids.add(lid)
+        tags = [t.strip() for t in (r["services"] or "").split(";")]; sv = list(dict.fromkeys(TAGS[t] for t in tags if t in TAGS))[:6]
+        kind = "caterer" if cat == "restaurant" and any("Cater" in t for t in tags) and not any("estaurant" in t for t in tags) else cat
+        c, tel = {}, re.sub(r"[^\d+]", "", r["phone"])
+        if r["country_code"] in ("US", "CA") and re.fullmatch(r"1?\d{10}", tel): tel = "+1" + tel[-10:]
+        if re.fullmatch(r"\+\d{8,15}", tel): c["phone"] = tel
+        if re.fullmatch(r"[^@\s]+@[^@\s]+\.[a-z]{2,}", r["email"]): c["email"] = r["email"]
+        if r["instagram_url"].startswith("https://www.instagram.com/"): c["instagram"] = r["instagram_url"]
+        x = {"id": lid, "source_id": b, "kind": "biz", "status": "unconfirmed", "cat": cat, "name": name, "desc": dict(zip(("en", "fr"), SEED_DESC[kind])),
+             "services": {"en": [t[0] for t in sv], "fr": [t[1] for t in sv]}, "country": r["country_code"], "city": city,
+             "area": NO_STREET.get(b, r["metro"]), "address": r["address"], "contact": c, "added_on": day}
+        if b in NO_STREET: del x["address"]
+        out.append(x)
+    note = "UNCONFIRMED LISTINGS: founder's 500-row directory, published at his decision before checking. Never add checked_on, screened_on or consent_on here: move a checked entry to public-directory.json and a claimed one to a screened file. Removal on request within 7 days."
+    SEED.write_text(json.dumps({"note": note, "listings": out}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(len(out), "unconfirmed listings written; left out:", dict(held))
+
+
 def publish(src):
     doc = json.loads(PUBLIC.read_text(encoding="utf-8")); live = doc["listings"]; n = 0
     for r in csv.DictReader(open(src, encoding="utf-8-sig")):
@@ -99,5 +162,6 @@ def publish(src):
 if __name__ == "__main__":
     a = sys.argv[1:]
     if len(a) == 3 and a[0] == "queue": queue(a[1], a[2])
+    elif len(a) == 3 and a[0] == "seed": seed(a[1], a[2])
     elif len(a) == 2 and a[0] == "publish": publish(a[1])
     else: raise SystemExit(__doc__)

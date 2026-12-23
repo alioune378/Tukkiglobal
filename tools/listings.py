@@ -16,7 +16,7 @@ BIZ_CATS = {"grocery", "restaurant", "beauty", "fashion", "pro", "construction",
 ORG_TYPES = {"student", "professional", "cultural", "worship", "charity", "support", "education"}
 EV_TYPES = {"cultural", "networking", "religious", "education", "family"}
 REGULATED = {"realestate", "health", "construction", "pro"}
-ALLOWED = {"id", "kind", "cat", "type", "name", "desc", "services", "country", "city", "area", "address", "langs", "contact",
+ALLOWED = {"source_id", "added_on", "id", "kind", "cat", "type", "name", "desc", "services", "country", "city", "area", "address", "langs", "contact",
            "hours", "licence", "screened_on", "consent_on", "founder_related", "date", "time", "venue", "org", "price", "link",
            "status", "checked_on", "employer", "jobtype", "pay", "schedule", "langs_req", "langs_plus", "expires"}
 CONTACT = {"whatsapp", "phone", "email", "website", "instagram", "facebook", "link"}
@@ -24,7 +24,7 @@ JOB_TYPES = {"fulltime", "parttime", "temporary", "contract"}
 JOB_CITIES = {("New York", "US"), ("Houston", "US"), ("Montréal", "CA"), ("Laval", "CA"), ("Paris", "FR"), ("London", "GB")}
 JOB_BLOCKED = re.compile(r"\b(only|uniquement|seulement)\b.{0,25}\b(senegal|sénégal|african|africain|muslim|musulman|christian|chrétien|nationals?|citizens?|men|women|hommes|femmes)|nationalit[yé]|application fee|frais (d.inscription|de dossier|de candidature)|pay to apply|deposit", re.I)
 PRIVATE_HINT = re.compile(r"owner|neq|private|personal|consent_text|notes", re.I)
-BLOCKED_WORDS = re.compile(r"\b(visa|immigration consult|loan|prêt|crédit rapide|invest(ment|issement)|transfert d.argent|money transfer|donat|collecte de fonds|fundrais)", re.I)
+BLOCKED_WORDS = re.compile(r"\b(visa|immigration consult|loan|prêt|crédit rapide|invest(ment|issement)|transfert d.argent|money transfer|donat(e|ion|ing)|collecte de fonds|fundrais)", re.I)
 
 
 def load(path=None):
@@ -77,16 +77,22 @@ def validate(listings):
             errs.append(f"{tag}: unknown category {x.get('cat')}")
         if x.get("kind") == "org" and x.get("type") not in ORG_TYPES:
             errs.append(f"{tag}: unknown organization type {x.get('type')}")
-        if x.get("cat") in REGULATED and not x.get("licence"):
+        if x.get("cat") in REGULATED and not x.get("licence") and x.get("status") != "unconfirmed":
             errs.append(f"{tag}: regulated category needs the public licence or registration number")
         # status "public": added from public information; the owner has not joined. It must never look
         # screened or consented, and needs a way to reach or find the business.
-        public = x.get("status") == "public"
-        if x.get("status") not in (None, "public"):
+        # status "unconfirmed": published at the founder's decision (22 Dec 2026) before anyone checked it. It carries
+        # added_on, never checked_on, and no website link until someone has opened the site.
+        raw = x.get("status") == "unconfirmed"
+        public = raw or x.get("status") == "public"
+        when = "added_on" if raw else "checked_on"
+        if raw and (x.get("checked_on") or (x.get("contact") or {}).get("website")):
+            errs.append(f"{tag}: an unconfirmed listing has no checked_on and no unopened website link")
+        if x.get("status") not in (None, "public", "unconfirmed"):
             errs.append(f"{tag}: unknown status {x.get('status')}")
         if public and (x.get("kind") != "biz" or x.get("screened_on") or x.get("consent_on")):
             errs.append(f"{tag}: a public listing is a business and cannot carry screening or consent dates")
-        for k in ("name", "country", "city") + (("checked_on",) if public else ("screened_on", "consent_on")) + (("langs",) if x.get("kind") in ("biz", "org") and not public else ()):
+        for k in ("name", "country", "city") + ((when,) if public else ("screened_on", "consent_on")) + (("langs",) if x.get("kind") in ("biz", "org") and not public else ()):
             if not x.get(k):
                 errs.append(f"{tag}: '{k}' is required")
         if not isinstance(x.get("desc"), dict) or not any(x["desc"].get(l) for l in ("en", "fr")):
@@ -103,7 +109,7 @@ def validate(listings):
                 errs.append(f"{tag}: {k} must be in international format, e.g. +15145551234")
             elif k == "email" and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[a-z]{2,}", str(v)):
                 errs.append(f"{tag}: email looks wrong")
-        for k in (("checked_on",) if public else ("screened_on", "consent_on")):
+        for k in ((when,) if public else ("screened_on", "consent_on")):
             try:
                 if datetime.date.fromisoformat(x.get(k, "")) > today:
                     errs.append(f"{tag}: {k} is in the future")
@@ -120,4 +126,5 @@ def validate(listings):
 if __name__ == "__main__":
     ls = validate(load(sys.argv[1] if len(sys.argv) > 1 else None))
     pub = sum(x.get("status") == "public" for x in ls)
-    print(f"ok  {len(ls) - pub} screened listings, {pub} public listings")
+    raw = sum(x.get("status") == "unconfirmed" for x in ls)
+    print(f"ok  {len(ls) - pub - raw} screened listings, {pub} public listings, {raw} unconfirmed listings")

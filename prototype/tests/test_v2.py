@@ -138,6 +138,19 @@ with sync_playwright() as p:
     check("live: opportunities and requests stay closed for now", "Submissions open soon" in lv.inner_text("#view") and lv.locator("[data-submit] [type=submit][disabled]").count() == 1)
     lv.goto(L + "#submit/correction"); lv.wait_for_timeout(120)
     check("live: correction/removal form available", lv.locator("form[name=partner-correction]:not([hidden]) #f-details").count() == 1)
+    RAW = json.loads((ROOT.parent / "content/listings/seed-directory.json").read_text(encoding="utf-8"))["listings"]
+    bad = []
+    for x in RAW[::12] + [y for y in RAW if y["cat"] in ("pro", "health")]:
+        lv.goto(L + "#biz/" + x["id"]); lv.wait_for_timeout(30); tx = lv.inner_text("#view")
+        if x["name"] not in tx or "Nobody has confirmed" not in tx or "Unconfirmed" not in tx or "checked on" in tx or lv.locator(f"a[href='#claim/{x['id']}']").count() != 1 or lv.evaluate("document.documentElement.scrollWidth") > 390 or (x["cat"] in ("pro", "health") and "not checked a licence" not in tx): bad.append(x["id"])
+    check("live: unconfirmed listings say so, can be claimed, fit a phone, and warn about unchecked licences", not bad, str(bad))
+    lv.goto(L + "#find"); lv.wait_for_timeout(200); vis = lambda: lv.evaluate("[...document.querySelectorAll('.list li:not([hidden]) a.item')].length")
+    a0 = vis(); lv.click("[data-more]"); a1 = vis()
+    check("live: directory shows 30, then 60 more on request, with separate counts", a0 == 30 and a1 == 90 and f"{len(PUB)} public listings" in lv.inner_text("#view") and f"{len(RAW)} unconfirmed" in lv.inner_text("#view"), f"{a0} {a1}")
+    lv.select_option("#f-dircity", "US|Atlanta"); lv.wait_for_timeout(150); n = sum(x["city"] == "Atlanta" for x in RAW + PUB)
+    check("live: city filter shows only that city", n > 20 and f"Atlanta · United States ({n})" in lv.locator("#f-dircity option:checked").inner_text() and lv.locator(".list a.item").count() == n)
+    lv.select_option("#f-dircity", ""); lv.goto(L + "#search/Mosaic%20African%20Foods"); lv.wait_for_timeout(150)
+    check("live: searching a business by name puts it first", "Mosaic African Foods" in lv.locator(".list a.item").first.inner_text())
     lv.goto(L + "#biz/" + PUB[0]["id"]); lv.wait_for_timeout(120); lv.click("a[href^='#claim/']"); lv.wait_for_timeout(150)
     check("live: 'Claim this business' opens a form for that business, with a Netlify form name", lv.locator("form[name=partner-claim]:not([hidden]) input[name=listing_id]").input_value() == PUB[0]["id"] and PUB[0]["name"] in lv.input_value("#f-business") and lv.locator("form[name=partner-claim][data-netlify=true]").count() == 1 and lv.evaluate("document.documentElement.scrollWidth") <= 390)
     check("live: every visible claim field is declared for Netlify", lv.evaluate("(()=>{const f=[...document.forms].filter(x=>x.name==='partner-claim');const d=new Set([...f.find(x=>x.hidden).elements].map(e=>e.name));return [...f.find(x=>!x.hidden).elements].map(e=>e.name).filter(n=>n&&n!=='form-name'&&!d.has(n)).join()})()") == "")
