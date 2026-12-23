@@ -59,7 +59,7 @@ en: {
   exploreT:"Explore", exploreP:"Choose a country and, if you like, a city. Everything on My African Network follows your choice.", country:"Country", city:"City (optional)", apply:"Apply", clear:"Show everywhere",
   packT:"Starter pack", packNone:"Not researched yet", cov:"{k} of 12 starter-pack topics covered",
   pack_settling:"Moving and settling in", pack_banking:"Bank accounts and money", pack_housing:"Finding accommodation", pack_transport:"Public transport", pack_driving:"Driving and vehicles", pack_health:"Healthcare", pack_education:"Education and schools", pack_work:"Finding work", pack_business:"Starting a business", pack_community:"Community resources", pack_government:"Government services", pack_culture:"Culture and local life",
-  cat_grocery:"African groceries", cat_restaurant:"Restaurants", cat_beauty:"Beauty & hair", cat_fashion:"Fashion & tailoring", cat_pro:"Professional services", cat_construction:"Construction & renovation", cat_realestate:"Real estate", cat_travel:"Travel", cat_health:"Health services", cat_training:"Education & training", cat_tech:"Tech & media", cat_other:"Other",
+  cat_grocery:"African groceries", cat_restaurant:"Restaurants", cat_beauty:"Beauty & hair", cat_fashion:"Fashion & tailoring", cat_pro:"Professional services", cat_construction:"Construction & renovation", cat_realestate:"Real estate", cat_travel:"Shipping & travel", cat_health:"Health services", cat_training:"Education & training", cat_tech:"Tech & media", cat_other:"Other",
   org_student:"Student associations", org_professional:"Professional networks", org_cultural:"Cultural associations", org_worship:"Places of worship", org_charity:"Charities", org_support:"Support groups", org_education:"Educational institutions",
   opp_employment:"Jobs", opp_contract:"Contracts", opp_space:"Commercial space", opp_partnership:"Partnerships", opp_scholarship:"Scholarships", opp_mentorship:"Mentorship", opp_supplier:"Suppliers", opp_training:"Training", opp_request:"Community requests",
   ev_cultural:"Cultural", ev_networking:"Networking", ev_religious:"Faith", ev_education:"Education", ev_family:"Family",
@@ -78,11 +78,11 @@ en: {
   f_activities:"Main activities", f_links:"Public links (website, social pages)", f_expiry:"Expiry date", f_apply:"How to apply or respond", f_comp:"Pay or terms (optional)", f_elig:"Who can apply",
   f_nondisc:"This listing does not restrict applicants by origin, religion, gender, disability, family status or any other protected ground.", f_need:"What do you need?",
   r_quals:"This category is regulated. We check the licence or registration with the official register before publishing.", r_nofund:"My African Network does not host fundraising or donation campaigns.",
-  r_blocked:"Not accepted in this phase: listings that promise visas or immigration outcomes, loans, investment returns or money transfers. For immigration help, see official resources or licensed professionals.", r_housing:"Housing rentals open after a compliance review. You can post commercial spaces now.",
+  r_blocked:"Not accepted in this phase: listings that promise visas or immigration outcomes, loans, investment returns or money transfers. For immigration help, see official resources or licensed professionals.", r_housing:"Housing rentals open after a compliance review. Commercial spaces open later too.",
   required:"Required", submit:"Submit for screening", submitted:"Received. It is now pending screening.", submittedP:"Preview only: kept on this device, not sent. In the live version it goes to the moderation queue and nothing is public until a moderator approves it.", viewSubs:"See my submissions",
   searchT:"Search", resultsFor:"Results for “{q}”", noResults:"Nothing found for “{q}”.", intentBiz:"Looking for {cat}{where}? Browse the local directory", inWhere:" in {place}",
-  labels:"How to read labels: Guide = researched by My African Network from official sources. Business / Organization = marked Screened (checked with the owner) Public listing (added from public information and checked), or Unconfirmed (added from public information, details not checked yet). Opportunity and Event = moderated, with an expiry date. Sponsored = paid placement, always labelled. Nothing on this page is sponsored.",
-  sourcesT:"Sources", changeNote:"Rules, dates and fees can change. Sources were researched on {date}; check the official sources below before you act.",
+  labels:"How to read labels: Guide = researched by My African Network from official sources. Business / Organization = marked Screened (checked with the owner), Public listing (added from public information and checked), or Unconfirmed (added from public information, details not checked yet). Opportunity and Event = moderated, with an expiry date. Sponsored = paid placement, always labelled. Nothing on this page is sponsored.",
+  sourcesT:"Sources", heldSrc:"link paused: the site shows signs of tampering", changeNote:"Rules, dates and fees can change. Sources were researched on {date}; check the official sources below before you act.",
   approvedOn:"Approved by {name} on {date}", awaiting:"Awaiting editorial approval", fmt_guide:"Practical guide researched by My African Network from official sources", fmt_business:"Business guide researched by My African Network from official sources", fmt_resource:"Resource guide researched by My African Network", fmt_explainer:"Explainer based on institutional sources", fmt_curated:"Curated summary of reporting by another publication", fmt_interview:"My African Network interview", fmt_play:"My African Network Play selection: watch on the provider’s site",
   watch:"Watch on the official site", back:"Back", loading:"Loading…", loadErr:"This article could not be loaded.",
   playT:"My African Network Play", playP:"African cinema, documentaries, interviews and culture. We link to the official providers; nothing is copied or embedded.",
@@ -99,7 +99,7 @@ en: {
   f_consent:"I agree", needContact:"Add at least one public contact: WhatsApp, phone, email, website or social page.", submittedLive:"Thank you. A person at My African Network will review it, usually within a few days, and contact you by email. Nothing is public until it is approved.", sendErr:"It could not be sent. Check your connection and try again.",
   f_profile:"Profile or event (name or link)", f_requestType:"Request", rq_correction:"Correct information", rq_removal:"Remove the profile or event", rq_report:"Report a problem", f_details:"Details", f_replyEmail:"Your email, for our answer (private)", corrReceived:"Request received.", corrReceivedP:"We will answer by email. Removals are done within 7 days.",
   liveTag:"BETA", liveText:"My African Network is opening city by city. The directory and opportunities fill up as listings are added.",
-  closedT:"Submissions open soon", closedP:"We are preparing screening with our first partners in Montréal/Laval, the United States and Dakar. This form shows what we will ask; nothing you type here is sent or stored yet.",
+  closedT:"Submissions open soon", closedP:"This section is not open yet. Today you can post a job, list your business or announce an event.", oppSoon:"Not open yet", oppSoonP:"Contracts, spaces, partnerships, scholarships and mentorship will open after jobs. Jobs are open now.",
   footLive:"My African Network — Connect. Work. Belong. Guides researched from official sources; every listing says whether it is screened or public; sponsored content is always labelled.",
   foot:"My African Network — Connect. Work. Belong. V2 private preview built from the live platform's approved content."
 },
@@ -130,7 +130,7 @@ fr: {
   exploreT:"Explorer", exploreP:"Choisissez un pays et, si vous le souhaitez, une ville. Tout My African Network suit votre choix.", country:"Pays", city:"Ville (facultatif)", apply:"Appliquer", clear:"Afficher partout",
   packT:"Les essentiels", packNone:"Pas encore documenté", cov:"{k} thèmes essentiels sur 12 couverts",
   pack_settling:"S’installer", pack_banking:"Compte bancaire et argent", pack_housing:"Se loger", pack_transport:"Transports en commun", pack_driving:"Conduire et véhicules", pack_health:"Santé", pack_education:"Éducation et écoles", pack_work:"Trouver un emploi", pack_business:"Créer une entreprise", pack_community:"Ressources communautaires", pack_government:"Services publics", pack_culture:"Culture et vie locale",
-  cat_grocery:"Épiceries africaines", cat_restaurant:"Restaurants", cat_beauty:"Beauté et coiffure", cat_fashion:"Mode et couture", cat_pro:"Services professionnels", cat_construction:"Construction et rénovation", cat_realestate:"Immobilier", cat_travel:"Voyages", cat_health:"Services de santé", cat_training:"Éducation et formation", cat_tech:"Tech et médias", cat_other:"Autres",
+  cat_grocery:"Épiceries africaines", cat_restaurant:"Restaurants", cat_beauty:"Beauté et coiffure", cat_fashion:"Mode et couture", cat_pro:"Services professionnels", cat_construction:"Construction et rénovation", cat_realestate:"Immobilier", cat_travel:"Expédition et voyages", cat_health:"Services de santé", cat_training:"Éducation et formation", cat_tech:"Tech et médias", cat_other:"Autres",
   org_student:"Associations étudiantes", org_professional:"Réseaux professionnels", org_cultural:"Associations culturelles", org_worship:"Lieux de culte", org_charity:"Organismes caritatifs", org_support:"Groupes d’entraide", org_education:"Établissements d’enseignement",
   opp_employment:"Emplois", opp_contract:"Contrats", opp_space:"Locaux commerciaux", opp_partnership:"Partenariats", opp_scholarship:"Bourses", opp_mentorship:"Mentorat", opp_supplier:"Fournisseurs", opp_training:"Formations", opp_request:"Demandes de la communauté",
   ev_cultural:"Culture", ev_networking:"Réseautage", ev_religious:"Foi", ev_education:"Éducation", ev_family:"Famille",
@@ -149,11 +149,11 @@ fr: {
   f_activities:"Activités principales", f_links:"Liens publics (site, pages sociales)", f_expiry:"Date d’expiration", f_apply:"Comment postuler ou répondre", f_comp:"Rémunération ou conditions (facultatif)", f_elig:"Qui peut postuler",
   f_nondisc:"Cette annonce ne restreint pas les candidatures selon l’origine, la religion, le genre, le handicap, la situation familiale ni aucun autre motif protégé.", f_need:"De quoi avez-vous besoin ?",
   r_quals:"Catégorie réglementée. Nous vérifions le permis ou l’inscription auprès du registre officiel avant publication.", r_nofund:"My African Network n’héberge pas de collectes de fonds ni de campagnes de dons.",
-  r_blocked:"Non accepté à ce stade : les annonces promettant des visas ou un résultat d’immigration, des prêts, des rendements d’investissement ou des transferts d’argent. Pour l’immigration, consultez les ressources officielles ou des professionnels agréés.", r_housing:"Les locations résidentielles ouvriront après un examen de conformité. Vous pouvez déjà publier des locaux commerciaux.",
+  r_blocked:"Non accepté à ce stade : les annonces promettant des visas ou un résultat d’immigration, des prêts, des rendements d’investissement ou des transferts d’argent. Pour l’immigration, consultez les ressources officielles ou des professionnels agréés.", r_housing:"Les locations résidentielles ouvriront après un examen de conformité. Les locaux commerciaux ouvriront aussi plus tard.",
   required:"Obligatoire", submit:"Soumettre pour vérification", submitted:"Reçu. En attente de vérification.", submittedP:"Aperçu seulement : conservé sur cet appareil, non envoyé. Dans la version en ligne, la soumission part en file de modération et rien n’est public avant l’approbation d’un modérateur.", viewSubs:"Voir mes soumissions",
   searchT:"Recherche", resultsFor:"Résultats pour « {q} »", noResults:"Aucun résultat pour « {q} ».", intentBiz:"Vous cherchez : {cat}{where} ? Parcourez l’annuaire local", inWhere:" à {place}",
-  labels:"Comment lire les étiquettes : Guide = documenté par My African Network à partir de sources officielles. Entreprise / Organisation = marquée Vérifiée (contrôlée avec le propriétaire) Fiche publique (ajoutée à partir d’informations publiques et contrôlée) ou À confirmer (ajoutée à partir d’informations publiques, détails pas encore contrôlés). Opportunité et Événement = modérés, avec une date d’expiration. Sponsorisé = placement payé, toujours indiqué. Rien sur cette page n’est sponsorisé.",
-  sourcesT:"Sources", changeNote:"Les règles, dates et frais peuvent changer. Sources consultées le {date} ; vérifiez les sources officielles ci-dessous avant d’agir.",
+  labels:"Comment lire les étiquettes : Guide = documenté par My African Network à partir de sources officielles. Entreprise / Organisation = marquée Vérifiée (contrôlée avec le propriétaire), Fiche publique (ajoutée à partir d’informations publiques et contrôlée) ou À confirmer (ajoutée à partir d’informations publiques, détails pas encore contrôlés). Opportunité et Événement = modérés, avec une date d’expiration. Sponsorisé = placement payé, toujours indiqué. Rien sur cette page n’est sponsorisé.",
+  heldSrc:"lien suspendu : le site montre des signes de piratage", sourcesT:"Sources", changeNote:"Les règles, dates et frais peuvent changer. Sources consultées le {date} ; vérifiez les sources officielles ci-dessous avant d’agir.",
   approvedOn:"Approuvé par {name} le {date}", awaiting:"En attente de validation éditoriale", fmt_guide:"Guide pratique documenté par My African Network à partir de sources officielles", fmt_business:"Guide entreprise documenté par My African Network à partir de sources officielles", fmt_resource:"Guide de ressources documenté par My African Network", fmt_explainer:"Article explicatif fondé sur des sources institutionnelles", fmt_curated:"Résumé d’un reportage publié par un autre média", fmt_interview:"Entretien My African Network", fmt_play:"Sélection My African Network Play : à regarder sur le site du diffuseur",
   watch:"Regarder sur le site officiel", back:"Retour", loading:"Chargement…", loadErr:"Impossible de charger cet article.",
   playT:"My African Network Play", playP:"Cinéma africain, documentaires, entretiens et culture. Nous renvoyons vers les diffuseurs officiels ; rien n’est copié ni intégré.",
@@ -170,7 +170,7 @@ fr: {
   f_consent:"J’accepte", needContact:"Ajoutez au moins un contact public : WhatsApp, téléphone, courriel, site ou page sociale.", submittedLive:"Merci. Une personne de My African Network va l’examiner, en général sous quelques jours, et vous contactera par courriel. Rien n’est public avant l’approbation.", sendErr:"L’envoi a échoué. Vérifiez votre connexion et réessayez.",
   f_profile:"Fiche ou événement (nom ou lien)", f_requestType:"Demande", rq_correction:"Corriger une information", rq_removal:"Retirer la fiche ou l’événement", rq_report:"Signaler un problème", f_details:"Détails", f_replyEmail:"Votre courriel, pour notre réponse (privé)", corrReceived:"Demande reçue.", corrReceivedP:"Nous vous répondrons par courriel. Les retraits sont faits sous 7 jours.",
   liveTag:"BÊTA", liveText:"My African Network ouvre ville par ville. L’annuaire et les opportunités se remplissent au fil des ajouts.",
-  closedT:"Les inscriptions ouvrent bientôt", closedP:"Nous préparons la vérification avec nos premiers partenaires à Montréal/Laval, aux États-Unis et à Dakar. Ce formulaire montre ce que nous demanderons ; rien de ce que vous saisissez n’est envoyé ni conservé pour l’instant.",
+  closedT:"Les inscriptions ouvrent bientôt", closedP:"Cette section n’est pas encore ouverte. Aujourd’hui, vous pouvez publier un emploi, inscrire votre entreprise ou annoncer un événement.", oppSoon:"Pas encore ouvert", oppSoonP:"Contrats, locaux, partenariats, bourses et mentorat ouvriront après les emplois. Les emplois sont déjà ouverts.",
   footLive:"My African Network — Créer des liens. Travailler. Trouver sa place. Guides documentés à partir de sources officielles ; chaque fiche indique si elle est vérifiée ou publique ; contenu sponsorisé toujours indiqué.",
   foot:"My African Network — Créer des liens. Travailler. Trouver sa place. Aperçu privé V2 construit avec le contenu approuvé de la plateforme en ligne."
 }};
@@ -293,6 +293,14 @@ const exSub = x => x.kind === "biz" ? t("cat_" + x.cat) : x.kind === "org" ? t("
 const exItem = x => `<li class="illus"><span class="flag">${esc(t("illusFlag"))}</span><a class="item" href="#listing/${x.id}">${exType(x)}<b>${esc(exTitle(x))}</b><span class="meta"><span>${esc([x.city, nameOf(x.country)].join(", "))}</span><span>${esc(exSub(x))}</span></span></a></li>`;
 const resItem = x => `<li><a class="item" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span class="type res">${esc(t("res"))}</span><b>${esc(lang === "fr" ? x.title_fr : x.title_en)} ↗</b><span class="meta"><span>${esc(x.organization)}</span><span>${esc(x.country ? nameOf(x.country) : "")}</span></span></a></li>`;
 const secH = (title, link) => `<div class="sec-h"><h2>${esc(title)}</h2>${link ? `<a href="${link}">${esc(t("seeAll"))} →</a>` : ""}</div>`;
+// counts shown only for categories that have something in them
+const catGrid = items => { const l = items.filter(x => x[2] > 0).sort((a, b) => b[2] - a[2]); return l.length ? `<div class="cats">${l.map(([h, n, c]) => `<a href="${h}"><span>${esc(n)}</span><span>${c}</span></a>`).join("")}</div>` : ""; };
+const bizGrid = (cats, p) => cats.map(c => ["#find/" + c, t("cat_" + c), nBiz(c, p)]), orgGrid = (o, p) => o.map(k => ["#community/" + k, t("org_" + k), nOrg(k, p)]);
+const oppBox = () => LIVE ? emptyBox(t("oppSoon"), t("oppSoonP"), submitBtn("job", t("postJob"), true) + submitBtn("business", t("listBiz"))) : emptyBox(t("oppEmpty"), t("oppEmptyP"), submitBtn("opportunity", t("postOpp"), true) + submitBtn("request", t("postReq")));
+// official resources that match the need on screen
+const RES_FOR = {business:["business"], services:["business"], work:["careers"], study:["education"], money:["remittance"], newhere:["community"], community:["community"], africa:["return","business"]};
+const resCat = x => /remittance/.test(x.url) ? "remittance" : x.category;
+const resFor = (k, p) => RESOURCES.filter(x => (RES_FOR[k] || []).includes(resCat(x)) && (!p.country || !x.country || x.country === p.country) && (k !== "africa" || ["SN","CI","GH","NG","KE","CM"].includes(x.country)));
 const emptyBox = (title, p, btns) => `<div class="empty"><b>${esc(title)}</b><p>${esc(p)}</p><div class="btns">${btns}</div></div>`;
 const submitBtn = (kind, label, solid) => `<a class="btn${solid ? " solid" : ""}" href="#submit/${kind}">${esc(label)}</a>`;
 
@@ -322,7 +330,7 @@ function vHome(){
   <section class="sec">${secH(p.country ? fmt(t("startHere"), {place: placeName(p)}) : t("startHereAny"), p.country ? "#explore" : "#need/newhere")}<ul class="list">${starters.map(guideItem).join("")}</ul></section>
   <div class="cols">
   <section class="sec">${secH(p.country ? fmt(t("nearYouIn"), {place: placeName(p)}) : t("nearYou"), "#find")}
-    <div class="cats">${["grocery","restaurant","beauty","pro","construction","training"].map(c => `<a href="#find/${c}"><span>${esc(t("cat_" + c))}</span><span>${nBiz(c, p)}</span></a>`).join("")}</div>
+    ${catGrid(bizGrid(BIZ_CATS, p))}
     ${realIn(p, x => x.kind === "biz" || x.kind === "org").length ? `<ul class="list">${homePick(realIn(p, x => x.kind === "biz" || x.kind === "org"), p).slice(0, 6).map(realItem).join("")}</ul><div class="btns" style="margin:10px 0">${submitBtn("business", t("listBiz"))}</div>` : emptyBox(t("dirEmpty"), t("dirEmptyP"), submitBtn("business", t("listBiz"), true) + submitBtn("organization", t("addOrg")))}
     ${exBiz.length ? `<ul class="list">${exBiz.slice(0, 2).map(exItem).join("")}</ul>` : ""}</section>
   <section class="sec">${secH(t("jobs"), "#opportunities/employment")}
@@ -345,16 +353,16 @@ function vNeed(k){
   const n = NEEDS[k]; if (!n) return vHome();
   const p = place, guides = needGuides(k, p);
   const ex = examples().filter(x => inPlace(x, p) && ((x.kind === "biz" && n.biz.includes(x.cat)) || (x.kind === "org" && n.orgs.includes(x.type)) || (x.kind === "opp" && n.opps.includes(x.type)) || (x.kind === "event" && n.events)));
-  const res = RESOURCES.filter(x => (!p.country || x.country === p.country || !x.country)).slice(0, k === "immigration" || k === "newhere" ? 6 : 3);
+  const res = resFor(k, p).slice(0, 8);
   return `<div class="wrap"><section class="hero"><div class="kick"><a href="#home">← ${esc(t("navHome"))}</a> · ${esc(placeName(p))}</div><h1 class="big">${esc(t("n_" + k))}</h1></section>
   ${k === "immigration" ? `<div class="risk">${esc(t("r_blocked"))}</div>` : ""}
   ${guides.length ? `<section class="sec">${secH(t("guide") + "s", null)}<ul class="list">${guides.slice(0, 12).map(guideItem).join("")}</ul></section>` : ""}
-  ${n.biz.length || n.orgs.length ? `<section class="sec">${secH(t("nearYou"), "#find")}<div class="cats">${n.biz.slice(0, 8).map(c => `<a href="#find/${c}"><span>${esc(t("cat_" + c))}</span><span>${nBiz(c, p)}</span></a>`).join("")}${n.orgs.map(o => `<a href="#community/${o}"><span>${esc(t("org_" + o))}</span><span>${nOrg(o, p)}</span></a>`).join("")}</div>${(() => { const real = realIn(p, x => (x.kind === "biz" && n.biz.includes(x.cat)) || (x.kind === "org" && n.orgs.includes(x.type))); return real.length ? `<ul class="list">${rows(real)}</ul>` : emptyBox(t("dirEmpty"), t("dirEmptyP"), n.biz.length ? submitBtn("business", t("listBiz"), true) : submitBtn("organization", t("addOrg"), true)); })()}</section>` : ""}
+  ${n.biz.length || n.orgs.length ? `<section class="sec">${secH(t("nearYou"), "#find")}${catGrid([...bizGrid(n.biz, p), ...orgGrid(n.orgs, p)])}${(() => { const real = realIn(p, x => (x.kind === "biz" && n.biz.includes(x.cat)) || (x.kind === "org" && n.orgs.includes(x.type))); return real.length ? `<ul class="list">${rows(real)}</ul>` : emptyBox(t("dirEmpty"), t("dirEmptyP"), n.biz.length ? submitBtn("business", t("listBiz"), true) : submitBtn("organization", t("addOrg"), true)); })()}</section>` : ""}
   ${n.opps.includes("employment") ? `<section class="sec">${secH(t("jobs"), "#opportunities/employment")}${jobsBlock(p, 6)}</section>` : ""}
-  ${n.opps.length || n.events ? `<section class="sec">${secH(n.events && !n.opps.length ? t("commT") : t("oppT"), n.opps.length ? "#opportunities" : "#community")}${emptyBox(n.opps.length ? t("oppEmpty") : t("commEmpty"), n.opps.length ? t("oppEmptyP") : t("commEmptyP"), n.opps.length ? submitBtn("opportunity", t("postOpp"), true) + submitBtn("request", t("postReq")) : submitBtn("event", t("addEvent"), true))}</section>` : ""}
+  ${n.opps.length || n.events ? `<section class="sec">${secH(n.events && !n.opps.length ? t("commT") : t("oppT"), n.opps.length ? "#opportunities" : "#community")}${n.opps.length ? oppBox() : emptyBox(t("commEmpty"), t("commEmptyP"), submitBtn("event", t("addEvent"), true))}</section>` : ""}
   ${ex.length ? `<ul class="list">${ex.map(exItem).join("")}</ul>` : ""}
   ${k === "housing" ? `<div class="risk">${esc(t("r_housing"))}</div>` : ""}
-  <section class="sec">${secH(t("resT"), null)}<ul class="list">${res.map(resItem).join("")}</ul></section></div>`;
+  ${res.length ? `<section class="sec">${secH(t("resT"), null)}<ul class="list">${res.map(resItem).join("")}</ul></section>` : ""}</div>`;
 }
 
 function vExplore(){
@@ -369,8 +377,8 @@ function vExplore(){
   <div class="btns"><button class="btn solid" type="submit">${esc(t("apply"))}</button>${p.country ? `<button class="btn" type="button" data-clear-place>${esc(t("clear"))}</button>` : ""}</div></form></section>
   ${p.country ? `<section class="sec"><div class="sec-h"><h2>${esc(placeName(p))}</h2></div><p><b>${esc(fmt(t("cov"), {k: covered.length}))}</b></p>
   <div class="cats" style="grid-template-columns:1fr">${PACKS.map(k => { const g = own.filter(a => a.pack === k); return `<div style="border-bottom:1px solid var(--rule);padding:10px 0"><b>${esc(t("pack_" + k))}</b>${g.length ? `<ul class="list">${g.map(guideItem).join("")}</ul>` : `<div class="muted">${esc(t("packNone"))}</div>`}</div>`; }).join("")}</div></section>` : ""}
-  <section class="sec">${secH(t("nearYou"), "#find")}<div class="cats">${BIZ_CATS.map(c => `<a href="#find/${c}"><span>${esc(t("cat_" + c))}</span><span>${nBiz(c, p)}</span></a>`).join("")}</div></section>
-  <section class="sec">${secH(t("commT"), "#community")}<div class="cats">${ORG_TYPES.map(o => `<a href="#community/${o}"><span>${esc(t("org_" + o))}</span><span>${nOrg(o, p)}</span></a>`).join("")}</div></section></div>`;
+  <section class="sec">${secH(t("nearYou"), "#find")}${catGrid(bizGrid(BIZ_CATS, p)) || emptyBox(t("dirEmpty"), t("dirEmptyP"), submitBtn("business", t("listBiz"), true))}</section>
+  <section class="sec">${secH(t("commT"), "#community")}${catGrid(orgGrid(ORG_TYPES, p)) || emptyBox(t("commEmpty"), t("commEmptyP"), submitBtn("organization", t("addOrg"), true) + submitBtn("event", t("addEvent")))}</section></div>`;
 }
 
 function cityFilter(p){
@@ -446,9 +454,9 @@ function vOpps(type){
   <div class="chips" role="group">${["", ...OPP_TYPES].map(c => `<button type="button" data-go="#opportunities${c ? "/" + c : ""}" aria-pressed="${(c || "") === (type || "")}">${esc(c ? t("opp_" + c) : t("seeAll"))}</button>`).join("")}</div>
   ${type === "space" ? `<div class="risk">${esc(t("r_housing"))}</div>` : ""}
   ${!type || type === "employment" ? `<section class="sec">${secH(t("jobs"), null)}${jobsBlock(p)}</section>` : ""}
-  ${type !== "employment" ? emptyBox(t("oppEmpty"), t("oppEmptyP"), submitBtn("opportunity", t("postOpp"), true) + submitBtn("request", t("postReq"))) : ""}
+  ${type !== "employment" ? oppBox() : ""}
   ${ex.length ? `<ul class="list">${ex.map(exItem).join("")}</ul>` : ""}
-  <section class="sec">${secH(t("guide") + "s", null)}<ul class="list">${guidesFor(p, a => ["work","education","business"].includes(a.pack)).slice(0, 6).map(guideItem).join("")}</ul></section></div>`;
+  <section class="sec">${secH(t("guide") + "s", null)}<ul class="list">${guidesFor(p, a => ({"": ["work","business"], employment:["work"], scholarship:["education"], training:["education"], mentorship:["education"], request:["community"]}[type || ""] || ["business"]).includes(a.pack) && !/school-(enrollment|quebec)/.test(a.slug)).slice(0, 6).map(guideItem).join("")}</ul></section></div>`;
 }
 
 function vCommunity(type){
@@ -531,7 +539,7 @@ function vGuide(slug){
   <div class="btns">${saveBtn("guide", a.slug)}<button class="btn" type="button" data-share>${esc(t("share"))}</button>${a.watchUrl ? `<a class="btn tc" href="${esc(a.watchUrl)}" target="_blank" rel="noopener noreferrer">${esc(t("watch"))} ↗</a>` : ""}</div>
   <div class="note">${esc(fmt(t("changeNote"), {date: fmtDate(a.checked)}))}</div>
   ${x ? `<div class="body">${md(x.body, slug)}</div>${x.disclaimer ? `<p class="muted">${esc(x.disclaimer)}</p>` : ""}
-  <h2 style="font-size:20px;margin-top:22px" id="src">${esc(t("sourcesT"))}</h2><ol class="srcs">${full.sources.map(s => `<li id="src-${s.n || ""}"><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(lang === "fr" ? (s.title_fr || s.label_fr || s.title || s.url) : (s.title_en || s.label_en || s.title || s.url))} ↗</a> <span class="muted">${esc(s.organization || s.publisher || "")}</span></li>`).join("")}</ol>` : `<p class="loading muted">${esc(t("loading"))}</p>`}
+  <h2 style="font-size:20px;margin-top:22px" id="src">${esc(t("sourcesT"))}</h2><ol class="srcs">${full.sources.map(s => `<li id="src-${s.n || ""}">${/^https?:\/\/(www\.)?apme\.cm\//.test(s.url) ? `${esc(lang === "fr" ? (s.title_fr || s.label_fr || s.title || s.url) : (s.title_en || s.label_en || s.title || s.url))} ↗ <small class="muted">(${esc(t("heldSrc"))})</small>` : `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(lang === "fr" ? (s.title_fr || s.label_fr || s.title || s.url) : (s.title_en || s.label_en || s.title || s.url))} ↗</a>`} <span class="muted">${esc(s.organization || s.publisher || "")}</span></li>`).join("")}</ol>` : `<p class="loading muted">${esc(t("loading"))}</p>`}
   </article></div>`;
 }
 
@@ -624,8 +632,8 @@ function vSubmit(kind, claimed){
     + field("expiry", t("f_expiry"), "date", {req: 1, min: TODAY}) + field("contact", t("f_contact"), "email", {req: 1, private: 1}) + `<div class="risk">${esc(t("r_blocked"))}</div>` + check("nondisc", t("f_nondisc")) + check("accurate", t("f_accurate"));
   const closed = LIVE && !PILOT.includes(kind);
   return `<div class="wrap"><section class="hero"><div class="kick">${claimed ? `<a href="#biz/${esc(claimed.id)}">← ${esc(claimed.name)}</a>` : `<a href="#submit">← ${esc(t("addT"))}</a>`}</div><h1 class="big">${esc(t("k_" + kind))}</h1><p class="lede">${esc(kind === "correction" || kind === "claim" ? t("kp_" + kind) : kind === "job" ? t("kp_job") : t("addP"))}</p>${kind === "job" ? `<p class="muted">${esc(t("jobNote"))}</p>` : LIVE && !closed && kind !== "correction" && kind !== "claim" ? `<p class="muted">${esc(t("pilotNote"))}</p>` : ""}</section>
-  ${closed ? `<div class="empty" role="note"><b>${esc(t("closedT"))}</b><p>${esc(t("closedP"))}</p></div>` : ""}
-  <form class="sub" name="${LIVE ? "partner-" + kind : kind}" data-submit="${kind}" novalidate><input type="hidden" name="form-name" value="partner-${kind}"><input type="hidden" name="lang" value="${lang}"><p hidden><label>Leave empty <input name="bot-field"></label></p>${body}<p class="muted" style="font-size:13.5px">* ${esc(t("required"))}</p><div class="btns"><button class="btn solid" type="submit"${closed ? " disabled" : ""}>${esc(closed ? t("closedT") : kind === "correction" ? t("send") : kind === "claim" ? t("claimSend") : t("submit"))}</button></div><div id="form-err" class="err" role="alert"></div></form></div>`;
+  ${closed ? `<div class="empty" role="note"><b>${esc(t("closedT"))}</b><p>${esc(t("closedP"))}</p><div class="btns">${submitBtn("job", t("postJob"), true)}${submitBtn("business", t("listBiz"))}${submitBtn("event", t("addEvent"))}</div></div>` : ""}
+  <form class="sub"${closed ? " hidden" : ""} name="${LIVE ? "partner-" + kind : kind}" data-submit="${kind}" novalidate><input type="hidden" name="form-name" value="partner-${kind}"><input type="hidden" name="lang" value="${lang}"><p hidden><label>Leave empty <input name="bot-field"></label></p>${body}<p class="muted" style="font-size:13.5px">* ${esc(t("required"))}</p><div class="btns"><button class="btn solid" type="submit"${closed ? " disabled" : ""}>${esc(closed ? t("closedT") : kind === "correction" ? t("send") : kind === "claim" ? t("claimSend") : t("submit"))}</button></div><div id="form-err" class="err" role="alert"></div></form></div>`;
 }
 
 function vJourneys(){
@@ -663,6 +671,7 @@ function render(flash){
   const views = {home: vHome, need: () => vNeed(a), explore: vExplore, find: () => vFind(a), listing: () => vListing(a), opportunities: () => vOpps(a), community: () => vCommunity(a),
     play: vPlay, search: () => vSearch(a), guide: () => vGuide(a), biz: () => vBiz(a), me: () => vMe(flash), submit: () => vSubmit(a), claim: () => vClaim(a), journeys: vJourneys};
   $("view").innerHTML = (views[r] || vHome)();
+  const on = document.querySelector(".chips [aria-pressed=true]"); if (on) on.parentElement.scrollLeft = Math.max(0, on.offsetLeft - on.parentElement.offsetLeft - 24);
   const nav = {need: "home", find: "explore", listing: "explore", biz: "explore", claim: "explore", guide: "home", search: "home", submit: "me", journeys: "home"}[r] || r;
   document.querySelectorAll("[data-nav]").forEach(x => { if (x.dataset.nav === nav) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); });
   document.querySelectorAll("[data-t]").forEach(x => { x.textContent = t(x.dataset.t); });

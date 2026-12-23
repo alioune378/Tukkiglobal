@@ -174,6 +174,9 @@ form.sub{max-width:680px}
 .f small{display:block;color:var(--muted);font-size:13.5px;margin-top:3px}
 .f input[type=text],.f input[type=url],.f input[type=email],.f input[type=tel],.f input[type=date],.f input[type=time],.f select,.f textarea{width:100%;border:1px solid #8c8f8a;padding:10px;background:var(--wh);font-size:16px;min-height:44px}
 .f textarea{min-height:110px}
+/* iPhone date and time boxes ignore width:100% unless their native look is off */
+.f input[type=date],.f input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%}
+.f .row>div{min-width:0}
 .f .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .chk{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
 .chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--green)}
@@ -213,7 +216,7 @@ footer.foot{border-top:1px solid var(--rule);margin-top:30px;padding:18px 0 26px
   <a class="icon-btn" href="#search" aria-label="Search" data-t-aria="searchAria"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></a>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button></div>
 </div></header>
-<main id="view" tabindex="-1"></main>
+<main id="view" tabindex="-1"><p class="wrap" style="padding-top:40px;color:var(--muted)">Loading… · Chargement…</p></main>
 <footer class="foot"><div class="wrap" id="foot"></div></footer>
 <nav class="tabs" aria-label="Main">
   <a href="#home" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9H14v-6h-4v6H3z"/></svg><span data-t="navHome">Home</span></a>

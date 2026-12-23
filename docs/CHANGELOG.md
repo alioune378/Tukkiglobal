@@ -1,6 +1,15 @@
 # My African Network — Development changelog
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
+## 2026-12-22 — Fixes from the founder's screen recording
+
+- First paint no longer flashes the internal "V2 PREVIEW" banner; it shows BETA and a loading line.
+- iPhone: date and time boxes no longer push the page sideways.
+- Contracts, spaces, scholarships and other closed sections say "Not open yet" and point to what is open. No dead forms.
+- Categories with nothing in them are hidden; the rest are sorted by count. "Travel" is now "Shipping & travel".
+- Official resources and guides now match the section (Immigration no longer lists company registration offices).
+- apme.cm (Cameroon) links paused: the site carries an injected gambling link. The guide text is unchanged.
+
 ## 2026-12-22 — Founder's 500-row directory published as "Unconfirmed"
 
 - Founder decision: publish now, owners confirm later. 487 rows live in `content/listings/seed-directory.json`, each
