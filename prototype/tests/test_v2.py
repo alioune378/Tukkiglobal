@@ -10,7 +10,10 @@ def check(name, ok, info=""):
 js = (D / "app.js").read_text(encoding="utf-8")
 ex = re.findall(r'name:\{en:"([^"]+)", fr:"([^"]+)"\}', js)
 check("illustrative examples use generic names only (Example… / Exemple…)", ex and all(e.startswith("Example") and f.startswith("Exemple") for e, f in ex), str(ex))
-check("no real listings shipped in the preview (LISTINGS is empty)", "const LISTINGS = [];" in js)
+PUB = json.loads((ROOT.parent / "content/listings/public-directory.json").read_text(encoding="utf-8"))["listings"]
+shipped = json.loads(re.search(r"const LISTINGS = (\[.*?\]);   // screened", (ROOT / "dist" / "app.js").read_text(encoding="utf-8"), re.S).group(1))
+check("public listings: all shipped, none carries a screening or consent date", len([x for x in shipped if x.get("status") == "public"]) == len(PUB) and not any(x.get("screened_on") or x.get("consent_on") for x in shipped if x.get("status") == "public"))
+check("public listings: English and French text, https links only, unique names", all(x["desc"]["en"] and x["desc"]["fr"] and len(x["services"]["en"]) == len(x["services"]["fr"]) and str(x["contact"].get("website", "https://")).startswith("https://") for x in PUB) and len({x["name"] for x in PUB}) == len(PUB))
 check("preview is not indexable", 'name="robots" content="noindex, nofollow"' in (D / "index.html").read_text())
 LJS = (ROOT / "dist" / "app.js").read_text(encoding="utf-8")
 check("live build: mode 'live', same approved articles as the preview", 'const LIVE = "live" === "live";' in LJS and 'const LIVE = "preview" === "live";' in js)
@@ -44,7 +47,9 @@ with sync_playwright() as p:
     m = b.new_page(viewport={"width": 390, "height": 844}); m.goto(U); m.click("button[data-lang=en]")
     m.goto(U + "#home")
     check("tap targets: tabs, tiles and buttons at least 44 px tall", m.evaluate("[...document.querySelectorAll('nav.tabs a,.needs a,.btn')].filter(e=>e.offsetParent).every(e=>e.getBoundingClientRect().height>=44)"))
-    check("empty directory says 0 screened and invites a free listing; no invented counts", "No screened listing here yet." in m.inner_text("#view") and m.evaluate("[...document.querySelectorAll('.cats a span:last-child')].every(s=>s.textContent==='0')"))
+    m.evaluate("localStorage.setItem('adunyaa.v2.place', JSON.stringify({country:'FR',city:'Paris'}))"); m.reload(); m.wait_for_timeout(150)
+    check("empty directory says 0 screened and invites a free listing; no invented counts", "No listing here yet." in m.inner_text("#view") and m.evaluate("[...document.querySelectorAll('.cats a span:last-child')].every(s=>s.textContent==='0')"))
+    m.evaluate("localStorage.removeItem('adunyaa.v2.place')"); m.reload(); m.wait_for_timeout(100)
     # journey 1
     m.goto(U + "#journeys"); m.locator("[data-preset]").nth(0).click(); m.wait_for_timeout(200)
     first = m.locator(".sec .list").first.locator("a").first.get_attribute("href")
@@ -96,6 +101,16 @@ with sync_playwright() as p:
     for r in ["#home", "#find/beauty", "#search/braids%20Laval", "#community", "#opportunities"]:
         lv.goto(L + r); lv.wait_for_timeout(120)
     check("live: no illustrative example anywhere", lv.locator(".illus").count() == 0 and "Example braiding salon" not in lv.content())
+    lv.goto(L + "#find/restaurant"); lv.wait_for_timeout(150); tx = lv.inner_text("#view")
+    n = sum(x["cat"] == "restaurant" for x in PUB)
+    check("live: public listings are counted apart from screened ones and never marked Screened", f"0 screened" in tx and f"{n} public listings" in tx and "Public listing" in tx and lv.locator(".list .lab", has_text="Screened").count() == 0, tx[:200])
+    bad = []
+    for x in PUB:
+        lv.goto(L + "#biz/" + x["id"]); lv.wait_for_timeout(40); tx = lv.inner_text("#view")
+        if x["name"] not in tx or "has not joined or confirmed" not in tx or "Screened by" in tx or lv.locator(".btns a[href^='tel:'],.btns a[href^='https'],.btns a[href^='mailto']").count() == 0 or lv.evaluate("document.documentElement.scrollWidth") > 390: bad.append(x["id"])
+    check("live: every public listing opens, says the owner has not joined, and gives a way to reach or find it", not bad, str(bad))
+    lv.goto(L + "#search/restaurant%20Columbus"); lv.wait_for_timeout(150)
+    check("live: 'restaurant Columbus' finds the Columbus restaurants only", "Hoyo's Kitchen" in lv.inner_text("#view") and "Buka" not in lv.inner_text("#view"))
     lv.goto(L + "#journeys"); lv.wait_for_timeout(120)
     check("live: review-only journeys page not reachable", lv.locator("[data-preset]").count() == 0)
     lv.goto(L + "#submit/business"); lv.wait_for_timeout(120)

@@ -1,6 +1,17 @@
 # My African Network — Development changelog
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
+## 2026-12-22 — First 36 public listings (founder's directory spreadsheet)
+
+- `content/listings/public-directory.json`: 36 restaurants and groceries in 13 metro areas (US, Canada, UK), checked
+  against each business's own website or public records. New status `public`, shown as "Public listing" / "Fiche
+  publique", counted apart from screened listings. The owner has not joined or consented, and every page says so and
+  links to the correction/removal form. The validator refuses screening or consent dates on these entries.
+- Not published from the sheet: Moi Moi (reported closed), Cafe Songhai (site down, not confirmed open), Tropical African
+  Market (address now trades as another shop), Golden Star (Chinese restaurant; its web address is now a betting site),
+  Kaieteur Kitchen (Guyanese, outside the sheet's Sub-Saharan scope), Open Crumb (renamed Suya and Spice, listed once).
+- Directory wording updated: it no longer says that only screened businesses are listed.
+
 ## 2026-12-22 — Renamed My African Network (founder decision)
 
 - Name, approved green-and-gold Africa logo (kit in `brand/`), palette (#103B32, #C99B49, #F8F6F0, #101010),

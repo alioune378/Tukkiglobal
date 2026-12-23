@@ -1,0 +1,1110 @@
+{
+ "note": "PUBLIC LISTINGS: added by the founder from public information (Sub-Saharan African Diaspora Business Directory, 22 Dec 2026) and checked against each business's own website or public records. The owners have NOT joined, been screened or consented: never add screened_on/consent_on here. When an owner joins, move the entry to a screened file. Removal on request within 7 days.",
+ "listings": [
+  {
+   "id": "bukom-cafe-washington",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Bukom Cafe",
+   "desc": {
+    "en": "West African restaurant and bar with Ghanaian roots.",
+    "fr": "Restaurant-bar ouest-africain d’inspiration ghanéenne."
+   },
+   "services": {
+    "en": [
+     "Ghanaian and West African dishes",
+     "Bar"
+    ],
+    "fr": [
+     "Plats ghanéens et ouest-africains",
+     "Bar"
+    ]
+   },
+   "country": "US",
+   "city": "Washington",
+   "area": "Washington, DC (Adams Morgan)",
+   "address": "2442 18th St NW, Washington, DC 20009",
+   "contact": {
+    "phone": "+12024988981"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "appioo-african-bar-grill-washington",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Appioo African Bar & Grill",
+   "desc": {
+    "en": "Home-style Ghanaian cooking, with a bar and live music on weekends.",
+    "fr": "Cuisine ghanéenne maison, avec bar et musique live le week-end."
+   },
+   "services": {
+    "en": [
+     "Waakye",
+     "Okra soup",
+     "Catering"
+    ],
+    "fr": [
+     "Waakye",
+     "Soupe de gombo",
+     "Traiteur"
+    ]
+   },
+   "country": "US",
+   "city": "Washington",
+   "area": "Washington, DC (Shaw)",
+   "address": "1924 9th St NW, Washington, DC 20001",
+   "contact": {
+    "phone": "+12025887366",
+    "website": "https://www.appiooafricanbargrill.com/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "doro-soul-food-washington",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Doro Soul Food",
+   "desc": {
+    "en": "Soul food seasoned with Ethiopian flavors. Takeout and delivery only.",
+    "fr": "Soul food aux saveurs éthiopiennes. À emporter et en livraison seulement."
+   },
+   "services": {
+    "en": [
+     "Ethiopian-spiced fried chicken",
+     "Takeout and delivery"
+    ],
+    "fr": [
+     "Poulet frit aux épices éthiopiennes",
+     "À emporter et livraison"
+    ]
+   },
+   "country": "US",
+   "city": "Washington",
+   "area": "Washington, DC (Shaw)",
+   "address": "2108 8th St NW, Washington, DC 20001",
+   "contact": {
+    "website": "https://www.dorosoulfood.com/",
+    "instagram": "https://www.instagram.com/dorosoulfood"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "spicy-water-african-grill-washington",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Spicy Water African Grill",
+   "desc": {
+    "en": "Ivorian restaurant inspired by the street grills of Abidjan.",
+    "fr": "Restaurant ivoirien inspiré des grillades de rue d’Abidjan."
+   },
+   "services": {
+    "en": [
+     "Grilled chicken and fish",
+     "Jollof rice",
+     "Takeout and delivery"
+    ],
+    "fr": [
+     "Poulet et poisson grillés",
+     "Riz jollof",
+     "À emporter et livraison"
+    ]
+   },
+   "country": "US",
+   "city": "Washington",
+   "area": "Washington, DC (U Street)",
+   "address": "2019 11th St NW, Washington, DC 20001",
+   "contact": {
+    "phone": "+12025061746",
+    "website": "https://spicywaterrestaurants.com/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "chercher-ethiopian-restaurant-mart-washington",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Chercher Ethiopian Restaurant & Mart",
+   "desc": {
+    "en": "Ethiopian restaurant with an adjoining market. Other locations in Columbia Heights and Bethesda.",
+    "fr": "Restaurant éthiopien avec épicerie attenante. Autres adresses à Columbia Heights et Bethesda."
+   },
+   "services": {
+    "en": [
+     "Vegan and meat platters",
+     "Ethiopian coffee",
+     "Catering"
+    ],
+    "fr": [
+     "Plateaux véganes et de viande",
+     "Café éthiopien",
+     "Traiteur"
+    ]
+   },
+   "country": "US",
+   "city": "Washington",
+   "area": "Washington, DC (Shaw)",
+   "address": "1334 9th St NW, Washington, DC 20001",
+   "contact": {
+    "phone": "+12022999703",
+    "website": "https://chercherrestaurant.com/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "hedzole-washington",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Hedzole",
+   "desc": {
+    "en": "Casual contemporary restaurant inspired by Ghanaian and West African cooking.",
+    "fr": "Restaurant décontracté inspiré de la cuisine ghanéenne et ouest-africaine."
+   },
+   "services": {
+    "en": [
+     "Oxtail",
+     "Red red",
+     "Catering"
+    ],
+    "fr": [
+     "Queue de bœuf",
+     "Red red",
+     "Traiteur"
+    ]
+   },
+   "country": "US",
+   "city": "Washington",
+   "area": "Washington, DC (16th Street Heights)",
+   "address": "5505 Colorado Ave NW, Washington, DC 20011",
+   "contact": {
+    "phone": "+12028859831",
+    "website": "https://www.hedzoleafroeats.com/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "das-ethiopian-cuisine-washington",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Das Ethiopian Cuisine",
+   "desc": {
+    "en": "Full-service Ethiopian restaurant in Georgetown.",
+    "fr": "Restaurant éthiopien avec service à table, à Georgetown."
+   },
+   "services": {
+    "en": [
+     "Vegetarian sampler",
+     "Meat platters",
+     "Catering"
+    ],
+    "fr": [
+     "Assortiment végétarien",
+     "Plateaux de viande",
+     "Traiteur"
+    ]
+   },
+   "country": "US",
+   "city": "Washington",
+   "area": "Washington, DC (Georgetown)",
+   "address": "1201 28th St NW, Washington, DC 20007",
+   "contact": {
+    "phone": "+12023334710",
+    "website": "https://dasethiopian.com/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "keren-cafe-restaurant-washington",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Keren Cafe & Restaurant",
+   "desc": {
+    "en": "Family-owned Eritrean café and restaurant, with breakfast served all day.",
+    "fr": "Café-restaurant érythréen familial, petit-déjeuner servi toute la journée."
+   },
+   "services": {
+    "en": [
+     "Eritrean dishes with injera",
+     "All-day breakfast"
+    ],
+    "fr": [
+     "Plats érythréens avec injera",
+     "Petit-déjeuner toute la journée"
+    ]
+   },
+   "country": "US",
+   "city": "Washington",
+   "area": "Washington, DC (Adams Morgan)",
+   "address": "1780 Florida Ave NW, Washington, DC 20009",
+   "contact": {
+    "phone": "+12022655764",
+    "website": "https://www.kerendc.com/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "habesha-market-carry-out-restaurant-washington",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Habesha Market Carry Out & Restaurant",
+   "desc": {
+    "en": "Ethiopian carry-out and restaurant, with a market.",
+    "fr": "Restaurant éthiopien et plats à emporter, avec épicerie."
+   },
+   "services": {
+    "en": [
+     "Vegetarian combos",
+     "Injera and spices",
+     "Catering"
+    ],
+    "fr": [
+     "Assortiments végétariens",
+     "Injera et épices",
+     "Traiteur"
+    ]
+   },
+   "country": "US",
+   "city": "Washington",
+   "area": "Washington, DC (Shaw)",
+   "address": "1919 9th St NW, Washington, DC 20001",
+   "contact": {
+    "phone": "+12022321919"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "heat-da-spot-cafe-washington",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Heat Da Spot Café",
+   "desc": {
+    "en": "Neighborhood café serving Ethiopian and American breakfast and lunch.",
+    "fr": "Café de quartier : petits-déjeuners et déjeuners éthiopiens et américains."
+   },
+   "services": {
+    "en": [
+     "Ethiopian breakfast",
+     "Coffee and sandwiches"
+    ],
+    "fr": [
+     "Petit-déjeuner éthiopien",
+     "Café et sandwichs"
+    ]
+   },
+   "country": "US",
+   "city": "Washington",
+   "area": "Washington, DC (Park View)",
+   "address": "3213 Georgia Ave NW, Washington, DC 20010",
+   "contact": {
+    "phone": "+12028364719",
+    "website": "https://heatdaspotdc.com/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "sost-washington",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "SOST",
+   "desc": {
+    "en": "Restaurant, café and speakeasy celebrating the Black and African diaspora.",
+    "fr": "Restaurant, café et speakeasy qui célèbre la diaspora noire et africaine."
+   },
+   "services": {
+    "en": [
+     "Dinner and cocktails",
+     "Café",
+     "Private events"
+    ],
+    "fr": [
+     "Dîner et cocktails",
+     "Café",
+     "Événements privés"
+    ]
+   },
+   "country": "US",
+   "city": "Washington",
+   "area": "Washington, DC (Shaw)",
+   "address": "1901 9th St NW, Washington, DC 20001",
+   "contact": {
+    "phone": "+12025195522",
+    "website": "https://www.sostdc.com/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "suya-and-spice-washington",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Suya and Spice",
+   "desc": {
+    "en": "West African restaurant known for its suya. Formerly Open Crumb.",
+    "fr": "Restaurant ouest-africain réputé pour son suya. Anciennement Open Crumb."
+   },
+   "services": {
+    "en": [
+     "Suya",
+     "Egusi",
+     "Jollof rice"
+    ],
+    "fr": [
+     "Suya",
+     "Egusi",
+     "Riz jollof"
+    ]
+   },
+   "country": "US",
+   "city": "Washington",
+   "area": "Washington, DC (H Street)",
+   "address": "822 H St NE, Washington, DC 20002",
+   "contact": {
+    "phone": "+12026109979",
+    "website": "https://www.suyaandspice.com/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "feru-ethiopian-cuisine-washington",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Feru Ethiopian Cuisine",
+   "desc": {
+    "en": "Ethiopian restaurant with vegetarian and meat combinations and weekend brunch.",
+    "fr": "Restaurant éthiopien : assortiments végétariens et de viande, brunch le week-end."
+   },
+   "services": {
+    "en": [
+     "Veggie Delight",
+     "Special combo",
+     "Weekend brunch"
+    ],
+    "fr": [
+     "Veggie Delight",
+     "Assortiment spécial",
+     "Brunch le week-end"
+    ]
+   },
+   "country": "US",
+   "city": "Washington",
+   "area": "Washington, DC (H Street)",
+   "address": "1128 H St NE, Washington, DC 20002",
+   "contact": {
+    "phone": "+17039620437",
+    "website": "https://www.discoverferu.com/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "cottage-house-ethiopian-cuisine-washington",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Cottage House Ethiopian Cuisine",
+   "desc": {
+    "en": "Ethiopian restaurant in Georgetown.",
+    "fr": "Restaurant éthiopien à Georgetown."
+   },
+   "services": {
+    "en": [
+     "Ethiopian stews on injera",
+     "Ethiopian coffee"
+    ],
+    "fr": [
+     "Ragoûts éthiopiens sur injera",
+     "Café éthiopien"
+    ]
+   },
+   "country": "US",
+   "city": "Washington",
+   "area": "Washington, DC (Georgetown)",
+   "address": "1529 Wisconsin Ave NW, Washington, DC 20007",
+   "contact": {},
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "berekum-african-market-columbus",
+   "kind": "biz",
+   "status": "public",
+   "cat": "grocery",
+   "name": "Berekum African Market",
+   "desc": {
+    "en": "African grocery store with Ghanaian and West African products.",
+    "fr": "Épicerie africaine : produits ghanéens et ouest-africains."
+   },
+   "services": {
+    "en": [
+     "African groceries",
+     "Spices and staples"
+    ],
+    "fr": [
+     "Produits africains",
+     "Épices et produits de base"
+    ]
+   },
+   "country": "US",
+   "city": "Columbus",
+   "area": "Columbus, OH",
+   "address": "1977 Morse Rd, Columbus, OH 43229",
+   "contact": {},
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "a-life-african-market-columbus",
+   "kind": "biz",
+   "status": "public",
+   "cat": "grocery",
+   "name": "A-Life African Market",
+   "desc": {
+    "en": "African grocery store with imported foods and household staples.",
+    "fr": "Épicerie africaine : aliments importés et produits du quotidien."
+   },
+   "services": {
+    "en": [
+     "African groceries",
+     "Imported goods"
+    ],
+    "fr": [
+     "Produits africains",
+     "Produits importés"
+    ]
+   },
+   "country": "US",
+   "city": "Columbus",
+   "area": "Columbus, OH",
+   "address": "4384 Cleveland Ave, Columbus, OH 43224",
+   "contact": {},
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "gifted-african-market-columbus",
+   "kind": "biz",
+   "status": "public",
+   "cat": "grocery",
+   "name": "Gifted African Market",
+   "desc": {
+    "en": "African supermarket with specialty imported foods.",
+    "fr": "Supermarché africain et aliments importés."
+   },
+   "services": {
+    "en": [
+     "African groceries",
+     "Imported foods"
+    ],
+    "fr": [
+     "Produits africains",
+     "Aliments importés"
+    ]
+   },
+   "country": "US",
+   "city": "Columbus",
+   "area": "Columbus, OH",
+   "address": "2311 S Hamilton Rd, Columbus, OH 43232",
+   "contact": {},
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "adom-universal-african-market-columbus",
+   "kind": "biz",
+   "status": "public",
+   "cat": "grocery",
+   "name": "Adom Universal African Market",
+   "desc": {
+    "en": "African grocery store with Ghanaian and West African foods.",
+    "fr": "Épicerie africaine : produits ghanéens et ouest-africains."
+   },
+   "services": {
+    "en": [
+     "African foods",
+     "Imported goods"
+    ],
+    "fr": [
+     "Aliments africains",
+     "Produits importés"
+    ]
+   },
+   "country": "US",
+   "city": "Columbus",
+   "area": "Columbus, OH",
+   "address": "1909 Tamarack Cir N, Columbus, OH 43229",
+   "contact": {},
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "kumasi-kejetia-african-market-columbus",
+   "kind": "biz",
+   "status": "public",
+   "cat": "grocery",
+   "name": "Kumasi Kejetia African Market",
+   "desc": {
+    "en": "Ghanaian and West African supermarket.",
+    "fr": "Supermarché ghanéen et ouest-africain."
+   },
+   "services": {
+    "en": [
+     "Dry goods",
+     "Fresh produce",
+     "Imported foods"
+    ],
+    "fr": [
+     "Produits secs",
+     "Produits frais",
+     "Aliments importés"
+    ]
+   },
+   "country": "US",
+   "city": "Columbus",
+   "area": "Columbus, OH",
+   "address": "5306 Cleveland Ave, Columbus, OH 43231",
+   "contact": {},
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "mandela-african-market-columbus",
+   "kind": "biz",
+   "status": "public",
+   "cat": "grocery",
+   "name": "Mandela African Market",
+   "desc": {
+    "en": "African grocery store with foods, spices and imports.",
+    "fr": "Épicerie africaine : aliments, épices et produits importés."
+   },
+   "services": {
+    "en": [
+     "African groceries",
+     "Spices"
+    ],
+    "fr": [
+     "Produits africains",
+     "Épices"
+    ]
+   },
+   "country": "US",
+   "city": "Columbus",
+   "area": "Reynoldsburg, OH (Columbus area)",
+   "address": "1920 Brice Rd, Reynoldsburg, OH 43068",
+   "contact": {},
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "hoyos-kitchen-columbus",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Hoyo's Kitchen",
+   "desc": {
+    "en": "Family-owned Somali restaurant at North Market. Second location in Dublin, OH.",
+    "fr": "Restaurant somalien familial au North Market. Deuxième adresse à Dublin (Ohio)."
+   },
+   "services": {
+    "en": [
+     "Chicken suqaar",
+     "Rice bowls",
+     "Sambusas",
+     "Catering"
+    ],
+    "fr": [
+     "Suqaar au poulet",
+     "Bols de riz",
+     "Sambusas",
+     "Traiteur"
+    ]
+   },
+   "country": "US",
+   "city": "Columbus",
+   "area": "Columbus, OH (North Market)",
+   "address": "59 Spruce St, Columbus, OH 43215",
+   "contact": {
+    "phone": "+16147691874",
+    "website": "https://hoyoskitchen.com/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "lalibela-ethiopian-restaurant-columbus",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Lalibela Ethiopian Restaurant",
+   "desc": {
+    "en": "Ethiopian restaurant and bar on the east side of Columbus.",
+    "fr": "Restaurant-bar éthiopien dans l’est de Columbus."
+   },
+   "services": {
+    "en": [
+     "Injera platters",
+     "Vegetarian combos",
+     "Ethiopian coffee"
+    ],
+    "fr": [
+     "Plateaux sur injera",
+     "Assortiments végétariens",
+     "Café éthiopien"
+    ]
+   },
+   "country": "US",
+   "city": "Columbus",
+   "area": "Columbus, OH (Whitehall)",
+   "address": "1111 S Hamilton Rd, Columbus, OH 43227",
+   "contact": {
+    "phone": "+16142355355"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "intercontinental-restaurant-columbus",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Intercontinental Restaurant",
+   "desc": {
+    "en": "Nigerian and West African restaurant, also known as Lagos Pepper Soup Corner.",
+    "fr": "Restaurant nigérian et ouest-africain, aussi connu sous le nom de Lagos Pepper Soup Corner."
+   },
+   "services": {
+    "en": [
+     "Jollof rice",
+     "Egusi and fufu",
+     "Dine-in and takeout"
+    ],
+    "fr": [
+     "Riz jollof",
+     "Egusi et foufou",
+     "Sur place et à emporter"
+    ]
+   },
+   "country": "US",
+   "city": "Columbus",
+   "area": "Columbus, OH",
+   "address": "5777 Cleveland Ave, Columbus, OH 43231",
+   "contact": {
+    "phone": "+16142593951"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "selam-restaurant-lounge-toronto",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Selam Restaurant & Lounge",
+   "desc": {
+    "en": "Ethiopian and Eritrean restaurant with a traditional coffee ceremony.",
+    "fr": "Restaurant éthiopien et érythréen, avec cérémonie du café."
+   },
+   "services": {
+    "en": [
+     "Shiro, tibs and doro wat",
+     "Vegan platter",
+     "Coffee ceremony"
+    ],
+    "fr": [
+     "Shiro, tibs et doro wat",
+     "Plateau végane",
+     "Cérémonie du café"
+    ]
+   },
+   "country": "CA",
+   "city": "Toronto",
+   "area": "Toronto, ON (Bloor West)",
+   "address": "812 Bloor St W, Toronto, ON M6G 1L9",
+   "contact": {
+    "phone": "+14169157225",
+    "website": "https://selamrestaurant.ca/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "tripple-e-african-caribbean-market-toronto",
+   "kind": "biz",
+   "status": "public",
+   "cat": "grocery",
+   "name": "Tripple E African & Caribbean Market",
+   "desc": {
+    "en": "African and Caribbean grocery store in North York.",
+    "fr": "Épicerie africaine et caribéenne à North York."
+   },
+   "services": {
+    "en": [
+     "Plantain and produce",
+     "Stockfish and dried shrimp",
+     "Spices, oils and flours"
+    ],
+    "fr": [
+     "Plantain et produits frais",
+     "Stockfish et crevettes séchées",
+     "Épices, huiles et farines"
+    ]
+   },
+   "country": "CA",
+   "city": "Toronto",
+   "area": "North York, Toronto, ON",
+   "address": "45 Four Winds Dr, North York, ON M3J 1K7",
+   "contact": {
+    "phone": "+14165194770",
+    "website": "https://trippleemarket.com/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "le-baobab-montreal",
+   "kind": "biz",
+   "status": "public",
+   "cat": "grocery",
+   "name": "Le Baobab",
+   "desc": {
+    "en": "African grocery, cosmetics and clothing store. Second location in Repentigny.",
+    "fr": "Épicerie africaine, cosmétiques et vêtements. Deuxième adresse à Repentigny."
+   },
+   "services": {
+    "en": [
+     "Thiakry, sankhal and madd",
+     "Drinks and frozen foods",
+     "Hair care"
+    ],
+    "fr": [
+     "Thiakry, sankhal et madd",
+     "Boissons et surgelés",
+     "Soins des cheveux"
+    ]
+   },
+   "country": "CA",
+   "city": "Montréal",
+   "area": "Montréal, QC (Côte-des-Neiges)",
+   "address": "5190A Chemin de la Côte-des-Neiges, Montréal, QC H3T 1X8",
+   "contact": {
+    "phone": "+15147390007",
+    "website": "https://lebaobab.store/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "tropic-leo-montreal",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Tropic-Léo",
+   "desc": {
+    "en": "African restaurant and grocery known for charcoal-grilled chicken and braised fish.",
+    "fr": "Resto-épicerie africain connu pour son poulet au charbon de bois et ses poissons braisés."
+   },
+   "services": {
+    "en": [
+     "Charcoal-grilled chicken",
+     "Braised fish",
+     "African groceries"
+    ],
+    "fr": [
+     "Poulet au charbon de bois",
+     "Poisson braisé",
+     "Épicerie africaine"
+    ]
+   },
+   "country": "CA",
+   "city": "Montréal",
+   "area": "Montréal, QC (Ahuntsic)",
+   "address": "400 Rue Fleury Ouest, Montréal, QC H3L 1V7",
+   "contact": {
+    "phone": "+15142233225",
+    "website": "https://www.tropicleo.com/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "kumasi-market-london",
+   "kind": "biz",
+   "status": "public",
+   "cat": "grocery",
+   "name": "Kumasi Market",
+   "desc": {
+    "en": "African grocery store specializing in Ghanaian and West African foods.",
+    "fr": "Épicerie africaine spécialisée dans les produits ghanéens et ouest-africains."
+   },
+   "services": {
+    "en": [
+     "Gari and yam",
+     "Kontomire",
+     "West African foods"
+    ],
+    "fr": [
+     "Gari et igname",
+     "Kontomire",
+     "Produits ouest-africains"
+    ]
+   },
+   "country": "GB",
+   "city": "London",
+   "area": "Peckham, London",
+   "address": "74 Peckham High Street, London SE15 5ED",
+   "contact": {},
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "buka-new-york",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Buka",
+   "desc": {
+    "en": "Nigerian restaurant in Bedford-Stuyvesant, Brooklyn.",
+    "fr": "Restaurant nigérian à Bedford-Stuyvesant, Brooklyn."
+   },
+   "services": {
+    "en": [
+     "Pepper soup",
+     "Suya",
+     "Jollof rice",
+     "Catering"
+    ],
+    "fr": [
+     "Pepper soup",
+     "Suya",
+     "Riz jollof",
+     "Traiteur"
+    ]
+   },
+   "country": "US",
+   "city": "New York",
+   "area": "Brooklyn, New York, NY",
+   "address": "1111 Fulton St, Brooklyn, NY 11238",
+   "contact": {
+    "phone": "+13477630619",
+    "website": "https://bukanewyork.com/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "mabels-african-cuisine-bar-dallas",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Mabel's African Cuisine & Bar",
+   "desc": {
+    "en": "Nigerian and West African restaurant and bar.",
+    "fr": "Restaurant-bar nigérian et ouest-africain."
+   },
+   "services": {
+    "en": [
+     "Jollof and fried rice",
+     "Egusi and efo riro",
+     "Catering"
+    ],
+    "fr": [
+     "Riz jollof et riz frit",
+     "Egusi et efo riro",
+     "Traiteur"
+    ]
+   },
+   "country": "US",
+   "city": "Dallas",
+   "area": "McKinney, TX (Dallas area)",
+   "address": "5200 W Stacy Rd #100, McKinney, TX 75070",
+   "contact": {
+    "phone": "+12145485631",
+    "website": "https://mabelsafricancuisine.com/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "taste-of-nigeria-houston",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Taste of Nigeria",
+   "desc": {
+    "en": "Full-service Nigerian restaurant.",
+    "fr": "Restaurant nigérian avec service à table."
+   },
+   "services": {
+    "en": [
+     "Jollof rice",
+     "Egusi",
+     "Suya"
+    ],
+    "fr": [
+     "Riz jollof",
+     "Egusi",
+     "Suya"
+    ]
+   },
+   "country": "US",
+   "city": "Houston",
+   "area": "Houston, TX (Uptown)",
+   "address": "5959 Richmond Ave, Suite 160, Houston, TX 77057",
+   "contact": {
+    "phone": "+17135899055"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "aduke-nigerian-cuisine-los-angeles",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Aduke Nigerian Cuisine",
+   "desc": {
+    "en": "Nigerian restaurant and lounge with a large vegan selection.",
+    "fr": "Restaurant-lounge nigérian avec un grand choix de plats véganes."
+   },
+   "services": {
+    "en": [
+     "Nigerian stews and swallows",
+     "Vegan dishes"
+    ],
+    "fr": [
+     "Ragoûts nigérians et foufou",
+     "Plats véganes"
+    ]
+   },
+   "country": "US",
+   "city": "Los Angeles",
+   "area": "Inglewood, CA (Los Angeles area)",
+   "address": "909 W Manchester Blvd, Inglewood, CA 90301",
+   "contact": {
+    "phone": "+12132610737",
+    "website": "https://adukenigeriancuisine.com/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "eko-kitchen-san-francisco",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Eko Kitchen",
+   "desc": {
+    "en": "Nigerian catering, meal prep and cooking classes. No walk-in dining room: contact them before visiting.",
+    "fr": "Traiteur nigérian, repas préparés et cours de cuisine. Pas de salle ouverte au public : écrivez avant de vous déplacer."
+   },
+   "services": {
+    "en": [
+     "Catering",
+     "Meal prep",
+     "Cooking classes"
+    ],
+    "fr": [
+     "Traiteur",
+     "Repas préparés",
+     "Cours de cuisine"
+    ]
+   },
+   "country": "US",
+   "city": "San Francisco",
+   "area": "San Francisco, CA",
+   "address": "103 Horne Ave, San Francisco, CA 94124",
+   "contact": {
+    "email": "ekokitchensf@gmail.com",
+    "website": "https://www.ekokitchensf.online/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "blackstar-kebab-seattle",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "BlackStar Kebab",
+   "desc": {
+    "en": "Ghanaian food truck. Locations change: check its website before going.",
+    "fr": "Food truck ghanéen. L’emplacement change : consultez son site avant de vous déplacer."
+   },
+   "services": {
+    "en": [
+     "Chicken, beef and lamb kebabs",
+     "Jollof rice and plantains",
+     "Catering"
+    ],
+    "fr": [
+     "Brochettes de poulet, bœuf et agneau",
+     "Riz jollof et plantains",
+     "Traiteur"
+    ]
+   },
+   "country": "US",
+   "city": "Seattle",
+   "area": "Seattle, WA (food truck)",
+   "contact": {
+    "phone": "+12064994019",
+    "website": "https://www.blackstarkebab.com/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "balas-bistro-memphis",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Bala's Bistro",
+   "desc": {
+    "en": "West African and American dishes, with a vegan menu.",
+    "fr": "Plats ouest-africains et américains, avec un menu végane."
+   },
+   "services": {
+    "en": [
+     "Egusi soup",
+     "Jollof rice",
+     "Vegan dishes"
+    ],
+    "fr": [
+     "Soupe egusi",
+     "Riz jollof",
+     "Plats véganes"
+    ]
+   },
+   "country": "US",
+   "city": "Memphis",
+   "area": "Memphis, TN (Whitehaven)",
+   "address": "4571 Elvis Presley Blvd, Memphis, TN 38116",
+   "contact": {
+    "phone": "+19015093024",
+    "website": "https://www.balasbistro.com/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "n9na-restaurant-calgary",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "N9NA Restaurant",
+   "desc": {
+    "en": "African restaurant serving Nigerian favorites.",
+    "fr": "Restaurant africain proposant des spécialités nigérianes."
+   },
+   "services": {
+    "en": [
+     "Jollof rice",
+     "Suya",
+     "Grilled chicken"
+    ],
+    "fr": [
+     "Riz jollof",
+     "Suya",
+     "Poulet grillé"
+    ]
+   },
+   "country": "CA",
+   "city": "Calgary",
+   "area": "Calgary, AB (TransCanada Centre)",
+   "address": "1440 52 St NE, Unit 540, Calgary, AB T2A 4T8",
+   "contact": {
+    "phone": "+14035407584",
+    "email": "n9na.17@gmail.com",
+    "website": "https://www.n9na.org/"
+   },
+   "checked_on": "2026-12-22"
+  }
+ ]
+}
