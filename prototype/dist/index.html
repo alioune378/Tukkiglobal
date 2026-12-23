@@ -119,6 +119,9 @@ form.search button{border:0;background:var(--green);color:#fff;padding:0 16px;fo
 .list{list-style:none;margin:0;padding:0}
 .list > li{border-bottom:1px solid var(--rule)}
 .item{display:block;padding:12px 0}
+.item.hasini{position:relative;padding-left:58px;min-height:44px}
+.item .ini{position:absolute;left:0;top:14px}
+.ini{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#103B32;color:#E3BE78;font-weight:700;font-size:16px;letter-spacing:.02em}
 .item b{display:block;font-size:17px;line-height:1.25}
 .item .meta,.meta{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13.5px;color:var(--muted);margin-top:3px}
 .meta .lab{font-weight:700;color:var(--green)}
@@ -226,6 +229,7 @@ footer.foot{border-top:1px solid var(--rule);margin-top:30px;padding:18px 0 26px
 <form name="partner-event" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="name"><input name="org"><input name="type"><input name="date"><input name="time"><input name="city"><input name="country"><input name="venue"><textarea name="desc"></textarea><input name="price"><input name="link"><input name="langs"><input name="owner_name"><input name="owner_role"><input name="owner_email"><input name="owner_phone"><input name="heard"><input name="consent"><input name="consent_version"><input name="lang"><input name="bot-field"></form>
 <form name="partner-job" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="name"><input name="employer"><input name="jobtype"><input name="city"><input name="country"><input name="area"><input name="pay"><input name="schedule"><input name="langs_req"><input name="langs_plus"><textarea name="desc"></textarea><input name="whatsapp"><input name="phone"><input name="email_public"><input name="link"><input name="expiry"><input name="owner_name"><input name="owner_role"><input name="owner_email"><input name="owner_phone"><input name="bizreg"><input name="heard"><input name="lawful"><input name="nofee"><input name="nondisc"><input name="consent"><input name="consent_version"><input name="lang"><input name="bot-field"></form>
 <form name="partner-correction" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="profile"><input name="request"><textarea name="details"></textarea><input name="owner_email"><input name="lang"><input name="bot-field"></form>
+<form name="partner-claim" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="listing_id"><input name="business"><input name="proof"><textarea name="details"></textarea><input name="logo"><input name="owner_name"><input name="owner_role"><input name="owner_email"><input name="owner_phone"><input name="heard"><input name="owner"><input name="consent"><input name="consent_version"><input name="lang"><input name="bot-field"></form>
 <dialog id="dlg"><div class="in" id="dlg-in"></div></dialog>
 <script src="app.js"></script>
 </body>

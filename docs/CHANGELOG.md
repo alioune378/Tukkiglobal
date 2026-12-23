@@ -1,6 +1,15 @@
 # My African Network — Development changelog
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
+## 2026-12-22 — Claim your business, initials badges, directory importer
+
+- "Claim this business" on every public listing (Netlify form `partner-claim`). The founder confirms control through the
+  business's own public phone or email before anything changes. No accounts yet: owners cannot edit pages themselves.
+- Green-and-gold initials badge on business listings until an owner supplies a logo.
+- `tools/import_directory.py`: reads the 500-row directory workbook, flags duplicates and rows needing care, writes a
+  private review queue outside this public repository, and publishes only rows marked "publish" with a check date.
+  None of the 500 rows is published yet.
+
 ## 2026-12-22 — 13 more public listings (founder's directory, version 2)
 
 - Now 49 public listings in 14 metro areas. First ones in Paris; first beauty and fashion listings.
