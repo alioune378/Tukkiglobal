@@ -90,7 +90,11 @@
    "expires": "2027-01-31",
    "screened_on": "2026-12-20",
    "consent_on": "2026-12-20",
-   "founder_related": false
+   "founder_related": false,
+   "industry": "retail",
+   "experience": "none",
+   "pay_min": 18,
+   "pay_per": "hour"
   },
   {
    "id": "test-job-expired-paris",
@@ -110,6 +114,39 @@
    "expires": "2026-12-01",
    "screened_on": "2026-11-15",
    "consent_on": "2026-11-15",
+   "founder_related": false,
+   "industry": "retail",
+   "experience": "none"
+  },
+  {
+   "id": "test-ask-new-york",
+   "kind": "ask",
+   "type": "recommend",
+   "name": "Test Fixture Question",
+   "first": "Awa",
+   "desc": {
+    "en": "Fixture for automated tests."
+   },
+   "country": "US",
+   "city": "New York",
+   "screened_on": "2026-12-20",
+   "consent_on": "2026-12-20",
+   "founder_related": false
+  },
+  {
+   "id": "test-opp-new-york",
+   "kind": "opp",
+   "type": "contract",
+   "name": "Test Fixture Contract",
+   "desc": {
+    "en": "Fixture for automated tests."
+   },
+   "country": "US",
+   "city": "New York",
+   "expires": "2027-06-01",
+   "apply": "https://example.org/bid",
+   "screened_on": "2026-12-20",
+   "consent_on": "2026-12-20",
    "founder_related": false
   }
  ]

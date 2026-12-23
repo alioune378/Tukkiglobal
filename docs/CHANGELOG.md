@@ -1,6 +1,21 @@
 # My African Network — Development changelog
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
+## 2026-12-22 — Redesign v3 (founder brief): jobs, business network, community
+
+- Home: "Your African community. Wherever you are.", four main actions, businesses, work, community, settling in.
+- Business cards with branded initials, call / website / directions / save. One neutral label: "Public listing". The page of
+  each unclaimed business still says the owner has not confirmed the details.
+- Jobs: filters by city, industry, type, experience, language and pay; job alerts (Netlify form `partner-alert`); posting
+  open in every city; "Hire" button on each business page. Jobs carry `industry`, `experience`, optional `pay_min`/`pay_per`.
+- Opportunities and community requests open, all moderated (`partner-opportunity`, `partner-request`, `partner-reply`).
+  Published ones go in `content/listings/community.json` through `tools/listing_from_submission.py`; emails never do.
+- City picker with suggestions; looking at another city keeps the preferred one.
+- DM Sans, rounded cards, no all-caps labels, no banner, photographs from the licensed set. V1 address unchanged.
+- Alerts and replies are sent by a person: there is no automatic email yet.
+- Official resource links opened again: douanes-senegal.com redirects to an unrelated site, so it is paused like apme.cm.
+- Directory audit: no duplicates (same name or building = separate branches or neighbors).
+
 ## 2026-12-22 — Fixes from the founder's screen recording
 
 - First paint no longer flashes the internal "V2 PREVIEW" banner; it shows BETA and a loading line.

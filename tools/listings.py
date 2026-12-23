@@ -16,10 +16,14 @@ BIZ_CATS = {"grocery", "restaurant", "beauty", "fashion", "pro", "construction",
 ORG_TYPES = {"student", "professional", "cultural", "worship", "charity", "support", "education"}
 EV_TYPES = {"cultural", "networking", "religious", "education", "family"}
 REGULATED = {"realestate", "health", "construction", "pro"}
-ALLOWED = {"source_id", "added_on", "id", "kind", "cat", "type", "name", "desc", "services", "country", "city", "area", "address", "langs", "contact",
+ALLOWED = {"first", "apply", "elig", "comp", "industry", "experience", "pay_min", "pay_per", "source_id", "added_on", "id", "kind", "cat", "type", "name", "desc", "services", "country", "city", "area", "address", "langs", "contact",
            "hours", "licence", "screened_on", "consent_on", "founder_related", "date", "time", "venue", "org", "price", "link",
            "status", "checked_on", "employer", "jobtype", "pay", "schedule", "langs_req", "langs_plus", "expires"}
 CONTACT = {"whatsapp", "phone", "email", "website", "instagram", "facebook", "link"}
+INDUSTRIES = {"food", "retail", "beauty", "care", "logistics", "trades", "office", "tech", "education", "clean", "other"}
+EXPERIENCE = {"none", "some", "mid", "senior"}
+OPPS = {"contract", "space", "partnership", "supplier", "scholarship", "mentorship", "training"}
+ASKS = {"recommend", "connect", "service", "mentor", "business", "other"}
 JOB_TYPES = {"fulltime", "parttime", "temporary", "contract"}
 JOB_CITIES = {("New York", "US"), ("Houston", "US"), ("Montréal", "CA"), ("Laval", "CA"), ("Paris", "FR"), ("London", "GB")}
 JOB_BLOCKED = re.compile(r"\b(only|uniquement|seulement)\b.{0,25}\b(senegal|sénégal|african|africain|muslim|musulman|christian|chrétien|nationals?|citizens?|men|women|hommes|femmes)|nationalit[yé]|application fee|frais (d.inscription|de dossier|de candidature)|pay to apply|deposit", re.I)
@@ -48,16 +52,18 @@ def validate(listings):
         if tag in ids:
             errs.append(f"{tag}: duplicate id")
         ids.add(tag)
-        if x.get("kind") not in ("biz", "org", "event", "job"):
-            errs.append(f"{tag}: kind must be biz, org, event or job")
+        if x.get("kind") not in ("biz", "org", "event", "job", "opp", "ask"):
+            errs.append(f"{tag}: kind must be biz, org, event, job, opp or ask")
         if x.get("kind") == "job":
             if x.get("jobtype") not in JOB_TYPES:
                 errs.append(f"{tag}: unknown job type {x.get('jobtype')}")
             for k in ("employer", "pay", "expires"):
                 if not x.get(k):
                     errs.append(f"{tag}: job needs '{k}'")
-            if (x.get("city"), x.get("country")) not in JOB_CITIES:
-                errs.append(f"{tag}: jobs pilot cities only (New York, Houston, Montréal, Laval, Paris, London)")
+            if x.get("industry") not in INDUSTRIES or x.get("experience") not in EXPERIENCE:
+                errs.append(f"{tag}: job needs a known industry and experience level")
+            if x.get("pay_min") is not None and (not isinstance(x["pay_min"], (int, float)) or x.get("pay_per") not in ("hour", "month", "year")):
+                errs.append(f"{tag}: pay_min is a number with pay_per hour, month or year")
             try:
                 if (datetime.date.fromisoformat(x.get("expires", "")) - datetime.date.fromisoformat(x.get("screened_on", ""))).days > 61:
                     errs.append(f"{tag}: a job posting runs 60 days at most")
@@ -65,6 +71,11 @@ def validate(listings):
                 errs.append(f"{tag}: expires must be YYYY-MM-DD")
             if JOB_BLOCKED.search(json.dumps([x.get("name"), x.get("desc"), x.get("langs_req"), x.get("langs_plus")], ensure_ascii=False)):
                 errs.append(f"{tag}: discriminatory restriction or candidate fee: not allowed")
+        if x.get("kind") == "opp" and (x.get("type") not in OPPS or not x.get("expires") or not x.get("apply")):
+            errs.append(f"{tag}: an opportunity needs a known type, an end date and a way to apply")
+        if x.get("kind") == "ask":
+            if x.get("type") not in ASKS or not x.get("first") or x.get("contact"):
+                errs.append(f"{tag}: a community request needs a type and a first name, and never carries a contact")
         if x.get("kind") == "event":
             if x.get("type") not in EV_TYPES:
                 errs.append(f"{tag}: unknown event type {x.get('type')}")
@@ -98,7 +109,7 @@ def validate(listings):
         if not isinstance(x.get("desc"), dict) or not any(x["desc"].get(l) for l in ("en", "fr")):
             errs.append(f"{tag}: desc needs en and/or fr")
         c = x.get("contact") or {}
-        if x.get("kind") != "event" and not any(c.get(k) for k in CONTACT) and not (public and x.get("address")):
+        if x.get("kind") not in ("event", "opp", "ask") and not any(c.get(k) for k in CONTACT) and not (public and x.get("address")):
             errs.append(f"{tag}: at least one public contact")
         for k, v in c.items():
             if k not in CONTACT:

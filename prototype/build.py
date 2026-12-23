@@ -10,7 +10,7 @@ V1 = "--v1" in sys.argv            # previous editorial site (prototype/dist-v1)
 # Default build = V2 live site (prototype/dist, published by Netlify). --v2 = V2 private preview (dist-v2).
 # --staging / --samples build the previous site's private staging and layout-test variants.
 V2_PREVIEW = "--v2" in sys.argv
-HELD_RES = {"resource-register-business-cameroon"}   # 22 Dec 2026: apme.cm carries an injected gambling link
+HELD_RES = {"resource-register-business-cameroon", "resource-return-senegal-customs"}   # 22 Dec 2026: apme.cm carries an injected gambling link; douanes-senegal.com redirects to an unrelated site
 V2 = V2_PREVIEW or not (V1 or STAGING or SAMPLES)  # layout test build with sample content only (prototype/dist-samples)
 # Production carries only founder-approved articles (content/approvals.json). Drafts in editorial
 # review appear only in the private staging build and the Review Desk: never in the public page,
@@ -111,7 +111,7 @@ for k, v in jsubs.items():
     js = js.replace(k, v)
 if V2 and not V2_PREVIEW:   # the first paint of the live site must never show the preview banner
     import re as _re
-    html, _n = _re.subn(r'<div class="pv" role="note">.*?</div></div>', '<div class="pv" role="note"><div class="wrap"><b>BETA</b><span>My African Network</span></div></div>', html, flags=_re.S)
+    html, _n = _re.subn(r'<div class="pv" role="note">.*?</div></div>', '', html, flags=_re.S)
     assert _n == 1 and "PREVIEW" not in html
 assert "{{" not in html and "{{" not in js
 out = ROOT / "prototype" / ("dist-v2-fixture" if V2 and "--fixture-listings" in sys.argv else "dist-v2" if V2_PREVIEW else "dist" if V2 else "dist-v1" if V1 else "dist-staging" if STAGING else "dist-samples") / "index.html"

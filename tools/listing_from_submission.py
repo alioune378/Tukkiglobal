@@ -16,7 +16,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 import listings as L
 
 FILE = ROOT / "content" / "listings" / "montreal-laval-pilot.json"
-KIND = {"partner-business": "biz", "partner-organization": "org", "partner-event": "event", "partner-job": "job"}
+KIND = {"partner-business": "biz", "partner-organization": "org", "partner-event": "event", "partner-job": "job", "partner-opportunity": "opp", "partner-request": "ask"}
+COMMUNITY_FILE = ROOT / "content" / "listings" / "community.json"
 JOBS_FILE = ROOT / "content" / "listings" / "jobs-pilot.json"
 
 ap = argparse.ArgumentParser()
@@ -47,10 +48,18 @@ if kind == "org":
     x["type"] = d["type"]
     if lines(d.get("activities")): x["services"] = {lang: lines(d.get("activities"))}
 if kind == "job":
-    x["country"] = d.get("country") or dict((c, k) for c, k in L.JOB_CITIES).get(x["city"], "")
+    x["country"] = d.get("country") or ""
     x.update({"employer": clean(d["employer"]), "jobtype": d["jobtype"], "pay": clean(d["pay"]), "expires": d["expiry"]})
+    x.update({"industry": d.get("industry"), "experience": d.get("experience")})
+    if clean(d.get("pay_min")) and d.get("pay_per"): x.update({"pay_min": float(d["pay_min"]), "pay_per": d["pay_per"]})
     for k in ("schedule", "langs_req", "langs_plus"):
         if clean(d.get(k)): x[k] = clean(d[k])
+if kind == "opp":
+    x.update({"type": d["type"], "expires": d["expiry"], "apply": clean(d["apply"])})
+    for k in ("elig", "comp"):
+        if clean(d.get(k)): x[k] = clean(d[k])
+if kind == "ask":
+    x.update({"type": d["type"], "first": clean(d["first"]).split(" ")[0]})   # the email stays in Netlify
 if kind == "event":
     x.update({"type": d["type"], "date": d["date"], "venue": clean(d["venue"]), "org": clean(d["org"])})
     for k in ("time", "price", "link"):
@@ -66,6 +75,9 @@ x.update({"screened_on": max(datetime.date.today().isoformat(), sub["created_at"
 if kind == "job":
     FILE = JOBS_FILE
     if not FILE.exists(): FILE.write_text(json.dumps({"note": "Screened job postings. PUBLIC FIELDS ONLY: employer contact person, registration number and consent records stay in Netlify.", "listings": []}, indent=2) + "\n", encoding="utf-8")
+if kind in ("opp", "ask"):
+    FILE = COMMUNITY_FILE
+    if not FILE.exists(): FILE.write_text(json.dumps({"note": "Reviewed opportunities and community requests. PUBLIC FIELDS ONLY: emails and full names stay in Netlify.", "listings": []}, indent=2) + "\n", encoding="utf-8")
 store = json.loads(FILE.read_text(encoding="utf-8"))
 if any(l["id"] == x["id"] for l in L.load()):
     sys.exit(f"{x['id']} already published (use --id to choose another, or edit the file)")

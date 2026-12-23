@@ -26,6 +26,7 @@ const store = {
 let lang = (() => { try { const v = localStorage.getItem("adunyaa.lang"); if (v) return v.replace(/"/g, "") === "fr" ? "fr" : "en"; } catch (e) {} return (navigator.language || "en").slice(0, 2) === "fr" ? "fr" : "en"; })();
 let me = store.get("adunyaa.v2.me", {origin: "", dest: "", city: "", situation: "", interests: []});
 let place = store.get("adunyaa.v2.place", {country: me.dest || "", city: me.city || ""});
+let pref = {...place};   // the visitor's own city; "place" can point elsewhere while browsing
 let saved = store.get("adunyaa.v2.saved", []);
 let subs = store.get("adunyaa.v2.submissions", []);
 let illusOn = !LIVE && store.get("adunyaa.v2.illus", true);
@@ -81,7 +82,7 @@ en: {
   r_blocked:"Not accepted in this phase: listings that promise visas or immigration outcomes, loans, investment returns or money transfers. For immigration help, see official resources or licensed professionals.", r_housing:"Housing rentals open after a compliance review. Commercial spaces open later too.",
   required:"Required", submit:"Submit for screening", submitted:"Received. It is now pending screening.", submittedP:"Preview only: kept on this device, not sent. In the live version it goes to the moderation queue and nothing is public until a moderator approves it.", viewSubs:"See my submissions",
   searchT:"Search", resultsFor:"Results for “{q}”", noResults:"Nothing found for “{q}”.", intentBiz:"Looking for {cat}{where}? Browse the local directory", inWhere:" in {place}",
-  labels:"How to read labels: Guide = researched by My African Network from official sources. Business / Organization = marked Screened (checked with the owner), Public listing (added from public information and checked), or Unconfirmed (added from public information, details not checked yet). Opportunity and Event = moderated, with an expiry date. Sponsored = paid placement, always labelled. Nothing on this page is sponsored.",
+  labels:"Screened: checked with the owner. Public listing: added from public information, not confirmed by the owner. Paid placement is always labelled; there is none today.",
   sourcesT:"Sources", heldSrc:"link paused: the site shows signs of tampering", changeNote:"Rules, dates and fees can change. Sources were researched on {date}; check the official sources below before you act.",
   approvedOn:"Approved by {name} on {date}", awaiting:"Awaiting editorial approval", fmt_guide:"Practical guide researched by My African Network from official sources", fmt_business:"Business guide researched by My African Network from official sources", fmt_resource:"Resource guide researched by My African Network", fmt_explainer:"Explainer based on institutional sources", fmt_curated:"Curated summary of reporting by another publication", fmt_interview:"My African Network interview", fmt_play:"My African Network Play selection: watch on the provider’s site",
   watch:"Watch on the official site", back:"Back", loading:"Loading…", loadErr:"This article could not be loaded.",
@@ -152,7 +153,7 @@ fr: {
   r_blocked:"Non accepté à ce stade : les annonces promettant des visas ou un résultat d’immigration, des prêts, des rendements d’investissement ou des transferts d’argent. Pour l’immigration, consultez les ressources officielles ou des professionnels agréés.", r_housing:"Les locations résidentielles ouvriront après un examen de conformité. Les locaux commerciaux ouvriront aussi plus tard.",
   required:"Obligatoire", submit:"Soumettre pour vérification", submitted:"Reçu. En attente de vérification.", submittedP:"Aperçu seulement : conservé sur cet appareil, non envoyé. Dans la version en ligne, la soumission part en file de modération et rien n’est public avant l’approbation d’un modérateur.", viewSubs:"Voir mes soumissions",
   searchT:"Recherche", resultsFor:"Résultats pour « {q} »", noResults:"Aucun résultat pour « {q} ».", intentBiz:"Vous cherchez : {cat}{where} ? Parcourez l’annuaire local", inWhere:" à {place}",
-  labels:"Comment lire les étiquettes : Guide = documenté par My African Network à partir de sources officielles. Entreprise / Organisation = marquée Vérifiée (contrôlée avec le propriétaire), Fiche publique (ajoutée à partir d’informations publiques et contrôlée) ou À confirmer (ajoutée à partir d’informations publiques, détails pas encore contrôlés). Opportunité et Événement = modérés, avec une date d’expiration. Sponsorisé = placement payé, toujours indiqué. Rien sur cette page n’est sponsorisé.",
+  labels:"Vérifiée : contrôlée avec le propriétaire. Fiche publique : ajoutée à partir d’informations publiques, non confirmée par le propriétaire. Tout placement payé est signalé ; il n’y en a aucun aujourd’hui.",
   heldSrc:"lien suspendu : le site montre des signes de piratage", sourcesT:"Sources", changeNote:"Les règles, dates et frais peuvent changer. Sources consultées le {date} ; vérifiez les sources officielles ci-dessous avant d’agir.",
   approvedOn:"Approuvé par {name} le {date}", awaiting:"En attente de validation éditoriale", fmt_guide:"Guide pratique documenté par My African Network à partir de sources officielles", fmt_business:"Guide entreprise documenté par My African Network à partir de sources officielles", fmt_resource:"Guide de ressources documenté par My African Network", fmt_explainer:"Article explicatif fondé sur des sources institutionnelles", fmt_curated:"Résumé d’un reportage publié par un autre média", fmt_interview:"Entretien My African Network", fmt_play:"Sélection My African Network Play : à regarder sur le site du diffuseur",
   watch:"Regarder sur le site officiel", back:"Retour", loading:"Chargement…", loadErr:"Impossible de charger cet article.",
@@ -246,16 +247,16 @@ const examples = () => illusOn ? EXAMPLES.filter(x => x.kind !== "event" || x.da
 const LISTINGS = {{LISTINGS_JSON}};   // screened listings (content/listings, public fields only)
 
 // --- screened listings ---
-const realIn = (p, f) => LISTINGS.filter(x => (x.kind !== "event" || x.date >= TODAY) && (x.kind !== "job" || x.expires >= TODAY) && inPlace(x, p) && (!f || f(x)));
+const realIn = (p, f) => LISTINGS.filter(x => (x.kind !== "event" || x.date >= TODAY) && ((x.kind !== "job" && x.kind !== "opp") || x.expires >= TODAY) && (x.kind !== "ask" || Date.now() - new Date(x.screened_on) < 60 * 864e5) && inPlace(x, p) && (!f || f(x)));
 const JOB_TYPES = ["fulltime", "parttime", "temporary", "contract"];
 const JOB_CITIES = [["New York", "US"], ["Houston", "US"], ["Montréal", "CA"], ["Laval", "CA"], ["Paris", "FR"], ["London", "GB"]];
 const jobsIn = p => realIn(p, x => x.kind === "job").sort((a, b) => String(b.screened_on).localeCompare(String(a.screened_on)));
-const jobsBlock = (p, max) => { const j = jobsIn(p); return j.length ? `<ul class="list">${j.slice(0, max || 50).map(realItem).join("")}</ul><div class="btns" style="margin:10px 0">${submitBtn("job", t("postJob"))}</div>` : emptyBox(t("jobsEmpty"), t("jobsEmptyP"), submitBtn("job", t("postJob"), true)); };
+const jobsBlock = (p, max) => { const j = jobsIn(p); return j.length ? `<ul class="cards">${j.slice(0, max || 50).map(realItem).join("")}</ul><div class="btns" style="margin:10px 0">${submitBtn("job", t("postJob"))}</div>` : emptyBox(t("jobsEmpty"), t("jobsEmptyP"), submitBtn("job", t("postJob"), true)); };
 const isRaw = x => x.status === "unconfirmed", isPub = x => x.status === "public" || isRaw(x), lvl = x => isRaw(x) ? 2 : isPub(x) ? 1 : 0;
 const rows = (l, first = () => 0) => { const s = [...l].sort((a, b) => first(b) - first(a) || lvl(a) - lvl(b)), n = 30; return s.slice(0, n).map(realItem).join("") + s.slice(n).map(x => realItem(x).replace("<li>", "<li hidden>")).join("") + (s.length > n ? `<li class="more" style="border:0"><button class="btn" type="button" data-more>${esc(fmt(t("moreN"), {n: s.length - n}))}</button></li>` : ""); };
 const mark = x => t(["screenedMark", "publicMark", "rawMark"][lvl(x)]);
 // "3 screened · 12 public listings"
-const countLine = l => { const n = [0, 1, 2].map(k => l.filter(x => lvl(x) === k).length); return fmt(t("screenedN"), {n: n[0]}) + (n[1] ? " · " + fmt(t("publicN"), {n: n[1]}) : "") + (n[2] ? " · " + fmt(t("rawN"), {n: n[2]}) : ""); };
+const countLine = l => { const n = l.filter(x => lvl(x) === 0).length; return (l.length === 1 ? t("nBiz1") : fmt(t("nBiz"), {n: l.length})) + (n ? " · " + fmt(t("screenedN"), {n}) : ""); };
 // Home: screened first; without a chosen country, one business per city so the list shows the whole network.
 const homePick = (l, p) => { const s = [...l].sort((a, b) => lvl(a) - lvl(b)); if (p.country) return s; const seen = new Set(); return s.filter(x => !isPub(x) || (!seen.has(x.city) && seen.add(x.city))); };
 const nBiz = (c, p) => realIn(p, x => x.kind === "biz" && (!c || x.cat === c)).length;
@@ -263,7 +264,6 @@ const nOrg = (o, p) => realIn(p, x => x.kind === "org" && (!o || x.type === o)).
 const ltx = (x, k) => x[k] ? (x[k][lang] || x[k].en || x[k].fr) : null;
 const initials = n => (n.normalize("NFD").match(/[A-Za-z0-9][A-Za-z0-9\u0300-\u036f'’]*/g) || ["•"]).filter((w, i, a) => a.length < 3 || !/^(the|de|la|le|and|of|et)$/i.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 const avatar = x => x.kind === "biz" ? `<span class="ini" aria-hidden="true">${esc(initials(x.name))}</span>` : "";
-const realItem = x => `<li><a class="item${x.kind === "biz" ? " hasini" : ""}" href="#biz/${x.id}">${avatar(x)}<span class="type ${x.kind === "job" ? "opp" : x.kind}">${esc(t(x.kind === "biz" ? "listing" : x.kind))}</span><b>${esc(x.name)}${x.kind === "job" ? " · " + esc(x.employer) : ""}</b><span class="meta"><span>${esc([x.city, nameOf(x.country)].join(", "))}</span><span>${esc(x.kind === "biz" ? t("cat_" + x.cat) : x.kind === "event" ? fmtDate(x.date) : x.kind === "job" ? t("jt_" + x.jobtype) + " · " + x.pay : t("org_" + x.type))}</span><span class="lab">${esc(mark(x))}</span></span></a></li>`;
 
 // --- geography ------------------------------------------------------------------------------
 function applies(a, p){
@@ -286,7 +286,7 @@ function needGuides(k, p){
 const isSaved = (kind, id) => saved.some(s => s.kind === kind && s.id === id);
 const saveBtn = (kind, id) => `<button class="btn" type="button" data-save="${kind}:${id}" aria-pressed="${isSaved(kind, id)}">${isSaved(kind, id) ? "✓ " + esc(t("saved")) : esc(t("save"))}</button>`;
 const where = a => a.scope === "global" ? t("everywhere") : a.city && a.scope === "city" ? `${a.city}, ${nameOf(a.country)}` : a.country ? nameOf(a.country) : (a.region || "");
-const guideItem = a => `<li><a class="item" href="#guide/${a.slug}"><span class="type ${a.section === "play" ? "play" : "guide"}">${esc(a.section === "play" ? t("play") : a.format === "curated" ? t("story") : t("guide"))}</span><b>${esc(tt(a).title)}</b><span class="meta"><span>${esc(where(a))}</span><span>${esc(fmt(t("minRead"), {n: tt(a).minutes || 1}))}</span></span></a></li>`;
+const guideItem = a => `<li><a class="item" href="#guide/${a.slug}"><b>${esc(tt(a).title)}</b><span class="meta"><span>${esc(a.section === "play" ? t("play") : a.format === "curated" ? t("story") : t("guide"))}</span><span>${esc(where(a))}</span><span>${esc(fmt(t("minRead"), {n: tt(a).minutes || 1}))}</span></span></a></li>`;
 const exTitle = x => x.name[lang];
 const exType = x => x.kind === "biz" ? `<span class="type biz">${esc(t("listing"))}</span>` : x.kind === "org" ? `<span class="type org">${esc(t("org"))}</span>` : x.kind === "event" ? `<span class="type event">${esc(t("event"))}</span>` : `<span class="type opp">${esc(t("opp"))}</span>`;
 const exSub = x => x.kind === "biz" ? t("cat_" + x.cat) : x.kind === "org" ? t("org_" + x.type) : x.kind === "event" ? `${t("ev_" + x.type)} · ${fmtDate(x.date)}` : `${t("opp_" + x.type)} · ${fmt(t("expires"), {date: fmtDate(x.expires)})}`;
@@ -296,7 +296,7 @@ const secH = (title, link) => `<div class="sec-h"><h2>${esc(title)}</h2>${link ?
 // counts shown only for categories that have something in them
 const catGrid = items => { const l = items.filter(x => x[2] > 0).sort((a, b) => b[2] - a[2]); return l.length ? `<div class="cats">${l.map(([h, n, c]) => `<a href="${h}"><span>${esc(n)}</span><span>${c}</span></a>`).join("")}</div>` : ""; };
 const bizGrid = (cats, p) => cats.map(c => ["#find/" + c, t("cat_" + c), nBiz(c, p)]), orgGrid = (o, p) => o.map(k => ["#community/" + k, t("org_" + k), nOrg(k, p)]);
-const oppBox = () => LIVE ? emptyBox(t("oppSoon"), t("oppSoonP"), submitBtn("job", t("postJob"), true) + submitBtn("business", t("listBiz"))) : emptyBox(t("oppEmpty"), t("oppEmptyP"), submitBtn("opportunity", t("postOpp"), true) + submitBtn("request", t("postReq")));
+const oppBox = () => emptyBox(t("o_none"), t("o_noneP"), submitBtn("opportunity", t("k_opportunity"), true) + submitBtn("job", t("postJob")));
 // official resources that match the need on screen
 const RES_FOR = {business:["business"], services:["business"], work:["careers"], study:["education"], money:["remittance"], newhere:["community"], community:["community"], africa:["return","business"]};
 const resCat = x => /remittance/.test(x.url) ? "remittance" : x.category;
@@ -304,50 +304,183 @@ const resFor = (k, p) => RESOURCES.filter(x => (RES_FOR[k] || []).includes(resCa
 const emptyBox = (title, p, btns) => `<div class="empty"><b>${esc(title)}</b><p>${esc(p)}</p><div class="btns">${btns}</div></div>`;
 const submitBtn = (kind, label, solid) => `<a class="btn${solid ? " solid" : ""}" href="#submit/${kind}">${esc(label)}</a>`;
 
-// --- views ----------------------------------------------------------------------------------
-function vHome(){
-  const p = place, order = NEED_ORDER[me.situation || ""];
-  const starters = []; const seen = new Set();
-  const packs = me.situation === "student" ? ["education","housing","work","banking","settling","transport"] : me.situation === "entrepreneur" ? ["business","banking","work","settling","housing","transport"] : ["settling","banking","housing","transport","health","work","education","business"];
-  packs.forEach(k => { const g = guidesFor(p, a => a.pack === k && !seen.has(a.slug))[0]; if (g) { seen.add(g.slug); starters.push(g); } });
-  guidesFor(p).forEach(a => { if (starters.length < 5 && !seen.has(a.slug) && a.section !== "play") { seen.add(a.slug); starters.push(a); } });
-  const ex = examples().filter(x => inPlace(x, p));
-  const exBiz = ex.filter(x => x.kind === "biz" || x.kind === "org"), exOpp = ex.filter(x => x.kind === "opp"), exEv = ex.filter(x => x.kind === "event");
-  const stories = guidesFor(p, a => a.section === "play" || a.section === "stories").slice(0, 3);
-  const res = RESOURCES.filter(x => !p.country || !x.country || x.country === p.country).slice(0, 4);
-  const sit = me.situation ? `<section class="sec"><div class="sec-h"><h2>${esc(t("forYou"))}</h2><a href="#me">${esc(t("personalize"))} →</a></div><p class="muted">${esc(fmt(t("forYouSub"), {situation: t("s_" + me.situation), route: [me.origin && nameOf(me.origin), placeName(p)].filter(Boolean).join(" → ")}))}</p></section>`
-    : `<section class="sec"><div class="empty" style="border-color:var(--gold)"><b>${esc(t("makeYours"))}</b><p>${esc(t("makeYoursP"))}</p><a class="btn solid" href="#me">${esc(t("personalize"))}</a></div></section>`;
-  return `<div class="wrap">
-  <section class="hero"><div class="tag">${esc(t(p.country ? "tagline" : "brandLine"))}</div>
-    <h1 class="big">${p.country ? esc(placeName(p)) : esc(t("tagline"))}</h1>
-    <p class="lede">${esc(p.country ? fmt(t("heroIn"), {place: placeName(p)}) : t("heroAny"))}</p>
-    <form class="search" role="search" data-search><label class="sr-only" for="q-home">${esc(t("searchAria"))}</label><input id="q-home" name="q" type="search" placeholder="${esc(t("searchPh"))}" autocomplete="off"><button type="submit" aria-label="${esc(t("searchAria"))}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></button></form>
-    <p class="hint muted">${esc(t("searchHint"))}</p>
-  </section>
-  <section class="sec" aria-labelledby="needs-h"><div class="sec-h"><h2 id="needs-h">${esc(t("lookingFor"))}</h2></div>
-    <div class="needs">${order.map(k => `<a href="#need/${k}">${icon(k)}<span>${esc(t("n_" + k))}</span></a>`).join("")}</div></section>
-  ${sit}
-  <section class="sec">${secH(p.country ? fmt(t("startHere"), {place: placeName(p)}) : t("startHereAny"), p.country ? "#explore" : "#need/newhere")}<ul class="list">${starters.map(guideItem).join("")}</ul></section>
-  <div class="cols">
-  <section class="sec">${secH(p.country ? fmt(t("nearYouIn"), {place: placeName(p)}) : t("nearYou"), "#find")}
-    ${catGrid(bizGrid(BIZ_CATS, p))}
-    ${realIn(p, x => x.kind === "biz" || x.kind === "org").length ? `<ul class="list">${homePick(realIn(p, x => x.kind === "biz" || x.kind === "org"), p).slice(0, 6).map(realItem).join("")}</ul><div class="btns" style="margin:10px 0">${submitBtn("business", t("listBiz"))}</div>` : emptyBox(t("dirEmpty"), t("dirEmptyP"), submitBtn("business", t("listBiz"), true) + submitBtn("organization", t("addOrg")))}
-    ${exBiz.length ? `<ul class="list">${exBiz.slice(0, 2).map(exItem).join("")}</ul>` : ""}</section>
-  <section class="sec">${secH(t("jobs"), "#opportunities/employment")}
-    ${jobsBlock(p, 4)}
-    ${exOpp.length ? `<ul class="list">${exOpp.slice(0, 2).map(exItem).join("")}</ul>` : ""}</section>
-  </div>
-  <section class="sec">${secH(t("commT"), "#community")}
-    ${emptyBox(t("commEmpty"), t("commEmptyP"), submitBtn("organization", t("addOrg"), true) + submitBtn("event", t("addEvent")))}
-    ${realIn(p, x => x.kind === "org" || x.kind === "event").length ? `<ul class="list">${realIn(p, x => x.kind === "org" || x.kind === "event").sort((a, b) => (a.kind === "event" ? 0 : 1) - (b.kind === "event" ? 0 : 1) || String(a.date || "").localeCompare(String(b.date || ""))).slice(0, 6).map(realItem).join("")}</ul>` : ""}
-    ${exEv.length ? `<ul class="list">${exEv.map(exItem).join("")}</ul>` : ""}</section>
-  <div class="cols">
-  <section class="sec">${secH(t("storiesT"), "#play")}<ul class="list">${stories.map(guideItem).join("")}</ul></section>
-  <section class="sec">${secH(p.country ? fmt(t("resIn"), {place: nameOf(p.country)}) : t("resT"), null)}<ul class="list">${res.map(resItem).join("")}</ul></section>
-  </div>
-  <p class="muted" style="font-size:13.5px;margin-top:18px">${esc(t("labels"))}</p>
-  </div>`;
+// --- v3: home, cards, jobs, community, city picker (founder brief, 22 Dec 2026) --------------
+Object.assign(T.en, {
+  h1:"Your African community. Wherever you are.", h1p:"Find work, trusted businesses, opportunities and people who know where you come from.",
+  a_job:"Find a job", a_jobP:"Employers who value your languages", a_biz:"Discover businesses", a_bizP:"{n} places in {c} cities", a_opp:"Explore opportunities", a_oppP:"Contracts, spaces, partnerships", a_com:"Connect with your community", a_comP:"Ask, meet, take part",
+  bizNear:"Businesses near you", bizIn:"Businesses in {place}", bizAll:"Businesses across the network", jobsH:"Work", jobsIn:"Work in {place}", comH:"Community", settleH:"Settling in", settleP:"Checked guides for the first steps.",
+  rawMark:"Public listing", rawOn:"These details come from public information (added {date}). The owner has not confirmed them, so call before you go. Free listing; My African Network does not rank by payment.",
+  nBiz:"{n} businesses", nBiz1:"1 business", dirSearch:"Search a business or service", directions:"Directions", callB:"Call", siteB:"Website", hireB:"Hire through My African Network", hireP:"Is this your business? Post a job for free and reach multilingual candidates in your city.",
+  j_h:"Find work where your languages count", j_p:"Real, paid jobs from employers who serve African communities. Each one is read by a person before it appears. Candidates never pay.",
+  j_q:"Job title or keyword", j_ind:"Industry", j_exp:"Experience", j_lang:"Language", j_min:"Minimum pay", j_any:"Any", j_find:"Show jobs", j_n:"{n} jobs", j_n1:"1 job", j_none0:"The first jobs are on their way", j_none0P:"Employers can post now, and each job is reviewed first. Leave your email with what you want, and we will write to you when one matches.", j_none:"No job matches yet", j_noneP:"Try fewer filters, or save this search as an alert.", j_reset:"Clear filters",
+  alertB:"Create a job alert", k_alert:"Job alert", kp_alert:"Tell us what you are looking for. We email you when a matching job is published. Free, and you can stop at any time.", alertEmail:"Your email", alertConsent:"Email me about matching jobs. My email is used only for this alert, never shown or sold. I can ask to stop at any time by replying.", alertSend:"Create my alert", alertDone:"Your alert is on.", alertDoneP:"We will write when a matching job is published. The job board is new, so the first message may take some time.",
+  emplH:"Hiring?", emplP:"Reach people who speak your customers’ languages and know the communities you serve.", empl1:"Free to post, reviewed within a few days", empl2:"Candidates contact you directly", empl3:"Ask for the languages the job needs, never for an origin",
+  f_industry:"Industry", f_exp:"Experience needed", f_paymin:"Lowest pay offered (number only)", f_paymin_h:"Optional. Lets candidates filter by pay.", f_payper:"Paid per",
+  i_food:"Restaurants & food", i_retail:"Shops & groceries", i_beauty:"Hair & beauty", i_care:"Care & health", i_logistics:"Shipping & driving", i_trades:"Building & trades", i_office:"Office & administration", i_tech:"Tech & media", i_education:"Education & childcare", i_clean:"Cleaning & hospitality", i_other:"Other",
+  x_none:"No experience needed", x_some:"Up to 2 years", x_mid:"2 to 5 years", x_senior:"More than 5 years", per_hour:"hour", per_month:"month", per_year:"year",
+  o_h:"Opportunities", o_p:"Work first, then everything that helps you grow.", o_list:"Open now", o_none:"Nothing posted here yet", o_noneP:"Have a contract, a space, a partnership or a scholarship to share? Post it free. A person reviews it before it appears.",
+  od_employment:"Paid jobs, reviewed before they appear", od_contract:"Freelance work and calls for services", od_space:"Shops, kitchens, salon chairs, offices", od_partnership:"Find a partner or co-founder", od_scholarship:"Funding for studies", od_mentorship:"Learn from someone ahead of you", od_supplier:"Buy from or sell to other businesses", od_training:"Courses and certificates",
+  c_h:"Your people, near and far", c_p:"Ask a question, offer help, meet others. A person reads every message before it appears.", ask:"Ask the community", askNow:"Recent requests", askNone:"No request yet. Start the conversation.", askNoneP:"Your first name, your city and your question. Replies reach you by email.",
+  q_recommend:"Ask for a recommendation", q_connect:"Find a professional contact", q_service:"Request a service", q_mentor:"Find a mentor", q_business:"Share a business opportunity", q_other:"Ask something else",
+  qp_recommend:"A good braider, a doctor who speaks French, a mechanic…", qp_connect:"Someone in your field or your company", qp_service:"Movers, catering, translation…", qp_mentor:"For studies, a career or a business", qp_business:"Look for a partner, client or supplier", qp_other:"Anything your community can help with",
+  k_request:"Ask the community", kp_request:"Your first name, your city and your question. A person reads it before it appears; replies reach you by email.", f_first:"Your first name (shown)", f_kind:"What is it about?", f_ask:"Your question in one line", f_more:"More details", replyB:"Reply", k_reply:"Reply to a request", kp_reply:"We pass your message to the person who asked. Your email is shared with them so they can answer; it is never published.", f_replyTo:"Request", f_msg:"Your message", replyDone:"Reply received.", replyDoneP:"A person reads it, then we pass it on by email.",
+  orgsH:"Organizations", evH:"Events", evNone:"No event announced yet", evNoneP:"Organizing something? Announce it here for free.",
+  pickT:"Where are you?", pickPh:"Type a city or country", pickAll:"Everywhere", pickPop:"Popular cities", pickNone:"No match. Try a nearby city or the country.", exploring:"Looking at {place}", backTo:"Back to {place}", makeMine:"Make this my city", changeCity:"Change city", chooseCity:"Choose your city",
+  topics:"All topics", seeJobs:"See all jobs", more:"More", foot1:"Built for Africans living abroad.", footBeta:"Beta: new cities, businesses and jobs are added every week.", f_guides:"Guides", f_add:"Add your business", f_job:"Post a job", f_fix:"Correct or remove a listing", madeBy:"Site by Dalal Technologies", photoBy:"Photo: {by}, {site}",
+  oppSent:"Received.", closedP2:"", pilotNote:"Free. A person reviews every submission before it appears.", jobNote:"Free for employers and job seekers, in every city.", k_opportunity:"Share an opportunity", kp_opportunity:"Contracts, commercial spaces, partnerships, scholarships, mentorship and training.", r_housing:"Commercial spaces only for now. Housing rentals will open later, after a legal check."
+});
+Object.assign(T.fr, {
+  h1:"Votre communauté africaine. Où que vous soyez.", h1p:"Trouvez du travail, des commerces de confiance, des opportunités et des gens qui savent d’où vous venez.",
+  a_job:"Trouver un emploi", a_jobP:"Des employeurs qui valorisent vos langues", a_biz:"Découvrir des commerces", a_bizP:"{n} adresses dans {c} villes", a_opp:"Explorer les opportunités", a_oppP:"Contrats, locaux, partenariats", a_com:"Rejoindre la communauté", a_comP:"Demander, rencontrer, participer",
+  bizNear:"Commerces près de vous", bizIn:"Commerces · {place}", bizAll:"Commerces du réseau", jobsH:"Travail", jobsIn:"Travail · {place}", comH:"Communauté", settleH:"S’installer", settleP:"Des guides vérifiés pour les premières démarches.",
+  rawMark:"Fiche publique", rawOn:"Ces informations viennent de sources publiques (ajoutées le {date}). Le propriétaire ne les a pas confirmées : appelez avant de vous déplacer. Fiche gratuite ; My African Network ne classe pas selon un paiement.",
+  nBiz:"{n} entreprises", nBiz1:"1 entreprise", dirSearch:"Chercher un commerce ou un service", directions:"Itinéraire", callB:"Appeler", siteB:"Site web", hireB:"Recruter avec My African Network", hireP:"C’est votre entreprise ? Publiez une offre gratuitement et touchez des candidats multilingues dans votre ville.",
+  j_h:"Trouvez un travail où vos langues comptent", j_p:"De vrais emplois rémunérés, proposés par des employeurs au service des communautés africaines. Une personne relit chaque offre avant sa publication. Les candidats ne paient jamais.",
+  j_q:"Poste ou mot-clé", j_ind:"Secteur", j_exp:"Expérience", j_lang:"Langue", j_min:"Salaire minimum", j_any:"Tous", j_find:"Voir les offres", j_n:"{n} offres", j_n1:"1 offre", j_none0:"Les premières offres arrivent", j_none0P:"Les employeurs peuvent déjà publier, et chaque offre est d’abord relue. Laissez votre courriel et vos critères : nous vous écrirons dès qu’une offre correspond.", j_none:"Aucune offre ne correspond pour l’instant", j_noneP:"Essayez moins de filtres, ou enregistrez cette recherche comme alerte.", j_reset:"Effacer les filtres",
+  alertB:"Créer une alerte emploi", k_alert:"Alerte emploi", kp_alert:"Dites-nous ce que vous cherchez. Nous vous écrivons quand une offre correspondante est publiée. Gratuit, et vous pouvez arrêter à tout moment.", alertEmail:"Votre courriel", alertConsent:"Écrivez-moi au sujet des offres correspondantes. Mon courriel sert uniquement à cette alerte ; il n’est jamais affiché ni vendu. Je peux arrêter à tout moment en répondant.", alertSend:"Créer mon alerte", alertDone:"Votre alerte est active.", alertDoneP:"Nous vous écrirons quand une offre correspondante sera publiée. Le site d’emploi est nouveau : le premier message peut prendre du temps.",
+  emplH:"Vous recrutez ?", emplP:"Touchez des personnes qui parlent les langues de vos clients et connaissent les communautés que vous servez.", empl1:"Publication gratuite, relue en quelques jours", empl2:"Les candidats vous contactent directement", empl3:"Demandez les langues utiles au poste, jamais une origine",
+  f_industry:"Secteur", f_exp:"Expérience demandée", f_paymin:"Salaire le plus bas proposé (chiffre seul)", f_paymin_h:"Facultatif. Permet aux candidats de filtrer par salaire.", f_payper:"Payé par",
+  i_food:"Restauration", i_retail:"Commerces et épiceries", i_beauty:"Coiffure et beauté", i_care:"Soins et santé", i_logistics:"Expédition et conduite", i_trades:"Bâtiment et métiers", i_office:"Bureau et administration", i_tech:"Tech et médias", i_education:"Éducation et garde d’enfants", i_clean:"Ménage et hôtellerie", i_other:"Autre",
+  x_none:"Sans expérience", x_some:"Jusqu’à 2 ans", x_mid:"2 à 5 ans", x_senior:"Plus de 5 ans", per_hour:"heure", per_month:"mois", per_year:"an",
+  o_h:"Opportunités", o_p:"Le travail d’abord, puis tout ce qui vous fait avancer.", o_list:"Ouvert en ce moment", o_none:"Rien de publié ici pour l’instant", o_noneP:"Vous avez un contrat, un local, un partenariat ou une bourse à partager ? Publiez gratuitement. Une personne relit avant la publication.",
+  od_employment:"Emplois rémunérés, relus avant publication", od_contract:"Missions et appels de services", od_space:"Boutiques, cuisines, fauteuils, bureaux", od_partnership:"Trouver un partenaire ou un associé", od_scholarship:"Financer ses études", od_mentorship:"Apprendre de quelqu’un qui a de l’avance", od_supplier:"Acheter ou vendre entre entreprises", od_training:"Cours et certificats",
+  c_h:"Les vôtres, ici et ailleurs", c_p:"Posez une question, proposez votre aide, rencontrez du monde. Une personne lit chaque message avant sa publication.", ask:"Demander à la communauté", askNow:"Demandes récentes", askNone:"Aucune demande pour l’instant. Lancez la conversation.", askNoneP:"Votre prénom, votre ville et votre question. Les réponses vous arrivent par courriel.",
+  q_recommend:"Demander une recommandation", q_connect:"Trouver un contact professionnel", q_service:"Demander un service", q_mentor:"Trouver un mentor", q_business:"Partager une opportunité d’affaires", q_other:"Poser une autre question",
+  qp_recommend:"Une bonne tresseuse, un médecin francophone, un garagiste…", qp_connect:"Quelqu’un de votre métier ou de votre entreprise", qp_service:"Déménagement, traiteur, traduction…", qp_mentor:"Pour les études, une carrière ou une entreprise", qp_business:"Chercher un partenaire, un client, un fournisseur", qp_other:"Tout ce que votre communauté peut aider à résoudre",
+  k_request:"Demander à la communauté", kp_request:"Votre prénom, votre ville et votre question. Une personne la lit avant sa publication ; les réponses vous arrivent par courriel.", f_first:"Votre prénom (affiché)", f_kind:"De quoi s’agit-il ?", f_ask:"Votre question en une ligne", f_more:"Plus de détails", replyB:"Répondre", k_reply:"Répondre à une demande", kp_reply:"Nous transmettons votre message à la personne qui a posé la question. Elle reçoit votre courriel pour pouvoir répondre ; il n’est jamais publié.", f_replyTo:"Demande", f_msg:"Votre message", replyDone:"Réponse reçue.", replyDoneP:"Une personne la lit, puis nous la transmettons par courriel.",
+  orgsH:"Organisations", evH:"Événements", evNone:"Aucun événement annoncé pour l’instant", evNoneP:"Vous organisez quelque chose ? Annoncez-le ici gratuitement.",
+  pickT:"Où êtes-vous ?", pickPh:"Tapez une ville ou un pays", pickAll:"Partout", pickPop:"Villes populaires", pickNone:"Aucun résultat. Essayez une ville proche ou le pays.", exploring:"Vous regardez {place}", backTo:"Retour à {place}", makeMine:"Choisir cette ville", changeCity:"Changer de ville", chooseCity:"Choisir votre ville",
+  topics:"Tous les sujets", seeJobs:"Voir tous les emplois", more:"Plus", foot1:"Pour les Africains qui vivent à l’étranger.", footBeta:"Bêta : de nouvelles villes, entreprises et offres s’ajoutent chaque semaine.", f_guides:"Guides", f_add:"Ajouter votre entreprise", f_job:"Publier un emploi", f_fix:"Corriger ou retirer une fiche", madeBy:"Site réalisé par Dalal Technologies", photoBy:"Photo : {by}, {site}",
+  pilotNote:"Gratuit. Une personne relit chaque envoi avant sa publication.", jobNote:"Gratuit pour les employeurs et les candidats, dans toutes les villes.", k_opportunity:"Partager une opportunité", kp_opportunity:"Contrats, locaux commerciaux, partenariats, bourses, mentorat et formation.", r_housing:"Locaux commerciaux seulement pour l’instant. Les locations résidentielles ouvriront plus tard, après une vérification juridique."
+});
+const INDS = ["food","retail","beauty","care","logistics","trades","office","tech","education","clean","other"], EXPS = ["none","some","mid","senior"], ASKS = ["recommend","connect","service","mentor","business","other"];
+const CICON = {
+  grocery:'<path d="M4 9h16l-1.5 11h-13z"/><path d="M8 9l3-5M16 9l-3-5"/>', restaurant:'<path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 3c-2 1.5-3 4-3 7h3v11"/>', beauty:'<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5L20 18M8 16.500L20 6"/>',
+  fashion:'<path d="M8 4l-5 3 2 4 2-1v10h10V10l2 1 2-4-5-3c-.8 1.500-2.300 2.300-4 2.300S8.800 5.500 8 4z"/>', pro:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 12h18"/>', travel:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+  health:'<path d="M12 20s-8-4.700-8-10.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15.300 12 20 12 20z"/>', construction:'<path d="M4 20l9-9M14 4l6 6-3 3-6-6z"/>', realestate:'<path d="M4 20V9l8-5 8 5v11z"/><path d="M10 20v-6h4v6"/>', training:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>', tech:'<rect x="3" y="5" width="18" height="11" rx="2"/><path d="M8 20h8"/>', other:'<circle cx="6" cy="12" r="1.500"/><circle cx="12" cy="12" r="1.500"/><circle cx="18" cy="12" r="1.500"/>',
+  all:'<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>',
+  phone:'<path d="M5 4h4l1.500 5-2 1.500a12 12 0 0 0 5 5l1.500-2 5 1.500v4c0 1-1 2-2 2C10 21 3 14 3 6c0-1 1-2 2-2z"/>', web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>', map:'<path d="M12 21s-7-6.200-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>', heart:'<path d="M12 20s-8-4.700-8-10.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15.300 12 20 12 20z"/>', bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 2h-15z"/><path d="M10 21h4"/>',
+  chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>', wa:'<path d="M4 20l1.300-4A8 8 0 1 1 8 18.800z"/>'
+};
+const ci = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CICON[k] || ICON[k] || CICON.other}</svg>`;
+const pic = (k, sizes, eager) => { const p = PHOTOS[k]; return p ? `<img src="photos/${k}-800.webp" srcset="photos/${k}-800.webp 800w, photos/${k}.webp ${p.w}w" sizes="${sizes || "50vw"}" alt="${esc(p[lang])}" style="object-position:${p.pos}"${eager ? ` fetchpriority="high"` : ` loading="lazy"`}>` : ""; };
+const mapUrl = x => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.name + ", " + x.address)}`;
+const cityN = () => new Set(LISTINGS.filter(x => x.kind === "biz").map(x => x.country + x.city)).size;
+const saveIcon = x => `<button class="ab sv" type="button" data-save="listing:${x.id}" aria-pressed="${isSaved("listing", x.id)}" aria-label="${esc(t(isSaved("listing", x.id) ? "saved" : "save") + ": " + x.name)}">${ci("heart")}</button>`;
+function bizCard(x){
+  const c = x.contact || {}, sv = (ltx(x, "services") || []).slice(0, 3).join(" · "), tel = c.phone || c.whatsapp;
+  const act = (h, k, l) => `<a class="ab" href="${esc(h)}"${/^https/.test(h) ? ` target="_blank" rel="noopener noreferrer"` : ""}>${ci(k)}<span>${esc(l)}</span></a>`;
+  return `<li><div class="card biz c-${x.cat}"><div class="top2">${avatar(x)}<div><a class="item t" href="#biz/${x.id}">${esc(x.name)}</a><div class="sub">${esc(t("cat_" + x.cat))} · ${esc(x.city)}</div></div>${saveIcon(x)}</div>
+  <p class="d">${esc(isRaw(x) && sv ? sv : ltx(x, "desc"))}</p>
+  <div class="acts">${tel ? act("tel:" + tel, "phone", t("callB")) : ""}${c.website ? act(c.website, "web", t("siteB")) : ""}${x.address ? act(mapUrl(x), "map", t("directions")) : ""}</div><span class="lab">${esc(mark(x))}</span></div></li>`;
 }
+// without a chosen city, take turns between cities so the list shows the whole network
+const mixCities = l => { const g = new Map(); l.forEach(x => { const k = lvl(x) + x.city; g.has(k) ? g.get(k).push(x) : g.set(k, [x]); }); const out = []; for (let i = 0; out.length < l.length; i++) g.forEach(a => { if (a[i]) out.push(a[i]); }); return out; };
+const PER = {hour: 2000, month: 12, year: 1};
+function jobCard(x){
+  return `<li><div class="card job"><a class="item t" href="#biz/${x.id}">${esc(x.name)}</a><div class="sub">${esc(x.employer)} · ${esc(x.city)}</div><div class="tags"><span class="pay">${esc(x.pay)}</span><span>${esc(t("jt_" + x.jobtype))}</span>${x.langs_req ? `<span>${esc(x.langs_req)}</span>` : ""}${x.experience ? `<span>${esc(t("x_" + x.experience))}</span>` : ""}</div><span class="lab">${esc(t("screenedMark"))}</span></div></li>`;
+}
+function smallCard(x){
+  const sub = x.kind === "event" ? fmtDate(x.date) + " · " + x.venue : x.kind === "opp" ? t("opp_" + x.type) + " · " + x.city : t("org_" + x.type) + " · " + x.city;
+  return `<li><div class="card"><a class="item t" href="#biz/${x.id}">${esc(x.name)}</a><div class="sub">${esc(sub)}</div><p class="d">${esc(ltx(x, "desc"))}</p><span class="lab">${esc(mark(x))}</span></div></li>`;
+}
+function askCard(x){
+  return `<li><div class="card ask"><div class="sub">${esc(x.first)} · ${esc(x.city)} · ${esc(fmtDate(x.screened_on))}</div><a class="item t" href="#reply/${x.id}">${esc(x.name)}</a><p class="d">${esc(ltx(x, "desc"))}</p><div class="acts"><a class="ab" href="#reply/${x.id}">${ci("chat")}<span>${esc(t("replyB"))}</span></a></div></div></li>`;
+}
+const realItem = x => x.kind === "biz" ? bizCard(x) : x.kind === "job" ? jobCard(x) : x.kind === "ask" ? askCard(x) : smallCard(x);
+const H2 = (title, link, label) => `<div class="sec-h"><h2>${esc(title)}</h2>${link ? `<a href="${link}">${esc(label || t("seeAll"))} →</a>` : ""}</div>`;
+const tile = (h, k, title, p) => `<a class="tile" href="${h}"><span class="ic">${ci(k)}</span><span><b>${esc(title)}</b>${p ? `<small>${esc(p)}</small>` : ""}</span></a>`;
+const alertBtn = solid => `<a class="btn${solid ? " solid" : ""}" href="#submit/alert">${ci("bell")}${esc(t("alertB"))}</a>`;
+const emplBox = () => `<div class="panel dark"><div><h3>${esc(t("emplH"))}</h3><p>${esc(t("emplP"))}</p><ul>${[1, 2, 3].map(i => `<li>${esc(t("empl" + i))}</li>`).join("")}</ul><a class="btn tc" href="#submit/job">${esc(t("postJob"))}</a></div></div>`;
+const seekBox = () => `<div class="panel"><div><h3>${esc(t("j_none0"))}</h3><p>${esc(t("j_none0P"))}</p>${alertBtn(1)}</div></div>`;
+const asksIn = p => realIn(p, x => x.kind === "ask").sort((a, b) => b.screened_on.localeCompare(a.screened_on));
+const askTiles = () => `<div class="tiles">${[["recommend","heart"],["connect","community"],["service","services"],["mentor","study"],["business","work"],["other","chat"]].map(([k, i]) => tile("#submit/request/" + k, i, t("q_" + k), t("qp_" + k))).join("")}</div>`;
+const catPills = (cur, p) => { const l = BIZ_CATS.map(c => [c, nBiz(c, p)]).filter(x => x[1] || x[0] === cur).sort((a, b) => b[1] - a[1]); return `<div class="chips" role="group">${[["", 0], ...l].map(([c]) => `<button type="button" data-go="#find${c ? "/" + c : ""}" aria-pressed="${c === (cur || "")}">${ci(c || "all")}${esc(c ? t("cat_" + c) : t("seeAll"))}</button>`).join("")}</div>`; };
+const searchForm = (id, ph, v) => `<form class="search" role="search" data-search><label class="sr-only" for="${id}">${esc(ph)}</label><input id="${id}" name="q" type="search" value="${esc(v || "")}" placeholder="${esc(ph)}" autocomplete="off"><button type="submit" aria-label="${esc(t("searchAria"))}">${ci("services")}</button></form>`;
+
+function vHome(){
+  const p = place, here = p.country ? (p.city || nameOf(p.country)) : "", biz = realIn(p, x => x.kind === "biz"), jobs = jobsIn(p), asks = asksIn(p), evs = realIn(p, x => x.kind === "event").sort((a, b) => a.date.localeCompare(b.date));
+  const order = NEED_ORDER[me.situation || ""].filter(k => ["newhere","immigration","housing","money","study","africa"].includes(k)), PH = {newhere:"relocation-new-home", immigration:"airport-travel", housing:"family-kitchen", money:"career-desk", study:"education-graduation", africa:"culture-textiles"};
+  const seen = new Set(), guides = needGuides(me.situation === "student" ? "study" : me.situation === "entrepreneur" ? "business" : me.situation === "jobseeker" ? "work" : "newhere", p).filter(a => !seen.has(a.pack) && seen.add(a.pack)).slice(0, 3);
+  return `<section class="hero3"><div class="ph">${pic("community-women", "(min-width:900px) 50vw, 100vw", 1)}</div><div class="wrap"><div class="tx"><h1>${esc(t("h1"))}</h1><p>${esc(t("h1p"))}</p>${searchForm("q-h", t("searchPh"))}<button class="loc" type="button" data-pick="mine">${ci("map")}<span>${esc(here ? placeName(p) : t("chooseCity"))}</span></button></div></div></section>
+  <div class="wrap"><nav class="four" aria-label="${esc(t("lookingFor"))}">${[["#opportunities/employment","work","a_job",t("a_jobP")],["#find","all","a_biz",fmt(t("a_bizP"), {n: nBiz("", null), c: cityN()})],["#opportunities","business","a_opp",t("a_oppP")],["#community","community","a_com",t("a_comP")]].map(([h, i, k, s], n) => `<a href="${h}" class="n${n}"><span class="ic">${ci(i)}</span><b>${esc(t(k))}</b><small>${esc(s)}</small></a>`).join("")}</nav>
+  <section class="sec">${H2(here ? fmt(t("bizIn"), {place: here}) : t("bizAll"), "#find")}${biz.length ? catPills(null, p) + `<ul class="cards">${homePick(biz, p).slice(0, 6).map(realItem).join("")}</ul>` : emptyBox(t("dirEmpty"), t("dirEmptyP"), submitBtn("business", t("listBiz"), true))}</section>
+  <section class="sec">${H2(here ? fmt(t("jobsIn"), {place: here}) : t("jobsH"), "#opportunities/employment", t("seeJobs"))}${jobs.length ? `<ul class="cards">${jobs.slice(0, 4).map(realItem).join("")}</ul>` : ""}<div class="duo">${jobs.length ? `<div class="panel"><div><h3>${esc(t("alertB"))}</h3><p>${esc(t("kp_alert"))}</p>${alertBtn(1)}</div></div>` : seekBox()}${emplBox()}</div></section>
+  <section class="sec">${H2(t("comH"), "#community")}${asks.length || evs.length ? `<ul class="cards">${evs.slice(0, 2).concat(asks.slice(0, 4)).map(realItem).join("")}</ul>` : ""}${askTiles()}</section>
+  <section class="sec">${H2(t("settleH"), "#explore", t("topics"))}<div class="topics">${order.map(k => `<a href="#need/${k}">${pic(PH[k], "(min-width:900px) 16vw, 45vw")}<b>${esc(t("n_" + k))}</b></a>`).join("")}</div><ul class="list guides">${guides.map(guideItem).join("")}</ul></section>
+  ${me.situation ? "" : `<section class="sec"><div class="panel"><div><h3>${esc(t("makeYours"))}</h3><p>${esc(t("makeYoursP"))}</p><a class="btn" href="#me">${esc(t("personalize"))}</a></div></div></section>`}</div>`;
+}
+
+let jf = {q:"", ind:"", type:"", exp:"", lang:"", min:"", per:"hour"};
+const jobText = x => [x.name, x.employer, JSON.stringify(x.desc), x.langs_req, x.langs_plus].join(" ").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const jobMatch = x => (!jf.q || jf.q.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/\s+/).every(w => jobText(x).includes(w))) && (!jf.ind || x.industry === jf.ind) && (!jf.type || x.jobtype === jf.type) && (!jf.exp || x.experience === jf.exp)
+  && (!jf.lang || new RegExp(jf.lang.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z ]/gi, ""), "i").test(((x.langs_req || "") + " " + (x.langs_plus || "")).normalize("NFD").replace(/[\u0300-\u036f]/g, ""))) && (!+jf.min || (x.pay_min && x.pay_min * PER[x.pay_per || "hour"] >= +jf.min * PER[jf.per]));
+const sel3 = (n, l, opts, v) => `<div class="f"><label for="jf-${n}">${esc(l)}</label><select id="jf-${n}" name="${n}"><option value="">${esc(t("j_any"))}</option>${opts.map(([a, b]) => `<option value="${a}"${a === v ? " selected" : ""}>${esc(b)}</option>`).join("")}</select></div>`;
+function vJobs(){
+  const all = jobsIn(place), l = all.filter(jobMatch), any = jf.q || jf.ind || jf.type || jf.exp || jf.lang || jf.min;
+  return `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("j_h"))}</h1><p class="lede">${esc(t("j_p"))}</p></section>
+  <form class="jobs-f card" data-jobs><div class="f q"><label for="jf-q">${esc(t("j_q"))}</label><input id="jf-q" name="q" type="text" value="${esc(jf.q)}"></div>
+  <div class="f"><label for="jf-city">${esc(t("cityPick"))}</label><button id="jf-city" class="pickb" type="button" data-pick="browse">${ci("map")}<span>${esc(place.country ? placeName(place) : t("cityAll"))}</span></button></div>
+  ${sel3("ind", t("j_ind"), INDS.map(k => [k, t("i_" + k)]), jf.ind)}${sel3("type", t("f_jobtype"), JOB_TYPES.map(k => [k, t("jt_" + k)]), jf.type)}${sel3("exp", t("j_exp"), EXPS.map(k => [k, t("x_" + k)]), jf.exp)}
+  <div class="f"><label for="jf-lang">${esc(t("j_lang"))}</label><input id="jf-lang" name="lang" type="text" value="${esc(jf.lang)}" list="dl-lang"><datalist id="dl-lang">${["English","Français","Wolof","Arabic","Swahili","Amharic","Tigrinya","Somali","Yoruba","Igbo","Hausa","Twi","Lingala","Bambara","Pulaar","Português","Español"].map(x => `<option value="${x}">`).join("")}</datalist></div>
+  <div class="f"><label for="jf-min">${esc(t("j_min"))}</label><div class="two"><input id="jf-min" name="min" type="number" min="0" inputmode="decimal" value="${esc(jf.min)}"><select name="per" aria-label="${esc(t("f_payper"))}">${Object.keys(PER).map(k => `<option value="${k}"${k === jf.per ? " selected" : ""}>/ ${esc(t("per_" + k))}</option>`).join("")}</select></div></div>
+  <div class="btns"><button class="btn solid" type="submit">${esc(t("j_find"))}</button>${any ? `<button class="btn" type="button" data-jreset>${esc(t("j_reset"))}</button>` : ""}</div></form>
+  <section class="sec" id="job-results" aria-live="polite">${l.length ? `<p class="count">${esc(l.length === 1 ? t("j_n1") : fmt(t("j_n"), {n: l.length}))}</p><ul class="cards">${l.map(jobCard).join("")}</ul><div class="btns">${alertBtn()}</div>` : all.length ? `<div class="panel"><div><h3>${esc(t("j_none"))}</h3><p>${esc(t("j_noneP"))}</p>${alertBtn(1)}</div></div>` : seekBox()}</section>
+  ${emplBox()}<section class="sec">${H2(t("f_guides"))}<ul class="list guides">${guidesFor(place, a => a.pack === "work").slice(0, 5).map(guideItem).join("")}</ul></section></div>`;
+}
+const OPP_OPEN = ["contract","space","partnership","supplier","scholarship","mentorship","training"], OPI = {employment:"work", contract:"pro", space:"business", partnership:"community", supplier:"grocery", scholarship:"study", mentorship:"chat", training:"training"};
+function vOpps(type){
+  if (type === "employment") return vJobs();
+  const p = place, ty = OPP_OPEN.includes(type) ? type : "", l = realIn(p, x => x.kind === "opp" && (!ty || x.type === ty)), ex = examples().filter(x => x.kind === "opp" && inPlace(x, p) && (!ty || x.type === ty)), jobs = jobsIn(p);
+  return `<div class="wrap"><section class="hero">${ty ? `<a class="back" href="#opportunities">← ${esc(t("o_h"))}</a>` : ""}<h1 class="big">${esc(ty ? t("opp_" + ty) : t("o_h"))}</h1><p class="lede">${esc(ty ? t("od_" + ty) : t("o_p"))}</p></section>
+  ${ty === "space" ? `<div class="risk">${esc(t("r_housing"))}</div>` : ""}
+  ${ty ? "" : `<a class="jobhero" href="#opportunities/employment">${pic("business-meeting", "100vw")}<span><b>${esc(t("a_job"))}</b><small>${esc(jobs.length ? (jobs.length === 1 ? t("j_n1") : fmt(t("j_n"), {n: jobs.length})) : t("od_employment"))}</small></span></a><div class="tiles">${OPP_OPEN.map(k => tile("#opportunities/" + k, OPI[k], t("opp_" + k), t("od_" + k))).join("")}</div>`}
+  <section class="sec">${l.length ? H2(t("o_list")) + `<ul class="cards">${l.map(realItem).join("")}</ul><div class="btns">${submitBtn("opportunity" + (ty ? "/" + ty : ""), t("postOpp"), true)}</div>` : `<div class="panel"><div><h3>${esc(t("o_none"))}</h3><p>${esc(t("o_noneP"))}</p><div class="btns">${submitBtn("opportunity" + (ty ? "/" + ty : ""), t("k_opportunity"), true)}${ty ? "" : submitBtn("job", t("postJob"))}</div></div></div>`}</section>
+  ${ex.length ? `<ul class="list">${ex.map(exItem).join("")}</ul>` : ""}
+  <section class="sec">${H2(t("f_guides"))}<ul class="list guides">${guidesFor(p, a => (["scholarship","training","mentorship"].includes(ty) ? a.pack === "education" : a.pack === "business") && !/school-(enrollment|quebec)/.test(a.slug)).slice(0, 4).map(guideItem).join("")}</ul></section></div>`;
+}
+function vCommunity(type){
+  const p = place, asks = asksIn(p), evs = realIn(p, x => x.kind === "event").sort((a, b) => a.date.localeCompare(b.date)), orgs = realIn(p, x => x.kind === "org" && (!type || x.type === type)), ex = examples().filter(x => (x.kind === "org" || x.kind === "event") && inPlace(x, p) && (!type || x.type === type));
+  return `<div class="wrap"><section class="comhero"><div class="ph">${pic("music-drummer", "(min-width:900px) 40vw, 100vw")}</div><div class="tx"><h1 class="big">${esc(type ? t("org_" + type) : t("c_h"))}</h1><p class="lede">${esc(t("c_p"))}</p><a class="btn tc" href="#submit/request">${ci("chat")}${esc(t("ask"))}</a></div></section>
+  ${type ? "" : `<section class="sec">${askTiles()}</section><section class="sec">${H2(t("askNow"))}${asks.length ? `<ul class="cards">${asks.slice(0, 20).map(askCard).join("")}</ul>` : `<div class="panel"><div><h3>${esc(t("askNone"))}</h3><p>${esc(t("askNoneP"))}</p></div></div>`}</section>
+  <section class="sec">${H2(t("evH"))}${evs.length ? `<ul class="cards">${evs.map(realItem).join("")}</ul>` : `<div class="panel"><div><h3>${esc(t("evNone"))}</h3><p>${esc(t("evNoneP"))}</p></div></div>`}<div class="btns">${submitBtn("event", t("addEvent"))}</div></section>`}
+  <section class="sec">${H2(t("orgsH"))}${orgs.length ? `<ul class="cards">${orgs.map(realItem).join("")}</ul>` : `<div class="panel"><div><h3>${esc(t("commEmpty"))}</h3><p>${esc(t("commEmptyP"))}</p></div></div>`}<div class="btns">${submitBtn("organization", t("addOrg"))}</div></section>
+  ${ex.length ? `<ul class="list">${ex.map(exItem).join("")}</ul>` : ""}
+  <section class="sec">${H2(t("storiesT"), "#play")}<ul class="list guides">${guidesFor(p, a => a.pack === "community" || a.section === "stories").slice(0, 4).map(guideItem).join("")}</ul></section></div>`;
+}
+function vExplore(){
+  const p = place, own = p.country ? ARTICLES.filter(a => specific(a, p)).sort((x, y) => rank(y, p) - rank(x, p)) : [];
+  return `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("navExplore"))}</h1>${searchForm("q-x", t("searchPh"))}<button class="loc dk" type="button" data-pick="mine">${ci("map")}<span>${esc(p.country ? placeName(p) : t("chooseCity"))}</span></button></section>
+  <section class="sec">${H2(p.country ? fmt(t("bizIn"), {place: p.city || nameOf(p.country)}) : t("bizAll"), "#find")}${nBiz("", p) ? `<div class="tiles">${BIZ_CATS.map(c => [c, nBiz(c, p)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(([c, n]) => tile("#find/" + c, c, t("cat_" + c), n === 1 ? t("nBiz1") : fmt(t("nBiz"), {n}))).join("")}</div>` : emptyBox(t("dirEmpty"), t("dirEmptyP"), submitBtn("business", t("listBiz"), true))}</section>
+  <section class="sec">${H2(t("topics"))}<div class="needs">${NEED_ORDER[me.situation || ""].map(k => `<a href="#need/${k}">${icon(k)}<span>${esc(t("n_" + k))}</span></a>`).join("")}</div></section>
+  ${own.length ? `<section class="sec">${H2(fmt(t("startHere"), {place: placeName(p)}))}<ul class="list guides">${own.slice(0, 12).map(guideItem).join("")}</ul></section>` : ""}</div>`;
+}
+function vFind(cat){
+  const p = place, ex = examples().filter(x => x.kind === "biz" && inPlace(x, p) && (!cat || x.cat === cat)), real = realIn(p, x => x.kind === "biz" && (!cat || x.cat === cat));
+  return `<div class="wrap"><section class="hero"><h1 class="big">${esc(cat ? t("cat_" + cat) : t("a_biz"))}</h1>${searchForm("q-f", t("dirSearch"))}</section>
+  ${catPills(cat, p)}${cityFilter(p)}${cat && REGULATED.has(cat) ? `<div class="risk">${esc(t("regulated"))}</div>` : ""}
+  <p class="count">${esc(countLine(real))}${ex.length ? " · " + esc(fmt(t("exN"), {n: ex.length})) : ""}</p>${real.length ? `<ul class="cards">${rows(p.country ? real : mixCities(real))}</ul><div class="btns" style="margin:16px 0">${submitBtn("business", t("listBiz"))}</div>` : emptyBox(t("dirEmpty"), t("dirEmptyP"), submitBtn("business", t("listBiz"), true))}
+  ${ex.length ? `<ul class="list">${ex.map(exItem).join("")}</ul>` : ""}</div>`;
+}
+
+// --- city picker: searchable; the preferred city is kept while looking at another one -------
+const MORE_CITIES = {FR:"Lyon,Marseille,Lille,Toulouse,Bordeaux,Nantes,Strasbourg,Montpellier,Rennes,Rouen,Le Havre,Grenoble,Nice", GB:"Birmingham,Manchester,Leeds,Liverpool,Bristol,Leicester,Nottingham,Sheffield,Glasgow,Edinburgh,Cardiff,Milton Keynes", US:"Atlanta,Baltimore,Boston,Charlotte,Cincinnati,Cleveland,Denver,Detroit,Indianapolis,Kansas City,Louisville,Miami,Nashville,Newark,Orlando,Phoenix,Pittsburgh,Portland,Providence,Raleigh,Rochester,Sacramento,St. Louis,San Antonio,Austin,San Diego,Syracuse,Ithaca,Albany,Buffalo", CA:"Québec,Gatineau,Laval,Winnipeg,Vancouver,Halifax,Hamilton,Saskatoon,Regina,Moncton,Sherbrooke", BE:"Antwerp,Liège,Charleroi,Ghent", IT:"Rome,Turin,Bologna,Naples,Palermo,Brescia", ES:"Barcelona,Valencia,Sevilla,Bilbao,Las Palmas", DE:"Hamburg,Frankfurt,Munich,Cologne,Düsseldorf,Bremen,Stuttgart", PT:"Porto,Amadora", CN:"Guangzhou,Shanghai,Beijing", AE:"Abu Dhabi,Sharjah", TR:"Ankara,Izmir", SN:"Dakar,Thiès,Touba", CI:"Abidjan", NG:"Lagos,Abuja", GH:"Accra,Kumasi", KE:"Nairobi", CM:"Douala,Yaoundé", ET:"Addis Ababa", MA:"Casablanca,Rabat", ZA:"Johannesburg,Cape Town", RW:"Kigali", ML:"Bamako", CD:"Kinshasa", GN:"Conakry", GM:"Banjul"};
+const norm = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const CITIES = (() => { const m = new Map(), add = (c, k, n) => { if (!c || !k) return; const id = k + "|" + norm(c).replace(/ city$/, ""); const o = m.get(id) || {city: c, country: k, n: 0}; o.n += n; m.set(id, o); };
+  LISTINGS.forEach(x => x.city && add(x.city, x.country, 1)); Object.entries(MORE_CITIES).forEach(([k, v]) => v.split(",").forEach(c => add(c, k, 0))); ARTICLES.forEach(a => a.city && add(a.city, a.country, 0)); return [...m.values()].sort((a, b) => b.n - a.n || a.city.localeCompare(b.city)); })();
+let pickMode = "mine";
+function pickList(q){
+  const w = norm(q).trim(), b = (c, l, s) => `<li><button type="button" data-place="${esc(c)}"><b>${esc(l)}</b><span>${esc(s)}</span></button></li>`;
+  const cs = CITIES.filter(c => !w || norm(c.city).split(/[\s-]/).some(x => x.startsWith(w)) || norm(c.city).startsWith(w)).slice(0, w ? 12 : 10), ct = w ? ALL.filter(c => norm(c[lang]).startsWith(w) || norm(c.en).startsWith(w)).slice(0, 6) : [];
+  return (w ? "" : b("|", t("pickAll"), "")) + (cs.length + ct.length ? cs.map(c => b(c.country + "|" + c.city, c.city, nameOf(c.country) + (c.n ? " · " + c.n : ""))).join("") + ct.map(c => b(c.iso2 + "|", c[lang], "")).join("") : `<li class="muted">${esc(t("pickNone"))}</li>`);
+}
+function openPicker(mode){ pickMode = mode; dialog(`<div class="pk"><div class="pk-h"><h2>${esc(t("pickT"))}</h2><button class="icon-btn" type="button" data-close aria-label="${esc(t("close"))}">✕</button></div><label class="sr-only" for="pk-q">${esc(t("pickPh"))}</label><input id="pk-q" type="text" placeholder="${esc(t("pickPh"))}" autocomplete="off" data-pkq><ul id="pk-l">${pickList("")}</ul></div>`); $("pk-q").focus(); }
+document.addEventListener("input", e => { if (e.target.dataset && e.target.dataset.pkq !== undefined) $("pk-l").innerHTML = pickList(e.target.value); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "pk-q") { const b = document.querySelector("#pk-l button"); if (b) b.click(); } });
+const samePlace = (a, b) => a.country === b.country && (a.city || "") === (b.city || "");
+const browseBar = () => samePlace(place, pref) ? "" : `<div class="bbar"><div class="wrap"><span>${esc(fmt(t("exploring"), {place: placeName(place)}))}</span>${pref.country ? `<button type="button" data-place="${esc(pref.country + "|" + pref.city)}">${esc(fmt(t("backTo"), {place: pref.city || nameOf(pref.country)}))}</button>` : ""}${place.country ? `<button type="button" data-mine>${esc(t("makeMine"))}</button>` : ""}</div></div>`;
+
+// --- views ----------------------------------------------------------------------------------
 
 function vNeed(k){
   const n = NEEDS[k]; if (!n) return vHome();
@@ -356,44 +489,21 @@ function vNeed(k){
   const res = resFor(k, p).slice(0, 8);
   return `<div class="wrap"><section class="hero"><div class="kick"><a href="#home">← ${esc(t("navHome"))}</a> · ${esc(placeName(p))}</div><h1 class="big">${esc(t("n_" + k))}</h1></section>
   ${k === "immigration" ? `<div class="risk">${esc(t("r_blocked"))}</div>` : ""}
-  ${guides.length ? `<section class="sec">${secH(t("guide") + "s", null)}<ul class="list">${guides.slice(0, 12).map(guideItem).join("")}</ul></section>` : ""}
-  ${n.biz.length || n.orgs.length ? `<section class="sec">${secH(t("nearYou"), "#find")}${catGrid([...bizGrid(n.biz, p), ...orgGrid(n.orgs, p)])}${(() => { const real = realIn(p, x => (x.kind === "biz" && n.biz.includes(x.cat)) || (x.kind === "org" && n.orgs.includes(x.type))); return real.length ? `<ul class="list">${rows(real)}</ul>` : emptyBox(t("dirEmpty"), t("dirEmptyP"), n.biz.length ? submitBtn("business", t("listBiz"), true) : submitBtn("organization", t("addOrg"), true)); })()}</section>` : ""}
+  ${guides.length ? `<section class="sec">${secH(t("guide") + "s", null)}<ul class="list guides">${guides.slice(0, 12).map(guideItem).join("")}</ul></section>` : ""}
+  ${n.biz.length || n.orgs.length ? `<section class="sec">${secH(t("nearYou"), "#find")}${catGrid([...bizGrid(n.biz, p), ...orgGrid(n.orgs, p)])}${(() => { const real = realIn(p, x => (x.kind === "biz" && n.biz.includes(x.cat)) || (x.kind === "org" && n.orgs.includes(x.type))); return real.length ? `<ul class="cards">${rows(real)}</ul>` : emptyBox(t("dirEmpty"), t("dirEmptyP"), n.biz.length ? submitBtn("business", t("listBiz"), true) : submitBtn("organization", t("addOrg"), true)); })()}</section>` : ""}
   ${n.opps.includes("employment") ? `<section class="sec">${secH(t("jobs"), "#opportunities/employment")}${jobsBlock(p, 6)}</section>` : ""}
   ${n.opps.length || n.events ? `<section class="sec">${secH(n.events && !n.opps.length ? t("commT") : t("oppT"), n.opps.length ? "#opportunities" : "#community")}${n.opps.length ? oppBox() : emptyBox(t("commEmpty"), t("commEmptyP"), submitBtn("event", t("addEvent"), true))}</section>` : ""}
   ${ex.length ? `<ul class="list">${ex.map(exItem).join("")}</ul>` : ""}
   ${k === "housing" ? `<div class="risk">${esc(t("r_housing"))}</div>` : ""}
-  ${res.length ? `<section class="sec">${secH(t("resT"), null)}<ul class="list">${res.map(resItem).join("")}</ul></section>` : ""}</div>`;
+  ${res.length ? `<section class="sec">${secH(t("resT"), null)}<ul class="list guides">${res.map(resItem).join("")}</ul></section>` : ""}</div>`;
 }
 
-function vExplore(){
-  const p = place, PACKS = ["settling","banking","housing","transport","driving","health","education","work","business","community","government","culture"];
-  const own = p.country ? ARTICLES.filter(a => specific(a, p)) : [];
-  const covered = PACKS.filter(k => own.some(a => a.pack === k));
-  const opts = list => list.slice().sort((a, b) => a[lang].localeCompare(b[lang], lang)).map(c => `<option value="${c.iso2}"${c.iso2 === p.country ? " selected" : ""}>${esc(c[lang])}</option>`).join("");
-  const cities = [...new Set(ARTICLES.filter(a => a.country === p.country && a.city).map(a => a.city).concat(LISTINGS.filter(x => x.country === p.country).map(x => x.city), examples().filter(x => x.country === p.country).map(x => x.city)))].sort();
-  return `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("exploreT"))}</h1><p class="lede">${esc(t("exploreP"))}</p>
-  <form class="sub" data-place><div class="f row"><div><label for="pl-c">${esc(t("country"))}</label><select id="pl-c" name="country"><option value="">${esc(t("everywhere"))}</option><optgroup label="Africa">${opts(AFRICA)}</optgroup><optgroup label="Diaspora">${opts(PRIORITY.concat(OTHER))}</optgroup></select></div>
-  <div><label for="pl-city">${esc(t("city"))}</label><input id="pl-city" name="city" type="text" list="pl-cities" value="${esc(p.city)}"><datalist id="pl-cities">${cities.map(c => `<option value="${esc(c)}">`).join("")}</datalist></div></div>
-  <div class="btns"><button class="btn solid" type="submit">${esc(t("apply"))}</button>${p.country ? `<button class="btn" type="button" data-clear-place>${esc(t("clear"))}</button>` : ""}</div></form></section>
-  ${p.country ? `<section class="sec"><div class="sec-h"><h2>${esc(placeName(p))}</h2></div><p><b>${esc(fmt(t("cov"), {k: covered.length}))}</b></p>
-  <div class="cats" style="grid-template-columns:1fr">${PACKS.map(k => { const g = own.filter(a => a.pack === k); return `<div style="border-bottom:1px solid var(--rule);padding:10px 0"><b>${esc(t("pack_" + k))}</b>${g.length ? `<ul class="list">${g.map(guideItem).join("")}</ul>` : `<div class="muted">${esc(t("packNone"))}</div>`}</div>`; }).join("")}</div></section>` : ""}
-  <section class="sec">${secH(t("nearYou"), "#find")}${catGrid(bizGrid(BIZ_CATS, p)) || emptyBox(t("dirEmpty"), t("dirEmptyP"), submitBtn("business", t("listBiz"), true))}</section>
-  <section class="sec">${secH(t("commT"), "#community")}${catGrid(orgGrid(ORG_TYPES, p)) || emptyBox(t("commEmpty"), t("commEmptyP"), submitBtn("organization", t("addOrg"), true) + submitBtn("event", t("addEvent")))}</section></div>`;
-}
 
 function cityFilter(p){
   const n = {}; LISTINGS.forEach(x => { if (x.kind === "biz") { const k = x.country + "|" + x.city; n[k] = (n[k] || 0) + 1; } });
   const cur = p.country ? Object.keys(n).find(k => { const [c, v] = k.split("|"); return p.city && inPlace({kind: "biz", country: c, city: v}, p); }) : "";
   const keys = Object.keys(n).sort((a, b) => a.split("|")[1].localeCompare(b.split("|")[1], lang));
   return `<div class="f" style="max-width:380px"><label for="f-dircity">${esc(t("cityPick"))}</label><select id="f-dircity" data-dircity>${p.country && !cur ? `<option value="keep" selected>${esc(placeName(p))}</option>` : ""}<option value="">${esc(t("cityAll"))}</option>${keys.map(k => { const [c, v] = k.split("|"); return `<option value="${esc(k)}"${k === cur ? " selected" : ""}>${esc(v + " · " + nameOf(c) + " (" + n[k] + ")")}</option>`; }).join("")}</select></div>`;
-}
-function vFind(cat){
-  const p = place, ex = examples().filter(x => x.kind === "biz" && inPlace(x, p) && (!cat || x.cat === cat));
-  return `<div class="wrap"><section class="hero"><div class="kick">${esc(placeName(p))}</div><h1 class="big">${esc(cat ? t("cat_" + cat) : t("n_services"))}</h1></section>
-  <div class="chips" role="group">${["", ...BIZ_CATS].map(c => `<button type="button" data-go="#find${c ? "/" + c : ""}" aria-pressed="${(c || "") === (cat || "")}">${esc(c ? t("cat_" + c) : t("seeAll"))}</button>`).join("")}</div>
-  ${cityFilter(p)}${cat && REGULATED.has(cat) ? `<div class="risk">${esc(t("regulated"))}</div>` : ""}
-  ${(() => { const real = realIn(p, x => x.kind === "biz" && (!cat || x.cat === cat)); return `<p class="muted">${esc(countLine(real))}${ex.length ? " · " + esc(fmt(t("exN"), {n: ex.length})) : ""}</p>` + (real.length ? `<ul class="list">${rows(real)}</ul><div class="btns" style="margin:12px 0">${submitBtn("business", t("listBiz"))}</div>` : emptyBox(t("dirEmpty"), t("dirEmptyP"), submitBtn("business", t("listBiz"), true))); })()}
-  ${ex.length ? `<ul class="list">${ex.map(exItem).join("")}</ul>` : ""}</div>`;
 }
 
 function vListing(id){
@@ -428,7 +538,7 @@ function vJob(x){
 }
 
 function vBiz(id){
-  const x = LISTINGS.find(l => l.id === id && (l.kind !== "job" || l.expires >= TODAY));
+  const x = LISTINGS.find(l => l.id === id && ((l.kind !== "job" && l.kind !== "opp") || l.expires >= TODAY));
   if (x && x.kind === "job") return vJob(x);
   if (!x) return `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("dirEmpty"))}</h1></section></div>`;
   const msg = encodeURIComponent(t("greet")), c = x.contact || {};
@@ -437,40 +547,22 @@ function vBiz(id){
     c.website && btn("website", c.website), isPub(x) && x.address && `<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.name + ", " + x.address)}" target="_blank" rel="noopener noreferrer">${esc(t("onMap"))}</a>`, c.instagram && btn("instagram", c.instagram), c.facebook && btn("facebook", c.facebook)].filter(Boolean).join("");
   const services = ltx(x, "services");
   const evLine = x.kind === "event" ? `<p class="lede" style="font-weight:700">${esc(fmtDate(x.date))}${x.time ? " · " + esc(x.time) : ""} · ${esc(x.venue)}</p><p><b>${esc(t("f_org"))}:</b> ${esc(x.org)}${x.price ? ` · <b>${esc(t("f_price").split(" (")[0])}:</b> ${esc(x.price)}` : ""}</p>${x.link ? `<p><a class="btn tc" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${esc(t("f_link").split(" ")[0])} ↗</a></p>` : ""}` : "";
-  return `<div class="wrap"><article class="art"><div class="kick"><a href="${x.kind === "biz" ? "#find/" + x.cat : "#community" + (x.kind === "org" ? "/" + x.type : "")}">← ${esc(x.kind === "biz" ? t("cat_" + x.cat) : x.kind === "event" ? t("ev_" + x.type) : t("org_" + x.type))}</a></div>
-  ${avatar(x)}<h1>${esc(x.name)}</h1>${evLine}<p class="lede">${esc(ltx(x, "desc"))}</p>
+  return `<div class="wrap"><article class="art"><div class="kick"><a href="${x.kind === "biz" ? "#find/" + x.cat : x.kind === "opp" ? "#opportunities/" + x.type : "#community" + (x.kind === "org" ? "/" + x.type : "")}">← ${esc(x.kind === "biz" ? t("cat_" + x.cat) : x.kind === "opp" ? t("opp_" + x.type) : x.kind === "event" ? t("ev_" + x.type) : t("org_" + x.type))}</a></div>
+  <div class="prof c-${x.cat || ""}">${avatar(x)}<h1>${esc(x.name)}</h1></div>${evLine}${x.kind === "opp" ? `<p><b>${esc(fmt(t("endsOn"), {date: fmtDate(x.expires)}))}</b></p>${[["f_elig", x.elig], ["f_comp", x.comp], ["f_apply", x.apply]].filter(r => r[1]).map(r => `<p><b>${esc(t(r[0]))}:</b> ${/^https:\/\//.test(r[1]) ? `<a href="${esc(r[1])}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">${esc(r[1])}</a>` : esc(r[1])}</p>`).join("")}` : ""}<p class="lede">${esc(ltx(x, "desc"))}</p>
   <div class="meta"><span>${esc([x.area || x.city, nameOf(x.country)].join(", "))}</span><span class="lab">${esc(mark(x))}</span></div>
   ${buttons ? `<h2 style="font-size:19px;margin-top:18px">${esc(t("contactT"))}</h2><div class="btns" style="margin:8px 0 14px">${buttons}</div>` : ""}
   <div class="btns">${saveBtn("listing", x.id)}<button class="btn" type="button" data-share>${esc(t("share"))}</button></div>
   ${services && services.length ? `<h2 style="font-size:19px;margin-top:18px">${esc(t("services"))}</h2><ul>${services.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
   ${x.address ? `<p><b>${esc(t("address"))}:</b> ${esc(x.address)}</p>` : ""}${x.langs ? `<p><b>${esc(t("languages"))}:</b> ${esc(x.langs)}</p>` : ""}${isRaw(x) && REGULATED.has(x.cat) ? `<div class="risk">${esc(t("rawReg"))}</div>` : ""}${ltx(x, "hours") ? `<p><b>${esc(t("hours"))}:</b> ${esc(ltx(x, "hours"))}</p>` : ""}${x.licence ? `<p><b>${esc(t("quals"))}:</b> ${esc(x.licence)}</p>` : ""}
-  ${isPub(x) ? `<div class="note" style="margin-top:18px"><b>${esc(t("k_claim"))}</b><p style="margin:6px 0 10px">${esc(t("claimP"))}</p><div class="btns"><a class="btn solid" href="#claim/${esc(x.id)}">${esc(t("claimBtn"))}</a><a class="btn" href="#submit/correction">${esc(t("reportWrong"))}</a></div></div>` : ""}
+  ${isPub(x) ? `<div class="note" style="margin-top:18px"><b>${esc(t("k_claim"))}</b><p style="margin:6px 0 10px">${esc(t("claimP"))}</p><div class="btns"><a class="btn solid" href="#claim/${esc(x.id)}">${esc(t("claimBtn"))}</a><a class="btn" href="#submit/correction">${esc(t("reportWrong"))}</a></div></div>` : ""}${x.kind === "biz" ? `<div class="panel" style="margin-top:12px"><div><h3>${esc(t("emplH"))}</h3><p>${esc(t("hireP"))}</p><a class="btn" href="#submit/job/${esc(x.id)}">${esc(t("postJob"))}</a></div></div>` : ""}
   <p class="muted">${esc(fmt(t(["screenedOn", "publicOn", "rawOn"][lvl(x)]), {date: fmtDate(x.added_on || x.checked_on || x.screened_on)}))} <a href="#submit/correction" style="text-decoration:underline">${esc(t(isPub(x) ? "publicOwner" : "k_correction"))}</a></p></article></div>`;
 }
 
-function vOpps(type){
-  const p = place, ex = examples().filter(x => x.kind === "opp" && inPlace(x, p) && (!type || x.type === type));
-  return `<div class="wrap"><section class="hero"><div class="kick">${esc(placeName(p))}</div><h1 class="big">${esc(type ? t("opp_" + type) : t("oppT"))}</h1></section>
-  <div class="chips" role="group">${["", ...OPP_TYPES].map(c => `<button type="button" data-go="#opportunities${c ? "/" + c : ""}" aria-pressed="${(c || "") === (type || "")}">${esc(c ? t("opp_" + c) : t("seeAll"))}</button>`).join("")}</div>
-  ${type === "space" ? `<div class="risk">${esc(t("r_housing"))}</div>` : ""}
-  ${!type || type === "employment" ? `<section class="sec">${secH(t("jobs"), null)}${jobsBlock(p)}</section>` : ""}
-  ${type !== "employment" ? oppBox() : ""}
-  ${ex.length ? `<ul class="list">${ex.map(exItem).join("")}</ul>` : ""}
-  <section class="sec">${secH(t("guide") + "s", null)}<ul class="list">${guidesFor(p, a => ({"": ["work","business"], employment:["work"], scholarship:["education"], training:["education"], mentorship:["education"], request:["community"]}[type || ""] || ["business"]).includes(a.pack) && !/school-(enrollment|quebec)/.test(a.slug)).slice(0, 6).map(guideItem).join("")}</ul></section></div>`;
-}
 
-function vCommunity(type){
-  const p = place, ex = examples().filter(x => (x.kind === "org" || x.kind === "event") && inPlace(x, p) && (!type || x.type === type));
-  return `<div class="wrap"><section class="hero"><div class="kick">${esc(placeName(p))}</div><h1 class="big">${esc(type ? t("org_" + type) : t("commT"))}</h1></section>
-  <div class="chips" role="group">${["", ...ORG_TYPES].map(c => `<button type="button" data-go="#community${c ? "/" + c : ""}" aria-pressed="${(c || "") === (type || "")}">${esc(c ? t("org_" + c) : t("seeAll"))}</button>`).join("")}</div>
-  ${(() => { const real = realIn(p, x => (x.kind === "org" && (!type || x.type === type)) || (!type && x.kind === "event")).sort((a, b) => (a.kind === "event" ? 0 : 1) - (b.kind === "event" ? 0 : 1) || String(a.date || "").localeCompare(String(b.date || ""))); return real.length ? `<ul class="list">${real.map(realItem).join("")}</ul><div class="btns" style="margin:12px 0">${submitBtn("organization", t("addOrg"))}${submitBtn("event", t("addEvent"))}</div>` : emptyBox(t("commEmpty"), t("commEmptyP"), submitBtn("organization", t("addOrg"), true) + submitBtn("event", t("addEvent"))); })()}
-  ${ex.length ? `<ul class="list">${ex.map(exItem).join("")}</ul>` : ""}
-  <section class="sec">${secH(t("guide") + "s", null)}<ul class="list">${guidesFor(p, a => a.pack === "community" || a.section === "stories").slice(0, 6).map(guideItem).join("")}</ul></section></div>`;
-}
 
 function vPlay(){
   const items = ARTICLES.filter(a => a.section === "play" || a.section === "stories" || a.format === "explainer");
-  return `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("playT"))}</h1><p class="lede">${esc(t("playP"))}</p></section><ul class="list">${items.map(guideItem).join("")}</ul></div>`;
+  return `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("playT"))}</h1><p class="lede">${esc(t("playP"))}</p></section><ul class="list guides">${items.map(guideItem).join("")}</ul></div>`;
 }
 
 // universal search: one query across guides, resources, listings, organizations, opportunities, events
@@ -496,14 +588,14 @@ function vSearch(q){
   const hit = x => content.length && content.every(w => f(x.name).includes(w)) ? 1 : 0;
   const cat = Object.keys(INTENT).find(k => INTENT[k].test(f(q))), org = Object.keys(ORG_INTENT).find(k => ORG_INTENT[k].test(f(q)));
   const intent = cat || org ? `<div class="empty" style="border-color:#1f4f7a"><b>${esc(fmt(t("intentBiz"), {cat: cat ? t("cat_" + cat).toLowerCase() : t("org_" + org).toLowerCase(), where: qp.country ? fmt(t("inWhere"), {place: placeName(qp)}) : ""}))}</b><p>${esc(countLine(realIn(qp, x => (cat && x.cat === cat) || (org && x.type === org))))} · ${esc(t("dirEmptyP"))}</p><div class="btns"><a class="btn solid" href="${cat ? "#find/" + cat : "#community/" + org}" data-setplace="${qp.country || ""}|${qp.city || ""}">${esc(cat ? t("cat_" + cat) : t("org_" + org))} →</a></div></div>` : "";
-  const group = (title, items) => items ? `<section class="sec">${secH(title, null)}<ul class="list">${items}</ul></section>` : "";
+  const group = (title, items) => items ? `<section class="sec">${secH(title, null)}<ul class="list guides">${items}</ul></section>` : "";
   const jobIntent = jobQ ? `<div class="empty" style="border-color:#1f4f7a"><b>${esc(t("jobs"))}${qp.country ? " · " + esc(placeName(qp)) : ""}</b><p>${esc(t("jobsEmptyP"))}</p><div class="btns"><a class="btn solid" href="#opportunities/employment" data-setplace="${qp.country || ""}|${qp.city || ""}">${esc(t("jobs"))} →</a>${submitBtn("job", t("postJob"))}</div></div>` : "";
   const none = !guides.length && !res.length && !ex.length && !intent && !jobIntent && !real.length;
   return `<div class="wrap"><section class="hero"><h1 class="big" style="font-size:30px">${esc(t("searchT"))}</h1>
   <form class="search" role="search" data-search><label class="sr-only" for="q-s">${esc(t("searchAria"))}</label><input id="q-s" name="q" type="search" value="${esc(q)}" placeholder="${esc(t("searchPh"))}" autocomplete="off"><button type="submit" aria-label="${esc(t("searchAria"))}">→</button></form></section>
   ${q ? `<p><b>${esc(fmt(t("resultsFor"), {q}))}</b>${cityHit ? ` · ${esc(placeName(qp))}` : ""}</p>` : `<p class="muted">${esc(t("searchHint"))}</p>`}
   ${q && none ? `<p>${esc(fmt(t("noResults"), {q}))}</p>` : ""}${intent}${jobIntent}
-  ${group(t("nearYou"), rows(real, hit))}
+  ${real.length ? `<section class="sec">${secH(t("nearYou"), null)}<ul class="cards">${rows(real, hit)}</ul></section>` : ""}
   ${group(t("guide") + "s", guides.slice(0, 12).map(guideItem).join(""))}
   ${group(t("illusFlag"), ex.map(exItem).join(""))}
   ${group(t("resT"), res.map(resItem).join(""))}
@@ -539,7 +631,7 @@ function vGuide(slug){
   <div class="btns">${saveBtn("guide", a.slug)}<button class="btn" type="button" data-share>${esc(t("share"))}</button>${a.watchUrl ? `<a class="btn tc" href="${esc(a.watchUrl)}" target="_blank" rel="noopener noreferrer">${esc(t("watch"))} ↗</a>` : ""}</div>
   <div class="note">${esc(fmt(t("changeNote"), {date: fmtDate(a.checked)}))}</div>
   ${x ? `<div class="body">${md(x.body, slug)}</div>${x.disclaimer ? `<p class="muted">${esc(x.disclaimer)}</p>` : ""}
-  <h2 style="font-size:20px;margin-top:22px" id="src">${esc(t("sourcesT"))}</h2><ol class="srcs">${full.sources.map(s => `<li id="src-${s.n || ""}">${/^https?:\/\/(www\.)?apme\.cm\//.test(s.url) ? `${esc(lang === "fr" ? (s.title_fr || s.label_fr || s.title || s.url) : (s.title_en || s.label_en || s.title || s.url))} ↗ <small class="muted">(${esc(t("heldSrc"))})</small>` : `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(lang === "fr" ? (s.title_fr || s.label_fr || s.title || s.url) : (s.title_en || s.label_en || s.title || s.url))} ↗</a>`} <span class="muted">${esc(s.organization || s.publisher || "")}</span></li>`).join("")}</ol>` : `<p class="loading muted">${esc(t("loading"))}</p>`}
+  <h2 style="font-size:20px;margin-top:22px" id="src">${esc(t("sourcesT"))}</h2><ol class="srcs">${full.sources.map(s => `<li id="src-${s.n || ""}">${/^https?:\/\/([\w-]+\.)*(apme\.cm|douanes-senegal\.com)\//.test(s.url) ? `${esc(lang === "fr" ? (s.title_fr || s.label_fr || s.title || s.url) : (s.title_en || s.label_en || s.title || s.url))} ↗ <small class="muted">(${esc(t("heldSrc"))})</small>` : `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(lang === "fr" ? (s.title_fr || s.label_fr || s.title || s.url) : (s.title_en || s.label_en || s.title || s.url))} ↗</a>`} <span class="muted">${esc(s.organization || s.publisher || "")}</span></li>`).join("")}</ol>` : `<p class="loading muted">${esc(t("loading"))}</p>`}
   </article></div>`;
 }
 
@@ -556,7 +648,7 @@ function vMe(flash){
     <fieldset class="f"><legend>${esc(t("situations"))}</legend><div class="situ">${["newcomer","student","entrepreneur","jobseeker","professional","returning","established"].map(s => `<label><input type="radio" name="situation" value="${s}"${me.situation === s ? " checked" : ""}>${esc(t("s_" + s))}</label>`).join("")}</div></fieldset>
     <div class="btns"><button class="btn solid" type="submit">${esc(t("savePrefs"))}</button><button class="btn" type="button" data-forget>${esc(t("resetPrefs"))}</button></div>
   </form>
-  <section class="sec">${secH(t("savedT"), null)}${savedHtml ? `<ul class="list">${savedHtml}</ul>` : `<p class="muted">${esc(t("savedNone"))}</p>`}</section>
+  <section class="sec">${secH(t("savedT"), null)}${savedHtml ? `<ul class="cards guides">${savedHtml}</ul>` : `<p class="muted">${esc(t("savedNone"))}</p>`}</section>
   <section class="sec" id="my-subs"${LIVE ? " hidden" : ""}>${secH(t("subsT"), null)}${subs.length ? `<ul class="list">${subs.slice().reverse().map(s => `<li class="item"><span class="type opp">${esc(t("k_" + s.kind))}</span><b>${esc(s.title)}</b><span class="meta"><span class="lab">${esc(t("pending"))}</span><span>${esc(fmtDate(s.on))}</span><span>${esc(t("previewOnly"))}</span></span></li>`).join("")}</ul>` : `<p class="muted">${esc(t("subsNone"))}</p>`}
   <div class="btns">${["business","organization","event","opportunity","request"].map(k => submitBtn(k, t("k_" + k))).join("")}</div></section></div>`;
 }
@@ -567,9 +659,9 @@ function field(name, label, type, opt){
   const req = opt.req ? ` required aria-required="true"` : "";
   const lab = `<label for="f-${name}">${esc(label)}${opt.req ? " *" : ""}${opt.private ? ` <span class="private">${esc(t("privTag"))}</span>` : ""}</label>`;
   const help = opt.help ? `<small>${esc(opt.help)}</small>` : "";
-  if (type === "select") return `<div class="f">${lab}<select id="f-${name}" name="${name}"${req}><option value=""></option>${opt.options.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("")}</select>${help}</div>`;
+  if (type === "select") return `<div class="f">${lab}<select id="f-${name}" name="${name}"${req}><option value=""></option>${opt.options.map(([v, l]) => `<option value="${v}"${v === opt.value ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>${help}</div>`;
   if (type === "textarea") return `<div class="f">${lab}<textarea id="f-${name}" name="${name}" maxlength="${opt.max || 2000}"${req}></textarea>${help}</div>`;
-  return `<div class="f">${lab}<input id="f-${name}" name="${name}" type="${type}"${opt.min ? ` min="${opt.min}"` : ""}${opt.maxd ? ` max="${opt.maxd}"` : ""}${type === "url" ? ` pattern="https://.*" placeholder="https://"` : ""}${req}>${help}</div>`;
+  return `<div class="f">${lab}<input id="f-${name}" name="${name}" type="${type}"${opt.value ? ` value="${esc(opt.value)}"` : ""}${opt.list ? ` list="dl-${name}"` : ""}${type === "number" ? ` min="0" step="any" inputmode="decimal"` : ""}${opt.min ? ` min="${opt.min}"` : ""}${opt.maxd ? ` max="${opt.maxd}"` : ""}${type === "url" ? ` pattern="https://.*" placeholder="https://"` : ""}${req}>${opt.list ? `<datalist id="dl-${name}">${[...new Set(opt.list)].map(v => `<option value="${esc(v)}">`).join("")}</datalist>` : ""}${help}</div>`;
 }
 const countrySel = () => ALL.slice().sort((a, b) => a[lang].localeCompare(b[lang], lang)).map(c => [c.iso2, c[lang]]);
 const check = (name, label) => `<label class="chk"><input type="checkbox" name="${name}" required> <span>${esc(label)} *</span></label>`;
@@ -577,20 +669,23 @@ const check = (name, label) => `<label class="chk"><input type="checkbox" name="
 // submission waits privately in the founder's Netlify account; nothing is public until he approves it
 // and the public fields are published (tools/listing_from_submission.py). Private fields never reach
 // the public site or the repository.
-const PILOT = ["job", "business", "organization", "event", "correction", "claim"];
-const PILOT_CITIES = ["Montréal", "Laval"];
+Object.assign(T.en, {askConsent:"Publish my first name, my city and my question. My email stays private and is used only to send me replies. I can ask to remove the question at any time.", oppConsent:"I may publish this opportunity, and I allow My African Network to show the parts that are not marked private. I can ask to correct or remove it at any time.", replyConsent:"Pass my message and my email to the person who asked."});
+Object.assign(T.fr, {askConsent:"Publiez mon prénom, ma ville et ma question. Mon courriel reste privé et sert uniquement à m’envoyer les réponses. Je peux demander le retrait de la question à tout moment.", oppConsent:"J’ai le droit de publier cette opportunité et j’autorise My African Network à afficher ce qui n’est pas marqué privé. Je peux demander sa correction ou son retrait à tout moment.", replyConsent:"Transmettez mon message et mon courriel à la personne qui a posé la question."});
+const BLOCKED = /\b(visas?|immigration guarantee|garanti|loans?|prets?|invest(ment)? return|rendement|money transfer|transfert d.argent|donations?|fundrais\w*|cagnotte|crypto|forex)\b/;
+const PILOT = ["job", "business", "organization", "event", "correction", "claim", "opportunity", "request", "alert", "reply"];
 function vClaim(id){
   const x = LISTINGS.find(l => l.id === id && l.kind === "biz" && isPub(l));
   return x ? vSubmit("claim", x) : `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("k_claim"))}</h1><p class="lede">${esc(t("claimUnknown"))}</p><div class="btns" style="margin-top:16px"><a class="btn solid" href="#find">${esc(t("navExplore"))}</a></div></section></div>`;
 }
-function vSubmit(kind, claimed){
+function vSubmit(kind, claimed, param){
+  const now = place_();
   if (kind === "claim" && !claimed) return vClaim("");
   const open = k => !LIVE || PILOT.includes(k);
-  if (!kind) return `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("addT"))}</h1><p class="lede">${esc(t("addP"))}</p>${LIVE ? `<p class="muted">${esc(t("pilotNote"))}</p>` : ""}</section><ul class="list">${["job","business","organization","event","opportunity","request"].map(k => `<li><a class="item" href="#submit/${k}"><b>${esc(t("k_" + k))} →</b><span class="meta">${esc(t("kp_" + k))}${open(k) ? "" : " · " + esc(t("later"))}</span></a></li>`).join("")}</ul>
+  if (!kind) return `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("addT"))}</h1><p class="lede">${esc(t("addP"))}</p>${LIVE ? `<p class="muted">${esc(t("pilotNote"))}</p>` : ""}</section><ul class="list guides">${["job","business","event","request","opportunity","organization"].map(k => `<li><a class="item" href="#submit/${k}"><b>${esc(t("k_" + k))} →</b><span class="meta">${esc(t("kp_" + k))}${open(k) ? "" : " · " + esc(t("later"))}</span></a></li>`).join("")}</ul>
     <p style="margin-top:18px"><a class="btn" href="#submit/correction">${esc(t("k_correction"))}</a></p></div>`;
   const C = countrySel();
-  const place = LIVE && PILOT.includes(kind) ? field("city", t("f_city"), "select", {req: 1, options: PILOT_CITIES.map(c => [c, c])}) + `<input type="hidden" name="country" value="CA">`
-    : field("country", t("f_country"), "select", {req: 1, options: C}) + field("city", t("f_city"), "text", {req: kind !== "request"});
+  const at = kind === "job" && param ? (LISTINGS.find(l => l.id === param) || {}) : now;
+  const place = field("country", t("f_country"), "select", {req: kind !== "alert", options: C, value: at.country}) + field("city", t("f_city"), "text", {req: kind !== "alert", value: at.city, list: CITIES.map(c => c.city)});
   const common = place;
   const contacts = field("whatsapp", t("f_whatsapp"), "tel", {help: t("f_intl")}) + field("phone", t("f_phone"), "tel", {help: t("f_intl")}) + field("email_public", t("f_email"), "email")
     + field("website", t("f_site"), "url") + field("instagram", "Instagram", "url") + field("facebook", "Facebook", "url");
@@ -599,6 +694,7 @@ function vSubmit(kind, claimed){
     + field("owner_name", t("f_ownerName"), "text", {req: 1, private: 1}) + field("owner_role", t("f_ownerRole"), "text", {private: 1}) + field("owner_email", t("f_contact"), "email", {req: 1, private: 1}) + field("owner_phone", t("f_ownerPhone"), "tel", {private: 1})
     + (reg ? field(reg, t("f_" + reg), "text", {private: 1, help: t("f_" + reg + "Help")}) : "") + field("heard", t("f_heard"), "text", {private: 1});
   const consent = `<div class="note" style="font-size:14.5px"><b>${esc(t("consentT"))}</b><br>${esc(t("consentText"))}</div><input type="hidden" name="consent_version" value="pilot-2026-12-22-${lang}"><label class="chk"><input type="checkbox" name="consent" value="yes" required> <span>${esc(t("f_consent"))} *</span></label>`;
+  const consentOf = k => `<input type="hidden" name="consent_version" value="${k}-2026-12-22-${lang}"><label class="chk"><input type="checkbox" name="consent" value="yes" required> <span>${esc(t(k))} *</span></label>`;
   let body = "";
   if (kind === "business") body = field("name", t("f_name"), "text", {req: 1}) + field("category", t("f_category"), "select", {req: 1, options: BIZ_CATS.filter(c => c !== "realestate" && c !== "health").map(c => [c, t("cat_" + c)])})
     + `<div id="reg-note" hidden><div class="risk">${esc(t("r_quals"))}</div>${field("licence", t("f_quals"), "text", {help: t("regulated")})}</div>`
@@ -612,9 +708,9 @@ function vSubmit(kind, claimed){
     + `<div class="f row"><div>${field("date", t("f_date"), "date", {req: 1, min: TODAY})}</div><div>${field("time", t("f_time"), "time")}</div></div>` + place + field("venue", t("f_venue"), "text", {req: 1})
     + field("desc", t("f_desc"), "textarea", {req: 1, max: 600}) + field("price", t("f_price"), "text") + field("link", t("f_link"), "url") + field("langs", t("f_langs"), "text")
     + privateBlock(null) + consent;
-  if (kind === "job") body = field("name", t("f_jobTitle"), "text", {req: 1}) + field("employer", t("f_employer"), "text", {req: 1}) + field("jobtype", t("f_jobtype"), "select", {req: 1, options: JOB_TYPES.map(c => [c, t("jt_" + c)])})
-    + field("city", t("f_city"), "select", {req: 1, options: JOB_CITIES.map(c => [c[0], c[0] + " · " + nameOf(c[1])]), help: t("f_frHint")}) + `<input type="hidden" name="country" value="">` + field("area", t("f_area"), "text")
-    + field("pay", t("f_pay"), "text", {req: 1, help: t("f_payHelp")}) + field("schedule", t("f_schedule"), "text") + field("langs_req", t("f_langsReq"), "text", {help: t("f_langsReqHelp")}) + field("langs_plus", t("f_langsPlus"), "text")
+  if (kind === "job") body = field("name", t("f_jobTitle"), "text", {req: 1}) + field("employer", t("f_employer"), "text", {req: 1, value: at.kind === "biz" ? at.name : ""}) + field("jobtype", t("f_jobtype"), "select", {req: 1, options: JOB_TYPES.map(c => [c, t("jt_" + c)])})
+    + field("industry", t("f_industry"), "select", {req: 1, options: INDS.map(k => [k, t("i_" + k)])}) + field("experience", t("f_exp"), "select", {req: 1, options: EXPS.map(k => [k, t("x_" + k)])}) + place + `<small class="muted">${esc(t("f_frHint"))}</small>` + field("area", t("f_area"), "text")
+    + field("pay", t("f_pay"), "text", {req: 1, help: t("f_payHelp")}) + `<div class="f row"><div>${field("pay_min", t("f_paymin"), "number", {help: t("f_paymin_h")})}</div><div>${field("pay_per", t("f_payper"), "select", {options: Object.keys(PER).map(k => [k, t("per_" + k)])})}</div></div>` + field("schedule", t("f_schedule"), "text") + field("langs_req", t("f_langsReq"), "text", {help: t("f_langsReqHelp")}) + field("langs_plus", t("f_langsPlus"), "text")
     + field("desc", t("f_jobDesc"), "textarea", {req: 1, max: 2000})
     + `<h2 style="font-size:19px;margin:22px 0 4px">${esc(t("f_applyT"))}</h2><p class="muted" style="margin:0">${esc(t("f_applyP"))}</p>` + field("whatsapp", t("f_whatsapp"), "tel", {help: t("f_intl")}) + field("phone", t("f_phone"), "tel", {help: t("f_intl")}) + field("email_public", t("f_email"), "email") + field("link", t("f_applyLink"), "url")
     + field("expiry", t("f_jobExpiry"), "date", {req: 1, min: TODAY, maxd: new Date(Date.now() + 60 * 864e5).toISOString().slice(0, 10), help: t("f_jobExpiryHelp")})
@@ -626,14 +722,17 @@ function vSubmit(kind, claimed){
     + field("proof", t("f_proof"), "select", {req: 1, options: [["phone", t("pf_phone")], ["email", t("pf_email")], ["site", t("pf_site")], ["other", t("pf_other")]]}) + `<div class="note" style="font-size:14.5px">${esc(t("claimHow"))}</div>`
     + field("details", t("f_changes"), "textarea", {max: 1500, help: t("f_changesHelp")}) + `<label class="chk"><input type="checkbox" name="logo" value="yes"> <span>${esc(t("f_logoOk"))}</span></label>`
     + privateBlock(null) + check("owner", t("f_owner")) + consent;
-  if (kind === "opportunity") body = `<div class="risk">${esc(t("r_blocked"))}</div>` + field("type", t("f_type"), "select", {req: 1, options: OPP_TYPES.filter(x => x !== "request").map(c => [c, t("opp_" + c)])}) + field("name", t("f_title"), "text", {req: 1}) + field("desc", t("f_desc"), "textarea", {req: 1}) + common
-    + field("elig", t("f_elig"), "text") + field("comp", t("f_comp"), "text") + field("apply", t("f_apply"), "text", {req: 1}) + field("expiry", t("f_expiry"), "date", {req: 1, min: TODAY}) + field("contact", t("f_contact"), "email", {req: 1, private: 1}) + check("nondisc", t("f_nondisc")) + check("accurate", t("f_accurate"));
-  if (kind === "request") body = field("name", t("f_need"), "text", {req: 1}) + field("type", t("f_category"), "select", {req: 1, options: [...BIZ_CATS.map(c => ["biz-" + c, t("cat_" + c)]), ...ORG_TYPES.map(c => ["org-" + c, t("org_" + c)]), ["mentorship", t("opp_mentorship")], ["space", t("opp_space")]]}) + field("desc", t("f_desc"), "textarea", {req: 1, max: 1000}) + common
-    + field("expiry", t("f_expiry"), "date", {req: 1, min: TODAY}) + field("contact", t("f_contact"), "email", {req: 1, private: 1}) + `<div class="risk">${esc(t("r_blocked"))}</div>` + check("nondisc", t("f_nondisc")) + check("accurate", t("f_accurate"));
+  if (kind === "opportunity") body = `<div class="risk">${esc(t("r_blocked"))}</div>` + field("type", t("f_type"), "select", {req: 1, options: OPP_OPEN.map(c => [c, t("opp_" + c)]), value: param}) + field("name", t("f_title"), "text", {req: 1}) + field("desc", t("f_desc"), "textarea", {req: 1}) + common
+    + field("elig", t("f_elig"), "text") + field("comp", t("f_comp"), "text") + field("apply", t("f_apply"), "text", {req: 1}) + field("expiry", t("f_expiry"), "date", {req: 1, min: TODAY}) + privateBlock(null) + check("nondisc", t("f_nondisc")) + check("accurate", t("f_accurate")) + consentOf("oppConsent");
+  if (kind === "request") body = field("type", t("f_kind"), "select", {req: 1, options: ASKS.map(k => [k, t("q_" + k)]), value: param}) + field("name", t("f_ask"), "text", {req: 1}) + field("desc", t("f_more"), "textarea", {req: 1, max: 1000}) + field("first", t("f_first"), "text", {req: 1}) + place
+    + field("owner_email", t("f_replyEmail"), "email", {req: 1, private: 1}) + `<div class="risk">${esc(t("r_blocked"))}</div>` + consentOf("askConsent");
+  if (kind === "alert") body = field("owner_email", t("alertEmail"), "email", {req: 1}) + field("keyword", t("j_q"), "text", {value: jf.q}) + place + field("industry", t("j_ind"), "select", {options: INDS.map(k => [k, t("i_" + k)]), value: jf.ind}) + field("jobtype", t("f_jobtype"), "select", {options: JOB_TYPES.map(k => [k, t("jt_" + k)]), value: jf.type})
+    + field("experience", t("j_exp"), "select", {options: EXPS.map(k => [k, t("x_" + k)]), value: jf.exp}) + field("langs", t("j_lang"), "text", {value: jf.lang}) + `<div class="f row"><div>${field("pay_min", t("j_min"), "number", {value: jf.min})}</div><div>${field("pay_per", t("f_payper"), "select", {options: Object.keys(PER).map(k => [k, t("per_" + k)]), value: jf.min ? jf.per : ""})}</div></div>` + consentOf("alertConsent");
+  if (kind === "reply") { const x = LISTINGS.find(l => l.id === param && l.kind === "ask"); if (!x) return vCommunity(""); body = `<input type="hidden" name="ask_id" value="${esc(x.id)}">` + field("ask", t("f_replyTo"), "text", {value: x.name}).replace("<input", "<input readonly") + field("desc", t("f_msg"), "textarea", {req: 1, max: 1500}) + field("owner_name", t("f_ownerName"), "text", {req: 1}) + field("owner_email", t("alertEmail"), "email", {req: 1}) + consentOf("replyConsent"); }
   const closed = LIVE && !PILOT.includes(kind);
-  return `<div class="wrap"><section class="hero"><div class="kick">${claimed ? `<a href="#biz/${esc(claimed.id)}">← ${esc(claimed.name)}</a>` : `<a href="#submit">← ${esc(t("addT"))}</a>`}</div><h1 class="big">${esc(t("k_" + kind))}</h1><p class="lede">${esc(kind === "correction" || kind === "claim" ? t("kp_" + kind) : kind === "job" ? t("kp_job") : t("addP"))}</p>${kind === "job" ? `<p class="muted">${esc(t("jobNote"))}</p>` : LIVE && !closed && kind !== "correction" && kind !== "claim" ? `<p class="muted">${esc(t("pilotNote"))}</p>` : ""}</section>
+  return `<div class="wrap"><section class="hero"><div class="kick">${claimed ? `<a href="#biz/${esc(claimed.id)}">← ${esc(claimed.name)}</a>` : `<a href="#submit">← ${esc(t("addT"))}</a>`}</div><h1 class="big">${esc(t("k_" + kind))}</h1><p class="lede">${esc(["correction", "claim", "opportunity", "request", "alert", "reply"].includes(kind) ? t("kp_" + kind) : kind === "job" ? t("kp_job") : t("addP"))}</p>${kind === "job" ? `<p class="muted">${esc(t("jobNote"))}</p>` : LIVE && ["business", "organization", "event"].includes(kind) ? `<p class="muted">${esc(t("pilotNote"))}</p>` : ""}</section>
   ${closed ? `<div class="empty" role="note"><b>${esc(t("closedT"))}</b><p>${esc(t("closedP"))}</p><div class="btns">${submitBtn("job", t("postJob"), true)}${submitBtn("business", t("listBiz"))}${submitBtn("event", t("addEvent"))}</div></div>` : ""}
-  <form class="sub"${closed ? " hidden" : ""} name="${LIVE ? "partner-" + kind : kind}" data-submit="${kind}" novalidate><input type="hidden" name="form-name" value="partner-${kind}"><input type="hidden" name="lang" value="${lang}"><p hidden><label>Leave empty <input name="bot-field"></label></p>${body}<p class="muted" style="font-size:13.5px">* ${esc(t("required"))}</p><div class="btns"><button class="btn solid" type="submit"${closed ? " disabled" : ""}>${esc(closed ? t("closedT") : kind === "correction" ? t("send") : kind === "claim" ? t("claimSend") : t("submit"))}</button></div><div id="form-err" class="err" role="alert"></div></form></div>`;
+  <form class="sub"${closed ? " hidden" : ""} name="${LIVE ? "partner-" + kind : kind}" data-submit="${kind}" novalidate><input type="hidden" name="form-name" value="partner-${kind}"><input type="hidden" name="lang" value="${lang}"><p hidden><label>Leave empty <input name="bot-field"></label></p>${body}<p class="muted" style="font-size:13.5px">* ${esc(t("required"))}</p><div class="btns"><button class="btn solid" type="submit"${closed ? " disabled" : ""}>${esc(closed ? t("closedT") : kind === "correction" ? t("send") : kind === "claim" ? t("claimSend") : kind === "alert" ? t("alertSend") : kind === "reply" ? t("send") : t("submit"))}</button></div><div id="form-err" class="err" role="alert"></div></form></div>`;
 }
 
 function vJourneys(){
@@ -669,18 +768,17 @@ function render(flash){
   if (LIVE && (old === "#journeys" || old.startsWith("#listing/"))) history.replaceState(null, "", "#home");
   const h = decodeURIComponent(location.hash.slice(1) || "home"), [r, a] = [h.split("/")[0], h.split("/").slice(1).join("/")];
   const views = {home: vHome, need: () => vNeed(a), explore: vExplore, find: () => vFind(a), listing: () => vListing(a), opportunities: () => vOpps(a), community: () => vCommunity(a),
-    play: vPlay, search: () => vSearch(a), guide: () => vGuide(a), biz: () => vBiz(a), me: () => vMe(flash), submit: () => vSubmit(a), claim: () => vClaim(a), journeys: vJourneys};
-  $("view").innerHTML = (views[r] || vHome)();
+    play: vPlay, search: () => vSearch(a), guide: () => vGuide(a), biz: () => vBiz(a), me: () => vMe(flash), submit: () => { const [k, ...x] = a.split("/"); return vSubmit(k, null, x.join("/")); }, reply: () => vSubmit("reply", null, a), claim: () => vClaim(a), journeys: vJourneys};
+  $("view").innerHTML = browseBar() + (views[r] || vHome)();
   const on = document.querySelector(".chips [aria-pressed=true]"); if (on) on.parentElement.scrollLeft = Math.max(0, on.offsetLeft - on.parentElement.offsetLeft - 24);
-  const nav = {need: "home", find: "explore", listing: "explore", biz: "explore", claim: "explore", guide: "home", search: "home", submit: "me", journeys: "home"}[r] || r;
+  const nav = {need: "home", find: "explore", listing: "explore", biz: "explore", claim: "explore", need: "explore", guide: "explore", play: "explore", search: "explore", reply: "community", submit: {job: "opportunities", opportunity: "opportunities", alert: "opportunities", request: "community", event: "community", organization: "community"}[a.split("/")[0]] || "me", journeys: "home"}[r] || r;
   document.querySelectorAll("[data-nav]").forEach(x => { if (x.dataset.nav === nav) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); });
   document.querySelectorAll("[data-t]").forEach(x => { x.textContent = t(x.dataset.t); });
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-  $("place-label").textContent = place.country ? placeName(place) : t("choosePlace");
-  if (LIVE) { document.querySelector(".pv .wrap").innerHTML = `<b>${esc(t("liveTag"))}</b><span>${esc(t("liveText"))}</span>`; }
-  else $("illus-toggle").textContent = illusOn ? t("illusOn") : t("illusOff");
+  $("place-label").textContent = place.country ? place.city || nameOf(place.country) : t("choosePlace");
+  if (!LIVE) $("illus-toggle").textContent = illusOn ? t("illusOn") : t("illusOff");
   document.querySelector('meta[name="description"]').content = t("metaDesc");
-  $("foot").textContent = LIVE ? t("footLive") : t("foot");
+  $("foot").innerHTML = `<p><b>My African Network</b></p><p>${esc(t("foot1"))} ${esc(t("footBeta"))}</p><div class="fl"><a href="#submit/business">${esc(t("f_add"))}</a><a href="#submit/job">${esc(t("f_job"))}</a><a href="#submit/correction">${esc(t("f_fix"))}</a></div><p>${esc(t("labels"))}</p><p><a href="https://dalaltechnologies.com" target="_blank" rel="noopener">${esc(t("madeBy"))}</a></p>`;
   document.title = (r === "guide" && ARTICLES.find(x => x.slug === a) ? tt(ARTICLES.find(x => x.slug === a)).title + " · " : r === "biz" && LISTINGS.find(x => x.id === a) ? LISTINGS.find(x => x.id === a).name + " · " : "") + (LIVE ? "My African Network — " + t("tagline") : "My African Network V2 — preview");
   const sel = $("f-category"); if (sel) sel.addEventListener("change", () => { $("reg-note").hidden = !REGULATED.has(sel.value); });
 }
@@ -688,17 +786,23 @@ addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
 
 // --- events ---------------------------------------------------------------------------------
 const go = h => { if (location.hash === h) render(); else location.hash = h; };
-function setPlace(country, city){ place = {country: country || "", city: (country && city) || ""}; store.set("adunyaa.v2.place", place); }
+function setPlace(country, city){ place = {country: country || "", city: (country && city) || ""}; pref = {...place}; store.set("adunyaa.v2.place", place); }
+const browsePlace = (country, city) => { place = {country: country || "", city: (country && city) || ""}; };
+const place_ = () => place;
 function dialog(html){ $("dlg-in").innerHTML = html; $("dlg").showModal(); }
 document.addEventListener("click", e => {
-  const el = e.target.closest("[data-lang],[data-save],[data-go],[data-preset],[data-inquiry],[data-report],[data-share],[data-close],[data-more],[data-clear-place],[data-forget],[data-setplace],#place-chip,#illus-toggle");
+  const el = e.target.closest("[data-lang],[data-save],[data-go],[data-preset],[data-inquiry],[data-report],[data-share],[data-close],[data-more],[data-clear-place],[data-forget],[data-setplace],[data-pick],[data-place],[data-mine],[data-jreset],#place-chip,#illus-toggle");
   if (!el) return;
   if (el.dataset.lang) { lang = el.dataset.lang; try { localStorage.setItem("adunyaa.lang", lang); } catch (e2) {} render(); return; }
   if (el.id === "illus-toggle") { illusOn = !illusOn; store.set("adunyaa.v2.illus", illusOn); render(); return; }
-  if (el.id === "place-chip") { go("#explore"); return; }
+  if (el.id === "place-chip") { openPicker("mine"); return; }
+  if (el.dataset.pick) { openPicker(el.dataset.pick); return; }
+  if (el.dataset.mine !== undefined) { setPlace(place.country, place.city); render(); return; }
+  if (el.dataset.jreset !== undefined) { jf = {q:"", ind:"", type:"", exp:"", lang:"", min:"", per:"hour"}; render(); return; }
+  if (el.dataset.place !== undefined) { const [c, ci2] = el.dataset.place.split("|"), inD = $("dlg").open; if (inD) $("dlg").close(); if (inD && pickMode === "browse" && pref.country) browsePlace(c, ci2); else setPlace(c, ci2); render(); return; }
   if (el.dataset.go) { go(el.dataset.go); return; }
-  if (el.dataset.setplace !== undefined) { const [c, ci] = el.dataset.setplace.split("|"); if (c) setPlace(c, ci); return; }
-  if (el.dataset.save) { const [kind, id] = el.dataset.save.split(":"); saved = isSaved(kind, id) ? saved.filter(s => !(s.kind === kind && s.id === id)) : saved.concat({kind, id}); store.set("adunyaa.v2.saved", saved); render(); return; }
+  if (el.dataset.setplace !== undefined) { const [c, ci] = el.dataset.setplace.split("|"); if (c) browsePlace(c, ci); return; }
+  if (el.dataset.save) { const [kind, id] = el.dataset.save.split(":"); saved = isSaved(kind, id) ? saved.filter(s => !(s.kind === kind && s.id === id)) : saved.concat({kind, id}); store.set("adunyaa.v2.saved", saved); const on = isSaved(kind, id); if (location.hash === "#me") render(); else { el.setAttribute("aria-pressed", on); if (!el.classList.contains("sv")) el.textContent = on ? "✓ " + t("saved") : t("save"); } return; }
   if (el.dataset.preset) { e.preventDefault(); const [o, d, c, s, h] = el.dataset.preset.split("|");
     if (d) { me = {origin: o, dest: d, city: c, situation: s, interests: []}; store.set("adunyaa.v2.me", me); setPlace(d, c); }
     go(h); return; }
@@ -710,11 +814,11 @@ document.addEventListener("click", e => {
   if (el.dataset.inquiry) { dialog(`<h2>${esc(t("inqT"))}</h2><p class="muted">${esc(t("inqP"))}</p><form data-inq><div class="f"><label for="i-n">${esc(t("inqName"))} *</label><input id="i-n" type="text" required></div><div class="f"><label for="i-e">${esc(t("inqEmail"))} *</label><input id="i-e" type="email" required></div><div class="f"><label for="i-m">${esc(t("inqMsg"))} *</label><textarea id="i-m" required maxlength="1000"></textarea></div><div class="btns"><button class="btn solid" type="submit">${esc(t("send"))}</button><button class="btn" type="button" data-close>${esc(t("cancel"))}</button></div></form>`); return; }
   if (el.dataset.report) { dialog(`<h2>${esc(t("repT"))}</h2><p class="muted">${esc(t("repP"))}</p><form data-rep><fieldset class="f"><legend>${esc(t("repWhy"))}</legend>${[1,2,3,4].map(i => `<label class="chk"><input type="radio" name="why" value="${i}" required> <span>${esc(t("rep" + i))}</span></label>`).join("")}</fieldset><div class="btns"><button class="btn solid" type="submit">${esc(t("send"))}</button><button class="btn" type="button" data-close>${esc(t("cancel"))}</button></div></form>`); return; }
 });
-document.addEventListener("change", e => { const s = e.target; if (!s.dataset || s.dataset.dircity === undefined || s.value === "keep") return; const [c, v] = s.value.split("|"); setPlace(c || "", v || ""); render(); });
+document.addEventListener("change", e => { const s = e.target; if (!s.dataset || s.dataset.dircity === undefined || s.value === "keep") return; const [c, v] = s.value.split("|"); if (pref.country) browsePlace(c || "", v || ""); else setPlace(c || "", v || ""); render(); });
 document.addEventListener("submit", e => {
   const f = e.target; e.preventDefault();
   if (f.dataset.search !== undefined) { const q = f.q.value.trim(); go("#search/" + encodeURIComponent(q)); return; }
-  if (f.dataset.place !== undefined) { setPlace(f.country.value, f.city.value.trim()); go("#home"); return; }
+  if (f.dataset.jobs !== undefined) { ["q","ind","type","exp","lang","min","per"].forEach(k => { jf[k] = f[k].value.trim(); }); render(); const r = $("job-results"); r && r.scrollIntoView({behavior: "smooth", block: "start"}); return; }
   if (f.dataset.inq !== undefined || f.dataset.rep !== undefined) { if (!f.reportValidity()) return; $("dlg-in").innerHTML = `<h2>${esc(t(f.dataset.inq !== undefined ? "inqT" : "repT"))}</h2><p>${esc(t("previewSent"))}</p><button class="btn solid" type="button" data-close>${esc(t("close"))}</button>`; return; }
   if (f.dataset.me !== undefined) { me = {origin: f.origin.value, dest: f.dest.value, city: f.city.value.trim(), situation: (f.situation && f.situation.value) || "", interests: []}; store.set("adunyaa.v2.me", me); if (me.dest) setPlace(me.dest, me.city); render(t("prefsSaved")); window.scrollTo(0, 0); return; }
   if (f.dataset.submit && LIVE && !PILOT.includes(f.dataset.submit)) return;
@@ -724,26 +828,26 @@ document.addEventListener("submit", e => {
     if (f.dataset.submit === "business" && REGULATED.has(f.category.value) && !f.licence.value.trim()) { err.textContent = t("r_quals"); f.licence.focus(); return; }
     if (["business", "organization"].includes(f.dataset.submit) && !["whatsapp", "phone", "email_public", "website", "instagram", "facebook"].some(k => f[k] && f[k].value.trim())) { err.textContent = t("needContact"); f.whatsapp.focus(); return; }
     if (f.dataset.submit === "job") {
-      f.country.value = (JOB_CITIES.find(c => c[0] === f.city.value) || [])[1] || "";
       if (!["whatsapp", "phone", "email_public", "link"].some(k => f[k].value.trim())) { err.textContent = t("needApply"); f.whatsapp.focus(); return; }
       const bad = /(\b(only|uniquement|seulement|exclusivement)\b.{0,25}\b(senegal|senegalese|senegalais|senegalaise|african|africain|africaine|muslim|musulman|musulmane|christian|chretien|chretienne|nationals?|citizens?|men|women|hommes|femmes)\b)|(\b(senegalese|senegalais|senegalaise|african|africain|africaine|muslim|musulman|christian|chretien|men|women|hommes|femmes)\b.{0,15}\b(only|uniquement|seulement)\b)|\b(nationality|nationalite)\b|\b(age|ages|aged|years old|ans)\b.{0,12}\b(max|maximum|minimum|under|over|moins de|plus de)\b|\b(under|over|moins de)\s*\d{2}\s*(years|ans)\b|\b(application fee|registration fee|training fee|pay to apply|deposit|frais (d.inscription|de dossier|de formation|de candidature)|caution|payer pour postuler|visa|loan|pret)\b/;
       const txt = [f.name.value, f.desc.value, f.langs_req.value, f.langs_plus.value, f.pay.value, f.schedule.value].join(" ").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
       if (bad.test(txt)) { err.textContent = t("jobBlocked"); f.desc.focus(); return; }
     }
+    if (["opportunity", "request"].includes(f.dataset.submit) && BLOCKED.test(norm(f.name.value + " " + f.desc.value))) { err.textContent = t("r_blocked"); f.name.focus(); return; }
     const intl = ["whatsapp", "phone", "owner_phone"].find(k => f[k] && f[k].value.trim() && !/^\+\d{8,15}$/.test(f[k].value.replace(/[\s().-]/g, "")));
     if (intl) { err.textContent = t("f_intl"); f[intl].focus(); return; }
     if (LIVE) {
       const btn = f.querySelector("[type=submit]"); btn.disabled = true;
       fetch("/", {method: "POST", headers: {"Content-Type": "application/x-www-form-urlencoded"}, body: new URLSearchParams(new FormData(f)).toString()})
         .then(r => { if (!r.ok) throw new Error(r.status);
-          $("view").innerHTML = `<div class="wrap"><section class="hero"><div class="kick">${esc(t("k_" + f.dataset.submit))}</div><h1 class="big" style="font-size:32px">${esc(t({correction: "corrReceived", claim: "claimReceived"}[f.dataset.submit] || "submitted"))}</h1><p class="lede">${esc(t({correction: "corrReceivedP", claim: "claimReceivedP"}[f.dataset.submit] || "submittedLive"))}</p><div class="btns" style="margin-top:16px"><a class="btn solid" href="#home">${esc(t("navHome"))}</a></div></section></div>`;
+          $("view").innerHTML = `<div class="wrap"><section class="hero"><div class="kick">${esc(t("k_" + f.dataset.submit))}</div><h1 class="big" style="font-size:32px">${esc(t({correction: "corrReceived", claim: "claimReceived", alert: "alertDone", reply: "replyDone"}[f.dataset.submit] || "submitted"))}</h1><p class="lede">${esc(t({correction: "corrReceivedP", claim: "claimReceivedP", alert: "alertDoneP", reply: "replyDoneP"}[f.dataset.submit] || "submittedLive"))}</p><div class="btns" style="margin-top:16px"><a class="btn solid" href="#home">${esc(t("navHome"))}</a></div></section></div>`;
           window.scrollTo(0, 0); })
         .catch(() => { btn.disabled = false; err.textContent = t("sendErr"); });
       return;
     }
     const blocked = /\b(visa|immigration guarantee|garanti|loan|prêt|invest(ment)? return|rendement|money transfer|transfert d'argent)\b/i;
     if ((f.dataset.submit === "opportunity" || f.dataset.submit === "request") && blocked.test(f.name.value + " " + f.desc.value)) { err.textContent = t("r_blocked"); return; }
-    subs.push({kind: f.dataset.submit, title: (f.elements.name || f.elements.profile || f.elements.business).value.trim(), on: TODAY}); store.set("adunyaa.v2.submissions", subs);
+    subs.push({kind: f.dataset.submit, title: (f.elements.name || f.elements.profile || f.elements.business || f.elements.owner_email).value.trim(), on: TODAY}); store.set("adunyaa.v2.submissions", subs);
     $("view").innerHTML = `<div class="wrap"><section class="hero"><div class="kick">${esc(t("k_" + f.dataset.submit))}</div><h1 class="big" style="font-size:32px">${esc(t("submitted"))}</h1><p class="lede">${esc(t("submittedP"))}</p><div class="btns" style="margin-top:16px"><a class="btn solid" href="#me">${esc(t("viewSubs"))}</a><a class="btn" href="#home">${esc(t("navHome"))}</a></div></section></div>`;
     window.scrollTo(0, 0);
   }
