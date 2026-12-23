@@ -47,7 +47,7 @@ with sync_playwright() as p:
     m = b.new_page(viewport={"width": 390, "height": 844}); m.goto(U); m.click("button[data-lang=en]")
     m.goto(U + "#home")
     check("tap targets: tabs, tiles and buttons at least 44 px tall", m.evaluate("[...document.querySelectorAll('nav.tabs a,.needs a,.btn')].filter(e=>e.offsetParent).every(e=>e.getBoundingClientRect().height>=44)"))
-    m.evaluate("localStorage.setItem('adunyaa.v2.place', JSON.stringify({country:'FR',city:'Paris'}))"); m.reload(); m.wait_for_timeout(150)
+    m.evaluate("localStorage.setItem('adunyaa.v2.place', JSON.stringify({country:'FR',city:'Lyon'}))"); m.reload(); m.wait_for_timeout(150)
     check("empty directory says 0 screened and invites a free listing; no invented counts", "No listing here yet." in m.inner_text("#view") and m.evaluate("[...document.querySelectorAll('.cats a span:last-child')].every(s=>s.textContent==='0')"))
     m.evaluate("localStorage.removeItem('adunyaa.v2.place')"); m.reload(); m.wait_for_timeout(100)
     # journey 1

@@ -1105,6 +1105,400 @@
     "website": "https://www.n9na.org/"
    },
    "checked_on": "2026-12-22"
+  },
+  {
+   "id": "maison-sore-paris",
+   "kind": "biz",
+   "status": "public",
+   "cat": "grocery",
+   "name": "Maison Soré",
+   "desc": {
+    "en": "African grocery and canteen near the Canal Saint-Martin, with grocery delivery across mainland France.",
+    "fr": "Épicerie et cantine africaine près du canal Saint-Martin, avec livraison d’épicerie en France métropolitaine."
+   },
+   "services": {
+    "en": [
+     "African groceries",
+     "Canteen",
+     "Catering",
+     "Delivery"
+    ],
+    "fr": [
+     "Épicerie africaine",
+     "Cantine",
+     "Traiteur",
+     "Livraison"
+    ]
+   },
+   "country": "FR",
+   "city": "Paris",
+   "area": "Paris 10e",
+   "address": "4 rue de Marseille, 75010 Paris",
+   "contact": {
+    "website": "https://maison-sore.com/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "africa-market-paris",
+   "kind": "biz",
+   "status": "public",
+   "cat": "grocery",
+   "name": "Africa Market",
+   "desc": {
+    "en": "African grocery store in the 19th arrondissement.",
+    "fr": "Épicerie africaine dans le 19e arrondissement."
+   },
+   "services": {
+    "en": [
+     "African groceries",
+     "Plantain and yam",
+     "Drinks"
+    ],
+    "fr": [
+     "Produits africains",
+     "Banane plantain et igname",
+     "Boissons"
+    ]
+   },
+   "country": "FR",
+   "city": "Paris",
+   "area": "Paris 19e",
+   "address": "76 avenue Jean Jaurès, 75019 Paris",
+   "contact": {
+    "phone": "+33629770684"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "afd44-paris",
+   "kind": "biz",
+   "status": "public",
+   "cat": "grocery",
+   "name": "AFD44",
+   "desc": {
+    "en": "African food wholesaler with an online shop. Trade deliveries run in Loire-Atlantique; online orders ship across mainland France.",
+    "fr": "Grossiste en produits alimentaires africains avec boutique en ligne. Livraison des professionnels en Loire-Atlantique ; commandes en ligne livrées en France métropolitaine."
+   },
+   "services": {
+    "en": [
+     "Wholesale",
+     "Online shop",
+     "African drinks and dry goods"
+    ],
+    "fr": [
+     "Vente en gros",
+     "Boutique en ligne",
+     "Boissons et produits secs africains"
+    ]
+   },
+   "country": "FR",
+   "city": "Paris",
+   "area": "Paris 2e (office)",
+   "address": "47 rue Vivienne, 75002 Paris",
+   "contact": {
+    "website": "https://afd44.fr/en",
+    "instagram": "https://www.instagram.com/_afd44/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "makina-cafe-new-york",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Makina Cafe",
+   "desc": {
+    "en": "Eritrean and Ethiopian restaurant in Sunnyside, with a café on Governors Island, a food truck and catering.",
+    "fr": "Restaurant érythréen et éthiopien à Sunnyside, avec un café sur Governors Island, un food truck et un service traiteur."
+   },
+   "services": {
+    "en": [
+     "Dine-in",
+     "Food truck",
+     "Catering"
+    ],
+    "fr": [
+     "Repas sur place",
+     "Food truck",
+     "Traiteur"
+    ]
+   },
+   "country": "US",
+   "city": "New York",
+   "area": "Sunnyside, Queens, New York, NY",
+   "address": "46-11 Skillman Ave, Sunnyside, NY 11104",
+   "contact": {
+    "phone": "+17184518005",
+    "email": "info@makinacafenyc.com",
+    "website": "https://www.makinacafe.com/",
+    "instagram": "https://www.instagram.com/makinacafe/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "ras-plant-based-new-york",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Ras Plant Based",
+   "desc": {
+    "en": "Vegan restaurant in Crown Heights inspired by Ethiopian flavors.",
+    "fr": "Restaurant végane à Crown Heights, inspiré des saveurs éthiopiennes."
+   },
+   "services": {
+    "en": [
+     "Dine-in",
+     "Online ordering",
+     "Catering"
+    ],
+    "fr": [
+     "Repas sur place",
+     "Commande en ligne",
+     "Traiteur"
+    ]
+   },
+   "country": "US",
+   "city": "New York",
+   "area": "Crown Heights, Brooklyn, New York, NY",
+   "address": "739 Franklin Ave, Brooklyn, NY 11238",
+   "contact": {
+    "phone": "+17186226220",
+    "website": "https://www.rasplantbased.com/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "tsion-cafe-new-york",
+   "kind": "biz",
+   "status": "public",
+   "cat": "restaurant",
+   "name": "Tsion Cafe",
+   "desc": {
+    "en": "Ethiopian-Jewish catering, private events and group food experiences in Harlem. By advance booking only: no walk-in dining.",
+    "fr": "Traiteur éthiopien juif, événements privés et expériences culinaires de groupe à Harlem. Sur réservation uniquement : pas de service sans réservation."
+   },
+   "services": {
+    "en": [
+     "Catering",
+     "Private events",
+     "Group experiences"
+    ],
+    "fr": [
+     "Traiteur",
+     "Événements privés",
+     "Expériences de groupe"
+    ]
+   },
+   "country": "US",
+   "city": "New York",
+   "area": "Harlem, New York, NY",
+   "contact": {
+    "phone": "+12122342070",
+    "email": "tsioncafe@gmail.com",
+    "website": "https://www.tsioncafe.com/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "farida-halal-african-market-new-york",
+   "kind": "biz",
+   "status": "public",
+   "cat": "grocery",
+   "name": "Farida Halal African Market",
+   "desc": {
+    "en": "African grocery and halal butcher in Harlem.",
+    "fr": "Épicerie africaine et boucherie halal à Harlem."
+   },
+   "services": {
+    "en": [
+     "African groceries",
+     "Halal meat"
+    ],
+    "fr": [
+     "Produits africains",
+     "Viande halal"
+    ]
+   },
+   "country": "US",
+   "city": "New York",
+   "area": "Harlem, New York, NY",
+   "address": "2529 Frederick Douglass Blvd, New York, NY 10030",
+   "contact": {
+    "phone": "+19174209989"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "maliba-african-market-new-york",
+   "kind": "biz",
+   "status": "public",
+   "cat": "grocery",
+   "name": "Maliba African Market",
+   "desc": {
+    "en": "West African grocery store in Harlem.",
+    "fr": "Épicerie ouest-africaine à Harlem."
+   },
+   "services": {
+    "en": [
+     "African groceries"
+    ],
+    "fr": [
+     "Produits africains"
+    ]
+   },
+   "country": "US",
+   "city": "New York",
+   "area": "Harlem, New York, NY",
+   "address": "1987 Adam Clayton Powell Jr Blvd, New York, NY 10026",
+   "contact": {},
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "fatimas-african-hair-braiding-new-york",
+   "kind": "biz",
+   "status": "public",
+   "cat": "beauty",
+   "name": "Fatima's African Hair Braiding",
+   "desc": {
+    "en": "African hair braiding salon in East Harlem.",
+    "fr": "Salon de tresses africaines à East Harlem."
+   },
+   "services": {
+    "en": [
+     "Hair braiding"
+    ],
+    "fr": [
+     "Tresses africaines"
+    ]
+   },
+   "country": "US",
+   "city": "New York",
+   "area": "East Harlem, New York, NY",
+   "address": "1888 Park Ave, New York, NY 10035",
+   "contact": {
+    "phone": "+13473348903"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "yema-tiburon",
+   "kind": "biz",
+   "status": "public",
+   "cat": "fashion",
+   "name": "YEMA",
+   "desc": {
+    "en": "Clothing brand and store inspired by African culture, founded by Yema Khalif and Hawi Awash.",
+    "fr": "Marque et boutique de vêtements inspirées de la culture africaine, fondées par Yema Khalif et Hawi Awash."
+   },
+   "services": {
+    "en": [
+     "Clothing",
+     "Online shop"
+    ],
+    "fr": [
+     "Vêtements",
+     "Boutique en ligne"
+    ]
+   },
+   "country": "US",
+   "city": "San Francisco",
+   "area": "Tiburon, CA (San Francisco Bay Area)",
+   "address": "10 Main St, Tiburon, CA 94920",
+   "contact": {
+    "website": "https://www.yemacalif.com/",
+    "instagram": "https://www.instagram.com/yemacalif/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "thread-of-africa-london",
+   "kind": "biz",
+   "status": "public",
+   "cat": "fashion",
+   "name": "Thread of Africa",
+   "desc": {
+    "en": "African tailoring studio in the City of London: bespoke outfits, wedding wear and alterations.",
+    "fr": "Atelier de couture africaine dans la City de Londres : tenues sur mesure, tenues de mariage et retouches."
+   },
+   "services": {
+    "en": [
+     "Bespoke tailoring",
+     "Wedding outfits",
+     "Alterations"
+    ],
+    "fr": [
+     "Couture sur mesure",
+     "Tenues de mariage",
+     "Retouches"
+    ]
+   },
+   "country": "GB",
+   "city": "London",
+   "area": "City of London",
+   "address": "5 Leyden St, London E1 7LE",
+   "contact": {
+    "whatsapp": "+447572803228",
+    "website": "https://threadofafrica.com/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "da-estol-creative-london",
+   "kind": "biz",
+   "status": "public",
+   "cat": "fashion",
+   "name": "Da Estol Creative",
+   "desc": {
+    "en": "African clothing, braids, wigs and bridal styling in North London. By appointment.",
+    "fr": "Vêtements africains, tresses, perruques et mise en beauté de mariée dans le nord de Londres. Sur rendez-vous."
+   },
+   "services": {
+    "en": [
+     "African clothing",
+     "Hair braiding",
+     "Bridal styling"
+    ],
+    "fr": [
+     "Vêtements africains",
+     "Tresses",
+     "Coiffure et tenues de mariée"
+    ]
+   },
+   "country": "GB",
+   "city": "London",
+   "area": "Enfield, London",
+   "contact": {
+    "phone": "+442034881387",
+    "email": "contact@daestolclothings.co.uk",
+    "website": "https://daestolclothings.co.uk/"
+   },
+   "checked_on": "2026-12-22"
+  },
+  {
+   "id": "accra-african-international-market-columbus",
+   "kind": "biz",
+   "status": "public",
+   "cat": "grocery",
+   "name": "Accra African International Market",
+   "desc": {
+    "en": "African grocery store in north Columbus.",
+    "fr": "Épicerie africaine dans le nord de Columbus."
+   },
+   "services": {
+    "en": [
+     "African groceries"
+    ],
+    "fr": [
+     "Produits africains"
+    ]
+   },
+   "country": "US",
+   "city": "Columbus",
+   "area": "Columbus, OH",
+   "address": "5266 Cleveland Ave, Columbus, OH 43231",
+   "contact": {},
+   "checked_on": "2026-12-22"
   }
  ]
 }

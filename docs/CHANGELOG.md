@@ -1,6 +1,17 @@
 # My African Network — Development changelog
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
+## 2026-12-22 — 13 more public listings (founder's directory, version 2)
+
+- Now 49 public listings in 14 metro areas. First ones in Paris; first beauty and fashion listings.
+- Corrected against the businesses' own pages: YEMA is a store in Tiburon, CA (sheet: New York); Makina Cafe now has a
+  restaurant in Sunnyside; Tsion Cafe takes advance bookings only, so its street address is left off; AFD44's trade
+  delivery covers Loire-Atlantique only.
+- Held: Harlem African Market, Inc. (same address as Farida; visitors report not finding it), Diaby African Hair Braiding
+  (two different addresses), Gebeya (no New York location found), Speechless Hair Styles (now trades under another
+  name, with a different phone).
+- No street address published for Da Estol Creative (appointment only; its site gives the area).
+
 ## 2026-12-22 — First 36 public listings (founder's directory spreadsheet)
 
 - `content/listings/public-directory.json`: 36 restaurants and groceries in 13 metro areas (US, Canada, UK), checked
