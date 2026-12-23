@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "ADUNYAA researched article (one entry of articles.json)",
+  "title": "My African Network researched article (one entry of articles.json)",
   "type": "object",
   "required": [
     "id",

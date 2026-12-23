@@ -10,9 +10,9 @@ Dans un entretien publié par l’UNESCO en janvier 2026, la romancière nigéri
 Americanah constitue un point de départ pour discuter de race, de migration et d’identité. Pour les personnes évoluant dans plusieurs environnements culturels, la littérature rend visibles des expériences complexes sans faire d’un individu le représentant de tout un pays ou d’une communauté.
 ## En discuter
 Pour un club de lecture de la diaspora, lisez l’entretien original ensemble : comment la migration modifie-t-elle le rapport d’un personnage à son identité ? Quels présupposés les lecteurs apportent-ils à une histoire africaine ?
-L’entretien original a été réalisé par Laetitia Kaci pour l’UNESCO. ADUNYAA en propose la découverte, sans avoir réalisé un nouvel entretien ni reproduit les questions-réponses.
+L’entretien original a été réalisé par Laetitia Kaci pour l’UNESCO. My African Network en propose la découverte, sans avoir réalisé un nouvel entretien ni reproduit les questions-réponses.
 
-*Synthèse éditoriale de la source publique créditée ; il ne s’agit pas d’un entretien réalisé par ADUNYAA.*
+*Synthèse éditoriale de la source publique créditée ; il ne s’agit pas d’un entretien réalisé par My African Network.*
 
 ## Sources et liens officiels
 

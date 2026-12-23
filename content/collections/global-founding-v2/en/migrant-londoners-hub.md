@@ -10,7 +10,7 @@ The Greater London Authority maintains resources for migrant Londoners and those
 List the question you need answered: immigration support, access to local services, housing, education or work. Start with the information that matches your circumstances and check the organization’s current eligibility and contact information before submitting sensitive documents.
 ## Build your local support network
 Keep contact details for your borough's services and a trusted community organization. For complex immigration or legal issues, use qualified advisers. If you help other newcomers, point them to the resource rather than promising approval or speaking on behalf of an institution.
-ADUNYAA has not screened individual service providers linked from this hub and does not claim a partnership with the Greater London Authority.
+My African Network has not screened individual service providers linked from this hub and does not claim a partnership with the Greater London Authority.
 
 *General information only; requirements and availability may change. Confirm your circumstances with the relevant organization before acting.*
 

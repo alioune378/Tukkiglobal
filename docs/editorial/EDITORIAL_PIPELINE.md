@@ -1,4 +1,4 @@
-# ADUNYAA editorial operations — lean production loop
+# My African Network editorial operations — lean production loop
 ## Source acquisition
 Maintain the source-register as an approved-source directory. Research exact pages from government ministries, local councils, transport operators, universities, original publishers and African regional institutions. Subscribe to official newsletters and feeds where permitted; automate only discovery and change alerts, respecting access terms and rate limits. Do not scrape paywalled newspapers or copy their text. Use public source links and write original explanatory prose. Treat social-group claims as leads, not facts.
 

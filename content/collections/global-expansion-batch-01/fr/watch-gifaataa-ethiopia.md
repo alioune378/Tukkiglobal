@@ -11,7 +11,7 @@ Les familles africaines à l’étranger peuvent célébrer le Nouvel An de nomb
 Demandez à vos proches quelles pratiques marquent le renouvellement dans votre propre famille et comment les traditions évoluent avec la migration. Ne considérez pas une fête régionale comme représentative de tous les Éthiopiens ou Africains.
 
 ## Où découvrir le contenu d’origine
-La fiche patrimoniale officielle de l’UNESCO comporte des documents et une présentation audiovisuelle. Ouvrez la source et vérifiez les médias disponibles et leurs mentions de droits. ADUNYAA n’héberge ni ne copie les images. Utilisez le lien officiel.
+La fiche patrimoniale officielle de l’UNESCO comporte des documents et une présentation audiovisuelle. Ouvrez la source et vérifiez les médias disponibles et leurs mentions de droits. My African Network n’héberge ni ne copie les images. Utilisez le lien officiel.
 
 *Page du fournisseur externe ; disponibilité, langue, accès régional et tarifs éventuels peuvent varier. Aucun droit d’hébergement ni d’intégration n’est présumé.*
 

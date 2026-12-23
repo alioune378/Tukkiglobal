@@ -11,7 +11,7 @@ Dans l’article « No place like home », publié par Afrique Renouveau en juil
 Au lieu de considérer une réussite historique comme une garantie, identifiez les compétences et relations professionnelles que vous pouvez valoriser. Testez la demande avant le retour, estimez le fonds de roulement et renseignez-vous sur la création et les autorisations nécessaires. Préparez logement, besoins familiaux et variabilité des revenus.
 
 ## Lire le reportage original
-Il s’agit d’une recommandation de lecture historique, non d’un nouvel entretien réalisé par ADUNYAA. Nous n’avons pas confirmé indépendamment la fonction actuelle de Mariam Koné, la situation de son entreprise ni ses résultats financiers. Consultez le reportage tel que publié en 2013.
+Il s’agit d’une recommandation de lecture historique, non d’un nouvel entretien réalisé par My African Network. Nous n’avons pas confirmé indépendamment la fonction actuelle de Mariam Koné, la situation de son entreprise ni ses résultats financiers. Consultez le reportage tel que publié en 2013.
 
 *Information consultée à la date indiquée. Vérifiez la disponibilité actuelle auprès de la source originale.*
 

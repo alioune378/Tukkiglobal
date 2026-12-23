@@ -171,7 +171,7 @@ with sync_playwright() as p:
             ok_cur = ok_aud and (pg.locator(".curated:not(.watchbox):not(.audience)").count() == 1) == bool(a.get("source_credit") and not a.get("original_interview") and a["section"] != "Play")
             ok_watch = (pg.locator(".watchbox a[target=_blank]").count() == 1) == bool(a.get("external_watch_url"))
             ok_disc = ok_disc and pg.locator(".change-note").count() == 1 and (("subject to change" if loc == "en" else "peuvent changer") in pg.text_content(".change-note")) and pg.locator(".change-note a[href='#src-title']").count() == 1
-            ok_auth = "Contributor" not in txt and "ADUNYAA Editorial" not in txt and (not a.get("external_original_published_at") or ("Originally published" if loc == "en" else "Publication originale") in txt)
+            ok_auth = "Contributor" not in txt and "My African Network Editorial" not in txt and (not a.get("external_original_published_at") or ("Originally published" if loc == "en" else "Publication originale") in txt)
             ok_img = (pg.locator("#guide-view figure img").count() == 1) == bool(a.get("photo_asset"))
             ok_lang = all((s["source_language"] != loc) == (pg.locator(f"#src-{i} .src-lang").count() == 2) for i, s in enumerate(a["sources"], 1))
             ok_pub = (("Approved by Pape Alioune Sène on" if loc == "en" else "Approuvé par Pape Alioune Sène le") in txt) if a["id"] in _appr else (("not yet" in txt) if loc == "en" else ("pas encore" in txt))
@@ -232,7 +232,7 @@ with sync_playwright() as p:
     pg.goto(URL + "#guide/mariam-kone-return-entrepreneurship"); pg.wait_for_timeout(500)
     check("curated story labelled as a summary of another publication's reporting", "Curated summary of reporting by another publication" in pg.inner_text("#guide-view .byline"))
     pg.goto(URL + "#guide/settle-paris"); pg.wait_for_timeout(500)
-    check("practical guide labelled as researched by ADUNYAA; contents list for 3+ sections", "Practical guide researched by ADUNYAA" in pg.inner_text("#guide-view .byline") and pg.locator(".toc li").count() >= 3)
+    check("practical guide labelled as researched by My African Network; contents list for 3+ sections", "Practical guide researched by My African Network" in pg.inner_text("#guide-view .byline") and pg.locator(".toc li").count() >= 3)
     pg.goto(URL + "#guide/public-transport-ile-de-france"); pg.wait_for_timeout(500)
     check("local photo says where it was taken (Paris, France); general photos say 'Illustrative photo'", "Photo taken in Paris, France" in pg.inner_text("#guide-view figcaption"))
     pg.goto(URL + "#guide/first-30-days-montreal"); pg.click("button[data-lang=fr]")

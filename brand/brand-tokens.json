@@ -1,0 +1,19 @@
+{
+  "brandName": "My African Network",
+  "formerBrandName": "Adunyaa",
+  "targetDomain": "myafricannetwork.com",
+  "colors": {
+    "primary": "#103B32",
+    "accent": "#C99B49",
+    "background": "#FFFFFF",
+    "surface": "#F8F6F0",
+    "text": "#101010"
+  },
+  "proposedTagline": "Connect. Work. Belong.",
+  "logo": {
+    "light": "01_Approved_Logo/SVG/MAN_Logo_Horizontal.svg",
+    "dark": "01_Approved_Logo/SVG/MAN_Logo_Horizontal_Reverse.svg",
+    "stacked": "01_Approved_Logo/SVG/MAN_Logo_Stacked.svg",
+    "icon": "01_Approved_Logo/SVG/MAN_Icon.svg"
+  }
+}

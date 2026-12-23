@@ -1,8 +1,8 @@
-# ADUNYAA
+# My African Network
 
-Connecting Africa and its diaspora. · Connecter l’Afrique et sa diaspora.
+Connect. Work. Belong. · Créer des liens. Travailler. Trouver sa place.
 
-_Formerly TUKKI GLOBAL (renamed December 2026). The GitHub repo and Netlify project keep the old name until the founder approves a rename._
+_Formerly ADUNYAA and TUKKI GLOBAL (renamed 22 December 2026). The GitHub repo (Tukkiglobal), the Netlify project (adunyaa.netlify.app), internal article ids (`adunyaa-…`) and browser storage keys (`adunyaa.…`) keep their old names so that links, approvals and saved data keep working. myafricannetwork.com is not configured: registration first._
 
 **Status: Milestone Zero — private. Do not deploy publicly without the founder’s approval.**
 

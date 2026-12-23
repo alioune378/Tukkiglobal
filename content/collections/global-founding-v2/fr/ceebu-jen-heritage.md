@@ -11,7 +11,7 @@ Poisson, riz et légumes caractérisent la préparation, avec des variations sel
 Une famille installée à Montréal, Paris ou Madrid peut adapter ses ingrédients à leur disponibilité tout en transmettant les savoir-faire et le sens du repas partagé. Ces variantes ouvrent un dialogue entre générations.
 Si vous avez une recette familiale, expliquez comment vous l’avez apprise et quels ingrédients vous utilisez. Créditez la personne qui vous a initié et soumettez uniquement un texte ou une photo originale avec les autorisations nécessaires.
 
-*Synthèse éditoriale de la source publique créditée ; il ne s’agit pas d’un entretien réalisé par ADUNYAA.*
+*Synthèse éditoriale de la source publique créditée ; il ne s’agit pas d’un entretien réalisé par My African Network.*
 
 ## Sources et liens officiels
 

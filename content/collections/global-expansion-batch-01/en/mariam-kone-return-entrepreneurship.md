@@ -11,7 +11,7 @@ In the July 2013 Africa Renewal article “No place like home”, journalist Ais
 Rather than treating a successful historic case as a guarantee, identify the skills and professional relationships you can take with you. Test demand before relocating, estimate working capital, and understand the local registration and licensing process. Build a plan for housing, family needs and income variability.
 
 ## Read the original reporting
-This is a historical editorial reading recommendation, not a new interview conducted by ADUNYAA. We have not independently confirmed Mariam Koné's current role, company status or financial results. Consult the original article for the account as reported in 2013.
+This is a historical editorial reading recommendation, not a new interview conducted by My African Network. We have not independently confirmed Mariam Koné's current role, company status or financial results. Consult the original article for the account as reported in 2013.
 
 *Information checked on the date shown. Confirm current availability with the original provider.*
 

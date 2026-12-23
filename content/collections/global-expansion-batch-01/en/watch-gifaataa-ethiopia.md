@@ -11,7 +11,7 @@ African families abroad may celebrate New Year in many different ways, according
 Ask relatives what practices mark renewal in your own family and how traditions change after migration. Avoid treating a single regional festival as representative of every Ethiopian or African community.
 
 ## Where to discover the original material
-The official UNESCO heritage record includes original documentation and audiovisual presentation. Open the provider page and check the available media and rights notices. ADUNYAA does not host, copy or claim ownership of the footage. Use the official link for viewing.
+The official UNESCO heritage record includes original documentation and audiovisual presentation. Open the provider page and check the available media and rights notices. My African Network does not host, copy or claim ownership of the footage. Use the official link for viewing.
 
 *External provider page; availability, language, regional access and charges may vary. No permission to host or embed is asserted.*
 

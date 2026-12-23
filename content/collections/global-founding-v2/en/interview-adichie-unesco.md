@@ -10,9 +10,9 @@ In an interview published by UNESCO in January 2026, Nigerian novelist Chimamand
 Americanah offers a starting point for discussions about race, migration and identity. For readers navigating several cultural environments, literature can make complex experiences visible without turning every person into a representative of an entire country or community.
 ## Discuss it
 If you are starting a diaspora book club, read the original interview together and consider two questions: how does migration affect the way a character experiences identity, and what assumptions do readers bring to an African story?
-The original interview was conducted by Laetitia Kaci for UNESCO. ADUNYAA has curated the link and has not conducted a separate interview or reproduced the questions and answers.
+The original interview was conducted by Laetitia Kaci for UNESCO. My African Network has curated the link and has not conducted a separate interview or reproduced the questions and answers.
 
-*Editorial summary of the credited public source; not an original ADUNYAA interview.*
+*Editorial summary of the credited public source; not an original My African Network interview.*
 
 ## Sources
 

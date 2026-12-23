@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add a licensed photo to the ADUNYAA photo bank, with its rights record.
+"""Add a licensed photo to the My African Network photo bank, with its rights record.
 
   python3 tools/photo_intake.py IMAGE --id lisbon-tram --photographer "Name" \
       --source-url https://unsplash.com/photos/... --license "Unsplash License" \
@@ -44,6 +44,6 @@ rows.append({"file": f"images/{a.id}.webp", "placement": f"{a.kind} · {a.city o
              "alt_en": a.alt_en, "alt_fr": a.alt_fr, "object_position": a.position, "photographer": a.photographer,
              "source_page": a.source_url, "license": a.license, "license_url": a.license_url,
              "width": big.width, "height": big.height, "kind": a.kind, "country": a.country, "city": a.city,
-             "usage": "Editorial photo; do not imply depicted people or businesses are ADUNYAA members, contributors, verified listings or sponsors."})
+             "usage": "Editorial photo; do not imply depicted people or businesses are My African Network members, contributors, verified listings or sponsors."})
 MANIFEST.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
 print(f"added {a.id} ({big.width}x{big.height}, {a.kind}) — assign it in a collection's photos.json")

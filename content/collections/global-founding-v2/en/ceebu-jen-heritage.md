@@ -11,7 +11,7 @@ Fish, rice and vegetables feature in the preparation, with ingredients and techn
 A family living in Montréal, Paris or Madrid may adapt its ingredients to what is available while transmitting the cooking knowledge and meaning of a shared meal. Those differences can open a conversation across generations.
 If you have a family version, document how you learned it and the ingredients you use. Credit the person who taught you and submit an original description or photograph only with appropriate permission.
 
-*Editorial summary of the credited public source; not an original ADUNYAA interview.*
+*Editorial summary of the credited public source; not an original My African Network interview.*
 
 ## Sources
 

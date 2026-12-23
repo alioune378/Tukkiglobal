@@ -15,7 +15,7 @@ La foire publie des instructions de préinscription et de badge pour les acheteu
 ## Comparer sur des bases identiques
 Demandez devis écrit, échantillon, identité du fabricant et justificatifs de conformité applicables. Précisez les paiements, les droits de contrôle et la condition de livraison au contrat. Faites réaliser des vérifications indépendantes avant une commande importante.
 
-Vérifiez la réglementation d’importation auprès des douanes et autorités compétentes du pays destinataire. Être exposant ne constitue pas une recommandation d’ADUNYAA.
+Vérifiez la réglementation d’importation auprès des douanes et autorités compétentes du pays destinataire. Être exposant ne constitue pas une recommandation de My African Network.
 
 *Information générale : vérifiez les conditions en vigueur et votre situation auprès de l’organisme compétent avant toute démarche. Ce texte ne constitue pas un conseil juridique, financier, médical ou migratoire personnalisé.*
 

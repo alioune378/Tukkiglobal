@@ -22,9 +22,9 @@ def lum(hexc):
 def ratio(a, b):
     la, lb = sorted([lum(a), lum(b)], reverse=True); return (la + 0.05) / (lb + 0.05)
 
-for fg, bg, need, label in [("#202321","#F9F6F1",4.5,"charcoal on ivory"),("#9E3D26","#F9F6F1",4.5,"terracotta-ink text on ivory"),
-                            ("#FFFFFF","#B6492F",4.5,"white on terracotta button"),("#DCD6CC","#202321",4.5,"footer text on charcoal"),
-                            ("#5A5D5A","#F9F6F1",4.5,"muted text on ivory"),("#B6492F","#F9F6F1",3.0,"terracotta UI accents on ivory")]:
+for fg, bg, need, label in [("#101010","#F8F6F0",4.5,"ink on off-white"),("#103B32","#F8F6F0",4.5,"brand green text on off-white"),
+                            ("#FFFFFF","#103B32",4.5,"white on green button"),("#C99B49","#103B32",4.5,"gold on green"),("#101010","#C99B49",4.5,"ink on gold button"),
+                            ("#5A5D5A","#F8F6F0",4.5,"muted text on off-white")]:
     r = ratio(fg, bg); check(f"contrast {label} ({r:.2f}:1 ≥ {need})", r >= need)
 
 with sync_playwright() as p:
@@ -40,7 +40,7 @@ with sync_playwright() as p:
         lw = pg.evaluate("document.querySelector('.brand svg').getBoundingClientRect().width")
         check(f"{name}: header wordmark ≥ 120px wide, brand minimum ({lw:.0f}px)", lw >= 120)
         ratio_ = pg.evaluate("(()=>{const r=document.querySelector('.brand svg').getBoundingClientRect();return r.width/r.height})()")
-        check(f"{name}: wordmark aspect ratio preserved ({ratio_:.3f} vs 515/160={515/160:.3f})", abs(ratio_ - 515/160) < 0.02)
+        check(f"{name}: wordmark aspect ratio preserved ({ratio_:.3f} vs 1206/480={1206/480:.3f})", abs(ratio_ - 1206/480) < 0.02)
         hdr = pg.evaluate("document.querySelector('header.site').getBoundingClientRect().bottom")
         pg.mouse.wheel(0, 1500); pg.wait_for_timeout(150)
         hdr2 = pg.evaluate("document.querySelector('header.site').getBoundingClientRect().top")
@@ -81,7 +81,7 @@ with sync_playwright() as p:
     ads = pg.evaluate("[...document.querySelectorAll('#home .ad')].map(a=>a.querySelector('.lbl').innerText.trim())")
     check(f"{len(ads)} ad spaces, each labelled 'Advertisement', none showing a fake advertiser", len(ads) >= 3 and all(a.lower() == "advertisement" for a in ads))
     bg = pg.evaluate("getComputedStyle(document.querySelector('.play-band')).backgroundColor")
-    check(f"ADUNYAA Play uses a distinct dark theme ({bg})", bg == "rgb(23, 25, 24)")
+    check(f"My African Network Play uses a distinct dark theme ({bg})", bg == "rgb(23, 25, 24)")
     check("Play says nothing streams yet", "Nothing streams yet" in pg.evaluate("document.getElementById('play').innerText"))
     fnt = pg.evaluate("(async()=>{await document.fonts.ready;return document.fonts.check('700 20px \"Source Sans 3\"')})()")
     check("Source Sans 3 served from the site itself and loaded", fnt and pg.evaluate("getComputedStyle(document.querySelector('.lead h3')).fontFamily").startswith('"Source Sans 3"'))
@@ -118,8 +118,8 @@ with sync_playwright() as p:
     pg.keyboard.press("Escape"); check("Escape closes dialog", not pg.locator("dialog#signin").is_visible())
     pg.click(".list-cta .btn"); check("business-listing CTA opens sign-in", pg.locator("dialog#signin").is_visible()); pg.keyboard.press("Escape")
     pg.goto(URL); pg.reload(); pg.keyboard.press("Tab"); check("first Tab reaches skip link", pg.evaluate("document.activeElement.className") == "skip")
-    check("home link has accessible name 'ADUNYAA — home'", pg.get_attribute(".brand", "aria-label") == "ADUNYAA — home")
-    check("page title is ADUNYAA", pg.title() == "ADUNYAA — Community and guides for Africa and the diaspora")
+    check("home link has accessible name 'My African Network — home'", pg.get_attribute(".brand", "aria-label") == "My African Network — home")
+    check("page title is My African Network", pg.title() == "My African Network — Community and guides for Africa and the diaspora")
     pg.goto(URL); pg.wait_for_timeout(200)
     check("one visible h1 on the front page", pg.locator("h1:visible").count() == 1)
     # --- sample article page ---
@@ -147,23 +147,23 @@ with sync_playwright() as p:
     dpaths = lambda t: _re.findall(r' d="([^"]+)"', t)
     hdr_svg = pg.evaluate("document.querySelector('.brand svg').outerHTML")
     ftr_svg = pg.evaluate("document.querySelector('footer.site svg').outerHTML")
-    check("header logo paths identical to kit 01_ADUNYAA_Primary.svg", dpaths(hdr_svg) == dpaths((KIT/"01_ADUNYAA_Primary.svg").read_text()))
-    check("footer logo paths identical to kit 02_ADUNYAA_Reverse.svg", dpaths(ftr_svg) == dpaths((KIT/"02_ADUNYAA_Reverse.svg").read_text()))
-    check("header logo colours unchanged (charcoal + terracotta)", set(_re.findall(r'fill="(#[0-9A-Fa-f]{6})"', hdr_svg)) == set(_re.findall(r'fill="(#[0-9A-Fa-f]{6})"', (KIT/"01_ADUNYAA_Primary.svg").read_text())))
+    check("header logo paths identical to kit MAN_Logo_Horizontal.svg", dpaths(hdr_svg) == dpaths((KIT/"MAN_Logo_Horizontal.svg").read_text()))
+    check("footer logo paths identical to kit MAN_Logo_Horizontal_Reverse.svg", dpaths(ftr_svg) == dpaths((KIT/"MAN_Logo_Horizontal_Reverse.svg").read_text()))
+    check("header logo colours unchanged (green + gold)", set(_re.findall(r'fill="(#[0-9A-Fa-f]{6})"', hdr_svg)) == set(_re.findall(r'fill="(#[0-9A-Fa-f]{6})"', (KIT/"MAN_Logo_Horizontal.svg").read_text())))
     import base64 as _b64
     fav = pg.get_attribute("link[rel=icon][type='image/svg+xml']", "href")
     check("SVG favicon is the kit favicon.svg", _b64.b64decode(fav.split(",",1)[1]) == (ROOT.parent/"brand"/"Web"/"favicon.svg").read_bytes())
     dist = ROOT / "dist-samples"
     import json as _json
     man = _json.loads((dist/"manifest.webmanifest").read_text())
-    check("manifest: name ADUNYAA, 192 + 512 icons present on disk", man["name"] == "ADUNYAA" and all((dist/i["src"]).exists() for i in man["icons"]))
+    check("manifest: name My African Network, 192 + 512 icons present on disk", man["name"] == "My African Network" and all((dist/i["src"]).exists() for i in man["icons"]))
     check("apple-touch-icon + favicon.ico linked and present", (dist/"apple-touch-icon.png").exists() and (dist/"favicon.ico").exists() and pg.locator("link[rel=apple-touch-icon]").count()==1)
     links = pg.evaluate("[...document.querySelectorAll('a[href^=\"#\"]')].map(a=>a.getAttribute('href')).filter(h=>h.length>1&&!['#contribute-page'].includes(h)&&!h.startsWith('#guide/')&&!document.getElementById(h.slice(1)))")
     check("no broken in-page links", not links, str(links))
     pg.click("button[data-lang=fr]")
     vis = pg.evaluate("document.body.innerText + ' ' + document.title + ' ' + [...document.querySelectorAll('[aria-label]')].map(e=>e.getAttribute('aria-label')).join(' ')")
     check("FR: no TUKKI anywhere visible", "tukki" not in vis.lower())
-    check("FR: title + home label in French", pg.title() == "ADUNYAA — Communauté et guides pour l’Afrique et la diaspora" and pg.get_attribute(".brand","aria-label") == "ADUNYAA — accueil")
+    check("FR: title + home label in French", pg.title() == "My African Network — Communauté et guides pour l’Afrique et la diaspora" and pg.get_attribute(".brand","aria-label") == "My African Network — accueil")
     check("FR: editorial promise kept", "Connecter l’Afrique et sa diaspora." in vis)
     pg.click("button[data-lang=en]")
     # --- refinement checks ---

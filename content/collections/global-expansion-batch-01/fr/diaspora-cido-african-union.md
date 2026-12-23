@@ -15,7 +15,7 @@ Documentez la mission réelle, les membres, la zone d’activité, les responsab
 ## Formuler une demande pertinente
 Utilisez les canaux officiels de l’UA pour identifier les programmes ou consultations en cours. Ne présentez pas votre association comme partenaire de l’UA sans relation ou autorisation réelle.
 
-ADUNYAA peut faciliter la découverte entre associations sans les vérifier ni les recommander du seul fait de leur mention.
+My African Network peut faciliter la découverte entre associations sans les vérifier ni les recommander du seul fait de leur mention.
 
 *Information consultée à la date indiquée. Vérifiez la disponibilité actuelle auprès de la source originale.*
 

@@ -14,6 +14,10 @@ check("no real listings shipped in the preview (LISTINGS is empty)", "const LIST
 check("preview is not indexable", 'name="robots" content="noindex, nofollow"' in (D / "index.html").read_text())
 LJS = (ROOT / "dist" / "app.js").read_text(encoding="utf-8")
 check("live build: mode 'live', same approved articles as the preview", 'const LIVE = "live" === "live";' in LJS and 'const LIVE = "preview" === "live";' in js)
+LIVEDIR = ROOT / "dist"
+left = [f.name for f in [LIVEDIR/"index.html", LIVEDIR/"app.js", LIVEDIR/"manifest.webmanifest", *(LIVEDIR/"content").glob("*.json")] if "ADUNYAA" in f.read_text(encoding="utf-8")]
+check("rebrand: the old name appears nowhere in the live pages, articles or manifest", not left, str(left))
+check("rebrand: saved visitor data keeps its keys (adunyaa.*)", all(f'"adunyaa.{k}"' in LJS for k in ("lang", "v2.me", "v2.place", "v2.saved", "v2.submissions")))
 h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(D)); h.log_message = lambda *a: None
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), h); threading.Thread(target=srv.serve_forever, daemon=True).start()
 U = f"http://127.0.0.1:{srv.server_address[1]}/"
@@ -31,6 +35,10 @@ with sync_playwright() as p:
             if m.evaluate("document.documentElement.scrollWidth") > 375: over.append(r)
         check(f"{lang.upper()}: all {len(ROUTES)} screens render on a 375 px phone without errors or sideways scrolling", not errs and not over, str(errs or over))
         m.goto(U + "#home"); m.wait_for_timeout(100)
+        def clear(w):
+            m.set_viewport_size({"width": w, "height": 812}); m.wait_for_timeout(80)
+            return m.evaluate("(()=>{const r=[...document.querySelectorAll('header.top .brand,header.top .place-chip,header.top .icon-btn,header.top .lang')].map(e=>e.getBoundingClientRect());return r.every((x,i)=>!i||x.left>=r[i-1].right-0.5)&&r[r.length-1].right<=innerWidth})()")
+        check(f"{lang.upper()}: phone header: logo, city picker, search and language never overlap (320–430 px)", all([clear(w) for w in (320, 360, 390, 430, 375)]))
         check(f"{lang.upper()}: home leads with needs (12 tiles) and search, not an article", m.locator(".needs a").count() == 12 and m.locator("form.search").count() == 1 and m.locator("article").count() == 0)
         m.close()
     m = b.new_page(viewport={"width": 390, "height": 844}); m.goto(U); m.click("button[data-lang=en]")
@@ -44,7 +52,7 @@ with sync_playwright() as p:
     m.goto(U + "#guide/first-30-days-montreal"); m.wait_for_timeout(500)
     check("guide reader: sources, research-date notice and approval line from real records", m.locator(".srcs li").count() >= 3 and "Sources were researched on" in m.inner_text(".note") and "Approved by Pape Alioune Sène on" in m.inner_text(".byline"))
     m.click("[data-save]"); m.goto(U + "#me"); m.wait_for_timeout(100)
-    check("save a guide → it appears in My ADUNYAA", m.locator(".sec .list a[href='#guide/first-30-days-montreal']").count() == 1)
+    check("save a guide → it appears in My space", m.locator(".sec .list a[href='#guide/first-30-days-montreal']").count() == 1)
     # journey 2
     m.goto(U + "#journeys"); m.locator("[data-preset]").nth(1).click(); m.wait_for_timeout(200)
     hrefs = m.evaluate("[...document.querySelectorAll('#view .list a')].map(a=>a.getAttribute('href'))")
@@ -69,7 +77,7 @@ with sync_playwright() as p:
     check("phone numbers must be international format", "International format" in m.inner_text("#form-err"))
     m.fill("#f-whatsapp", "+1 514 555 0000"); m.click("[data-submit] [type=submit]"); m.wait_for_timeout(100)
     check("submission → 'pending screening', preview not sent", "pending screening" in m.inner_text("#view") and "not sent" in m.inner_text("#view"))
-    m.goto(U + "#me"); check("My ADUNYAA lists it as pending screening", "Pending screening" in m.inner_text("#my-subs"))
+    m.goto(U + "#me"); check("My space lists it as pending screening", "Pending screening" in m.inner_text("#my-subs"))
     check("private fields are grouped and labelled private; consent text shown", m.goto(U + "#submit/organization") or ("private" in m.inner_text("label[for=f-owner_email]") and "never published or sold" in m.inner_text("#view")))
     check("no fundraising: no donation field, no fundraising event type, clear notice", m.locator("#f-donation").count() == 0 and "does not host fundraising" in m.inner_text("#view"))
     m.goto(U + "#submit/event"); m.wait_for_timeout(100)
@@ -135,8 +143,8 @@ with sync_playwright() as p:
         check("listings: search 'braids Laval' finds the screened salon", fx.locator("a[href='#biz/test-salon-laval']").count() >= 1 and "1 screened" in fx.inner_text("#view .empty"))
         fx.goto(X + "#biz/test-salon-laval"); fx.wait_for_timeout(120)
         wa = fx.get_attribute("a[href^='https://wa.me/']", "href")
-        check("listing page: WhatsApp opens a message that starts 'Hi, I found you on ADUNYAA.'", wa == "https://wa.me/15145550000?text=Hi%2C%20I%20found%20you%20on%20ADUNYAA.")
-        check("listing page: screening date and 'no ranking by payment' shown; no private fields", "Screened by ADUNYAA on December 20, 2026" in fx.inner_text("#view") and "does not rank by payment" in fx.inner_text("#view"))
+        check("listing page: WhatsApp opens a message that starts 'Hi, I found you on My African Network.'", wa == "https://wa.me/15145550000?text=Hi%2C%20I%20found%20you%20on%20My%20African%20Network.")
+        check("listing page: screening date and 'no ranking by payment' shown; no private fields", "Screened by My African Network on December 20, 2026" in fx.inner_text("#view") and "does not rank by payment" in fx.inner_text("#view"))
         fx.goto(X + "#community"); fx.wait_for_timeout(120)
         check("listings: organizations and upcoming events appear under Community", "Test Fixture Association" in fx.inner_text("#view") and "Test Fixture Evening" in fx.inner_text("#view"))
         fx.goto(X + "#biz/test-event-montreal"); fx.wait_for_timeout(120)
@@ -152,7 +160,7 @@ with sync_playwright() as p:
         fx.goto(X + "#biz/test-job-new-york"); fx.wait_for_timeout(120)
         wa = fx.get_attribute("a[href^='https://wa.me/']", "href")
         check("job page: pay, languages needed, end date, apply buttons, never-pay warning", all(w in fx.inner_text("#view") for w in ("$18–20/hour", "English, Wolof", "Open until January 31, 2027", "never charges candidates")) and fx.locator("a[href='https://example.org/apply']").count() == 1)
-        check("job page: WhatsApp message names the job", wa == "https://wa.me/12125550000?text=Hello%2C%20I%20saw%20your%20job%20posting%20on%20ADUNYAA%3A%20Test%20Fixture%20Cashier.")
+        check("job page: WhatsApp message names the job", wa == "https://wa.me/12125550000?text=Hello%2C%20I%20saw%20your%20job%20posting%20on%20My%20African%20Network%3A%20Test%20Fixture%20Cashier.")
         fx.goto(X + "#search/jobs%20New%20York"); fx.wait_for_timeout(120)
         check("search: 'jobs New York' finds the job", fx.locator("a[href='#biz/test-job-new-york']").count() >= 1)
         fx.goto(X + "#search/wolof%20New%20York"); fx.wait_for_timeout(120)

@@ -8,8 +8,8 @@
 UNESCO publishes a film associated with the 2021 heritage inscription of Congolese rumba, which concerns the Democratic Republic of the Congo and the Republic of the Congo. The video page credits the national commission responsible for promoting the inscription. [1]
 ## How to watch
 Open the original UNESCO video page. This gives readers a direct connection to the institution's cultural documentation rather than an unofficial re-upload. Film playback and accessibility depend on the external provider.
-After viewing, discuss the role music and dance can play in community life, including for Congolese people living outside both countries. Read ADUNYAA's companion heritage article for more background.
-ADUNYAA does not host this film or claim embedding, poster or distribution rights.
+After viewing, discuss the role music and dance can play in community life, including for Congolese people living outside both countries. Read My African Network's companion heritage article for more background.
+My African Network does not host this film or claim embedding, poster or distribution rights.
 
 *External distributor page. Availability, territorial restrictions and viewing charges may vary. No hosting or embedding rights are asserted.*
 

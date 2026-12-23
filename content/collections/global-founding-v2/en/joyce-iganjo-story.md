@@ -10,9 +10,9 @@ UNHCR reported in July 2026 that Joyce Iganjo, originally from Burundi, had fled
 The UNHCR report describes her development into an educator, entrepreneur and community figure. Her daycare provides educational opportunities for local children, turning personal reconstruction into contribution to the society around her.
 ## Why share the story?
 African mobility is not only movement toward Europe or North America. Lives, careers and relationships are also formed across Africa itself. Iganjo's experience invites readers to consider what belonging and giving back can mean in a new country.
-Read the credited original account for her own words and the supporting context; this is not an interview conducted by ADUNYAA.
+Read the credited original account for her own words and the supporting context; this is not an interview conducted by My African Network.
 
-*Editorial summary of the credited public source; not an original ADUNYAA interview.*
+*Editorial summary of the credited public source; not an original My African Network interview.*
 
 ## Sources
 

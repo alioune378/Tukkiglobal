@@ -12,7 +12,7 @@ La musique est parfois le premier contact du public avec le Gnawa, mais une pres
 Une famille de la diaspora peut retrouver des traditions marocaines dans des villes différentes de celles où ses proches les ont apprises. Découvrez la fiche de l’UNESCO, puis des artistes et événements auprès d’organisateurs légitimes. Écoutez les personnes qui pratiquent et transmettent ce patrimoine.
 Partagez des réflexions originales ou des enregistrements autorisés, sans copier les vidéos de festivals ni prétendre parler au nom de toutes les communautés Gnawa.
 
-*Synthèse éditoriale de la source publique créditée ; il ne s’agit pas d’un entretien réalisé par ADUNYAA.*
+*Synthèse éditoriale de la source publique créditée ; il ne s’agit pas d’un entretien réalisé par My African Network.*
 
 ## Sources et liens officiels
 

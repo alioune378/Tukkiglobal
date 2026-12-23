@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>ADUNYAA — Community and guides for Africa and the diaspora</title>
-<meta name="claude:search" content="Private bilingual (English/French) prototype of ADUNYAA, a news-style media and community platform of practical guides, stories, screened businesses and a Play video section for Africans and the diaspora. Readers choose where they are from and where they live, scan a front page of photo-led stories, open a sample article and see labelled ad spaces; all content is labelled test material. Editorial design in charcoal, terracotta and ivory with Source Sans and Source Serif type.">
-<meta name="description" content="ADUNYAA — guides, stories and trusted businesses for Africans everywhere. Connecting Africa and its diaspora.">
-<meta property="og:site_name" content="ADUNYAA">
-<meta property="og:title" content="ADUNYAA — Community and guides for Africa and the diaspora">
+<title>My African Network — Community and guides for Africa and the diaspora</title>
+<meta name="claude:search" content="Private bilingual (English/French) prototype of My African Network, a news-style media and community platform of practical guides, stories, screened businesses and a Play video section for Africans and the diaspora. Readers choose where they are from and where they live, scan a front page of photo-led stories, open a sample article and see labelled ad spaces; all content is labelled test material. Editorial design in charcoal, terracotta and ivory with Source Sans and Source Serif type.">
+<meta name="description" content="My African Network — guides, stories and trusted businesses for Africans everywhere. Connecting Africa and its diaspora.">
+<meta property="og:site_name" content="My African Network">
+<meta property="og:title" content="My African Network — Community and guides for Africa and the diaspora">
 <meta property="og:description" content="Connecting Africa and its diaspora. / Connecter l’Afrique et sa diaspora.">
-<meta name="theme-color" content="#202321">
+<meta name="theme-color" content="#103B32">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,{{FAVICON_B64}}">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -23,7 +23,7 @@
 @font-face{font-family:"Source Sans 3";src:url(fonts/SourceSans3-wght.woff) format("woff");font-weight:200 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(fonts/SourceSans3-Italic-wght.woff) format("woff");font-weight:200 900;font-style:italic;font-display:swap}
 :root{
-  --tc:#B6492F; --tc-ink:#9E3D26; --ch:#202321; --iv:#F9F6F1; --wh:#FFFFFF;
+  --tc:#103B32; --tc-ink:#103B32; --ch:#101010; --iv:#F8F6F0; --wh:#FFFFFF;
   --rule:#DCD5CA; --muted:#5A5D5A; --soft:#EFE9E0; --play:#171918;
   --sans:"Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
@@ -58,7 +58,7 @@ a:hover .hl{text-decoration:underline;text-decoration-thickness:1.5px;text-under
 .btn.solid:hover{background:var(--tc-ink);border-color:var(--tc-ink)}
 .btn.dark{background:var(--ch);color:var(--wh)}
 select,input[type=search],input[type=email]{width:100%;font:16px var(--sans);color:var(--ch);background:var(--wh);border:1px solid #BDB5A9;border-radius:var(--r);padding:0 10px;min-height:44px}
-select:focus,input:focus{border-color:var(--tc);outline:none;box-shadow:0 0 0 2px rgba(182,73,47,.35)}
+select:focus,input:focus{border-color:var(--tc);outline:none;box-shadow:0 0 0 2px rgba(16,59,50,.35)}
 </style>
 </head>
 <body>
@@ -71,7 +71,7 @@ select:focus,input:focus{border-color:var(--tc);outline:none;box-shadow:0 0 0 2p
 header.site{background:var(--wh);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--ch)}
 .bar{display:flex;align-items:center;gap:16px;min-height:64px}
 .brand{flex:none}
-.brand svg{height:42px;width:auto}
+.brand svg{height:52px;width:auto}
 nav.primary{display:flex;align-self:stretch}
 nav.primary a{display:flex;align-items:center;font-weight:700;font-size:15.5px;padding:0 12px;border-bottom:3px solid transparent}
 nav.primary a:hover{border-bottom-color:var(--tc)}
@@ -95,7 +95,7 @@ nav.primary a.play{color:var(--tc-ink)}
 .topics a.pilot::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--tc);margin-right:7px;vertical-align:1px}
 @media (max-width:900px){
   nav.primary,.signin-label,.contribute-top,.signin-top{display:none}
-  .brand svg{height:38px}
+  .brand svg{height:49px}
   .bar{min-height:56px;gap:6px}
   .tools{gap:4px}
 }
@@ -106,7 +106,7 @@ nav.primary a.play{color:var(--tc-ink)}
 <header class="site">
   <div class="wrap bar">
     <button class="icon-only" type="button" id="open-menu" aria-haspopup="dialog" data-i18n-aria="menuLabel" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-    <a class="brand" href="#home" data-i18n-aria="homeLabel" aria-label="ADUNYAA — home"><span aria-hidden="true">{{LOGO_PRIMARY}}</span></a>
+    <a class="brand" href="#home" data-i18n-aria="homeLabel" aria-label="My African Network — home"><span aria-hidden="true">{{LOGO_PRIMARY}}</span></a>
     <nav class="primary" data-i18n-aria="navLabel" aria-label="Main">
       <a href="#guides" data-i18n="navGuides">Guides</a>
       <a href="#stories" data-i18n="navStories">Stories</a>
@@ -130,7 +130,7 @@ nav.primary a.play{color:var(--tc-ink)}
       <a href="#guides" data-i18n="tInfo">Useful information</a>
       <a href="#stories" data-i18n="tStories">Stories</a>
       <a href="#businesses" data-i18n="tBiz">Businesses</a>
-      <a href="#play" data-i18n="tPlay">ADUNYAA Play</a>
+      <a href="#play" data-i18n="tPlay">My African Network Play</a>
       <a href="#destinations" data-i18n="tDest">Destinations</a>
     </div>
   </nav>
@@ -352,9 +352,9 @@ body.hide-empty-ads .biz-wrap{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
         <a href="#guides"><span data-i18n="tInfo">Useful information</span></a>
         <a href="#stories"><span data-i18n="tStories">Stories</span></a>
         <a href="#businesses"><span data-i18n="tBiz">Businesses</span></a>
-        <a href="#play"><span data-i18n="tPlay">ADUNYAA Play</span></a>
+        <a href="#play"><span data-i18n="tPlay">My African Network Play</span></a>
       </nav>
-      <aside class="ad mpu" data-i18n-aria="adLabel" aria-label="Advertisement"><span class="lbl" data-i18n="adTag">Advertisement</span><b data-i18n="adFree">Ad space available</b><span data-i18n="adRule">Reviewed and clearly labelled</span><a href="#businesses" data-i18n="adCta">Advertise with ADUNYAA</a></aside>
+      <aside class="ad mpu" data-i18n-aria="adLabel" aria-label="Advertisement"><span class="lbl" data-i18n="adTag">Advertisement</span><b data-i18n="adFree">Ad space available</b><span data-i18n="adRule">Reviewed and clearly labelled</span><a href="#businesses" data-i18n="adCta">Advertise with My African Network</a></aside>
     </div>
   </div>
 
@@ -366,7 +366,7 @@ body.hide-empty-ads .biz-wrap{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
     </div>
   </section>
 
-  <div class="wrap"><aside class="ad board" data-i18n-aria="adLabel" aria-label="Advertisement"><span class="lbl" data-i18n="adTag">Advertisement</span><b data-i18n="adFree">Ad space available</b><a href="#businesses" data-i18n="adCta">Advertise with ADUNYAA</a></aside></div>
+  <div class="wrap"><aside class="ad board" data-i18n-aria="adLabel" aria-label="Advertisement"><span class="lbl" data-i18n="adTag">Advertisement</span><b data-i18n="adFree">Ad space available</b><a href="#businesses" data-i18n="adCta">Advertise with My African Network</a></aside></div>
 
   <section class="sec" id="stories" aria-labelledby="stories-title">
     <div class="wrap">
@@ -386,7 +386,7 @@ body.hide-empty-ads .biz-wrap{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
           <div class="ctas" id="biz-ctas"></div>
           <div class="list-cta"><h3 data-i18n="listT">Own a business?</h3><p data-i18n="listP">Get a free listing. A reviewer checks it before it goes live.</p><button class="btn solid" type="button" data-open-signin data-i18n="listCta">List your business</button></div>
         </div>
-        <aside class="ad mpu" style="margin-top:0" data-i18n-aria="adLabel" aria-label="Advertisement"><span class="lbl" data-i18n="adTag">Advertisement</span><b data-i18n="adFree">Ad space available</b><span data-i18n="adRule">Reviewed and clearly labelled</span><a href="#businesses" data-i18n="adCta">Advertise with ADUNYAA</a></aside>
+        <aside class="ad mpu" style="margin-top:0" data-i18n-aria="adLabel" aria-label="Advertisement"><span class="lbl" data-i18n="adTag">Advertisement</span><b data-i18n="adFree">Ad space available</b><span data-i18n="adRule">Reviewed and clearly labelled</span><a href="#businesses" data-i18n="adCta">Advertise with My African Network</a></aside>
       </div>
     </div>
   </section>
@@ -394,7 +394,7 @@ body.hide-empty-ads .biz-wrap{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
   <div class="play-band" id="play">
     <section class="sec" aria-labelledby="play-title">
       <div class="wrap">
-        <div class="sec-head"><h2 id="play-title">ADUNYAA Play</h2><span class="note" id="play-note" style="margin:0" data-i18n="playNote">Preview of the future video section. Nothing streams yet.</span></div>
+        <div class="sec-head"><h2 id="play-title">My African Network Play</h2><span class="note" id="play-note" style="margin:0" data-i18n="playNote">Preview of the future video section. Nothing streams yet.</span></div>
         <div class="play-grid" id="play-body"></div>
       </div>
     </section>
@@ -402,7 +402,7 @@ body.hide-empty-ads .biz-wrap{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
 
   <section class="sec" id="resources" aria-labelledby="res-title" hidden>
     <div class="wrap">
-      <div class="sec-head"><h2 id="res-title" data-i18n="resT">Official resources</h2><span class="note" style="margin:0" data-i18n="resNote">Public institutions and tools — not ADUNYAA partners, advertisers or screened businesses.</span></div>
+      <div class="sec-head"><h2 id="res-title" data-i18n="resT">Official resources</h2><span class="note" style="margin:0" data-i18n="resNote">Public institutions and tools — not My African Network partners, advertisers or screened businesses.</span></div>
       <div class="res-grid" id="resources-body"></div>
     </div>
   </section>
@@ -434,7 +434,7 @@ body.hide-empty-ads .biz-wrap{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
 
   <section class="sec" id="how" aria-labelledby="how-title">
     <div class="wrap how">
-      <div><h2 id="how-title" data-i18n="howTitle">How ADUNYAA stays trustworthy</h2><p data-i18n="howSub">Community-powered, editor-checked. Nothing goes live on its own.</p></div>
+      <div><h2 id="how-title" data-i18n="howTitle">How My African Network stays trustworthy</h2><p data-i18n="howSub">Community-powered, editor-checked. Nothing goes live on its own.</p></div>
       <ol class="flow">
         <li><b data-i18n="s1t">The community writes</b><span data-i18n="s1p">Members share guides, experiences, interviews and local information.</span></li>
         <li><b data-i18n="s2t">Editors review</b><span data-i18n="s2p">Every submission is checked, corrected or sent back. Updates are reviewed again.</span></li>
@@ -609,8 +609,8 @@ body.hub #hub-view{display:block}
     <div class="crumb"><a href="#home" data-i18n="back">← Front page</a> · <span data-i18n="tMobility">Immigration &amp; relocation</span></div>
     <span class="kicker"><span data-i18n="guide">Guide</span> <span class="test" data-i18n="test">Test</span></span>
     <h1 id="art-title" data-i18n="artTitle">Sample guide: your first weeks in a new city</h1>
-    <p class="standfirst" data-i18n="artStand">This page shows how a reviewed guide will look on ADUNYAA. The text below is placeholder copy, not real advice.</p>
-    <div class="byline"><div class="avatar" aria-hidden="true">?</div><div><b data-i18n="artAuthor">Contributor name</b><span data-i18n="artDate">Publication date shown after editorial approval · Reviewed by ADUNYAA editors</span></div></div>
+    <p class="standfirst" data-i18n="artStand">This page shows how a reviewed guide will look on My African Network. The text below is placeholder copy, not real advice.</p>
+    <div class="byline"><div class="avatar" aria-hidden="true">?</div><div><b data-i18n="artAuthor">Contributor name</b><span data-i18n="artDate">Publication date shown after editorial approval · Reviewed by My African Network editors</span></div></div>
     <figure id="art-figure"></figure>
     <div class="body">
       <div class="keybox"><b data-i18n="artKeyT">In this guide</b><span data-i18n="artKey">Real guides will open with a short summary of the steps, who they apply to, and when the information was last checked.</span></div>
@@ -663,7 +663,7 @@ body.hub #hub-view{display:block}
 
 <section class="wrap credits" id="credits" aria-labelledby="credits-title">
   <details><summary id="credits-title" data-i18n="creditsTitle">Photo credits</summary>
-    <p class="credit" data-i18n="creditsNote">Illustrative photos from Pexels and Unsplash. The people shown are not ADUNYAA contributors, members or businesses.</p>
+    <p class="credit" data-i18n="creditsNote">Illustrative photos from Pexels and Unsplash. The people shown are not My African Network contributors, members or businesses.</p>
     <ul id="credits-list"></ul>
   </details>
 </section>
@@ -714,12 +714,12 @@ dialog.search-dlg{margin:0 auto;top:0;width:100%;max-width:100%;border-bottom:3p
 <footer class="site">
   <div class="wrap">
     <div class="foot">
-      <div><span role="img" aria-label="ADUNYAA">{{LOGO_REVERSE}}</span><p style="margin:14px 0 0" data-i18n="tagline">Connecting Africa and its diaspora.</p></div>
+      <div><span role="img" aria-label="My African Network">{{LOGO_REVERSE}}</span><p style="margin:14px 0 0" data-i18n="tagline">Connecting Africa and its diaspora.</p></div>
       <div><h3 data-i18n="fPlatform">Platform</h3><ul><li><a href="#guides" data-i18n="navGuides">Guides</a></li><li><a href="#stories" data-i18n="navStories">Stories</a></li><li><a href="#businesses" data-i18n="navBusinesses">Businesses</a></li><li><a href="#play" data-i18n="navPlay">Play</a></li></ul></div>
-      <div><h3 data-i18n="fTake">Take part</h3><ul><li><a href="#contribute" data-i18n="contributeShort">Contribute</a></li><li><a href="#businesses" data-i18n="listCta">List your business</a></li><li><a href="#businesses" data-i18n="adCta">Advertise with ADUNYAA</a></li></ul></div>
+      <div><h3 data-i18n="fTake">Take part</h3><ul><li><a href="#contribute" data-i18n="contributeShort">Contribute</a></li><li><a href="#businesses" data-i18n="listCta">List your business</a></li><li><a href="#businesses" data-i18n="adCta">Advertise with My African Network</a></li></ul></div>
       <div><h3 data-i18n="fPolicies">Policies</h3><ul><li><a href="#how" data-i18n="pPrivacy">Privacy policy</a></li><li><a href="#how" data-i18n="pEditorial">Editorial policy</a></li><li><a href="#how" data-i18n="pAds">Advertising policy</a></li><li><a href="#credits" data-i18n="creditsTitle">Photo credits</a></li></ul></div>
     </div>
-    <div class="legal"><span data-i18n="legal">© 2026 ADUNYAA</span><span data-i18n="credit">Built by Dalal Technologies</span></div>
+    <div class="legal"><span data-i18n="legal">© 2026 My African Network</span><span data-i18n="credit">Built by Dalal Technologies</span></div>
   </div>
 </footer>
 
@@ -741,7 +741,7 @@ dialog.search-dlg{margin:0 auto;top:0;width:100%;max-width:100%;border-bottom:3p
       <a href="#guides" data-i18n="tInfo">Useful information</a>
       <a href="#stories" data-i18n="tStories">Stories</a>
       <a href="#businesses" data-i18n="tBiz">Businesses</a>
-      <a href="#play" data-i18n="tPlay">ADUNYAA Play</a>
+      <a href="#play" data-i18n="tPlay">My African Network Play</a>
       <a href="#destinations" data-i18n="tDest">Destinations</a>
       <h3 data-i18n="fTake">Take part</h3>
       <a href="#contribute" data-i18n="contributeShort">Contribute</a>
@@ -775,7 +775,7 @@ dialog.search-dlg{margin:0 auto;top:0;width:100%;max-width:100%;border-bottom:3p
 
 <dialog id="signin" aria-labelledby="signin-title">
   <form class="dlg" method="dialog" id="signin-form">
-    <h2 id="signin-title" data-i18n="dlgTitle">Join ADUNYAA</h2>
+    <h2 id="signin-title" data-i18n="dlgTitle">Join My African Network</h2>
     <p style="margin:0;color:var(--muted)" data-i18n="dlgSub">Sign in or create an account with a one-time email link. No password to remember.</p>
     <div class="row"><label for="email" data-i18n="email">Email address</label><input type="email" id="email" required autocomplete="email"></div>
     <div class="pnote" data-i18n="dlgNote">Prototype: accounts connect to the secure database in Milestone A. No email is sent and nothing is stored.</div>

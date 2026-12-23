@@ -1,5 +1,5 @@
-"""Builds prototype/dist/index.html from the template, the approved ADUNYAA logo SVGs
-(copied unchanged from the ADUNYAA V1.0 brand kit) and the reference-data seed file.
+"""Builds prototype/dist/index.html from the template, the approved My African Network logo SVGs
+(copied unchanged from the My African Network brand kit (December 2026)) and the reference-data seed file.
 Usage: python3 prototype/build.py"""
 import base64, json, pathlib, re, shutil, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "tools"))
@@ -18,6 +18,8 @@ V2 = V2_PREVIEW or not (V1 or STAGING or SAMPLES)  # layout test build with samp
 SHOW_IN_REVIEW_LIVE = False
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+# Public address used in link previews. Change it here (one place) once myafricannetwork.com is registered and connected.
+SITE_URL = "https://adunyaa.netlify.app"
 BRAND = ROOT / "brand" / "SVG"
 WEB = ROOT / "brand" / "Web"
 
@@ -60,8 +62,9 @@ SRC = ROOT / "prototype" / "src" / ("v2" if V2 else "")
 html = (SRC / ("index.html" if V2 else "index.template.html")).read_text(encoding="utf-8")
 js = (SRC / ("app.js" if V2 else "app.template.js")).read_text(encoding="utf-8")
 subs = {
-    "{{LOGO_PRIMARY}}": svg("01_ADUNYAA_Primary.svg"),
-    "{{LOGO_REVERSE}}": svg("02_ADUNYAA_Reverse.svg"),
+    "{{SITE_URL}}": SITE_URL,
+    "{{LOGO_PRIMARY}}": svg("MAN_Logo_Horizontal.svg"),
+    "{{LOGO_REVERSE}}": svg("MAN_Logo_Horizontal_Reverse.svg"),
     "{{FAVICON_B64}}": base64.b64encode((WEB / "favicon.svg").read_bytes()).decode(),
 }
 jsubs = {
@@ -98,7 +101,7 @@ if not SAMPLES:
     resources = [dict(r, status="published" if r["id"] in res_ok else "in_review") for c in cols for r in content_import.load_resources(c)]
     jsubs["{{RESOURCES_JSON}}"] = json.dumps(resources, ensure_ascii=False).replace("</", "<\\/")
 for k, v in subs.items():
-    if V2 and k not in html:
+    if (V2 or k == "{{SITE_URL}}") and k not in html:
         continue
     assert k in html, k
     html = html.replace(k, v)
@@ -122,13 +125,13 @@ for sub in ("photos", "fonts"):
     shutil.copytree(ASSETS / sub, out.parent / sub)
 
 # Favicon / app icons copied unchanged from the approved kit, plus a PWA manifest.
-for name in ["favicon.svg", "favicon.ico", "apple-touch-icon.png", "app-icon-192.png", "app-icon-512.png"]:
+for name in ["favicon.svg", "favicon.ico", "apple-touch-icon.png", "app-icon-192.png", "app-icon-512.png", "social-card.png"]:
     shutil.copyfile(WEB / name, out.parent / name)
 manifest = {
-    "name": "ADUNYAA", "short_name": "ADUNYAA", "lang": "en",
-    "description": "Connecting Africa and its diaspora.",
+    "name": "My African Network", "short_name": "My African Net", "lang": "en",
+    "description": "Jobs, businesses, services, community and opportunities for Africans living abroad.",
     "start_url": "./", "display": "standalone",
-    "background_color": "#F9F6F1", "theme_color": "#202321",
+    "background_color": "#F8F6F0", "theme_color": "#103B32",
     "icons": [
         {"src": "app-icon-192.png", "sizes": "192x192", "type": "image/png"},
         {"src": "app-icon-512.png", "sizes": "512x512", "type": "image/png"},

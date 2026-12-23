@@ -10,9 +10,9 @@ Selon un portrait publié par le HCR en mai 2025, Hafizou Hamadou Waziri a quitt
 Le récit du HCR décrit la création d’un café-restaurant à l’Université de Yaoundé II, à Soa, au service des étudiants et des habitants. Il a ensuite embauché plusieurs personnes, dont un étudiant déplacé. Il s’agit d’un exemple d’activité répondant à un besoin local précis, non d’une recette universelle.
 ## Pourquoi ce parcours compte
 Études, autonomie économique et création d’emplois sont liées. Ce témoignage souligne également l’importance de l’accompagnement des déplacements entre pays africains.
-Lisez le portrait original de Ruth Mbendong sur le site du HCR. ADUNYAA n’a pas interrogé Hafizou et n’a pas vérifié indépendamment l’activité actuelle.
+Lisez le portrait original de Ruth Mbendong sur le site du HCR. My African Network n’a pas interrogé Hafizou et n’a pas vérifié indépendamment l’activité actuelle.
 
-*Synthèse éditoriale de la source publique créditée ; il ne s’agit pas d’un entretien réalisé par ADUNYAA.*
+*Synthèse éditoriale de la source publique créditée ; il ne s’agit pas d’un entretien réalisé par My African Network.*
 
 ## Sources et liens officiels
 

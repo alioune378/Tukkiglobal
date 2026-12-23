@@ -1,5 +1,19 @@
-# ADUNYAA — Development changelog
-(Formerly TUKKI GLOBAL. Entries below 2026-12-20 use the old name and are kept as history.)
+# My African Network — Development changelog
+(Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
+
+## 2026-12-22 — Renamed My African Network (founder decision)
+
+- Name, approved green-and-gold Africa logo (kit in `brand/`), palette (#103B32, #C99B49, #F8F6F0, #101010),
+  favicon, app icons, manifest, titles, descriptions and link-preview card, in English and French. The name stays
+  in English in both languages. "My ADUNYAA" is now "My space" / "Mon espace".
+- Slogan: "Connect. Work. Belong." / "Créer des liens. Travailler. Trouver sa place."
+- Article texts and SQL seeds: only the name changed. Consent wording names the new brand, so its version is
+  `pilot-2026-12-22` / `jobs-2026-12-22`; earlier submissions keep the version they agreed to.
+- Unchanged on purpose: article ids (`adunyaa-…`), page addresses, form names and fields, visitors' saved data
+  (`adunyaa.*` keys), database migrations, approvals, listings, noindex, no-fundraising rule.
+- Domain not configured. When myafricannetwork.com is registered, connect it in Netlify and change `SITE_URL`
+  in `prototype/build.py`.
+- Previous identity: `brand/archive/adunyaa/`.
 
 ## 2026-12-21 — Jobs pilot: screened job board in six cities
 

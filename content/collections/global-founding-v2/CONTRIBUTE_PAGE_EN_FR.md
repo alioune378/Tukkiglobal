@@ -1,4 +1,4 @@
-# ADUNYAA — contribution page (copy for owner approval)
+# My African Network — contribution page (copy for owner approval)
 
 ## English
 # Share something that helps someone else

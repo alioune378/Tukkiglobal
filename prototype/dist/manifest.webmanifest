@@ -1,12 +1,12 @@
 {
-  "name": "ADUNYAA",
-  "short_name": "ADUNYAA",
+  "name": "My African Network",
+  "short_name": "My African Net",
   "lang": "en",
-  "description": "Connecting Africa and its diaspora.",
+  "description": "Jobs, businesses, services, community and opportunities for Africans living abroad.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#F9F6F1",
-  "theme_color": "#202321",
+  "background_color": "#F8F6F0",
+  "theme_color": "#103B32",
   "icons": [
     {
       "src": "app-icon-192.png",

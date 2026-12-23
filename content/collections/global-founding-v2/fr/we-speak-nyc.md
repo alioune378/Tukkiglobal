@@ -10,7 +10,7 @@ Le bureau municipal des affaires immigrantes anime cette initiative d’apprenti
 Consultez le site du programme, les cours, les formats et les niveaux. Les ateliers peuvent être en ligne ou en présentiel dans des lieux communautaires. Confirmez directement les horaires et les modalités d’inscription.
 Si vous travaillez la journée ou gardez des enfants, vérifiez les séances compatibles avec votre rythme. Entre les cours, utilisez les supports en ligne pour préparer les questions à poser à l’école, à un employeur ou à un service public.
 ## Aider une autre personne
-Le programme prévoit également des possibilités de bénévolat ou d’accueil d’un cours via ses propres canaux. [1] Partagez le lien officiel plutôt que de collecter les données personnelles d’un proche. Cette ressource publique ne constitue pas un partenariat ADUNYAA.
+Le programme prévoit également des possibilités de bénévolat ou d’accueil d’un cours via ses propres canaux. [1] Partagez le lien officiel plutôt que de collecter les données personnelles d’un proche. Cette ressource publique ne constitue pas un partenariat My African Network.
 
 *Information générale uniquement ; les conditions et la disponibilité peuvent changer. Vérifiez votre situation auprès de l’organisme compétent avant d’agir.*
 

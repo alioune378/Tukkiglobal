@@ -1,4 +1,4 @@
-"""ADUNYAA editorial content importer.
+"""My African Network editorial content importer.
 
 One format for every city/country: content/collections/<collection-id>/articles.json
 (see content/schema/article.schema.json and docs/CONTENT_IMPORT.md).
@@ -365,8 +365,8 @@ def pack_topic(a):
 
 
 def article_format(a):
-    """How the article was made, shown to readers: practical / business guide researched by ADUNYAA,
-    curated summary of someone else's reporting, original ADUNYAA interview, Play pick, or explainer."""
+    """How the article was made, shown to readers: practical / business guide researched by My African Network,
+    curated summary of someone else's reporting, original My African Network interview, Play pick, or explainer."""
     if a.get("original_interview"):
         return "interview"
     if a["content_type"] == "watch" or section_of(a) == "play":

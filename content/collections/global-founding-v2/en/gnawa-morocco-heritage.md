@@ -12,7 +12,7 @@ Music may be the first way audiences encounter Gnawa, but a musical performance 
 A diaspora family might encounter Moroccan cultural traditions in different cities from those where relatives first learned them. Discover the UNESCO entry, then explore artists and events through legitimate organizers. Listen to the people who practice and preserve the tradition.
 Share original reflections or authorized recordings rather than copying festival videos or claiming to speak for all Gnawa communities.
 
-*Editorial summary of the credited public source; not an original ADUNYAA interview.*
+*Editorial summary of the credited public source; not an original My African Network interview.*
 
 ## Sources
 

@@ -1,8 +1,8 @@
-# ADUNYAA editorial templates
+# My African Network editorial templates
 
 Each format has its own structure, shown to readers by a line under the headline
-("Practical guide researched by ADUNYAA…", "Curated summary of reporting by another
-publication", "ADUNYAA interview"…). New collections opt in with `"template_version": 2` at the
+("Practical guide researched by My African Network…", "Curated summary of reporting by another
+publication", "My African Network interview"…). New collections opt in with `"template_version": 2` at the
 top of `articles.json`; the importer then enforces the required sections (both languages) and
 fields below. Earlier collections are not affected.
 

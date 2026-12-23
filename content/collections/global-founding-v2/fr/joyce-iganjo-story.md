@@ -10,9 +10,9 @@ Le HCR rapportait en juillet 2026 que Joyce Iganjo, originaire du Burundi, avait
 Le reportage du HCR décrit son évolution comme éducatrice, entrepreneure et figure de sa communauté. Sa garderie contribue à l’éducation d’enfants du quartier, transformant la reconstruction personnelle en contribution collective.
 ## Pourquoi partager ce récit ?
 La mobilité africaine ne se limite pas aux déplacements vers l’Europe ou l’Amérique du Nord. Vies, carrières et relations se construisent aussi à l’intérieur du continent. Le parcours de Joyce invite à réfléchir à l’appartenance et à la contribution dans un nouveau pays.
-Lisez le récit original crédité pour retrouver ses propos et leur contexte ; ADUNYAA n’a pas réalisé cet entretien.
+Lisez le récit original crédité pour retrouver ses propos et leur contexte ; My African Network n’a pas réalisé cet entretien.
 
-*Synthèse éditoriale de la source publique créditée ; il ne s’agit pas d’un entretien réalisé par ADUNYAA.*
+*Synthèse éditoriale de la source publique créditée ; il ne s’agit pas d’un entretien réalisé par My African Network.*
 
 ## Sources et liens officiels
 

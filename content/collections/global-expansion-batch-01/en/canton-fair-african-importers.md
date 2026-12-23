@@ -15,7 +15,7 @@ The fair publishes overseas buyer pre-registration and badge instructions. Use t
 ## Compare suppliers on the same terms
 Ask for a written quotation, sample, manufacturer identity and evidence of applicable certifications. Clarify payment milestones, inspection rights and the delivery term in your contract. Use independent checks before a large order.
 
-Verify import compliance in your African or diaspora destination with the competent customs and standards authority. Do not treat a trade fair listing as an ADUNYAA endorsement.
+Verify import compliance in your African or diaspora destination with the competent customs and standards authority. Do not treat a trade fair listing as a My African Network endorsement.
 
 *General information; check current requirements and your situation with the relevant institution before acting. Not individualized legal, financial, medical or immigration advice.*
 

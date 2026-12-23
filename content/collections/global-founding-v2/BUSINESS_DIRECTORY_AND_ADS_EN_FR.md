@@ -1,8 +1,8 @@
-# ADUNYAA — business directory and advertising (owner-review copy)
+# My African Network — business directory and advertising (owner-review copy)
 
 ## Public directory introduction
-EN: Discover businesses serving African communities across borders. A business profile becomes public only after the ADUNYAA team reviews its identity and relevant evidence. Screening is not a guarantee of quality or an endorsement. Paid visibility is clearly labeled.
-FR : Découvrez des entreprises au service des communautés africaines au-delà des frontières. Une fiche devient publique uniquement après examen de l’identité et des éléments pertinents par l’équipe ADUNYAA. Le contrôle ne garantit pas la qualité et ne constitue pas une recommandation. Toute visibilité payante est signalée.
+EN: Discover businesses serving African communities across borders. A business profile becomes public only after the My African Network team reviews its identity and relevant evidence. Screening is not a guarantee of quality or an endorsement. Paid visibility is clearly labeled.
+FR : Découvrez des entreprises au service des communautés africaines au-delà des frontières. Une fiche devient publique uniquement après examen de l’identité et des éléments pertinents par l’équipe My African Network. Le contrôle ne garantit pas la qualité et ne constitue pas une recommandation. Toute visibilité payante est signalée.
 
 EN CTA: Submit your business | Explore public business resources
 FR CTA : Proposer votre entreprise | Consulter les ressources publiques pour entreprendre

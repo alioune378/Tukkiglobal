@@ -9,7 +9,7 @@ L’UNESCO publie un film associé à l’inscription patrimoniale de la rumba c
 ## Comment regarder
 Ouvrez la page vidéo originale de l’UNESCO. Elle permet d’accéder directement à la documentation culturelle de l’institution plutôt qu’à une republication non officielle. Le visionnement et l’accessibilité dépendent du fournisseur externe.
 Après le visionnement, échangez sur le rôle de la musique et de la danse dans la vie communautaire, y compris chez les Congolais vivant à l’étranger. Consultez également notre article patrimonial associé.
-ADUNYAA n’héberge pas ce film et ne revendique aucun droit d’intégration, d’affiche ou de distribution.
+My African Network n’héberge pas ce film et ne revendique aucun droit d’intégration, d’affiche ou de distribution.
 
 *Page du distributeur externe. Disponibilité, restrictions territoriales et tarifs éventuels variables. Aucun droit d’hébergement ou d’intégration n’est présumé.*
 

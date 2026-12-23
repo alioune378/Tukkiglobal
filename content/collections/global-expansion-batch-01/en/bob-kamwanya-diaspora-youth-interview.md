@@ -11,7 +11,7 @@ In an August 2025 interview conducted by Zipporah Musau for Africa Renewal, Bob 
 Young people born or raised abroad can experience belonging in different ways from their parents. A community association can create space for language, cultural exchange, mentorship and practical ties across borders without imposing a single identity.
 
 ## Read the original
-Explore the full interview and discuss which kinds of diaspora programmes would help young people in your own community. This is an external reading selection; ADUNYAA did not conduct the interview. The stated roles are those reported in 2025, not a claim about present positions.
+Explore the full interview and discuss which kinds of diaspora programmes would help young people in your own community. This is an external reading selection; My African Network did not conduct the interview. The stated roles are those reported in 2025, not a claim about present positions.
 
 *Information checked on the date shown. Confirm current availability with the original provider.*
 

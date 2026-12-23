@@ -10,7 +10,7 @@ The Mayor's Office of Immigrant Affairs runs this English-language learning init
 Start at the program site and look at the class listings, formats and levels. Classes may be conducted online or in person at community locations. Confirm the current schedule and registration process directly before attending.
 If you are employed during the day or caring for children, check which sessions fit your routine. Use the program's online material between classes: rehearse questions to ask a school, employer or public service office. 
 ## Help someone else
-The program also provides opportunities to volunteer or host a class through its own channels. [1] Share the official link with a friend rather than collecting their personal data yourself. This resource is public and is not an ADUNYAA partnership or endorsement.
+The program also provides opportunities to volunteer or host a class through its own channels. [1] Share the official link with a friend rather than collecting their personal data yourself. This resource is public and is not a My African Network partnership or endorsement.
 
 *General information only; requirements and availability may change. Confirm your circumstances with the relevant organization before acting.*
 

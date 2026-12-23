@@ -1,4 +1,4 @@
-# ADUNYAA (formerly TUKKI GLOBAL) — Architecture (Milestone Zero)
+# My African Network (formerly ADUNYAA, TUKKI GLOBAL) — Architecture (Milestone Zero)
 
 ## Recommendation: greenfield
 The LËK repository was not provided, so it could not be audited. Starting a new
@@ -67,7 +67,7 @@ stay hidden until they have real content.
 
 ## Folder structure (target for Milestone A)
 ```
-adunyaa/  (repo currently named Tukkiglobal)
+my-african-network/  (repo currently named Tukkiglobal)
   brand/                 approved logo kit, copied unchanged from 02_Approved_Final
   docs/                  ARCHITECTURE.md, CHANGELOG.md, DEPLOYMENT.md (Milestone A)
   supabase/

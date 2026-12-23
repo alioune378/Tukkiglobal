@@ -15,7 +15,7 @@ Document your organization's real purpose, membership, geography, leadership and
 ## Make a relevant inquiry
 Use the official AU channels to learn which current programmes or consultations are applicable. Do not represent your association as an AU partner unless a genuine authorization or relationship exists.
 
-ADUNYAA can help diaspora organizations discover one another, but it does not verify or endorse associations merely because they are mentioned.
+My African Network can help diaspora organizations discover one another, but it does not verify or endorse associations merely because they are mentioned.
 
 *Information checked on the date shown. Confirm current availability with the original provider.*
 

@@ -11,7 +11,7 @@ Dans un entretien réalisé par Zipporah Musau pour Afrique Renouveau en août 2
 Les jeunes nés ou élevés à l’étranger peuvent vivre leur appartenance différemment de leurs parents. Une association peut offrir un espace de transmission linguistique, d’échanges culturels, de mentorat et de rapprochement transfrontalier, sans imposer une identité unique.
 
 ## Lire l’entretien original
-Découvrez l’échange complet et discutez des programmes qui seraient utiles aux jeunes de votre communauté. Il s’agit d’une sélection externe : ADUNYAA n’a pas réalisé l’entretien. Les fonctions mentionnées sont celles rapportées en 2025, sans affirmation sur la situation présente.
+Découvrez l’échange complet et discutez des programmes qui seraient utiles aux jeunes de votre communauté. Il s’agit d’une sélection externe : My African Network n’a pas réalisé l’entretien. Les fonctions mentionnées sont celles rapportées en 2025, sans affirmation sur la situation présente.
 
 *Information consultée à la date indiquée. Vérifiez la disponibilité actuelle auprès de la source originale.*
 
