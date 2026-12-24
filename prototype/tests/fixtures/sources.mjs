@@ -7,6 +7,7 @@ const uk = (o = {}) => ({ buyer: { name: "Leeds City Council" }, tender: { title
 const csv = `\ufeff"title-titre-eng","title-titre-fra","referenceNumber-numeroReference","publicationDate-datePublication","tenderClosingDate-appelOffresDateCloture","tenderStatus-appelOffresStatut-eng","procurementCategory-categorieApprovisionnement","noticeType-avisType-eng","noticeURL-URLavis-eng","noticeURL-URLavis-fra","tenderDescription-descriptionAppelOffres-eng","tenderDescription-descriptionAppelOffres-fra"
 "Catering, ""hot meals""","Traiteur","cb-1","2026-12-20","2027-01-15T14:00:00","Open","*SRV","Request for Proposal","","https://service.ariba.com/x","Meals,
 two lines","Repas"
+"Cleaning for list holders","Nettoyage","cb-4","2026-12-20","2027-01-15T14:00:00","Open","*SRV","RFP against Supply Arrangement","","","Only SA Holders","x"
 "Missile parts","Pièces","cb-2","2026-12-20","2027-01-15T14:00:00","Open","*GD","Request for Proposal","https://canadabuys.canada.ca/en/x/cb-2","","x","x"
 "Cleaning","Nettoyage","cb-3","2026-10-01","2026-11-15T14:00:00","Open","*SRV","Request for Proposal","https://canadabuys.canada.ca/en/x/cb-3","","x","x"
 `;
