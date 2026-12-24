@@ -5,58 +5,68 @@ const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo
 const dec = s => s.replace(/&(#x?[0-9a-f]+|\w+);/gi, (m, e) => { if (e[0] !== "#") return ENT[e] ?? m; const n = e[1].toLowerCase() === "x" ? parseInt(e.slice(2), 16) : +e.slice(1); return n > 31 && n < 0x10ffff ? String.fromCodePoint(n) : " "; });
 export const plain = (s, max) => { let t = dec(dec(String(s ?? ""))).replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]*>/g, " ").replace(/[\u0000-\u001f\u007f\ufffd]/g, " ").replace(/\s+/g, " ").trim(); if (max && t.length > max) t = t.slice(0, max).replace(/\s+\S*$/, "") + "…"; return t; };
 const isDay = d => /^\d{4}-\d\d-\d\d$/.test(d || "") && !isNaN(Date.parse(d));
-const FAIL_DAYS = 14;   // items not confirmed by their source for this long stop being shown
+// Never published by the machine: anything that invites people to put money in. It waits for a person at the Desk.
+const HOLD = /\bequity\b|invest(ment|or|ir|isseur)s?\b.{0,40}\b(fund|opportunit|scheme|round|fonds|offre)|\bventure capital\b|crowdfund|crypto|token sale|guaranteed return|rendement garanti|\bshares? offer/i;
+export const needsReview = x => ["grants", "contracts", "admin"].includes(x.cat) && Object.values(x.t).some(t => HOLD.test(t.title + " " + (t.sum || ""))) ? "money" : "";
+const FAIL_DAYS = 7;   // items not confirmed by their source for this long stop being shown
 
-export function clean(x, s, today) {
-  if (!x || !x.key || !x.t) return null;
+export function clean(x, s, today, why = {}) {
+  why.r = "invalid"; if (!x || !x.key || !x.t) return null;
   const t = {}; for (const l of ["en", "fr"]) if (x.t[l] && plain(x.t[l].title)) { t[l] = { title: plain(x.t[l].title, 200) }; const m = plain(x.t[l].sum, 420); if (m && norm(m) !== norm(t[l].title)) t[l].sum = m; if (x.t[l].url && okUrl(x.t[l].url, s)) t[l].url = x.t[l].url; }
   if (!Object.keys(t).length || !okUrl(x.url, s)) return null;
   const o = { id: (s.id + "-" + norm(x.key).replace(/[^a-z0-9]+/g, "-")).slice(0, 90).replace(/-+$/, ""), src: s.id, cat: x.cat, country: x.country, t, url: x.url };
   if (!s.cats.includes(o.cat) || !/^[A-Z]{2}$/.test(o.country || "")) return null;
   for (const k of ["pub", "deadline", "date", "until", "effective"]) if (isDay(x[k])) o[k] = x[k];
-  for (const [k, n] of [["city", 60], ["org", 120], ["venue", 160], ["price", 40], ["pay", 60], ["langs", 120], ["elig", 260], ["type", 40]]) { const v = plain(x[k], n); if (v) o[k] = v; }
+  for (const [k, n] of [["city", 60], ["org", 120], ["venue", 160], ["price", 40], ["pay", 60], ["langs", 120], ["elig", 260], ["type", 40], ["value", 40], ["region", 120]]) { const v = plain(x[k], n); if (v) o[k] = v; }
   if (x.ongoing) o.ongoing = true;
-  if (o.cat === "events" && !o.date) return null;
-  return expired(o, s, today) ? null : o;
+  if (["events", "newcomer"].includes(o.cat) && !o.date) return null;
+  why.r = "expired"; return expired(o, s, today) ? null : o;
 }
 const okUrl = (u, s) => { try { const x = new URL(u); return x.protocol === "https:" && s.hosts.some(h => x.hostname === h || x.hostname.endsWith("." + h)); } catch { return false; } };
-const expired = (o, s, today) => (o.deadline && o.deadline < today) || (s.id === "grantsgov" && !o.deadline && Date.parse(today) - Date.parse(o.pub || 0) > 400 * 864e5) || (o.cat === "events" && (o.until || o.date) < today) || (s.keep && !o.deadline && o.pub && Date.parse(today) - Date.parse(o.pub) > s.keep * 864e5);
+const expired = (o, s, today) => (o.deadline && o.deadline < today) || (s.id === "grantsgov" && !o.deadline && Date.parse(today) - Date.parse(o.pub || 0) > 180 * 864e5) || (o.date && (o.until || o.date) < today) || (s.keep && !o.deadline && o.pub && Date.parse(today) - Date.parse(o.pub) > s.keep * 864e5);
 
 export function makeIntel({ store, env = {}, clock = () => new Date(), fetch: f = fetch, site = "", wait = ms => new Promise(r => setTimeout(r, ms)) }) {
-  const today = () => clock().toISOString().slice(0, 10), cfg = async () => ({ paused: [], hidden: [], ...(await store.get("intelcfg") || {}) });
+  const today = () => clock().toISOString().slice(0, 10), cfg = async () => ({ paused: [], hidden: [], approved: [], ...(await store.get("intelcfg") || {}) });
   let calls = 0;
   async function get(url, json, body) {
-    let last; for (let i = 0; i < 3; i++) { if (i) await wait(600 * i * i); calls++;
-      try { const r = await f(url, { method: body ? "POST" : "GET", headers: { "user-agent": `MyAfricanNetwork/1.0 (+${site})`, accept: json ? "application/json" : "application/xml,text/xml,*/*", ...(body ? { "content-type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(12000) });
+    let last; for (let i = 0; i < 2; i++) { if (i) await wait(700); calls++;
+      try { const r = await f(url, { method: body ? "POST" : "GET", headers: { "user-agent": `MyAfricanNetwork/1.0 (+${site})`, accept: json ? "application/json" : "application/xml,text/xml,*/*", ...(body ? { "content-type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(11000) });
         if (r.ok) return json ? await r.json() : await r.text(); last = new Error("HTTP " + r.status); if (r.status < 500 && r.status !== 429) break; } catch (e) { last = e; } }
     throw last; }
-  async function runSource(id, by = "schedule") {
+  async function runSource(id, by = "desk") {
     const s = SOURCES.find(x => x.id === id); if (!s) throw Object.assign(new Error("notFound"), { status: 404 });
     const t0 = Date.now(), t = today(), old = await store.get("intel/" + id) || { items: [] }, was = new Map(old.items.map(x => [x.id, x])), c0 = calls, run = { at: clock().toISOString(), by, v: RULES };
     try {
-      const raw = await s.load(get, t), seen = new Set(), items = [];
-      for (const x of raw) { const o = clean(x, s, t); if (!o) continue; const dup = norm((o.t.en || o.t.fr).title) + "|" + (o.city || "") + "|" + (o.date || o.deadline || ""); if (seen.has(o.id) || seen.has(dup)) continue; seen.add(o.id).add(dup); o.first = (was.get(o.id) || {}).first || t; items.push(o); }
-      if (!raw.length && old.items.length) throw new Error("the source answered with nothing");
+      let timer; const raw = await Promise.race([s.load(get, t), new Promise((_, no) => { timer = setTimeout(() => no(new Error("no answer within 24 seconds")), 24000); })]).finally(() => clearTimeout(timer)), seen = new Set(), items = [], c = { invalid: 0, expired: 0, dup: 0 };
+      for (const x of raw) { const w = {}, o = clean(x, s, t, w); if (!o) { c[w.r]++; continue; } const dup = norm((o.t.en || o.t.fr).title) + "|" + (o.city || "") + "|" + (o.date || o.deadline || ""); if (seen.has(o.id) || seen.has(dup)) { c.dup++; continue; } seen.add(o.id).add(dup); o.first = (was.get(o.id) || {}).first || t; items.push(o); }
+      const read = raw.total ?? raw.length; if (!read && old.items.length) throw new Error("the source answered with nothing");
       if (s.rolling && old.v === RULES) for (const x of old.items) if (!seen.has(x.id) && !expired(x, s, t)) { seen.add(x.id); items.push(x); }   // feeds that only carry the latest entries
       const now = new Set(items.map(x => x.id));
-      Object.assign(run, { ok: true, read: raw.length, n: items.length, added: items.filter(x => !was.has(x.id)).length, gone: old.items.filter(x => !now.has(x.id)).length });
+      const left = old.items.filter(x => !now.has(x.id)).map(x => ({ id: x.id, title: (x.t.en || x.t.fr).title, url: x.url, on: t, why: expired(x, s, t) ? "expired" : old.v !== RULES ? "filtered" : "withdrawn" }));
+      if (left.length) await store.set("arch/" + id, [...left, ...(await store.get("arch/" + id) || []).filter(x => !left.some(y => y.id === x.id))].slice(0, 200));
+      Object.assign(run, { ok: true, read, off: read - raw.length, bad: c.invalid, exp: c.expired, dup: c.dup, held: items.filter(needsReview).length, n: items.length, added: items.filter(x => !was.has(x.id)).length, gone: left.length });
       await store.set("intel/" + id, { at: run.at, v: RULES, items });
     } catch (e) { Object.assign(run, { ok: false, err: String(e.message || e).slice(0, 160) }); console.error("sync", id, run.err); }   // the previous items stay
     run.calls = calls - c0; run.ms = Date.now() - t0;
     await store.set("synclog/" + id, [run, ...(await store.get("synclog/" + id) || [])].slice(0, 20)); return run;
   }
-  async function runDue(force) {
-    const lock = await store.get("synclock"), now = +clock(); if (lock && now - lock < 4 * 60000) return { busy: true }; await store.set("synclock", now);
-    const c = await cfg(), due = []; for (const s of SOURCES) { if (c.paused.includes(s.id)) continue; const l = (await store.get("synclog/" + s.id) || [])[0]; if (force || !l || l.v !== RULES || now - Date.parse(l.at) > (l.ok ? s.every - 1 : 3) * 36e5) due.push(s.id); }
-    const r = await Promise.all(due.map(id => runSource(id))); await prune(); await store.set("synclock", 0); return { ran: due.length, failed: r.filter(x => !x.ok).length };
+  async function runDue(force, by = "visit") {
+    const lock = await store.get("synclock"), now = +clock(); if (lock && now - lock < 4 * 60000) return { busy: true }; await store.set("synclock", now); const t0 = Date.now();
+    const c = await cfg(), due = []; for (const s of SOURCES) { if (c.paused.includes(s.id)) continue; const l = (await store.get("synclog/" + s.id) || [])[0]; if (force || !l || l.v !== RULES || now - Date.parse(l.at) > (l.ok ? s.every - 1 : 1) * 36e5) due.push(s.id); }
+    const r = await Promise.all(due.map(id => runSource(id, by))); await prune(); await store.set("synclock", 0); const sum = k => r.reduce((n, x) => n + (x[k] || 0), 0), one = { at: clock().toISOString(), by, ran: due.length, failed: r.filter(x => !x.ok).length, read: sum("read"), off: sum("off"), bad: sum("bad"), exp: sum("exp"), dup: sum("dup"), n: sum("n"), added: sum("added"), gone: sum("gone"), ms: Date.now() - t0 };
+    await store.set("syncruns", [one, ...(await store.get("syncruns") || [])].slice(0, 80)); return one;
   }
   async function prune() { const lim = new Date(clock() - 180 * 864e5).toISOString().slice(0, 10); for (const k of await store.list("dq/")) if (k.split("/")[1] < lim) await store.del(k); }
   async function items() {
     const c = await cfg(), t = today(), out = [];
     for (const [s, d, tr] of await Promise.all(SOURCES.map(async s => [s, await store.get("intel/" + s.id), await store.get("tr/" + s.id)]))) {
       if (!d || c.paused.includes(s.id) || clock() - Date.parse(d.at) > FAIL_DAYS * 864e5) continue;
-      for (const x of d.items) if (!expired(x, s, t) && !c.hidden.includes(x.id)) { const o = { ...x, chk: d.at.slice(0, 10) }; if (o.ongoing && o.date < t) o.date = t; const m = tr && tr[x.id]; if (m && !o.t[m.l]) { o.t = { ...o.t, [m.l]: { title: m.title, ...(m.sum ? { sum: m.sum } : {}) } }; o.auto = m.l; } out.push(o); } }
+      for (const x of d.items) if (!expired(x, s, t) && !c.hidden.includes(x.id) && (!needsReview(x) || c.approved.includes(x.id))) { const o = { ...x, chk: d.at.slice(0, 10) }; if (o.ongoing && o.date < t) o.date = t; const m = tr && tr[x.id]; if (m && !o.t[m.l]) { o.t = { ...o.t, [m.l]: { title: m.title, ...(m.sum ? { sum: m.sum } : {}) } }; o.auto = m.l; } out.push(o); } }
     return out; }
+  // Items waiting for a person, and what left the site lately and why.
+  async function held() { const c = await cfg(), t = today(); return (await Promise.all(SOURCES.map(async s => ((await store.get("intel/" + s.id)) || { items: [] }).items.filter(x => needsReview(x) && !expired(x, s, t) && !c.approved.includes(x.id) && !c.hidden.includes(x.id)).map(x => ({ id: x.id, src: s.name, url: x.url, title: (x.t.en || x.t.fr).title, sum: (x.t.en || x.t.fr).sum || "" }))))).flat(); }
+  // Public and safe: when the engine last ran and whether each source answered. No keys, no error details.
+  async function health() { const runs = await store.get("syncruns") || []; return { now: clock().toISOString(), rules: RULES, runs: runs.slice(0, 12), lastScheduled: (runs.find(r => r.by === "schedule") || {}).at || null, translation: !!env.ANTHROPIC_API_KEY, sources: await Promise.all(SOURCES.map(async s => { const l = await store.get("synclog/" + s.id) || [], g = l.find(x => x.ok); return { id: s.id, ok: l[0] ? l[0].ok : null, last: l[0] && l[0].at, by: l[0] && l[0].by, lastOk: g && g.at, items: g ? g.n : 0 }; })) }; }
   const publicData = async () => ({ items: await items(), sources: Object.fromEntries(SOURCES.map(s => [s.id, { name: s.name, site: s.site, terms: s.terms }])) });
   const stale = async () => { const l = await Promise.all(SOURCES.map(async s => (await store.get("synclog/" + s.id) || [])[0])); return !l.some(x => x && x.v === RULES) || Math.max(...l.map(x => x ? Date.parse(x.at) : 0)) < clock() - 7 * 36e5; };
 
@@ -82,11 +92,12 @@ export function makeIntel({ store, env = {}, clock = () => new Date(), fetch: f 
     for (const k of await store.list("dq/")) { const [, day, found, c, q, w] = k.split("/"); if (day < from) continue; total++; const o = m[q + "|" + c] = m[q + "|" + c] || { q, c, w, n: 0, miss: 0 }; o.n++; if (found === "0") o.miss++; }
     const l = Object.values(m).filter(x => x.w === "n" || x.n >= 3), by = f => [...l].sort((a, b) => b[f] - a[f]).filter(x => x[f]).slice(0, 15).map(({ w, ...x }) => x); return { total, top: by("n"), unmet: by("miss") }; }
   async function desk(b) {
-    if (b.action === "engine") { const c = await cfg(), it = await items(); return { sources: await Promise.all(SOURCES.map(async s => ({ id: s.id, name: s.name, site: s.site, cats: s.cats, country: s.country, method: s.method, every: s.every, terms: s.terms, paused: c.paused.includes(s.id), n: it.filter(x => x.src === s.id).length, log: (await store.get("synclog/" + s.id) || []).slice(0, 5) }))), waiting: WAITING, demand: await demand(), items: it.sort((a, b2) => b2.first.localeCompare(a.first)).slice(0, 60).map(x => ({ id: x.id, src: x.src, title: (x.t.en || x.t.fr).title })), hidden: c.hidden.length, ai: { on: !!env.ANTHROPIC_API_KEY, ...(await store.get("aiuse") || {}) } }; }
-    if (b.action === "sync") return b.id ? runSource(b.id, "desk") : runDue(true);
+    if (b.action === "engine") { const c = await cfg(), it = await items(); return { sources: await Promise.all(SOURCES.map(async s => ({ id: s.id, name: s.name, site: s.site, cats: s.cats, country: s.country, method: s.method, every: s.every, terms: s.terms, paused: c.paused.includes(s.id), n: it.filter(x => x.src === s.id).length, ...(l => ({ log: l.slice(0, 5), lastOk: (l.find(x => x.ok) || {}).at }))(await store.get("synclog/" + s.id) || []) }))), runs: (await store.get("syncruns") || []).filter(r => r.ran).slice(0, 12), held: await held(), archived: (await Promise.all(SOURCES.map(s => store.get("arch/" + s.id)))).flatMap(x => x || []).sort((a, b) => b.on.localeCompare(a.on)).slice(0, 40), waiting: WAITING, demand: await demand(), items: it.sort((a, b2) => b2.first.localeCompare(a.first)).slice(0, 60).map(x => ({ id: x.id, src: x.src, title: (x.t.en || x.t.fr).title })), hidden: c.hidden.length, ai: { on: !!env.ANTHROPIC_API_KEY, ...(await store.get("aiuse") || {}) } }; }
+    if (b.action === "sync") return b.id ? runSource(b.id, "desk") : runDue(true, "desk");
     const c = await cfg(), flip = (l, x) => l.includes(x) ? l.filter(y => y !== x) : [...l, x];
     if (b.action === "pause" && SOURCES.some(s => s.id === b.id)) { c.paused = flip(c.paused, b.id); await store.set("intelcfg", c); return { ok: true }; }
     if (b.action === "hide" && /^[a-z0-9-]{3,90}$/.test(b.id || "")) { c.hidden = [...new Set([...c.hidden, b.id])].slice(-500); await store.set("intelcfg", c); return { ok: true }; }
+    if (b.action === "allow" && /^[a-z0-9-]{3,90}$/.test(b.id || "")) { c.approved = [...new Set([...c.approved, b.id])].slice(-500); await store.set("intelcfg", c); return { ok: true }; }
     throw Object.assign(new Error("action"), { status: 422 }); }
-  return { runSource, runDue, items, publicData, stale, translate, ask, demand, desk };
+  return { runSource, runDue, items, held, health, publicData, stale, translate, ask, demand, desk };
 }

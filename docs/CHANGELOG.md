@@ -1,6 +1,16 @@
 # My African Network — Development changelog
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
+
+## 2026-12-24 — Quality milestone
+- Engine rules 4: tighter relevance per source, caps, 7-day staleness limit, undated grants older than 180 days dropped, 24-second limit per source.
+- Every source every 6 hours; hourly heartbeat retries a source that failed. Each run stores read, new, not relevant, rejected, expired, duplicate, archived and failed counts.
+- `/api/health`: last runs, who started them, and each source's last success. No errors or keys.
+- Investment offers wait for approval at the Desk. Closed, expired and withdrawn items are archived with the reason.
+- New sources: CanadaBuys (EN/FR), UK Contracts Finder, Montréal newcomer activities. New categories: studies, newcomer help.
+- Today's opportunities on the home page and `#today`; official announcements and our own guides are labelled differently.
+- Desk: run history, approvals, coverage by city and category, archive, what each unconnected source needs. See docs/SOURCE_PLAN.md.
+
 ## 2026-12-23 — Intelligence engine: official information, updated automatically
 
 - `netlify/lib/sources.mjs` = trusted source registry (one entry per source: terms, method, frequency, allowed link hosts).

@@ -13,7 +13,7 @@ assert.equal(by("worldbank")[0].country, "GH"); assert.equal(by("grantsgov").len
 assert.equal(clean({ key: "a", cat: "immigration", country: "CA", url: "https://evil.example/x", t: { en: { title: "x" } } }, SOURCES[0], "2026-12-24"), null);   // link outside the source refused
 assert.equal(plain("&lt;script&gt;alert(1)&lt;/script&gt;<b>Hi</b> &amp; you"), "Hi & you");
 down = "grants.gov"; assert.equal((await I.runSource("grantsgov")).ok, false); l = await I.items(); assert.equal(by("grantsgov").length, 1);   // outage keeps the last good data
-assert.equal(seen.filter(u => u.includes("grants.gov")).length, 4 + 3);                                      // three tries
+assert.equal(seen.filter(u => u.includes("grants.gov")).length, 8 + 16);   // eight questions, each tried twice
 now = new Date("2027-01-02T12:00:00Z"); down = ""; await I.runDue(); now = new Date("2027-03-01T12:00:00Z"); l = await I.items(); assert.equal(l.length, 0);   // not confirmed for 14 days → nothing shown
 now = new Date("2026-12-24T18:00:00Z"); m.delete("synclock"); await I.runDue(true); l = await I.items();
 await I.desk({ action: "hide", id: by("ukvi")[0].id }); await I.desk({ action: "pause", id: "worldbank" }); l = await I.items(); assert.equal(by("worldbank").length + by("ukvi").length, 0);
@@ -22,4 +22,18 @@ const d = await I.demand(); assert.deepEqual(d.unmet, [{ q: "childcare", c: "mon
 const core = makeCore({ store, env: {} }); assert.throws(() => core.guard("x"), /deskNotSet/);
 const T = makeIntel({ store, env: { ANTHROPIC_API_KEY: "k" }, clock: () => now, fetch: async (u, o) => { const b = JSON.parse(o.body), a = JSON.parse(b.messages[0].content); return { ok: true, json: async () => ({ usage: { input_tokens: 9, output_tokens: 9 }, content: [{ text: JSON.stringify(a.map((x, i) => ({ i: x.i, title: (i ? "T " : "9999 ") + x.title, summary: x.summary }))) }] }) }; } });
 assert.deepEqual(await makeIntel({ store }).translate(), { off: true }); const tr = await T.translate(); assert(tr.done > 0 && tr.dropped === 1);   // changed number → thrown away
-assert((await T.items()).some(x => x.auto)); console.log("intel ok");
+assert((await T.items()).some(x => x.auto)); 
+// quality rules
+{ const M = new Map(), st = { get: async k => M.has(k) ? JSON.parse(M.get(k)) : null, set: async (k, v) => void M.set(k, JSON.stringify(v)), del: async k => void M.delete(k), list: async p => [...M.keys()].filter(k => k.startsWith(p)) }; let t = new Date("2026-12-24T12:00:00Z"); const mk = () => makeIntel({ store: st, clock: () => t, fetch: mock, wait: async () => {} }), E = mk();
+  const run = await E.runDue(false, "schedule"), all = await E.items(), of = s => all.filter(x => x.src === s);
+  assert.deepEqual([run.by, run.ran, run.failed], ["schedule", SOURCES.length, 0]); assert(run.read > run.n && run.off > 0 && run.dup > 0, JSON.stringify(run));
+  assert.deepEqual(of("canadabuys").map(x => [x.t.en.title, x.t.fr.title, x.deadline]), [['Catering, "hot meals"', "Traiteur", "2027-01-15"]]);   // quotes, line breaks, off-topic and closed tenders
+  assert.equal(of("ukcontracts").length, 1); assert.equal(of("ukcontracts")[0].value, "£90,000"); assert.equal(of("mtlnew").length, 1); assert.equal(of("mtlnew")[0].date, "2027-01-12");   // next session only
+  assert(!all.some(x => /Co-Investment/.test(x.t.en && x.t.en.title))); const h = await E.held(); assert.equal(h.length, 1);                      // investment offer waits
+  const E2 = mk(); await E2.desk({ action: "allow", id: h[0].id }); assert((await mk().items()).some(x => x.id === h[0].id)); await E2.desk({ action: "hide", id: h[0].id });
+  t = new Date("2026-12-24T18:11:00Z"); const r2 = await mk().runDue(false, "schedule"); assert.equal(r2.ran, SOURCES.length); assert.equal(r2.added, 0); assert(!(await mk().items()).some(x => x.id === h[0].id));   // decisions survive a new deploy and a new sync
+  t = new Date("2026-12-24T19:11:00Z"); assert.equal((await mk().runDue(false, "schedule")).ran, 0);                                         // nothing due: heartbeat only
+  t = new Date("2027-01-16T12:00:00Z"); await mk().runDue(false, "schedule"); const d2 = await mk().desk({ action: "engine" }); assert(d2.archived.some(x => x.src !== 0 && /Catering/.test(x.title) && x.why === "expired")); assert(d2.sources.every(s => s.lastOk));
+  const he = await mk().health(); assert(he.lastScheduled && he.sources.length === SOURCES.length && !/err|key/i.test(Object.keys(he.sources[0]).join()));
+  t = new Date("2026-12-24T12:00:00Z"); assert.equal(clean({ key: "1", cat: "grants", country: "US", pub: "2026-05-01", url: "https://www.grants.gov/x", t: { en: { title: "Old grant" } } }, SOURCES.find(s => s.id === "grantsgov"), "2026-12-24"), null); }   // old, no closing date
+console.log("intel ok");

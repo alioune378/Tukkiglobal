@@ -45,6 +45,10 @@ try:
     m.click("button[data-lang=fr]"); go("#search/" + urllib.request.quote("Comptable francophone à Montréal")); check("search in French", "comptabilité et impôts, parlant français" in m.inner_text(".under b"), m.inner_text("#view")[:300]); m.click("button[data-lang=en]")
     go("#search/Visa%20rules%20in%20the%20United%20Kingdom"); check("search: the answer says what it found and gives the caution on immigration", "from official sources" in m.inner_text(".ans") and "not legal advice" in m.inner_text("#view"), m.inner_text(".under"))
     go("#search/" + urllib.request.quote("Lingala teacher in Dubai")); check("search: says so when it has nothing", "will not guess" in m.inner_text("#view") or "No results" in m.inner_text("#view") or "Nothing" in m.inner_text("#view"), m.inner_text("#view")[:300]); shot("ask2")
+    go("#today"); v = m.inner_text("#view"); check("today: picks with source, date and choices", m.locator(".card.info").count() >= 2 and m.locator("[data-int]").count() == 8, v[:300]); shot("today", 1)
+    m.click("[data-int=jobs]"); m.wait_for_timeout(200); check("choosing an interest sticks and leads", m.get_attribute("[data-int=jobs]", "aria-pressed") == "true"); m.click("[data-int=jobs]")
+    m.click("[data-tl=fr]"); m.wait_for_timeout(200); check("French only hides English items", "Statement" not in m.inner_text("#view") and "Counselor" not in m.inner_text("#view")); m.click("[data-tl='']")
+    c, h = api("health"); check("health: last runs, sources, no secrets", c == 200 and len(h["sources"]) == 13 and h["runs"][0]["failed"] == 0 and "err" not in json.dumps(h), h)
     go("#updates"); check("updates page lists items with their source and terms", m.locator(".card.info").count() >= 2 and "Creative Commons" in m.inner_text("#view")); shot("updates")
     go("#info/" + next(x["id"] for x in api("intel")[1]["items"] if x["cat"] == "jobs")); t = m.inner_text("#view"); check("item page: publisher, dates, deadline, eligibility, official link", all(w in t for w in ("City of New York", "Published", "Last checked", "Deadline", "High school")) and m.locator("a[href^='https://cityjobs.nyc.gov']").count() == 1, t); shot("info")
     m.goto(U + "/#home"); m.wait_for_timeout(200)
@@ -55,7 +59,7 @@ try:
     check("the sender gets a private link", m.locator("a[href^='#manage/']").count() == 1, m.inner_text("#view")); dash = m.get_attribute("a[href^='#manage/']", "href"); ask = dash.split("/")[1]
     go("#desk"); m.fill("#dk", "wrong-passphrase"); m.click("[data-desk] button"); m.wait_for_timeout(250); check("Desk screen: wrong passphrase", "Wrong" in m.inner_text("#desk-err"))
     m.fill("#dk", "test-passphrase-1"); m.click("[data-desk] button"); m.wait_for_timeout(300); check("Desk screen lists the request", "caterer for a wedding" in m.inner_text("#view") and "awa@example.com" in m.inner_text("#view")); shot("desk")
-    check("Desk shows the engine: sources, unconnected ones, demand", m.locator(".eng tbody tr").count() == 10 and "USAJOBS" in m.inner_text("#view") and "photographers · london" in m.inner_text("#view"), m.inner_text("#engine")[:300]); m.locator("#engine").screenshot(path="/tmp/eng.png")
+    check("Desk shows the engine: sources, unconnected ones, demand", m.locator(".eng tbody tr").count() >= 13 and "USAJOBS" in m.inner_text("#view") and "photographers · london" in m.inner_text("#view"), m.inner_text("#engine")[:300]); m.locator("#engine").screenshot(path="/tmp/eng.png")
     m.click("[data-eng=pause][data-id=worldbank]"); m.wait_for_timeout(400); check("Desk can pause a source", not any(x["src"] == "worldbank" for x in api("intel")[1]["items"])); m.click("[data-eng=pause][data-id=worldbank]"); m.wait_for_timeout(400)
     check("engine actions need the passphrase", api("desk", {"action": "sync"})[0] == 401)
     m.click("[data-act=approve]"); m.wait_for_timeout(400); check("Desk: approved, nothing left", "Nothing is waiting" in m.inner_text("#view"))
@@ -86,7 +90,7 @@ try:
     over = []
     for l in ("en", "fr"):
         go("#home"); m.click(f"button[data-lang={l}]")
-        for h in ["#home", "#offers", "#weekly", "#founding", "#privacy", "#updates", "#updates/contracts", "#info/worldbank-op00485827", "#search/", "#submit/offer", "#submit/notice", "#submit/digest", "#sign/" + biz, "#ask/" + ask, "#community", "#explore", "#me", "#opportunities/employment"]:
+        for h in ["#home", "#offers", "#weekly", "#founding", "#privacy", "#updates", "#today", "#updates/contracts", "#info/worldbank-op00485827", "#search/", "#submit/offer", "#submit/notice", "#submit/digest", "#sign/" + biz, "#ask/" + ask, "#community", "#explore", "#me", "#opportunities/employment"]:
             m.set_viewport_size({"width": 360, "height": 800}); go(h, 120)
             if m.evaluate("document.documentElement.scrollWidth") > 360: over.append(l + h + str(m.evaluate("""[...document.querySelectorAll('body *')].filter(e=>e.scrollWidth>e.clientWidth+1&&e.clientWidth).slice(0,9).map(e=>[e.tagName,e.className,e.textContent.slice(0,30),e.scrollWidth,e.clientWidth].join('|'))""")) + str(m.evaluate("document.documentElement.scrollWidth")))
             if "undefined" in m.inner_text("#view"): over.append("undefined " + h)
