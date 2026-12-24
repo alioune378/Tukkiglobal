@@ -20,7 +20,7 @@ export function clean(x, s, today) {
   return expired(o, s, today) ? null : o;
 }
 const okUrl = (u, s) => { try { const x = new URL(u); return x.protocol === "https:" && s.hosts.some(h => x.hostname === h || x.hostname.endsWith("." + h)); } catch { return false; } };
-const expired = (o, s, today) => (o.deadline && o.deadline < today) || (o.cat === "events" && (o.until || o.date) < today) || (s.keep && !o.deadline && o.pub && Date.parse(today) - Date.parse(o.pub) > s.keep * 864e5);
+const expired = (o, s, today) => (o.deadline && o.deadline < today) || (s.id === "grantsgov" && !o.deadline && Date.parse(today) - Date.parse(o.pub || 0) > 400 * 864e5) || (o.cat === "events" && (o.until || o.date) < today) || (s.keep && !o.deadline && o.pub && Date.parse(today) - Date.parse(o.pub) > s.keep * 864e5);
 
 export function makeIntel({ store, env = {}, clock = () => new Date(), fetch: f = fetch, site = "", wait = ms => new Promise(r => setTimeout(r, ms)) }) {
   const today = () => clock().toISOString().slice(0, 10), cfg = async () => ({ paused: [], hidden: [], ...(await store.get("intelcfg") || {}) });
