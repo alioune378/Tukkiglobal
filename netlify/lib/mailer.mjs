@@ -6,6 +6,10 @@ export const jobFits = (j, f) => { const t = norm([j.name, j.employer, JSON.stri
   return (!f.keyword || norm(f.keyword).split(/\s+/).every(w => t.includes(w))) && (!f.country || j.country === f.country) && (!f.city || norm(j.city) === norm(f.city)) && (!f.industry || j.industry === f.industry) && (!f.jobtype || j.jobtype === f.jobtype) && (!f.experience || j.experience === f.experience)
     && (!f.langs || norm(f.langs).split(/[^a-z]+/).filter(Boolean).some(w => norm((j.langs_req || "") + " " + (j.langs_plus || "")).includes(w))) && (!+f.pay_min || !f.pay_per || (j.pay_min && j.pay_min * PER[j.pay_per] >= +f.pay_min * PER[f.pay_per])); };
 
+// Official jobs use other field names: same alert, same rules.
+const asJob = x => { const m = /([\d,.]+)(?:–\D*([\d,.]+))? \/ (hour|year)/.exec(x.pay || ""); return { name: [x.t.en && x.t.en.title, x.t.fr && x.t.fr.title].join(" "), employer: x.org, desc: [x.t.en && x.t.en.sum, x.t.fr && x.t.fr.sum].join(" "), langs_req: x.langs, country: x.country, city: x.city, industry: x.ind, jobtype: x.jt, pay_min: m && +(m[2] || m[1]).replace(/,/g, ""), pay_per: m && m[3] }; };
+export const officialFits = (x, f) => jobFits(asJob(x), { ...f, experience: "" }) && (!f.experience || !x.lvl || (x.lvl === "entry") === ["none", "some"].includes(f.experience)) && (!f.keyword || norm(f.keyword).split(/\s+/).some(w => norm(asJob(x).name).includes(w)));
+
 export function makeMailer({ env, site, fetch: f = fetch }) {
   const on = !!(env.RESEND_API_KEY && env.MAIL_FROM);
   async function send(to, subject, html, stop) { if (!on) return false;
@@ -22,9 +26,9 @@ export function makeMailer({ env, site, fetch: f = fetch }) {
       let l = [];
       if (s.kind === "alert") l = items.filter(x => x.kind === "job" && x.screened_on >= (s.last || s.on.slice(0, 10)) && !(s.seen || []).includes(x.id) && jobFits(x, s.f));
       else if (now.getUTCDay() === 5 && s.last !== day) l = items.filter(x => x.country === s.f.country && norm(x.city) === norm(s.f.city) && x.kind !== "claimed" && (x.kind === "event" ? x.date <= soon : x.screened_on >= week));
-      const inf = s.kind === "digest" && now.getUTCDay() === 5 && s.last !== day ? news.filter(x => x.country === s.f.country && (!x.city || norm(x.city) === norm(s.f.city)) && (x.first >= week || (x.deadline && x.deadline <= soon) || (x.date && x.date <= soon))).slice(0, 12) : [];
+      const inf = s.kind === "alert" ? news.filter(x => x.cat === "jobs" && x.first >= (s.last || s.on.slice(0, 10)) && !(s.seen || []).includes(x.id) && officialFits(x, s.f)).slice(0, 12) : s.kind === "digest" && now.getUTCDay() === 5 && s.last !== day ? news.filter(x => x.country === s.f.country && (!x.city || norm(x.city) === norm(s.f.city)) && (x.first >= week || (x.deadline && x.deadline <= soon) || (x.date && x.date <= soon))).slice(0, 12) : [];
       const il = inf.map(x => { const t = x.t[s.lang] || x.t.en || x.t.fr; return `<li style="margin:8px 0"><a href="${e(t.url || x.url)}" style="color:#103B32;font-weight:bold">${e(t.title)}</a><br>${e([x.org, x.city, x.date, x.deadline && (fr ? "date limite " : "deadline ") + x.deadline].filter(Boolean).join(" · "))}</li>`; }).join("");
-      if ((l.length || il) && await send(s.email, s.kind === "alert" ? (fr ? "Nouveaux emplois pour vous" : "New jobs for you") : `My African Network Weekly · ${s.f.city}`, `<ul style="padding-left:18px">${l.slice(0, 20).map(row).join("")}</ul>${il ? `<h3>${fr ? "Sources officielles" : "From official sources"}</h3><ul style="padding-left:18px">${il}</ul>` : ""}${foot}`, stop)) { s.last = day; if (s.kind === "alert") s.seen = [...(s.seen || []), ...l.map(x => x.id)].slice(-200); await store.set("sub/" + s.id, s); sent++; }
+      if ((l.length || il) && await send(s.email, s.kind === "alert" ? (fr ? "Nouveaux emplois pour vous" : "New jobs for you") : `My African Network Weekly · ${s.f.city}`, `<ul style="padding-left:18px">${l.slice(0, 20).map(row).join("")}</ul>${il ? `<h3>${fr ? "Sources officielles" : "From official sources"}</h3><ul style="padding-left:18px">${il}</ul>` : ""}${foot}`, stop)) { s.last = day; if (s.kind === "alert") s.seen = [...(s.seen || []), ...l.map(x => x.id), ...inf.map(x => x.id)].slice(-300); await store.set("sub/" + s.id, s); sent++; }
     } catch (err) { console.error("mail", err.message); } }
     return { sent };
   }

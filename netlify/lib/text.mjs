@@ -1,0 +1,4 @@
+// Outside text becomes plain text: no tags, no scripts, no control characters.
+const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", ldquo: "“", rdquo: "”", ndash: "–", mdash: "—", eacute: "é", egrave: "è", agrave: "à", ccedil: "ç", hellip: "…", laquo: "«", raquo: "»", ecirc: "ê", ocirc: "ô" };
+const dec = s => s.replace(/&(#x?[0-9a-f]+|\w+);/gi, (m, e) => { if (e[0] !== "#") return ENT[e] ?? m; const n = e[1].toLowerCase() === "x" ? parseInt(e.slice(2), 16) : +e.slice(1); return n > 31 && n < 0x10ffff ? String.fromCodePoint(n) : " "; });
+export const plain = (s, max) => { let t = dec(dec(String(s ?? ""))).replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]*>/g, " ").replace(/[\u0000-\u001f\u007f\ufffd]/g, " ").replace(/\s+/g, " ").trim(); if (max && t.length > max) t = t.slice(0, max).replace(/\s+\S*$/, "") + "…"; return t; };

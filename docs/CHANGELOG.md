@@ -2,6 +2,12 @@
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
 
+## 24 December 2026: outside search, usage limits, coverage
+- When we have nothing, approved outside sources are searched and shown apart, with direct links.
+- Followed searches (kept on the device), saved official items, honest wording while emails are off.
+- Desk: providers, calls and limits, coverage by city, ranked gaps with the next step.
+- New source: Teaching Vacancies (GOV.UK).
+
 ## 2026-12-24 — Quality milestone
 - Engine rules 4: tighter relevance per source, caps, 7-day staleness limit, undated grants older than 180 days dropped, 20-second limit per source.
 - Every source every 6 hours; hourly heartbeat retries a source that failed. Each run stores read, new, not relevant, rejected, expired, duplicate, archived and failed counts.

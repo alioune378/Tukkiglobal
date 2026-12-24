@@ -1,9 +1,7 @@
 // My African Network Intelligence Engine: fetch → validate → clean → deduplicate → store → expire.
 // Storage: intel/<source> {at, items} · synclog/<source> last runs · intelcfg {paused, hidden} · tr/<source> translations
-import { SOURCES, WAITING, RULES } from "./sources.mjs"; import { norm } from "./core.mjs";
-const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", ldquo: "“", rdquo: "”", ndash: "–", mdash: "—", eacute: "é", egrave: "è", agrave: "à", ccedil: "ç", hellip: "…", laquo: "«", raquo: "»", ecirc: "ê", ocirc: "ô" };
-const dec = s => s.replace(/&(#x?[0-9a-f]+|\w+);/gi, (m, e) => { if (e[0] !== "#") return ENT[e] ?? m; const n = e[1].toLowerCase() === "x" ? parseInt(e.slice(2), 16) : +e.slice(1); return n > 31 && n < 0x10ffff ? String.fromCodePoint(n) : " "; });
-export const plain = (s, max) => { let t = dec(dec(String(s ?? ""))).replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]*>/g, " ").replace(/[\u0000-\u001f\u007f\ufffd]/g, " ").replace(/\s+/g, " ").trim(); if (max && t.length > max) t = t.slice(0, max).replace(/\s+\S*$/, "") + "…"; return t; };
+import { SOURCES, WAITING, RULES } from "./sources.mjs"; import { norm } from "./core.mjs"; import { plain } from "./text.mjs"; import { makeExt, PROVIDERS } from "./ext.mjs";
+export { plain };
 const isDay = d => /^\d{4}-\d\d-\d\d$/.test(d || "") && !isNaN(Date.parse(d));
 // Never published by the machine: anything that invites people to put money in. It waits for a person at the Desk.
 const HOLD = /\bequity\b|invest(ment|or|ir|isseur)s?\b.{0,40}\b(fund|opportunit|scheme|round|fonds|offre)|\binvest(ment|ing)?s? (of|from|up to) [£$€]|\bventure capital\b|crowdfund|crypto|token sale|guaranteed return|rendement garanti|\bshares? offer/i;
@@ -27,19 +25,19 @@ const okUrl = (u, s) => { try { const x = new URL(u); return x.protocol === "htt
 const expired = (o, s, today) => (o.deadline && o.deadline < today) || (s.id === "grantsgov" && !o.deadline && Date.parse(today) - Date.parse(o.pub || 0) > 180 * 864e5) || (o.date && (o.until || o.date) < today) || (s.keep && !o.deadline && o.pub && Date.parse(today) - Date.parse(o.pub) > s.keep * 864e5);
 
 export function makeIntel({ store, env = {}, clock = () => new Date(), fetch: f = fetch, site = "", wait = ms => new Promise(r => setTimeout(r, ms)) }) {
-  const today = () => clock().toISOString().slice(0, 10), cfg = async () => ({ paused: [], hidden: [], approved: [], ...(await store.get("intelcfg") || {}) });
+  const today = () => clock().toISOString().slice(0, 10), cfg = async () => ({ paused: [], hidden: [], approved: [], limits: {}, ...(await store.get("intelcfg") || {}) });
+  const ext = makeExt({ store, env, clock, fetch: f }), meter = ext.meter;
   const canTranslate = !!env.ANTHROPIC_API_KEY && (!env.ANTHROPIC_BASE_URL || env.AUTO_TRANSLATE === "on");
-  let calls = 0;
-  async function get(url, json, body) {
-    let last; for (let i = 0; i < 2; i++) { if (i) await wait(700); calls++;
+  async function get(run, url, json, body) {
+    let last; for (let i = 0; i < 2; i++) { if (i) await wait(700); run.calls++;
       try { const r = await f(url, { method: body ? "POST" : "GET", headers: { "user-agent": `MyAfricanNetwork/1.0 (+${site})`, accept: json ? "application/json" : "application/xml,text/xml,*/*", ...(body ? { "content-type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(9000) });
         if (r.ok) return json ? await r.json() : await r.text(); last = new Error("HTTP " + r.status); if (r.status < 500 && r.status !== 429) break; } catch (e) { last = e; } }
     throw last; }
   async function runSource(id, by = "desk") {
     const s = SOURCES.find(x => x.id === id); if (!s) throw Object.assign(new Error("notFound"), { status: 404 });
-    const t0 = Date.now(), t = today(), old = await store.get("intel/" + id) || { items: [] }, was = new Map(old.items.map(x => [x.id, x])), c0 = calls, run = { at: clock().toISOString(), by, v: RULES };
+    const t0 = Date.now(), t = today(), old = await store.get("intel/" + id) || { items: [] }, was = new Map(old.items.map(x => [x.id, x])), run = { at: clock().toISOString(), by, v: RULES, calls: 0 };
     try {
-      let timer; const raw = await Promise.race([s.load(get, t), new Promise((_, no) => { timer = setTimeout(() => no(new Error("no answer within 20 seconds")), 20000); })]).finally(() => clearTimeout(timer)), seen = new Set(), items = [], c = { invalid: 0, expired: 0, dup: 0 };
+      let timer; const raw = await Promise.race([s.load((...a) => get(run, ...a), t), new Promise((_, no) => { timer = setTimeout(() => no(new Error("no answer within 20 seconds")), 20000); })]).finally(() => clearTimeout(timer)), seen = new Set(), items = [], c = { invalid: 0, expired: 0, dup: 0 };
       for (const x of raw) { const w = {}, o = clean(x, s, t, w); if (!o) { c[w.r]++; continue; } const dup = norm((o.t.en || o.t.fr).title) + "|" + (o.city || "") + "|" + (o.date || o.deadline || ""); if (seen.has(o.id) || seen.has(dup)) { c.dup++; continue; } seen.add(o.id).add(dup); o.first = (was.get(o.id) || {}).first || t; items.push(o); }
       const read = raw.total ?? raw.length; if (!read && old.items.length) throw new Error("the source answered with nothing");
       if (s.rolling && old.v === RULES) for (const x of old.items) if (!seen.has(x.id) && !expired(x, s, t)) { seen.add(x.id); items.push(x); }   // feeds that only carry the latest entries
@@ -49,7 +47,7 @@ export function makeIntel({ store, env = {}, clock = () => new Date(), fetch: f 
       Object.assign(run, { ok: true, read, off: read - raw.length, bad: c.invalid, exp: c.expired, dup: c.dup, held: items.filter(needsReview).length, n: items.length, added: items.filter(x => !was.has(x.id)).length, gone: left.length });
       await store.set("intel/" + id, { at: run.at, v: RULES, items });
     } catch (e) { Object.assign(run, { ok: false, err: String(e.message || e).slice(0, 160) }); console.error("sync", id, run.err); }   // the previous items stay
-    run.calls = calls - c0; run.ms = Date.now() - t0;
+    run.ms = Date.now() - t0; await meter.start(id, run.calls); await meter.end(id, run.ok ? "" : run.err);
     await store.set("synclog/" + id, [run, ...(await store.get("synclog/" + id) || [])].slice(0, 20)); return run;
   }
   async function runDue(force, by = "visit") {
@@ -58,7 +56,7 @@ export function makeIntel({ store, env = {}, clock = () => new Date(), fetch: f 
     const r = await Promise.all(due.map(id => runSource(id, by))); await prune(); await store.set("synclock", 0); const sum = k => r.reduce((n, x) => n + (x[k] || 0), 0), one = { at: clock().toISOString(), by, ran: due.length, failed: r.filter(x => !x.ok).length, read: sum("read"), off: sum("off"), bad: sum("bad"), exp: sum("exp"), dup: sum("dup"), n: sum("n"), added: sum("added"), gone: sum("gone"), ms: Date.now() - t0 };
     await store.set("syncruns", [one, ...(await store.get("syncruns") || [])].slice(0, 80)); return one;
   }
-  async function prune() { const lim = new Date(clock() - 180 * 864e5).toISOString().slice(0, 10); for (const k of await store.list("dq/")) if (k.split("/")[1] < lim) await store.del(k); }
+  async function prune() { const lim = new Date(clock() - 180 * 864e5).toISOString().slice(0, 10); for (const k of await store.list("dq/")) if (k.split("/")[1] < lim) await store.del(k); await ext.prune(); }
   async function items() {
     const c = await cfg(), t = today(), out = [];
     for (const [s, d, tr] of await Promise.all(SOURCES.map(async s => [s, await store.get("intel/" + s.id), await store.get("tr/" + s.id)]))) {
@@ -68,18 +66,18 @@ export function makeIntel({ store, env = {}, clock = () => new Date(), fetch: f 
   // Items waiting for a person, and what left the site lately and why.
   async function held() { const c = await cfg(), t = today(); return (await Promise.all(SOURCES.map(async s => ((await store.get("intel/" + s.id)) || { items: [] }).items.filter(x => needsReview(x) && !expired(x, s, t) && !c.approved.includes(x.id) && !c.hidden.includes(x.id)).map(x => ({ id: x.id, src: s.name, url: x.url, title: (x.t.en || x.t.fr).title, sum: (x.t.en || x.t.fr).sum || "" }))))).flat(); }
   // Public and safe: when the engine last ran and whether each source answered. No keys, no error details.
-  async function health() { const runs = await store.get("syncruns") || []; return { now: clock().toISOString(), rules: RULES, runs: runs.slice(0, 12), lastScheduled: (runs.find(r => r.by === "schedule") || {}).at || null, translation: canTranslate && await (async () => { const u = await store.get("aiuse") || {}, l = await items(); return { calls: u.calls || 0, cap: CAP, lastOk: u.ok || null, failing: !!u.err, bilingual: l.filter(x => x.t.en && x.t.fr).length, oneLanguage: l.filter(x => !(x.t.en && x.t.fr)).length }; })(), sources: await Promise.all(SOURCES.map(async s => { const l = await store.get("synclog/" + s.id) || [], g = l.find(x => x.ok); return { id: s.id, ok: l[0] ? l[0].ok : null, last: l[0] && l[0].at, by: l[0] && l[0].by, lastOk: g && g.at, read: g ? g.read : 0, off: g ? g.off : 0, items: g ? g.n : 0 }; })) }; }
-  const publicData = async () => ({ items: await items(), sources: Object.fromEntries(SOURCES.map(s => [s.id, { name: s.name, site: s.site, terms: s.terms }])) });
+  async function health() { const runs = await store.get("syncruns") || []; return { now: clock().toISOString(), rules: RULES, runs: runs.slice(0, 12), lastScheduled: (runs.find(r => r.by === "schedule") || {}).at || null, translation: canTranslate && await (async () => { const u = await store.get("aiuse") || {}, l = await items(); return { calls: u.calls || 0, cap: capAi(await cfg()), lastOk: u.ok || null, failing: !!u.err, bilingual: l.filter(x => x.t.en && x.t.fr).length, oneLanguage: l.filter(x => !(x.t.en && x.t.fr)).length }; })(), sources: await Promise.all(SOURCES.map(async s => { const l = await store.get("synclog/" + s.id) || [], g = l.find(x => x.ok); return { id: s.id, ok: l[0] ? l[0].ok : null, last: l[0] && l[0].at, by: l[0] && l[0].by, lastOk: g && g.at, read: g ? g.read : 0, off: g ? g.off : 0, items: g ? g.n : 0 }; })) }; }
+  const publicData = async () => ({ mail: !!(env.RESEND_API_KEY && env.MAIL_FROM), items: await items(), sources: Object.fromEntries(SOURCES.map(s => [s.id, { name: s.name, site: s.site, terms: s.terms }])) });
   const stale = async () => { const l = await Promise.all(SOURCES.map(async s => (await store.get("synclog/" + s.id) || [])[0])); return !l.some(x => x) || Math.max(...l.map(x => x ? Date.parse(x.at) : 0)) < clock() - 7 * 36e5; };
 
   // Optional: translations by Claude. With your own ANTHROPIC_API_KEY they are on. Netlify can also supply Claude itself (its AI Gateway sets
   // ANTHROPIC_BASE_URL) and bills the account’s credits, so that way stays off until AUTO_TRANSLATE=on is set on purpose. A translation whose numbers differ from the source is thrown away.
   const nums = s => (String(s).match(/\d+/g) || []).sort().join();
-  const CAP = 250;   // calls per calendar month (about 3,000 items), so a mistake can never drain the account
+  const CAP = 250, capAi = c => c.limits.ai ?? CAP;   // calls per calendar month (about 3,000 items), so a mistake can never drain the account
   const srcOf = x => { const l = x.t.en ? "en" : "fr", s = x.t[l].title + "|" + (x.t[l].sum || ""); let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h.toString(36); };   // changes when the publisher edits the text
   const trDone = (x, m) => m && m.h === srcOf(x) && (m.title || m.no >= 2);
   async function translate(max = 12) {
-    if (!canTranslate) return { off: true }; let done = 0, dropped = 0; const mo = today().slice(0, 7), was = await store.get("aiuse"), use = was && was.mo === mo ? was : { mo, calls: 0, in: 0, out: 0 }, todo = []; if (use.calls >= CAP) return { cap: true };
+    if (!canTranslate) return { off: true }; let done = 0, dropped = 0; const mo = today().slice(0, 7), was = await store.get("aiuse"), use = was && was.mo === mo ? was : { mo, calls: 0, in: 0, out: 0 }, todo = []; if (use.calls >= capAi(await cfg())) return { cap: true };
     for (const s of SOURCES) { if (s.id === "ircc") continue; const d = await store.get("intel/" + s.id), tr = await store.get("tr/" + s.id) || {}; for (const x of (d && d.items) || []) if (!(x.t.en && x.t.fr) && !trDone(x, tr[x.id]) && todo.length < max) todo.push([s.id, x]); }
     if (!todo.length) return { done }; const src = todo.map(([, x], i) => { const l = x.t.en ? "en" : "fr"; return { i, to: l === "en" ? "French" : "English", title: x.t[l].title, summary: x.t[l].sum || "" }; });
     use.calls++; use.last = clock().toISOString(); use.err = "no answer"; await store.set("aiuse", use);   // counted before the call, so failures count too
@@ -94,17 +92,19 @@ export function makeIntel({ store, env = {}, clock = () => new Date(), fetch: f 
   async function ask(b) {
     const k = norm(b.k).replace(/[^a-z ]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 40), c = norm(b.c).replace(/[^a-z ]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 40) || "-"; if (!k || /\d|@/.test(String(b.k))) return { ok: true };
     await store.set(`dq/${today()}/${b.n > 0 ? 1 : 0}/${c}/${k}/${b.w ? "w" : "n"}/${Math.random().toString(36).slice(2, 10)}`, 1); return { ok: true }; }
+  const needOf = q => /\bjobs$/.test(q) ? "jobs" : ({ grant: "grants", immigration: "immigration", newcomer: "newcomer", event: "events", scholarship: "education", contract: "contracts", worship: "org", student: "org", cultural: "org", charity: "org" })[q.split(" ").pop()] || "biz";
   async function demand() {
-    const from = new Date(clock() - 30 * 864e5).toISOString().slice(0, 10), m = {}; let total = 0;
-    for (const k of await store.list("dq/")) { const [, day, found, c, q, w] = k.split("/"); if (day < from) continue; total++; const o = m[q + "|" + c] = m[q + "|" + c] || { q, c, w, n: 0, miss: 0 }; o.n++; if (found === "0") o.miss++; }
-    const l = Object.values(m).filter(x => x.w === "n" || x.n >= 3), by = f => [...l].sort((a, b) => b[f] - a[f]).filter(x => x[f]).slice(0, 15).map(({ w, ...x }) => x); return { total, top: by("n"), unmet: by("miss") }; }
+    const from = new Date(clock() - 30 * 864e5).toISOString().slice(0, 10), m = {}, cells = {}; let total = 0;
+    for (const k of await store.list("dq/")) { const [, day, found, c, q, w] = k.split("/"); if (day < from) continue; total++; { const g = ((cells[c] = cells[c] || {})[needOf(q)] = cells[c][needOf(q)] || [0, 0]); g[0]++; if (found === "0") g[1]++; } const o = m[q + "|" + c] = m[q + "|" + c] || { q, c, w, n: 0, miss: 0 }; o.n++; if (found === "0") o.miss++; }
+    const l = Object.values(m).filter(x => x.w === "n" || x.n >= 3), by = f => [...l].sort((a, b) => b[f] - a[f]).filter(x => x[f]).slice(0, 15).map(({ w, ...x }) => x); return { total, top: by("n"), unmet: by("miss"), cells }; }
   async function desk(b) {
-    if (b.action === "engine") { const c = await cfg(), it = await items(); return { sources: await Promise.all(SOURCES.map(async s => ({ id: s.id, name: s.name, site: s.site, cats: s.cats, country: s.country, method: s.method, every: s.every, terms: s.terms, paused: c.paused.includes(s.id), n: it.filter(x => x.src === s.id).length, ...(l => ({ log: l.slice(0, 5), lastOk: (l.find(x => x.ok) || {}).at }))(await store.get("synclog/" + s.id) || []) }))), runs: (await store.get("syncruns") || []).filter(r => r.ran).slice(0, 12), held: await held(), archived: (await Promise.all(SOURCES.map(s => store.get("arch/" + s.id)))).flatMap(x => x || []).sort((a, b) => b.on.localeCompare(a.on)).slice(0, 40), waiting: WAITING, demand: await demand(), items: it.sort((a, b2) => b2.first.localeCompare(a.first)).slice(0, 60).map(x => ({ id: x.id, src: x.src, title: (x.t.en || x.t.fr).title })), hidden: c.hidden.length, ai: { on: canTranslate, ...(await store.get("aiuse") || {}) } }; }
+    if (b.action === "engine") { const c = await cfg(), it = await items(); return { sources: await Promise.all(SOURCES.map(async s => ({ id: s.id, name: s.name, site: s.site, cats: s.cats, country: s.country, method: s.method, every: s.every, terms: s.terms, paused: c.paused.includes(s.id), n: it.filter(x => x.src === s.id).length, ...(l => ({ log: l.slice(0, 5), lastOk: (l.find(x => x.ok) || {}).at }))(await store.get("synclog/" + s.id) || []) }))), runs: (await store.get("syncruns") || []).filter(r => r.ran).slice(0, 12), held: await held(), archived: (await Promise.all(SOURCES.map(s => store.get("arch/" + s.id)))).flatMap(x => x || []).sort((a, b) => b.on.localeCompare(a.on)).slice(0, 40), waiting: WAITING, demand: await demand(), items: it.sort((a, b2) => b2.first.localeCompare(a.first)).slice(0, 60).map(x => ({ id: x.id, src: x.src, title: (x.t.en || x.t.fr).title })), hidden: c.hidden.length, providers: await ext.report(), use: Object.fromEntries(await Promise.all(SOURCES.map(async s => [s.id, (await meter.read(s.id)).n]))), ai: { on: canTranslate, cap: capAi(c), ...(await store.get("aiuse") || {}) } }; }
     if (b.action === "sync") return b.id ? runSource(b.id, "desk") : runDue(true, "desk");
     const c = await cfg(), flip = (l, x) => l.includes(x) ? l.filter(y => y !== x) : [...l, x];
-    if (b.action === "pause" && SOURCES.some(s => s.id === b.id)) { c.paused = flip(c.paused, b.id); await store.set("intelcfg", c); return { ok: true }; }
+    if (b.action === "limit") { const n = Math.round(+b.n), top = b.id === "ai" ? 2000 : 100000; if (!(b.id === "ai" || PROVIDERS.some(p => p.id === b.id)) || !(n >= 0 && n <= top)) throw Object.assign(new Error("limit"), { status: 422 }); c.limits = { ...c.limits, [b.id]: n }; await store.set("intelcfg", c); return { ok: true }; }
+    if (b.action === "pause" && [...SOURCES, ...PROVIDERS].some(s => s.id === b.id)) { c.paused = flip(c.paused, b.id); await store.set("intelcfg", c); return { ok: true }; }
     if (b.action === "hide" && /^[a-z0-9-]{3,90}$/.test(b.id || "")) { c.hidden = [...new Set([...c.hidden, b.id])].slice(-500); await store.set("intelcfg", c); return { ok: true }; }
     if (b.action === "allow" && /^[a-z0-9-]{3,90}$/.test(b.id || "")) { c.approved = [...new Set([...c.approved, b.id])].slice(-500); await store.set("intelcfg", c); return { ok: true }; }
     throw Object.assign(new Error("action"), { status: 422 }); }
-  return { runSource, runDue, items, held, health, publicData, stale, translate, ask, demand, desk };
+  return { runSource, runDue, items, held, health, publicData, stale, translate, ask, demand, desk, search: ext.search };
 }

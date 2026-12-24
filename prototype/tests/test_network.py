@@ -1,3 +1,4 @@
+import urllib.parse
 """Live site + server functions end to end (in-memory store): publish, approve, reply, claim, stats, search, QR."""
 import json, pathlib, subprocess, sys, time, urllib.request, urllib.error
 from playwright.sync_api import sync_playwright
@@ -55,7 +56,7 @@ try:
     m.fill("#jf-q", "Truck driver "); m.wait_for_timeout(450); v = R(); check("jobs: nothing exact → said plainly, only close ones shown", "No “Truck driver” job right now" in v and "Close to your search" in v and "Counselor" not in v, v[:300]); m.click("[data-jobs] [type=submit]"); m.wait_for_timeout(500); shot("jobs", 1)
     m.click("[data-jreset]"); m.wait_for_timeout(200); m.select_option("#jf-ind", "logistics"); m.wait_for_timeout(450); check("jobs: industry applies to official jobs", "Driver" in R() and "Counselor" not in R(), R()[:200])
     m.click("[data-jreset]"); m.evaluate("localStorage.setItem('adunyaa.v2.place', JSON.stringify({country:'US',city:'Columbus'}))"); m.goto(U + "/?j=2"); m.wait_for_timeout(300)
-    c, h = api("health"); check("health: last runs, sources, no secrets", c == 200 and len(h["sources"]) == 13 and h["runs"][0]["failed"] == 0 and "err" not in json.dumps(h), h)
+    c, h = api("health"); check("health: last runs, sources, no secrets", c == 200 and len(h["sources"]) == 14 and h["runs"][0]["failed"] == 0 and "err" not in json.dumps(h), h)
     go("#updates"); check("updates page lists items with their source and terms", m.locator(".card.info").count() >= 2 and "Creative Commons" in m.inner_text("#view")); shot("updates")
     go("#info/" + next(x["id"] for x in api("intel")[1]["items"] if x["cat"] == "jobs")); t = m.inner_text("#view"); check("item page: publisher, dates, deadline, eligibility, official link", all(w in t for w in ("City of New York", "Published", "Last checked", "Deadline", "High school")) and m.locator("a[href^='https://cityjobs.nyc.gov']").count() == 1, t); shot("info")
     m.goto(U + "/#home"); m.wait_for_timeout(200)
@@ -104,6 +105,23 @@ try:
     check("new screens fit a 360 px phone in both languages", not over, over); m.set_viewport_size({"width": 390, "height": 844}); m.click("button[data-lang=en]")
     go("#weekly", 300); shot("weekly"); go("#home", 200); shot("home2")
     m.goto(U + "/" + dash); m.wait_for_timeout(500); m.click("[data-erase]"); m.click("[data-erase]"); m.wait_for_timeout(400); check("the owner can remove a request, replies included", not any(x["id"] == ask for x in api("live")[1]["items"]) and api("mine", {"id": ask, "key": dash.split("/")[2]})[0] == 404)
+    # outside search, followed searches, saved official items
+    m.goto("about:blank"); go("#home", 500); m.evaluate("browsePlace('US','Columbus')"); go("#opportunities/employment", 300); m.fill("#jf-q", "truck driver"); m.wait_for_timeout(2300); v = m.inner_text("#job-results")
+    check("jobs: nothing here → outside results, labelled and separate", "No “truck driver” job right now" in v and "From other sites" in v and "Other site: USAJOBS" in v and "Motor Vehicle Operator" in v and "$26.33 / hour" in v, v[:600]); shot("ext", 1)
+    check("outside results open the source, never a page of ours", m.get_attribute(".card.ext a.item", "href") == "https://www.usajobs.gov/job/7001" and m.locator(".xbox .btns a[href*='usajobs.gov/search']").count() == 1)
+    m.click("[data-watch]"); m.wait_for_timeout(100); check("a search can be followed, and says how it works", "home page" in m.inner_text(".wmsg") and m.get_attribute("[data-watch]", "aria-pressed") == "true")
+    m.fill("#jf-q", "driver"); m.wait_for_timeout(600); m.evaluate("browsePlace('US','New York')"); m.evaluate("render()"); m.wait_for_timeout(200); m.click("[data-watch]"); go("#home", 300); check("followed search: nothing new, nothing shown", m.locator("#wnew").count() == 0)
+    m.evaluate("(()=>{const w=JSON.parse(localStorage['adunyaa.v2.watch']);w[0].seen=[];localStorage['adunyaa.v2.watch']=JSON.stringify(w)})()"); m.reload(); m.wait_for_timeout(700); check("followed search: a new match shows on the home page", m.locator("#wnew").count() == 1 and "Mobile Outreach Driver" in m.inner_text("#wnew")); shot("wnew"); m.click("[data-wseen]"); check("and goes away once seen", m.locator("#wnew").count() == 0)
+    go("#me", 300); check("My space lists followed searches", m.locator(".wrow").count() == 2); m.click("[data-wstop='1']"); m.wait_for_timeout(150); check("and lets people stop", m.locator(".wrow").count() == 1)
+    iid = next(x["id"] for x in api("intel")[1]["items"] if x["src"] == "ukschools"); go("#info/" + iid, 300); m.click("[data-save]"); go("#me", 300); check("an official item can be saved and found again", m.locator(f"a[href='#info/{iid}']").count() == 1); shot("me", 1)
+    m.evaluate("(()=>{const w=JSON.parse(localStorage['adunyaa.v2.saved']);w.push({kind:'info',id:'gone-1',title:'Old grant',url:'https://www.grants.gov/x'});localStorage['adunyaa.v2.saved']=JSON.stringify(w)})()"); m.reload(); m.wait_for_timeout(700); check("a saved item that ended says so and keeps its link", "No longer listed" in m.inner_text("#view"))
+    go("#search/" + urllib.parse.quote("solar panels in Columbus"), 400); check("businesses: Google Maps when we have none", m.locator("a[href^='https://www.google.com/maps/search/']").count() == 1, m.inner_text("#view")[:400]); go("#search/" + urllib.parse.quote("concert in Paris"), 2000); check("events: live search of the city calendar", "Concert de jazz" in m.inner_text("#view"), m.inner_text("#view")[:500])
+    go("#submit/alert", 300); check("alert form is honest while emails are off", "Emails are not being sent yet" in m.inner_text("#view"))
+    go("#desk", 300); m.fill("#dk", "test-passphrase-1") if m.locator("#dk").count() else None; m.click("[data-desk] button") if m.locator("[data-desk] button").count() else None; m.wait_for_timeout(500); v = m.inner_text("#providers"); check("Desk: providers, what is missing, limits", "ADZUNA_APP_KEY" in v and "Off, needs a key" in v and "On" in v, v[:500])
+    m.fill("[data-limit=usajobs] input", "7"); m.click("[data-limit=usajobs] button"); m.wait_for_timeout(500); check("Desk: a limit is kept", m.input_value("[data-limit=usajobs] input") == "7" and "1" in m.inner_text("#providers"))
+    v = m.inner_text("#coverage"); check("Desk: coverage by city and what to fix first", "Montréal" in v and "Where to improve first" in v and "Connect" in v, v[-900:]); 
+    if SHOT: m.locator("#providers").screenshot(path=str(SHOT / "prov.png")); m.locator("#coverage").screenshot(path=str(SHOT / "cov.png"))
+    m.click("button[data-lang=fr]"); m.wait_for_timeout(300); check("Desk in French", "undefined" not in m.inner_text("#view") and "À améliorer" in m.inner_text("#view")); m.click("button[data-lang=en]")
     check("no script errors", not errs, errs)
 finally: srv.kill()
 print(f"\n{P} passed, {F} failed"); sys.exit(bool(F))

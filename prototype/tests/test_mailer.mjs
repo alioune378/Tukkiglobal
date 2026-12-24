@@ -13,4 +13,8 @@ for (const s of await core.all("sub/")) { await assert.rejects(core.subscription
 await run(); assert.equal(out.length, 3); assert(out[2].html.includes("Cashier") && !out[2].html.includes("Cook") && out[2].headers["List-Unsubscribe"]);
 await run(); assert.equal(out.length, 3);
 now = new Date("2027-01-08T13:00:00Z"); await run(); assert.equal(out.length, 4); assert(/Weekly/.test(out[3].subject) && out[3].html.includes("Cook"));
-await run(); assert.equal(out.length, 4); console.log("mailer ok");
+await run(); assert.equal(out.length, 4); 
+{ const info = { id: "ukschools-c1", cat: "jobs", country: "US", city: "Houston", first: "2027-01-08", url: "https://x.gov/c1", org: "City", ind: "clean", jt: "parttime", pay: "$18–$20 / hour", t: { en: { title: "Cleaner", sum: "Night shift" } } }, intel = { items: async () => [info, { ...info, id: "n", t: { en: { title: "Nurse", sum: "cleaner uniforms" } } }] };
+  await core.submit({ kind: "alert", fields: { ...c, owner_email: "k@e.com", keyword: "cleaner", jobtype: "parttime" } }); for (const s of await core.all("sub/")) if (!s.confirmed) { s.asked = "x"; await store.set("sub/" + s.id, s); await core.subscription(s.id, s.token, "confirm"); }
+  const go = () => makeMailer({ env, site: "https://s", fetch: f }).run(core, store, new Date("2027-01-09T13:00:00Z"), intel), n = out.length; await go(); const mine = out.slice(n).filter(x => x.to[0] === "k@e.com"); assert.equal(mine.length, 1); assert(mine[0].html.includes("Cleaner") && !mine[0].html.includes("Nurse")); const n2 = out.length; await go(); assert.equal(out.slice(n2).filter(x => x.to[0] === "k@e.com").length, 0); }   // official jobs reach alerts once; the job title has to match
+console.log("mailer ok");

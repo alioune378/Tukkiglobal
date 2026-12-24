@@ -1,4 +1,4 @@
-import { getStore } from "@netlify/blobs";
+import { getStore } from "@netlify/blobs"; import { PROVIDERS } from "./ext.mjs";
 // One record per key; strong reads, so an approval or a removal is effective at once.
 export function blobStore() {
   const s = getStore({ name: "my-african-network", consistency: "strong" });
@@ -9,4 +9,5 @@ export function blobStore() {
     getBin: async k => { const r = await s.getWithMetadata(k, { type: "arrayBuffer" }); return r && { data: r.data, type: r.metadata.type }; }
   };
 }
-export const env = () => ({ MAN_ADMIN_KEY: Netlify.env.get("MAN_ADMIN_KEY"), RESEND_API_KEY: Netlify.env.get("RESEND_API_KEY"), MAIL_FROM: Netlify.env.get("MAIL_FROM"), ANTHROPIC_API_KEY: Netlify.env.get("ANTHROPIC_API_KEY"), ANTHROPIC_BASE_URL: Netlify.env.get("ANTHROPIC_BASE_URL"), AUTO_TRANSLATE: Netlify.env.get("AUTO_TRANSLATE") });
+const KEYS = ["MAN_ADMIN_KEY", "RESEND_API_KEY", "MAIL_FROM", "ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL", "AUTO_TRANSLATE", ...PROVIDERS.flatMap(p => [...p.env, p.licence]).filter(Boolean)];
+export const env = () => Object.fromEntries(KEYS.map(k => [k, Netlify.env.get(k)]));
