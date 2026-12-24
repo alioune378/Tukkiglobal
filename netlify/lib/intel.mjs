@@ -6,7 +6,7 @@ const dec = s => s.replace(/&(#x?[0-9a-f]+|\w+);/gi, (m, e) => { if (e[0] !== "#
 export const plain = (s, max) => { let t = dec(dec(String(s ?? ""))).replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]*>/g, " ").replace(/[\u0000-\u001f\u007f\ufffd]/g, " ").replace(/\s+/g, " ").trim(); if (max && t.length > max) t = t.slice(0, max).replace(/\s+\S*$/, "") + "…"; return t; };
 const isDay = d => /^\d{4}-\d\d-\d\d$/.test(d || "") && !isNaN(Date.parse(d));
 // Never published by the machine: anything that invites people to put money in. It waits for a person at the Desk.
-const HOLD = /\bequity\b|invest(ment|or|ir|isseur)s?\b.{0,40}\b(fund|opportunit|scheme|round|fonds|offre)|\bventure capital\b|crowdfund|crypto|token sale|guaranteed return|rendement garanti|\bshares? offer/i;
+const HOLD = /\bequity\b|invest(ment|or|ir|isseur)s?\b.{0,40}\b(fund|opportunit|scheme|round|fonds|offre)|\binvest(ment|ing)?s? (of|from|up to) [£$€]|\bventure capital\b|crowdfund|crypto|token sale|guaranteed return|rendement garanti|\bshares? offer/i;
 export const needsReview = x => ["grants", "contracts", "admin"].includes(x.cat) && Object.values(x.t).some(t => HOLD.test(t.title + " " + (t.sum || ""))) ? "money" : "";
 const FAIL_DAYS = 7;   // items not confirmed by their source for this long stop being shown
 
