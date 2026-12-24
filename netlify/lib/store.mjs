@@ -9,4 +9,4 @@ export function blobStore() {
     getBin: async k => { const r = await s.getWithMetadata(k, { type: "arrayBuffer" }); return r && { data: r.data, type: r.metadata.type }; }
   };
 }
-export const env = () => ({ MAN_ADMIN_KEY: Netlify.env.get("MAN_ADMIN_KEY"), RESEND_API_KEY: Netlify.env.get("RESEND_API_KEY"), MAIL_FROM: Netlify.env.get("MAIL_FROM") });
+export const env = () => ({ MAN_ADMIN_KEY: Netlify.env.get("MAN_ADMIN_KEY"), RESEND_API_KEY: Netlify.env.get("RESEND_API_KEY"), MAIL_FROM: Netlify.env.get("MAIL_FROM"), ANTHROPIC_API_KEY: Netlify.env.get("ANTHROPIC_API_KEY") });

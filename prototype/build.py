@@ -77,7 +77,7 @@ jsubs = {
     "{{RESOURCES_JSON}}": "[]",
 }
 if V2:
-    js = js.replace("{{NETWORK_JS}}", (SRC / "network.js").read_text(encoding="utf-8"))
+    js = js.replace("{{NETWORK_JS}}", (SRC / "network.js").read_text(encoding="utf-8")).replace("{{INTEL_JS}}", (SRC / "intel.js").read_text(encoding="utf-8"))
     jsubs["{{MODE}}"] = "preview" if V2_PREVIEW else "live"
     import listings as listings_mod   # tools/listings.py: screened listings, public fields only
     FIXTURE = "--fixture-listings" in sys.argv   # tests only: fictitious listings, output dist-v2-fixture

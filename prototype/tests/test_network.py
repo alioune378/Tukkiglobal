@@ -12,7 +12,7 @@ def api(path, b=None, h={}):
     try: return 200, json.loads(urllib.request.urlopen(r).read())
     except urllib.error.HTTPError as e: return e.code, json.loads(e.read())
 D = {"x-desk-key": "test-passphrase-1"}
-srv = subprocess.Popen(["node", str(H / "dev_server.mjs"), "8899"]); time.sleep(1)
+srv = subprocess.Popen(["node", str(H / "dev_server.mjs"), "8899"]); time.sleep(2.5)
 try:
   day = lambda n: time.strftime("%Y-%m-%d", time.gmtime(time.time() + n * 86400))
   own = {"owner_name": "Secret Person", "owner_email": "secret@example.com", "consent": "yes", "lang": "en"}
@@ -37,12 +37,17 @@ try:
     m.click("[data-near]"); m.wait_for_timeout(200); check("one tap sets Columbus everywhere", m.inner_text("#place-label") == "Columbus" and "Businesses in Columbus" in m.inner_text("#view"))
     S = {"A Senegalese restaurant in Columbus": ("restaurants in Columbus", None), "A French-speaking accountant in Montréal": ("accounting and tax, speaking French in Montréal", None), "An African grocery store selling fresh cassava": ("african groceries in Columbus", "Call to check"),
          "A Wolof-speaking cashier position": ("jobs, speaking Wolof in Columbus", "Cashier, Wolof"), "A braiding salon in Laval": ("beauty & hair in Laval", None), "An African wedding photographer in London": ("photographers in London", "Ask for it"),
-         "A mosque organizing a fundraising event": ("events", "Mosque fundraising dinner"), "A commercial kitchen available for rent": ("commercial spaces to rent", "Shared commercial kitchen")}
+         "A mosque organizing a fundraising event": ("events", "Mosque fundraising dinner"), "Are there jobs requiring French in New York?": ("jobs, speaking French in New York", "Counselor"), "What grants are available to small businesses in the United States?": ("business funding", "Small Business Support & Training"), "Where can I find African cultural events in Paris?": ("events in Paris", "Cercle Littéraire"), "Who offers Senegalese catering in Toronto?": ("catering in Toronto", None), "How can I open a business in Senegal while living abroad?": ("in Senegal", "enegal"), "What scholarships are available for Senegalese students in Canada?": ("scholarships in Canada", None), "Visa rules in the United Kingdom": ("immigration information in United Kingdom", "Visa fees"), "A commercial kitchen available for rent": ("commercial spaces to rent", "Shared commercial kitchen")}
     for q, (a, z) in S.items():
         go("#search/" + urllib.request.quote(q)); t = m.inner_text("#view"); u = m.inner_text(".under b") if m.locator(".under b").count() else ""
         check("search: " + q, a.lower() in u.lower() and (not z or z in t), u + " | " + t[:260])
     go("#search/" + urllib.request.quote("A Senegalese restaurant in Columbus")); shot("search")
     m.click("button[data-lang=fr]"); go("#search/" + urllib.request.quote("Comptable francophone à Montréal")); check("search in French", "comptabilité et impôts, parlant français" in m.inner_text(".under b"), m.inner_text("#view")[:300]); m.click("button[data-lang=en]")
+    go("#search/Visa%20rules%20in%20the%20United%20Kingdom"); check("search: the answer says what it found and gives the caution on immigration", "from official sources" in m.inner_text(".ans") and "not legal advice" in m.inner_text("#view"), m.inner_text(".under"))
+    go("#search/" + urllib.request.quote("Lingala teacher in Dubai")); check("search: says so when it has nothing", "will not guess" in m.inner_text("#view") or "No results" in m.inner_text("#view") or "Nothing" in m.inner_text("#view"), m.inner_text("#view")[:300]); shot("ask2")
+    go("#updates"); check("updates page lists items with their source and terms", m.locator(".card.info").count() >= 2 and "Creative Commons" in m.inner_text("#view")); shot("updates")
+    go("#info/" + next(x["id"] for x in api("intel")[1]["items"] if x["cat"] == "jobs")); t = m.inner_text("#view"); check("item page: publisher, dates, deadline, eligibility, official link", all(w in t for w in ("City of New York", "Published", "Last checked", "Deadline", "High school")) and m.locator("a[href^='https://cityjobs.nyc.gov']").count() == 1, t); shot("info")
+    m.goto(U + "/#home"); m.wait_for_timeout(200)
     # ask → approve → reply → approve → both see it
     go("#search/caterer%20for%20a%20wedding"); m.click(".panel.dark a.btn"); m.wait_for_timeout(200)
     check("search turns into a request with the text filled in", m.input_value("#f-name") == "caterer for a wedding" and m.input_value("#f-type") == "service" and m.input_value("#f-city") == "Columbus")
@@ -50,6 +55,9 @@ try:
     check("the sender gets a private link", m.locator("a[href^='#manage/']").count() == 1, m.inner_text("#view")); dash = m.get_attribute("a[href^='#manage/']", "href"); ask = dash.split("/")[1]
     go("#desk"); m.fill("#dk", "wrong-passphrase"); m.click("[data-desk] button"); m.wait_for_timeout(250); check("Desk screen: wrong passphrase", "Wrong" in m.inner_text("#desk-err"))
     m.fill("#dk", "test-passphrase-1"); m.click("[data-desk] button"); m.wait_for_timeout(300); check("Desk screen lists the request", "caterer for a wedding" in m.inner_text("#view") and "awa@example.com" in m.inner_text("#view")); shot("desk")
+    check("Desk shows the engine: sources, unconnected ones, demand", m.locator(".eng tbody tr").count() == 10 and "USAJOBS" in m.inner_text("#view") and "photographers · london" in m.inner_text("#view"), m.inner_text("#engine")[:300]); m.locator("#engine").screenshot(path="/tmp/eng.png")
+    m.click("[data-eng=pause][data-id=worldbank]"); m.wait_for_timeout(400); check("Desk can pause a source", not any(x["src"] == "worldbank" for x in api("intel")[1]["items"])); m.click("[data-eng=pause][data-id=worldbank]"); m.wait_for_timeout(400)
+    check("engine actions need the passphrase", api("desk", {"action": "sync"})[0] == 401)
     m.click("[data-act=approve]"); m.wait_for_timeout(400); check("Desk: approved, nothing left", "Nothing is waiting" in m.inner_text("#view"))
     m.goto("about:blank"); go("#reply/" + ask, 500); m.goto(U + "/#home"); m.wait_for_timeout(300); go("#reply/" + ask); m.fill("#f-desc", "We cater Senegalese weddings"); m.fill("#f-owner_name", "Test Catering"); m.fill("#f-owner_email", "chef@example.com"); m.check("[name=consent]"); m.click("[data-submit] [type=submit]"); m.wait_for_timeout(300)
     w = api("desk", {"action": "list"}, D)[1]["waiting"]; check("reply waits for review", len(w) == 1 and w[0]["kind"] == "reply", w); api("desk", {"action": "approve", "id": w[0]["id"]}, D)
@@ -78,7 +86,7 @@ try:
     over = []
     for l in ("en", "fr"):
         go("#home"); m.click(f"button[data-lang={l}]")
-        for h in ["#home", "#offers", "#weekly", "#founding", "#privacy", "#search/", "#submit/offer", "#submit/notice", "#submit/digest", "#sign/" + biz, "#ask/" + ask, "#community", "#explore", "#me", "#opportunities/employment"]:
+        for h in ["#home", "#offers", "#weekly", "#founding", "#privacy", "#updates", "#updates/contracts", "#info/worldbank-op00485827", "#search/", "#submit/offer", "#submit/notice", "#submit/digest", "#sign/" + biz, "#ask/" + ask, "#community", "#explore", "#me", "#opportunities/employment"]:
             m.set_viewport_size({"width": 360, "height": 800}); go(h, 120)
             if m.evaluate("document.documentElement.scrollWidth") > 360: over.append(l + h + str(m.evaluate("""[...document.querySelectorAll('body *')].filter(e=>e.scrollWidth>e.clientWidth+1&&e.clientWidth).slice(0,9).map(e=>[e.tagName,e.className,e.textContent.slice(0,30),e.scrollWidth,e.clientWidth].join('|'))""")) + str(m.evaluate("document.documentElement.scrollWidth")))
             if "undefined" in m.inner_text("#view"): over.append("undefined " + h)

@@ -166,5 +166,5 @@ export function makeCore({ store, env = {}, clock = () => new Date(), known = {}
     throw new Bad("action");
   }
   async function subscription(id, token, act) { need(/^(alert|digest)-[a-z0-9]{3,20}$/.test(id || ""), "notFound"); const s = await store.get("sub/" + id); if (!s || !token || !same(token, s.token)) throw new Bad("notFound", 404); if (act === "stop") await store.del("sub/" + id); else if (act === "confirm") { s.confirmed = true; await store.set("sub/" + id, s); } return s; }
-  return { submit, mine, edit, image, remove, live, hit, desk, stats, subscription, all, today };
+  return { guard, submit, mine, edit, image, remove, live, hit, desk, stats, subscription, all, today };
 }

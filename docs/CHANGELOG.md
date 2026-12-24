@@ -1,6 +1,20 @@
 # My African Network — Development changelog
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
+## 2026-12-23 — Intelligence engine: official information, updated automatically
+
+- `netlify/lib/sources.mjs` = trusted source registry (one entry per source: terms, method, frequency, allowed link hosts).
+  `netlify/lib/intel.mjs` = fetch (12 s limit, 3 tries) → validate → plain text → deduplicate → store → expire. `sync.mjs` runs every
+  6 hours; a visit also starts a run if the last one is over 7 hours old. Items not confirmed for 14 days stop being shown.
+- 10 sources without a key: IRCC (headlines only, by its terms), GOV.UK visas, GOV.UK business finance, US Federal Register (USCIS),
+  Service-Public (France), Grants.gov, NYC Jobs, Paris events, Montréal events, World Bank tenders in Africa.
+- Not connected, listed at the Desk with the reason: USAJOBS, France Travail, UK apprenticeships, Job Bank, African Union, scholarships.
+- "Ask My African Network": questions in EN/FR over directory, guides and official items; states what it found or that it has nothing.
+  Rule-based, no AI answers. Optional AI translation (`ANTHROPIC_API_KEY`), dropped if any number changes.
+- Desk: source status, update, pause, hide, unmet demand (needs and cities, no identity, 180 days).
+- Supabase evaluated: not needed yet. Each source is one record written by one job. Revisit for accounts or heavy traffic.
+- Tests: `test_intel.mjs` with fixtures in the shape of each source.
+
 ## 2026-12-23 — Community platform: server functions, search, replies, dashboards
 
 - First server functions (`netlify/functions`, logic in `netlify/lib/core.mjs`), data in Netlify Blobs store `my-african-network`,
