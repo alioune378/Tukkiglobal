@@ -9,6 +9,7 @@ let l = await I.items(); const by = s => l.filter(x => x.src === s); for (const 
 assert(!l.some(x => (x.deadline && x.deadline < "2026-12-24") || /<|&\w+;/.test(JSON.stringify(x.t)))); assert(l.every(x => x.url.startsWith("https://") && x.chk === "2026-12-24"));
 assert.equal(by("ircc")[0].t.fr.title, "Déclaration"); assert(!by("ircc")[0].t.en.sum);                        // headline only
 assert(by("nycjobs")[0].langs.includes("French") && by("nycjobs")[0].deadline === "2027-02-16" && by("nycjobs")[0].pay === "$69,188 / year"); assert.equal(by("nycjobs").length, 2); { const d = by("nycjobs")[1]; assert.deepEqual([d.t.en.title, d.ind, d.jt, d.lvl], ["Mobile Outreach Driver", "logistics", "parttime", "entry"]); }   // duplicate posting removed
+{ const e = by("employers"); assert.deepEqual(e.map(x => [x.city, x.org, x.pay, x.ind, x.jt]), [["Columbus", "Premier Truck Group", "$28–40 / hour", "trades", "fulltime"], ["Paris", "Jacquemus", undefined, "retail", "fulltime"]]); assert(e[1].t.fr && !e[1].t.en); }   // only everyday, recent, placed jobs; one employer failing does not stop the others
 assert.equal(by("worldbank")[0].country, "GH"); assert.equal(by("grantsgov").length, 1); assert.equal(by("mtlevents")[0].city, "Montréal"); assert.equal(by("fedreg").length, 1);
 assert.equal(clean({ key: "a", cat: "immigration", country: "CA", url: "https://evil.example/x", t: { en: { title: "x" } } }, SOURCES[0], "2026-12-24"), null);   // link outside the source refused
 assert.equal(plain("&lt;script&gt;alert(1)&lt;/script&gt;<b>Hi</b> &amp; you"), "Hi & you");

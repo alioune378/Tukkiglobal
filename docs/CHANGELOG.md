@@ -2,6 +2,19 @@
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
 
+## 24 December 2026: Business Discovery Engine
+- Why businesses were missing: the directory was a single import of 536 listings, with none in Cleveland or Laval, and name search had no tolerance for typos.
+- `netlify/functions/discover.mjs` runs every 10 minutes and stops at once when nothing is due. Logic in `netlify/lib/biz.mjs`; sources: Overture Maps (city by city),
+  OpenStreetMap (one polite request per run), and 12 official registers. Each source is recorded with its licence and shown on `#data`.
+- One card per business: duplicates are merged across sources and with the first 536. "Found in open data, not confirmed by the owner" until the owner claims it.
+  Weak names, low confidence and possible home addresses wait for a second source or for the Desk.
+- Search: partial names, typos, other names, both languages, nearby cities; missing names are counted and steer the next cities to read.
+- Free "Suggest a missing business" (`#suggest`) and free claim and update. External map links are shown apart, marked as outside the site.
+- Raise `RV` in `biz.mjs` when naming rules change: every area is read again. Limits: Overpass 1 request per run; no paid API; no key.
+- Not automated: African business associations (no open lists found with reuse rights), Ohio cities (no city licence register), Laval (no open register found).
+- Information: jobs from employers' own Lever feeds (`EMPLOYERS` in `sources.mjs`); official links for housing, family help and training (`HELP` in `network.js`).
+- GitHub Actions is not used: Netlify's scheduled functions are enough.
+
 ## 24 December 2026: outside search, usage limits, coverage
 - When we have nothing, approved outside sources are searched and shown apart, with direct links.
 - Followed searches (kept on the device), saved official items, honest wording while emails are off.

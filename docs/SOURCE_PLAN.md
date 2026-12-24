@@ -42,3 +42,8 @@ On now, free, no key: NYC Jobs, Paris and Montréal events, Grants.gov, GOV.UK (
 Limits: every provider has a monthly limit and a daily limit of a tenth of it. Calls are counted before they are made. Answers are remembered for six hours (Adzuna: one hour).
 The UK "Find a job" service (findajob.dwp.gov.uk) showed "This site is now closed" on 23 December 2026, so it is not linked.
 Email alerts match employer and official jobs. They do not search outside providers: check each licence before adding that.
+
+## Employer feeds (24 December 2026)
+Lever: published postings are documented as public and open to third parties. One line per employer in `EMPLOYERS`; only everyday jobs, under 180 days old, with a real city. Facts and link only.
+Greenhouse, Workable, SmartRecruiters: no key needed, but the content belongs to each employer. Get a one-line written yes first, then add.
+Not used on purpose: boards of visa or recruitment agencies, survey or data-collection gigs, and boards whose postings are years old.
