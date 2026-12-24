@@ -31,14 +31,14 @@ export function makeIntel({ store, env = {}, clock = () => new Date(), fetch: f 
   let calls = 0;
   async function get(url, json, body) {
     let last; for (let i = 0; i < 2; i++) { if (i) await wait(700); calls++;
-      try { const r = await f(url, { method: body ? "POST" : "GET", headers: { "user-agent": `MyAfricanNetwork/1.0 (+${site})`, accept: json ? "application/json" : "application/xml,text/xml,*/*", ...(body ? { "content-type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(11000) });
+      try { const r = await f(url, { method: body ? "POST" : "GET", headers: { "user-agent": `MyAfricanNetwork/1.0 (+${site})`, accept: json ? "application/json" : "application/xml,text/xml,*/*", ...(body ? { "content-type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(9000) });
         if (r.ok) return json ? await r.json() : await r.text(); last = new Error("HTTP " + r.status); if (r.status < 500 && r.status !== 429) break; } catch (e) { last = e; } }
     throw last; }
   async function runSource(id, by = "desk") {
     const s = SOURCES.find(x => x.id === id); if (!s) throw Object.assign(new Error("notFound"), { status: 404 });
     const t0 = Date.now(), t = today(), old = await store.get("intel/" + id) || { items: [] }, was = new Map(old.items.map(x => [x.id, x])), c0 = calls, run = { at: clock().toISOString(), by, v: RULES };
     try {
-      let timer; const raw = await Promise.race([s.load(get, t), new Promise((_, no) => { timer = setTimeout(() => no(new Error("no answer within 24 seconds")), 24000); })]).finally(() => clearTimeout(timer)), seen = new Set(), items = [], c = { invalid: 0, expired: 0, dup: 0 };
+      let timer; const raw = await Promise.race([s.load(get, t), new Promise((_, no) => { timer = setTimeout(() => no(new Error("no answer within 20 seconds")), 20000); })]).finally(() => clearTimeout(timer)), seen = new Set(), items = [], c = { invalid: 0, expired: 0, dup: 0 };
       for (const x of raw) { const w = {}, o = clean(x, s, t, w); if (!o) { c[w.r]++; continue; } const dup = norm((o.t.en || o.t.fr).title) + "|" + (o.city || "") + "|" + (o.date || o.deadline || ""); if (seen.has(o.id) || seen.has(dup)) { c.dup++; continue; } seen.add(o.id).add(dup); o.first = (was.get(o.id) || {}).first || t; items.push(o); }
       const read = raw.total ?? raw.length; if (!read && old.items.length) throw new Error("the source answered with nothing");
       if (s.rolling && old.v === RULES) for (const x of old.items) if (!seen.has(x.id) && !expired(x, s, t)) { seen.add(x.id); items.push(x); }   // feeds that only carry the latest entries

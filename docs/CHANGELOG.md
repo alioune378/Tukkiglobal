@@ -3,7 +3,7 @@
 
 
 ## 2026-12-24 — Quality milestone
-- Engine rules 4: tighter relevance per source, caps, 7-day staleness limit, undated grants older than 180 days dropped, 24-second limit per source.
+- Engine rules 4: tighter relevance per source, caps, 7-day staleness limit, undated grants older than 180 days dropped, 20-second limit per source.
 - Every source every 6 hours; hourly heartbeat retries a source that failed. Each run stores read, new, not relevant, rejected, expired, duplicate, archived and failed counts.
 - `/api/health`: last runs, who started them, and each source's last success. No errors or keys.
 - Investment offers wait for approval at the Desk. Closed, expired and withdrawn items are archived with the reason.
