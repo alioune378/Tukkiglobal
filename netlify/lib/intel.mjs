@@ -1,6 +1,6 @@
 // My African Network Intelligence Engine: fetch → validate → clean → deduplicate → store → expire.
 // Storage: intel/<source> {at, items} · synclog/<source> last runs · intelcfg {paused, hidden} · tr/<source> translations
-import { SOURCES, WAITING } from "./sources.mjs"; import { norm } from "./core.mjs";
+import { SOURCES, WAITING, RULES } from "./sources.mjs"; import { norm } from "./core.mjs";
 const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", ldquo: "“", rdquo: "”", ndash: "–", mdash: "—", eacute: "é", egrave: "è", agrave: "à", ccedil: "ç", hellip: "…", laquo: "«", raquo: "»", ecirc: "ê", ocirc: "ô" };
 const dec = s => s.replace(/&(#x?[0-9a-f]+|\w+);/gi, (m, e) => { if (e[0] !== "#") return ENT[e] ?? m; const n = e[1].toLowerCase() === "x" ? parseInt(e.slice(2), 16) : +e.slice(1); return n > 31 && n < 0x10ffff ? String.fromCodePoint(n) : " "; });
 export const plain = (s, max) => { let t = dec(dec(String(s ?? ""))).replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]*>/g, " ").replace(/[\u0000-\u001f\u007f\ufffd]/g, " ").replace(/\s+/g, " ").trim(); if (max && t.length > max) t = t.slice(0, max).replace(/\s+\S*$/, "") + "…"; return t; };
@@ -32,22 +32,22 @@ export function makeIntel({ store, env = {}, clock = () => new Date(), fetch: f 
     throw last; }
   async function runSource(id, by = "schedule") {
     const s = SOURCES.find(x => x.id === id); if (!s) throw Object.assign(new Error("notFound"), { status: 404 });
-    const t0 = Date.now(), t = today(), old = await store.get("intel/" + id) || { items: [] }, was = new Map(old.items.map(x => [x.id, x])), c0 = calls, run = { at: clock().toISOString(), by };
+    const t0 = Date.now(), t = today(), old = await store.get("intel/" + id) || { items: [] }, was = new Map(old.items.map(x => [x.id, x])), c0 = calls, run = { at: clock().toISOString(), by, v: RULES };
     try {
       const raw = await s.load(get, t), seen = new Set(), items = [];
       for (const x of raw) { const o = clean(x, s, t); if (!o) continue; const dup = norm((o.t.en || o.t.fr).title) + "|" + (o.city || "") + "|" + (o.date || o.deadline || ""); if (seen.has(o.id) || seen.has(dup)) continue; seen.add(o.id).add(dup); o.first = (was.get(o.id) || {}).first || t; items.push(o); }
       if (!raw.length && old.items.length) throw new Error("the source answered with nothing");
-      if (s.rolling) for (const x of old.items) if (!seen.has(x.id) && !expired(x, s, t)) { seen.add(x.id); items.push(x); }   // feeds that only carry the latest entries
+      if (s.rolling && old.v === RULES) for (const x of old.items) if (!seen.has(x.id) && !expired(x, s, t)) { seen.add(x.id); items.push(x); }   // feeds that only carry the latest entries
       const now = new Set(items.map(x => x.id));
       Object.assign(run, { ok: true, read: raw.length, n: items.length, added: items.filter(x => !was.has(x.id)).length, gone: old.items.filter(x => !now.has(x.id)).length });
-      await store.set("intel/" + id, { at: run.at, items });
+      await store.set("intel/" + id, { at: run.at, v: RULES, items });
     } catch (e) { Object.assign(run, { ok: false, err: String(e.message || e).slice(0, 160) }); console.error("sync", id, run.err); }   // the previous items stay
     run.calls = calls - c0; run.ms = Date.now() - t0;
     await store.set("synclog/" + id, [run, ...(await store.get("synclog/" + id) || [])].slice(0, 20)); return run;
   }
   async function runDue(force) {
     const lock = await store.get("synclock"), now = +clock(); if (lock && now - lock < 4 * 60000) return { busy: true }; await store.set("synclock", now);
-    const c = await cfg(), due = []; for (const s of SOURCES) { if (c.paused.includes(s.id)) continue; const l = (await store.get("synclog/" + s.id) || [])[0]; if (force || !l || now - Date.parse(l.at) > (l.ok ? s.every - 1 : 3) * 36e5) due.push(s.id); }
+    const c = await cfg(), due = []; for (const s of SOURCES) { if (c.paused.includes(s.id)) continue; const l = (await store.get("synclog/" + s.id) || [])[0]; if (force || !l || l.v !== RULES || now - Date.parse(l.at) > (l.ok ? s.every - 1 : 3) * 36e5) due.push(s.id); }
     const r = await Promise.all(due.map(id => runSource(id))); await prune(); await store.set("synclock", 0); return { ran: due.length, failed: r.filter(x => !x.ok).length };
   }
   async function prune() { const lim = new Date(clock() - 180 * 864e5).toISOString().slice(0, 10); for (const k of await store.list("dq/")) if (k.split("/")[1] < lim) await store.del(k); }
@@ -58,7 +58,7 @@ export function makeIntel({ store, env = {}, clock = () => new Date(), fetch: f 
       for (const x of d.items) if (!expired(x, s, t) && !c.hidden.includes(x.id)) { const o = { ...x, chk: d.at.slice(0, 10) }; if (o.ongoing && o.date < t) o.date = t; const m = tr && tr[x.id]; if (m && !o.t[m.l]) { o.t = { ...o.t, [m.l]: { title: m.title, ...(m.sum ? { sum: m.sum } : {}) } }; o.auto = m.l; } out.push(o); } }
     return out; }
   const publicData = async () => ({ items: await items(), sources: Object.fromEntries(SOURCES.map(s => [s.id, { name: s.name, site: s.site, terms: s.terms }])) });
-  const stale = async () => { const l = await Promise.all(SOURCES.map(async s => (await store.get("synclog/" + s.id) || [])[0])); return !l.some(x => x) || Math.max(...l.map(x => x ? Date.parse(x.at) : 0)) < clock() - 7 * 36e5; };
+  const stale = async () => { const l = await Promise.all(SOURCES.map(async s => (await store.get("synclog/" + s.id) || [])[0])); return !l.some(x => x && x.v === RULES) || Math.max(...l.map(x => x ? Date.parse(x.at) : 0)) < clock() - 7 * 36e5; };
 
   // Optional: translations by Claude, only with ANTHROPIC_API_KEY. A translation whose numbers differ from the source is thrown away.
   const nums = s => (String(s).match(/\d+/g) || []).sort().join();
