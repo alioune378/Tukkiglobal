@@ -10,6 +10,7 @@
 - New sources: CanadaBuys (EN/FR), UK Contracts Finder, Montréal newcomer activities. New categories: studies, newcomer help.
 - Today's opportunities on the home page and `#today`; official announcements and our own guides are labelled differently.
 - Automatic EN/FR translation through Netlify's AI Gateway (`AUTO_TRANSLATE=on`; delete it to stop). At most 250 calls a month, numbers must match the original, labelled as automatic, redone when the original changes.
+- Job search covers employer posts and official jobs together, filters while typing, and says plainly when nothing matches.
 - Desk: run history, approvals, coverage by city and category, archive, what each unconnected source needs. See docs/SOURCE_PLAN.md.
 
 ## 2026-12-23 — Intelligence engine: official information, updated automatically

@@ -18,6 +18,7 @@ export function clean(x, s, today, why = {}) {
   if (!s.cats.includes(o.cat) || !/^[A-Z]{2}$/.test(o.country || "")) return null;
   for (const k of ["pub", "deadline", "date", "until", "effective"]) if (isDay(x[k])) o[k] = x[k];
   for (const [k, n] of [["city", 60], ["org", 120], ["venue", 160], ["price", 40], ["pay", 60], ["langs", 120], ["elig", 260], ["type", 40], ["value", 40], ["region", 120]]) { const v = plain(x[k], n); if (v) o[k] = v; }
+  for (const k of ["ind", "jt", "lvl"]) if (/^[a-z]{2,12}$/.test(x[k] || "")) o[k] = x[k];
   if (x.ongoing) o.ongoing = true;
   if (["events", "newcomer"].includes(o.cat) && !o.date) return null;
   why.r = "expired"; return expired(o, s, today) ? null : o;
