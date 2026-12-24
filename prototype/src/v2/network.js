@@ -35,7 +35,7 @@ Object.assign(T.fr, {kp_reply:"Votre nom et votre message apparaissent sous la d
 // --- live data
 const api = (path, body, head) => fetch("/api/" + path, body ? {method: "POST", headers: {"Content-Type": "application/json", ...(head || {})}, body: JSON.stringify(body)} : {}).then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.error || "net"), {code: j.error, status: r.status}); return j; });
 const imgUrl = i => "/api/img/" + i;
-let mineL = store.get("adunyaa.v2.mine", []), near = null;
+let mineL = store.get("adunyaa.v2.mine", []), near = null, liveItems = null;
 const keepMine = m => { mineL = mineL.filter(x => x.id !== m.id).concat(m); store.set("adunyaa.v2.mine", mineL); };
 function mergeLive(items){
   for (const x of items) {
@@ -46,7 +46,7 @@ function mergeLive(items){
 }
 const quietRender = () => { const a = document.activeElement; if (a && a.closest && a.closest("#view form") && !(a.name === "q" && !a.value)) return; if (/^#(submit|claim|reply|manage|desk|guide|me)/.test(location.hash)) return; const y = scrollY; render(); scrollTo(0, y); };
 if (LIVE) {
-  api("live").then(d => { if (d.items && d.items.length) { mergeLive(d.items); quietRender(); } }).catch(() => {});
+  api("live").then(d => { if (d.items && d.items.length) { liveItems = d.items; mergeLive(d.items); quietRender(); } }).catch(() => {});
   if (!pref.country) api("where").then(w => { const c = CITIES.find(c => c.country === w.country && norm(c.city) === norm(w.city)); if (c && !pref.country) { near = c; quietRender(); } }).catch(() => {});
 }
 const seenHits = new Set();
@@ -98,6 +98,7 @@ const KINDQ = [
 const ORGQ = {worship:/\b(mosques?|mosquees?|church\w*|eglises?|worship|culte|temples?|masjid)\b/, student:/\b(student associations?|associations? etudiantes?|students?)\b/, cultural:/\b(associations?|cultural (group|center|centre)|centre culturel)\b/, charity:/\b(charit\w*|ngo|ong)\b/};
 // [id, words that reveal the need, broad category, words to find in a listing (empty = the whole category), product?]
 const NEEDQ = [
+  ["money", /\b(money transfers?|transferts? d argent|remittances?|send(ing)? money|envoi d argent|envoyer de l argent)\b/, "pro", ["money transfer","transfert d.argent","transfert argent","remit","money"], 0, "money transfer", "transfert d’argent"],
   ["accounting", /\b(account\w*|comptab\w*|tax\w*|impots?|bookkeep\w*)\b/, "pro", ["account","tax","comptab","impot"], 0, "accounting and tax", "comptabilité et impôts"],
   ["lawyer", /\b(lawyers?|avocate?s?|attorneys?|notar\w*|notaires?|legal)\b/, "pro", ["law","legal","avocat","notar","attorney"], 0, "legal help", "aide juridique"],
   ["insurance", /\b(insurance|assurances?)\b/, "pro", ["insurance","assurance"], 0, "insurance", "assurance"],
@@ -112,12 +113,14 @@ const NEEDQ = [
   ["fashion", /\b(fashion|mode|clothes|clothing|vetements?|boubous?|wax|fabrics?|tissus?|ankara|dashiki|kente)\b/, "fashion", [], 0],
   ["shipping", /\b(shipping|ship|freight|barrels?|cargo|envoi|envoyer|colis|fret|containers?|conteneurs?)\b/, "travel", ["ship","freight","cargo","logistic","expedition","fret","envoi"], 0, "shipping to Africa", "envois vers l’Afrique"],
   ["travel", /\b(travel agen\w*|agences? de voyages?|flights?|billets? d.avion)\b/, "travel", ["travel","voyage"], 0, "travel agencies", "agences de voyages"],
+  ["transport", /\b(taxis?|transport\w*|movers?|moving|demenage\w*|limousines?|limo)\b/, "travel", ["taxi","transport","moving","demenag","limo"], 0, "transport", "transport"],
   ["construction", /\b(contractors?|renovat\w*|plumb\w*|plombi\w*|electric\w*|construction|roof\w*|peintre|painter)\b/, "construction", [], 0],
   ["health", /\b(doctors?|medecins?|clinics?|cliniques?|dentists?|dentistes?|pharmac\w*|nurse|infirmi\w*)\b/, "health", [], 0],
   ["mechanic", /\b(mechanics?|mecanicien\w*|garage|auto repair)\b/, "", ["mechanic","auto repair","mecani","garage"], 0, "mechanics", "mécaniciens"],
   ["restaurant", /\b(restaurants?|resto|dibi\w*|dine|dinner|diner|lunch|eat|manger|thieb\w*|ceebu\w*|mafe|yassa|jollof|injera|suya|attieke|kitfo|egusi|fufu)\b/, "restaurant", [], 0],
   ["product", /\b(cassava|manioc|yams?|ignames?|plantains?|gari|garri|okra|gombo|palm oil|huile de palme|shea|karite|bissap|hibiscus|spices?|epices?|goat|chevre|stockfish|teff|berbere|millet|mil|couscous|baobab|bouye|moringa)\b/, "grocery", [], 1],
-  ["grocery", /\b(grocer\w*|epiceries?|food (store|shop|market)|markets?|marches?|supermarket|supermarche|butcher|boucherie|halal)\b/, "grocery", [], 0]
+  ["grocery", /\b(grocer\w*|epiceries?|food (store|shop|market)|markets?|marches?|supermarket|supermarche|butcher|boucherie|halal)\b/, "grocery", [], 0],
+  ["food", /\b(foods?|cuisine|nourriture|repas|gastronomie)\b/, "restaurant", [], 0]
 ];
 const STOPQ = new Set("a an the in at to for of and or with near me my i im looking someone who can is are that le la les un une des de du d l en au aux et ou avec pour pres moi je cherche quelqu qui peut est sont dans african africain africaine africains africaines africa afrique selling sells vend vendant fresh frais fraiche available where what when which how there any some this that these weekend week today month tonight ce cette week-end semaine mois aujourd hui ou quels quelles quel quelle comment open while living abroad while small international require requires requiring requiert offer offers offre offrent need want small petites petite entreprises entreprise businesses business available find best good bon bonne organizing organise speaking speaker parlant parle qui near autour".split(" "));
 const CITY_ALIAS = {nyc:["New York","US"], "new york city":["New York","US"], dc:["Washington","US"], "washington dc":["Washington","US"], londres:["London","GB"], bruxelles:["Brussels","BE"], philly:["Philadelphia","US"], brooklyn:["New York","US"], bronx:["New York","US"], harlem:["New York","US"], philadelphie:["Philadelphia","US"], milano:["Milan","IT"], lisbonne:["Lisbon","PT"], dubai:["Dubai","AE"]};
@@ -128,6 +131,7 @@ function readQuery(q){
   if (al) { r.place = {city: CITY_ALIAS[al][0], country: CITY_ALIAS[al][1]}; n = n.replace(al, " "); }
   else { const c = CITIES.filter(c => { const k = norm(c.city).replace(/-/g, " "); return k.length > 2 && wordIn(n, k) && (!["nice", "tours", "bath", "reading", "mobile", "orange"].includes(k) || new RegExp("\\b(in|a|at|near|to) " + k).test(n)); }).sort((a, b) => b.city.length - a.city.length)[0]; if (c) { r.place = {city: c.city, country: c.country}; n = n.replace(norm(c.city).replace(/-/g, " "), " "); }
     else { const c2 = ALL.find(c => [norm(c.en), norm(c.fr)].some(k => new RegExp("\\b(in|en|au|aux|a|near) (the |la |le |les )?" + k.replace(/[^a-z ]/g, ".") + "\\b").test(n))); if (c2) { r.place = {city: "", country: c2.iso2}; n = n.replace(norm(c2.en), " ").replace(norm(c2.fr), " "); } } }
+  r.raw = n.split(/[^a-z0-9]+/).filter(w => w.length > 1 && (!STOPQ.has(w) || /^afr/.test(w))).join(" ");
   const L = LANGS.find(l => l[1].test(n) && (l[4] || SPEAK.test(n))); if (L && !(L[0] === "french" && /restaurant|bakery|boulangerie/.test(n))) { r.lang = L; n = n.replace(L[1], " "); }
   r.org = Object.keys(ORGQ).find(k => ORGQ[k].test(n)) || null;
   const K = KINDQ.find(k => k[1].test(n)); if (K && !(K[0] === "job" && NEEDQ.some(x => x[1].test(n)) && !/\b(jobs?|emplois?|hiring|embauche|recrut|position|poste|cashier|caissi)/.test(n))) r.kind = K;
@@ -137,11 +141,11 @@ function readQuery(q){
   r.words = n.split(/[^a-z0-9]+/).filter(w => w.length > 1 && !STOPQ.has(w));
   return r;
 }
-const hayOf = x => x._h || (x._h = norm([x.name, x.employer, x.org, x.first, JSON.stringify(x.desc || {}), JSON.stringify(x.services || {}), x.kind === "biz" ? T.en["cat_" + x.cat] + " " + T.fr["cat_" + x.cat] : T.en[(x.kind === "opp" ? "opp_" : x.kind === "event" ? "ev_" : "org_") + x.type] || "", x.langs, x.langs_req, x.langs_plus, x.area, x.city, x.elig, x.apply, x.venue].filter(Boolean).join(" ")));
+const hayOf = x => x._h || (x._h = norm([x.name, x.employer, x.org, x.first, JSON.stringify(x.desc || {}), JSON.stringify(x.services || {}), (x.alt || []).join(" "), x.address, x.kind === "biz" ? T.en["cat_" + x.cat] + " " + T.fr["cat_" + x.cat] : T.en[(x.kind === "opp" ? "opp_" : x.kind === "event" ? "ev_" : "org_") + x.type] || "", x.langs, x.langs_req, x.langs_plus, x.area, x.city, x.elig, x.apply, x.venue].filter(Boolean).join(" ")));
 const stem = w => w.replace(/(es|s)$/, "");
 const speaksIt = (x, L) => L[1].test(norm([x.langs, x.langs_req, x.langs_plus, JSON.stringify(x.desc || {})].join(" ")));
 function findFor(r, p){
-  const nameHit = x => r.words.length && r.words.every(w => norm(x.name).includes(w)) ? 6 : 0, words = x => r.words.reduce((s, w) => s + (hayOf(x).includes(stem(w)) ? 1 : 0), 0);
+  const demo = demoOf(r), fit = new Map(), nameHit = x => { if (x.kind !== "biz") return r.words.length && r.words.every(w => norm(x.name).includes(w)) ? 6 : 0; if (!fit.has(x)) fit.set(x, nameFit(x, r.raw)); return fit.get(x); }, words = x => r.words.reduce((s, w) => s + (hayOf(x).includes(stem(w)) ? 1 : 0), 0);
   const isNeed = x => r.need && x.kind === "biz" && (r.need[3].length ? r.need[3].some(w => new RegExp("(^|[^a-z])" + w).test(hayOf(x))) : x.cat === r.need[2]);
   const isOrg = x => r.org && x.kind === "org" && x.type === r.org;
   return realIn(p, x => {
@@ -149,7 +153,7 @@ function findFor(r, p){
     if (r.kind) return r.kind[3](x) && (r.kind[0] !== "job" || r.words.filter(w => !/^(job|jobs|emploi|emplois|travail|hiring|embauche|position|positions|poste|work)$/.test(w)).every(w => hayOf(x).includes(stem(w))));
     if (r.need || r.org) return isNeed(x) || isOrg(x) || (x.kind === "offer" && r.need && r.need[1].test(hayOf(x)));
     return r.words.length ? r.words.every(w => hayOf(x).includes(stem(w))) : !!r.lang && speaksIt(x, r.lang);
-  }).map(x => ({x, s: nameHit(x) + words(x) + (r.lang && speaksIt(x, r.lang) ? 5 : 0) + (lvl(x) === 0 ? 0.5 : 0) + (r.need && r.need[3].length === 0 && r.need[1].test(hayOf(x)) ? 0.5 : 0)})).sort((a, b) => b.s - a.s);
+  }).map(x => ({x, s: nameHit(x) + words(x) + (r.lang && speaksIt(x, r.lang) ? 5 : 0) + (lvl(x) === 0 ? 0.5 : 0) + (demo && demo[1].test(hayOf(x)) ? 3 : 0) + (x.auto ? 0 : 0.1) + (p && p.city && x.city === p.city ? 0.3 : 0) + (r.need && r.need[3].length === 0 && r.need[1].test(hayOf(x)) ? 0.5 : 0)})).sort((a, b) => b.s - a.s);
 }
 const EXQ = {en: ["Who offers Senegalese catering in Toronto?", "African cultural events in Paris this month", "Grants for small businesses in the United States", "Jobs in New York that need French", "Contracts in Senegal", "Where can I find cassava in Columbus?"], fr: ["Qui offre un traiteur sénégalais à Toronto ?", "Événements africains à Paris", "Aides pour entreprises au Royaume-Uni", "Emploi à New York avec le français", "Appels d’offres au Sénégal", "Où trouver du manioc à Columbus ?"]};
 const exChips = () => `<div class="exq"><span>${esc(t("searchEx"))}</span>${EXQ[lang].map(x => `<a href="#search/${encodeURIComponent(x)}">${esc(x)}</a>`).join("")}</div>`;
@@ -157,9 +161,12 @@ const exChips = () => `<div class="exq"><span>${esc(t("searchEx"))}</span>${EXQ[
 const specOf = r => r.words.map(stem).filter(w => w.length > 3 && !/^(job|emploi|travail|work|hiring|event|evenement|cultur|visa|immigration|contract|contrat|grant|aide|tender|appel|scholar|bourse|fund|financ|student|etudiant|french|francais|opportunit|require|requir|need|newcomer|nouve|arrivant|settlement|class|lesson|cours|embauche|recrut|position|poste|vacanc|subvention|offre|permit|permis|rule|regle|african|africain)/.test(w));
 const mentions = (x, sp) => { const g = sp.map(w => (JSYN.find(l => l.some(y => stem(y) === w)) || [w]).map(stem)), h = x.t ? norm([x.t.en && x.t.en.title, x.t.fr && x.t.fr.title, x.t.en && x.t.en.sum, x.t.fr && x.t.fr.sum].join(" ")) : hayOf(x), T = x.t && x.cat === "jobs" ? norm([x.t.en && x.t.en.title, x.t.fr && x.t.fr.title].join(" ")) : h; return g.some(l => l.some(w => T.includes(w))); };
 function vSearch(q){
-  const r = readQuery(q), p = r.place || place, there = p.country ? fmt(t("inWhere"), {place: placeName(p)}) : "", what = r.kind ? t(r.kind[2]) + (r.org && r.kind[0] === "event" ? " · " + t("org_" + r.org).toLowerCase() : "") : r.need ? (r.need[5] ? r.need[lang === "fr" ? 6 : 5] : t("cat_" + r.need[2]).toLowerCase()) : r.org ? t("org_" + r.org).toLowerCase() : "";
+  const r = readQuery(q); if (r.place && q.trim()) { const h = x => x.kind === "biz" && nameFit(x, q) >= 6; if (LISTINGS.some(x => h(x) && inPlace(x, place)) && !LISTINGS.some(x => x.kind === "biz" && nameFit(x, r.raw) >= 6 && inPlace(x, r.place))) { r.place = null; r.raw = flatN(q); } }
+  const p = r.place || place; if (q.trim()) bzLoad(p.country || "ALL"); const there = p.country ? fmt(t("inWhere"), {place: placeName(p)}) : "", what = r.kind ? t(r.kind[2]) + (r.org && r.kind[0] === "event" ? " · " + t("org_" + r.org).toLowerCase() : "") : r.need ? (r.need[5] ? r.need[lang === "fr" ? 6 : 5] : t("cat_" + r.need[2]).toLowerCase()) : r.org ? t("org_" + r.org).toLowerCase() : "";
   const found = q.trim() ? findFor(r, p) : [], top = found[0] ? found[0].s : 0, best = r.words.length || r.lang ? found.filter(f => f.s >= Math.max(1, Math.floor(top))) : found, split = best.length && best.length < found.length && top >= 1;
-  const elsewhere = q.trim() && !found.length && !(r.kind && r.kind[6]) && p.country && (r.need || r.kind || r.org || r.words.length) ? findFor(r, null).filter(f => f.x.country !== p.country || f.x.city !== p.city).slice(0, 6) : [];
+  const own = q.trim() && !r.kind && !r.org ? ownWords(r) : [], demo = !r.kind && demoOf(r), missN = own.length && !found.some(o => nameFit(o.x, own.join(" ")) >= 5 || own.every(w => hayOf(o.x).includes(stem(w)))) ? own.join(" ") : "", miss = missN || (demo && found.length && !found.some(o => demo[1].test(hayOf(o.x))) ? demo[0] : "");
+  if (missN && !bzWait) { bzLoad("ALL"); logName(missN, p); }
+  const elsewhere = missN ? findFor(r, null).filter(o => o.x.kind === "biz" && nameFit(o.x, r.raw) >= 6 && !inPlace(o.x, p.country ? p : {country: "-"})).slice(0, 6) : q.trim() && !found.length && !(r.kind && r.kind[6]) && p.country && (r.need || r.kind || r.org || r.words.length) ? findFor(r, null).filter(f => f.x.country !== p.country || f.x.city !== p.city).slice(0, 6) : [];
   const f = norm, gw = r.words, hay = a => f([a.t.en.title, a.t.fr.title, a.t.en.excerpt, a.t.fr.excerpt, (a.subject || []).join(" "), a.city || "", nameOf(a.country), a.category, a.pack || ""].join(" "));
   const guides = gw.length ? ARTICLES.filter(a => applies(a, p) && gw.every(w => hay(a).includes(stem(w)))).sort((x, y) => rank(y, p) - rank(x, p)) : [];
   const res = gw.length ? RESOURCES.filter(x => gw.every(w => f([x.title_en, x.title_fr, x.organization].join(" ")).includes(w))) : [];
@@ -168,20 +175,22 @@ function vSearch(q){
   const cards = l => `<ul class="cards">${l.slice(0, 30).map(o => realItem(o.x)).join("") + l.slice(30).map(o => realItem(o.x).replace("<li>", "<li hidden>")).join("") + (l.length > 30 ? `<li class="more" style="border:0"><button class="btn" type="button" data-more>${esc(fmt(t("moreN"), {n: l.length - 30}))}</button></li>` : "")}</ul>`;
   const off0 = q.trim() ? infoFor(r, p) : [], sp0 = specOf(r), weak0 = r.kind && XCAT[r.kind[0]] && sp0.length && found.length + off0.length && !found.some(o => mentions(o.x, sp0)) && !off0.some(x => mentions(x, sp0)), off = weak0 ? [] : off0, gk = r.kind && {scholarship:["scholarship","bourse","erasmus"], immigration:["visa","permit","immigration","residence","sejour"], grant:["fund","business","entreprise"], job:["job","work","emploi"]}[r.kind[0]] || /\b(open|start|register|ouvrir|creer|lancer)\b.*\b(business|company|entreprise|societe)\b/.test(norm(q)) && ["business","register","entreprise"] || [];
   if (!guides.length && q) { const ws = gw.map(stem).concat(gk).filter(w => w.length > 3); guides.push(...ARTICLES.filter(a => applies(a, p) && (!p.country || !r.place || specific(a, p) || a.scope === "global")).map(a => [ws.filter(w => hay(a).includes(w)).length + (specific(a, p) ? 0.5 : 0) + (gk.length && gk.some(w => norm(a.t.en.title + a.t.fr.title).includes(w)) ? 2 : 0), a]).filter(x => x[0] >= (gk.length ? 2 : 1.5)).sort((a, b) => b[0] - a[0]).slice(0, 6).map(x => x[1])); }
-  if (q.trim() && r.words.length + (r.kind || r.need || r.org ? 1 : 0)) logAsk(r, p, weak0 ? 0 : found.length + off.length);
+  if (q.trim() && r.words.length + (r.kind || r.need || r.org ? 1 : 0)) logAsk(r, p, weak0 || miss ? 0 : found.length + off.length);
   const go2 = r.kind ? r.kind[5] : r.need && r.need[2] && !r.need[3].length ? "#find/" + r.need[2] : r.org ? "#community/" + r.org : "", said = what || r.lang;
   const far = q.trim() && r.kind && p.city && sp0.length && (weak0 || !off0.length) ? infoFor(r, {country: p.country, city: ""}).filter(x => mentions(x, sp0) && !infoHere(x, p)).slice(0, 6) : [];
   const xc = r.kind ? XCAT[r.kind[0]] : r.need || r.org || r.words.length ? "biz" : "", xw = xc === "biz" ? (q || "").trim() : r.words.filter(w => !/^(jobs?|emplois?|travail|work|hiring|embauche|recrute\w*|vacanc\w*|positions?|poste)$/.test(w)).join(" "), empty = q.trim() && (weak0 || !found.length && !off.length), spec = specOf(r), weak = !!weak0, allOff = weak ? off0 : off;
-  const intent = q && (said || r.place) ? `<div class="empty under"><b>${esc(fmt(t("searchFor"), {what: [what || t("sBiz"), r.lang ? fmt(t("speaks"), {l: r.lang[lang === "fr" ? 3 : 2]}) : ""].filter(Boolean).join(", ") + there}))}</b>${answerLine(r, p, weak ? [] : found, off)}<p>${esc(!weak && (found.length || off.length) ? !found.length ? "" : countLine(found.map(o => o.x)).replace(/^(\d+) \S+/, (m, n) => found.every(o => o.x.kind === "biz") ? m : n) : "")}</p>${r.need && r.need[4] && found.length ? `<p>${esc(t("prodNote"))}</p>` : ""}${r.lang && found.length && !found.some(o => speaksIt(o.x, r.lang)) ? `<p>${esc(fmt(t("langNone"), {l: r.lang[lang === "fr" ? 3 : 2]}))}</p>` : ""}<div class="btns">${go2 ? `<a class="btn" href="${go2}" data-setplace="${p.country || ""}|${p.city || ""}">${esc(t("seeAll"))} →</a>` : ""}${r.kind && r.kind[0] === "job" ? alertBtn() : ""}${watchBtn("all", q.trim(), p, empty)}</div></div>` : "";
+  const intent = q && (said || r.place) ? `<div class="empty under"><b>${esc(fmt(t("searchFor"), {what: [what || t("sBiz"), r.lang ? fmt(t("speaks"), {l: r.lang[lang === "fr" ? 3 : 2]}) : ""].filter(Boolean).join(", ") + there}))}</b>${answerLine(r, p, weak || miss ? [] : found, off)}<p>${esc(!weak && !miss && (found.length || off.length) ? !found.length ? "" : countLine(found.map(o => o.x)).replace(/^(\d+) \S+/, (m, n) => found.every(o => o.x.kind === "biz") ? m : n) : "")}</p>${r.need && r.need[4] && found.length ? `<p>${esc(t("prodNote"))}</p>` : ""}${r.lang && found.length && !found.some(o => speaksIt(o.x, r.lang)) ? `<p>${esc(fmt(t("langNone"), {l: r.lang[lang === "fr" ? 3 : 2]}))}</p>` : ""}<div class="btns">${go2 ? `<a class="btn" href="${go2}" data-setplace="${p.country || ""}|${p.city || ""}">${esc(t("seeAll"))} →</a>` : ""}${r.kind && r.kind[0] === "job" ? alertBtn() : ""}${watchBtn("all", q.trim(), p, empty)}</div></div>` : "";
   const none = q && !found.length && !elsewhere.length && !guides.length && !res.length && !ex.length;
   return `<div class="wrap"><section class="hero"><h1 class="big" style="font-size:30px">${esc(t("askMan"))}</h1>${searchForm("q-s", t("searchPh"), q)}${q ? "" : `<p class="lede" style="font-size:16px">${esc(t("askManP"))}</p>`}</section>
   ${q ? `<p class="count" style="margin-top:14px">${esc(fmt(t("resultsFor"), {q}))}</p>` : exChips()}
   ${r.near && !p.country ? `<div class="empty"><b>${esc(t("nearAsk"))}</b><div class="btns" style="margin-top:10px"><button class="btn solid" type="button" data-pick="mine">${esc(t("chooseCity"))}</button></div></div>` : ""}${intent}${none && !off.length && !intent ? `<p>${esc(fmt(t("noResults"), {q}))}</p>` : ""}
-  ${weak ? "" : split ? `<section class="sec">${secH(t("resBest"), null)}${cards(best)}</section><section class="sec">${secH(t("resMore"), null)}${cards(found.filter(o => !best.includes(o)))}</section>` : found.length ? `<section class="sec">${cards(found)}</section>` : ""}
+  ${bzWait && q ? `<p class="count" role="status">${esc(t("updWait"))}</p>` : ""}${missN && elsewhere.length ? `<section class="sec">${secH(t("elseH"), null)}${cards(elsewhere)}</section>` : ""}${missN && !bzWait ? sgBox(q.trim(), p, 1) + extBox("biz", q.trim(), p, 1) : ""}
+  ${weak ? "" : miss && found.length ? `<section class="sec">${secH(fmt(t("oWithout"), {w: "“" + miss + "”"}), null)}${cards(found.slice(0, 12))}</section>` : split ? `<section class="sec">${secH(t("resBest"), null)}${cards(best)}</section><section class="sec">${secH(t("resMore"), null)}${cards(found.filter(o => !best.includes(o)))}</section>` : found.length ? `<section class="sec">${cards(found)}</section>` : ""}
   ${off.length ? `<section class="sec">${secH(t("offH"), null)}<ul class="cards">${off.slice(0, 12).map(infoCard).join("")}</ul></section>` : ""}
-  ${empty && !intent ? `<div class="btns">${watchBtn("all", q.trim(), p, 1)}</div>` : ""}${q.trim() && xc && xw ? extBox(xc, xw, p, empty) : ""}
+  ${empty && !intent ? `<div class="btns">${watchBtn("all", q.trim(), p, 1)}</div>` : ""}${q.trim() && xc && xw && !(missN && !bzWait) ? extBox(xc, xw, p, empty) : ""}
   ${far.length ? `<section class="sec" id="far">${secH(t("elseH"), null)}<ul class="cards">${far.map(infoCard).join("")}</ul></section>` : ""}${weak ? `<section class="sec">${secH(fmt(t("wkH"), {w: "“" + spec.join(" ") + "”"}), null)}<ul class="cards">${[...found.slice(0, 4).map(o => realItem(o.x)), ...allOff.slice(0, 4).map(infoCard)].slice(0, 4).join("")}</ul></section>` : ""}
-  ${elsewhere.length ? `<section class="sec">${secH(t("elseH"), null)}${cards(elsewhere)}</section>` : ""}
+  ${elsewhere.length && !missN ? `<section class="sec">${secH(t("elseH"), null)}${cards(elsewhere)}</section>` : ""}
+  ${q.trim() && xc === "biz" && !(missN && !bzWait) ? sgBox("", p, 0) : ""}${bzCredit([...found, ...elsewhere].map(o => o.x))}
   ${q ? `<div class="panel dark" style="margin-top:18px"><div><h3>${esc(t("askFor"))}</h3><p>${esc(fmt(t("askForP"), {q}))}</p><a class="btn tc" href="#submit/request/service/${encodeURIComponent(q)}"${r.place ? ` data-setplace="${p.country}|${p.city}"` : ""}>${ci("chat")}${esc(t("qAsk"))}</a></div></div>` : ""}
   ${group(t("guide") + "s", guides.slice(0, 12).map(guideItem).join(""))}${group(t("illusFlag"), ex.map(exItem).join(""))}${group(t("resT"), res.map(resItem).join(""))}</div>`;
 }
@@ -221,13 +230,13 @@ document.addEventListener("change", async e => { const el = e.target; if (!el.da
 // --- the founder's Desk
 let deskKey = (() => { try { return sessionStorage.getItem("man.desk") || ""; } catch (e) { return ""; } })(), deskD = null;
 const deskCall = b => api("desk", b, {"X-Desk-Key": deskKey});
-const deskLoad = () => Promise.all([deskCall({action: "list"}), deskCall({action: "engine"})]).then(([d, en]) => { eng = en; deskD = d; try { sessionStorage.setItem("man.desk", deskKey); } catch (e) {} if (location.hash === "#desk") render(); });
+const deskLoad = () => Promise.all([deskCall({action: "list"}), deskCall({action: "engine"}), deskCall({action: "biz"})]).then(([d, en, bd]) => { eng = en; bzD = bd; deskD = d; try { sessionStorage.setItem("man.desk", deskKey); } catch (e) {} if (location.hash === "#desk") render(); });
 function vDesk(){
   if (!deskD) { if (deskKey) deskLoad().catch(() => { deskKey = ""; }); return `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("deskT"))}</h1><p class="lede">${esc(t("deskP"))}</p></section><form class="sub" data-desk><div class="f"><label for="dk">${esc(t("deskKey"))}</label><input id="dk" type="password" autocomplete="current-password" required style="width:100%;min-height:48px;border:1px solid #C9C6BC;border-radius:12px;padding:0 12px"></div><button class="btn solid" type="submit">${esc(t("deskOpen"))}</button><div class="err" id="desk-err" role="alert"></div></form></div>`; }
   const show = o => Object.entries(o || {}).filter(([k, v]) => !["photos", "logo", "kind"].includes(k) || (k === "logo" && v === "yes")).map(([k, v]) => `<dt>${esc(k.replace(/_/g, " "))}</dt><dd>${esc(typeof v === "object" ? Object.entries(v).map(([a, b]) => (/^(en|fr)$/.test(a) ? "" : a + ": ") + (Array.isArray(b) ? b.join(", ") : b)).join("\n") : v)}</dd>`).join("");
   return `<div class="wrap desk"><section class="hero"><h1 class="big">${esc(t("deskT"))}</h1><p class="lede">${esc(fmt(t("deskSubs"), {a: deskD.subs.alert, d: deskD.subs.digest}))}${deskD.email ? "" : " " + esc(t("deskMail"))}</p></section>
   <section class="sec">${H2(fmt(t("deskWait"), {n: deskD.waiting.length}))}${deskD.waiting.length ? deskD.waiting.map(r => `<article class="card" data-rec="${esc(r.id)}"><div class="sub">${esc(t("k_" + r.kind))} · ${esc(fmtDate(r.created.slice(0, 10)))}</div><h3>${esc(r.title)}</h3>${r.target ? `<a href="${r.kind === "reply" ? "#ask/" : "#biz/"}${esc(r.target)}" style="text-decoration:underline">${esc(t("seePage"))}</a>` : ""}${[r.draft && r.draft.logo, ...((r.draft && r.draft.photos) || [])].filter(Boolean).length ? `<div class="pics">${[r.draft.logo, ...(r.draft.photos || [])].filter(Boolean).map(i => `<figure><img src="${imgUrl(i)}" alt=""></figure>`).join("")}</div>` : ""}<dl>${show(r.draft)}</dl><p class="private">${esc(t("privTag"))}</p><dl>${show(r.priv)}</dl><div class="btns"><button class="btn solid" type="button" data-act="approve">${esc(t(r.kind === "correction" ? "done" : "approve"))}</button>${r.kind === "correction" ? "" : `<button class="btn" type="button" data-act="reject">${esc(t("reject"))}</button>`}</div></article>`).join("") : `<p>${esc(t("deskNone"))}</p>`}</section>
-  ${engineDesk()}
+  ${bizDesk()}${engineDesk()}
   <section class="sec">${H2(fmt(t("deskLive"), {n: deskD.live.length}))}<ul class="list">${deskD.live.map(x => `<li data-rec="${esc(x.id)}" style="display:flex;gap:12px;align-items:center;padding:8px 0"><span style="flex:1"><b>${esc(x.name)}</b> <small class="muted">${metaLine([x.kind, x.city, x.on])}</small></span><button class="btn" type="button" data-act="remove">${esc(t("unpub"))}</button></li>`).join("")}</ul></section></div>`;
 }
 

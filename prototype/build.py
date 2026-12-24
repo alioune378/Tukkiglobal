@@ -77,13 +77,15 @@ jsubs = {
     "{{RESOURCES_JSON}}": "[]",
 }
 if V2:
-    js = js.replace("{{NETWORK_JS}}", (SRC / "network.js").read_text(encoding="utf-8")).replace("{{INTEL_JS}}", (SRC / "intel.js").read_text(encoding="utf-8")).replace("{{EXT_JS}}", (SRC / "ext.js").read_text(encoding="utf-8"))
+    js = js.replace("{{NETWORK_JS}}", (SRC / "network.js").read_text(encoding="utf-8")).replace("{{INTEL_JS}}", (SRC / "intel.js").read_text(encoding="utf-8")).replace("{{EXT_JS}}", (SRC / "ext.js").read_text(encoding="utf-8") + (SRC / "biz.js").read_text(encoding="utf-8"))
     jsubs["{{MODE}}"] = "preview" if V2_PREVIEW else "live"
     import listings as listings_mod   # tools/listings.py: screened listings, public fields only
     FIXTURE = "--fixture-listings" in sys.argv   # tests only: fictitious listings, output dist-v2-fixture
     lst = listings_mod.validate(listings_mod.load(ROOT / "prototype/tests/fixtures/listings.json" if FIXTURE else None))
     if not FIXTURE and not V2_PREVIEW:   # names the server functions may recognize: claims, visits, link previews
         (ROOT / "netlify" / "lib" / "known.json").write_text(json.dumps({x["id"]: [x["name"], x["city"], (x["desc"].get("en") or x["desc"].get("fr"))] for x in lst}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    if not FIXTURE and not V2_PREVIEW:   # already listed: the discovery engine never adds these twice
+        (ROOT / "netlify" / "lib" / "listed.json").write_text(json.dumps([[x["id"], x["name"], x["city"], x["country"], (x.get("contact") or {}).get("phone", ""), x.get("address", "")] for x in lst if x["kind"] == "biz"], ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     jsubs["{{LISTINGS_JSON}}"] = json.dumps(lst, ensure_ascii=False).replace("</", "<\\/")
 if not SAMPLES:
     cols = content_import.load_collections()

@@ -97,6 +97,8 @@ function logAsk(r, p, n){
   if (!LIVE || infoState === "wait") return; const k = r.kind ? r.kind[0] : r.need ? (r.need[5] || r.need[0]) : r.org ? r.org : "", lab = [r.lang && r.lang[2].toLowerCase(), k === "job" ? "jobs" : k || r.words.slice(0, 3).join(" ")].filter(Boolean).join(" "), c = p.city || (p.country ? T.en && (ALL.find(x => x.iso2 === p.country) || {}).en : "") || "", id = lab + c; if (!lab || askedNow.has(id)) return; askedNow.add(id);
   fetch("/api/ask", {method: "POST", body: JSON.stringify({k: lab, c, n, w: !k})}).catch(() => {});
 }
+// A business name we do not have: it guides where to look next.
+function logName(n, p){ if (!LIVE) return; const c = p.city || (p.country ? (ALL.find(x => x.iso2 === p.country) || {}).en : "") || "", id = "n:" + n + c; if (askedNow.has(id)) return; askedNow.add(id); fetch("/api/ask", {method: "POST", body: JSON.stringify({k: n.slice(0, 40), c, n: 0, w: true})}).catch(() => {}); }
 // the engine's part of the Desk
 const stamp = d => new Date(d).toLocaleString(lang === "fr" ? "fr-CA" : "en-CA", {dateStyle: "medium", timeStyle: "short"});
 function engineDesk(){

@@ -56,7 +56,7 @@ export function publicFields(kind, d, lang, today) {
 const PRIV = ["owner_name","owner_role","owner_email","owner_phone","neq","registration","bizreg","heard","proof","details","logo","consent_version","profile","request"];
 const POSTS = ["business","organization","event","job","opportunity","request","offer","notice"];
 
-export function makeCore({ store, env = {}, clock = () => new Date(), known = {}, notify = async () => {} }) {
+export function makeCore({ store, env = {}, clock = () => new Date(), known = {}, notify = async () => {}, findBiz = async () => null }) {
   const today = () => clock().toISOString().slice(0, 10);
   const all = async prefix => (await Promise.all((await store.list(prefix)).map(k => store.get(k)))).filter(Boolean);
   const rec = async (id, key) => { need(/^[a-z0-9-]{3,90}$/.test(id || "") && typeof key === "string" && key.length < 80, "notFound"); const r = await store.get("rec/" + id); if (!r || !same(sha(key), r.key)) throw new Bad("notFound", 404); return r; };
@@ -78,7 +78,7 @@ export function makeCore({ store, env = {}, clock = () => new Date(), known = {}
     if (kind !== "correction") need(d.consent === "yes", "consent");
     r.priv.owner_email = mail(d, "owner_email"); need(r.priv.owner_email, "owner_email");
     if (POSTS.includes(kind)) { r.draft = publicFields(kind, d, lang, today()); r.id = (slug(r.draft.name).slice(0, 40) + "-" + slug(r.draft.city).slice(0, 20)).replace(/^-+|-+$/g, "") + "-" + randomBytes(3).toString("hex"); r.title = r.draft.name; }
-    else if (kind === "claim") { need(known[d.listing_id] || await store.get("pub/" + d.listing_id), "listing_id"); r.target = d.listing_id; r.draft = publicFields("claim", d, lang, today()); r.id = "claim-" + randomBytes(6).toString("hex"); r.title = (known[r.target] || [])[0] || r.target; }
+    else if (kind === "claim") { const found = known[d.listing_id] ? null : await findBiz(d.listing_id); need(known[d.listing_id] || found || await store.get("pub/" + d.listing_id), "listing_id"); r.target = d.listing_id; r.draft = publicFields("claim", d, lang, today()); r.id = "claim-" + randomBytes(6).toString("hex"); r.title = (known[r.target] || [])[0] || (found && found.name) || r.target; }
     else if (kind === "reply") { const a = await store.get("pub/" + str(d, "ask_id", 90)); need(a && a.kind === "ask", "ask_id"); r.target = a.id; r.id = "reply-" + randomBytes(6).toString("hex"); r.title = a.name; r.draft = { name: str(d, "owner_name", 80), msg: str(d, "desc", 1500), biz: known[d.biz] ? d.biz : undefined }; need(r.draft.name, "owner_name"); need(r.draft.msg, "desc"); need(!BAD.test(norm(r.draft.msg)), "r_blocked"); }
     else if (kind === "correction") { r.id = "fix-" + randomBytes(6).toString("hex"); r.title = str(d, "profile", 200); need(r.title && r.priv.details, "details"); }
     else throw new Bad("kind");
@@ -137,7 +137,7 @@ export function makeCore({ store, env = {}, clock = () => new Date(), known = {}
     const m = Object.fromEntries(replies);
     return { items: items.map(x => x.kind === "ask" ? { ...x, replies: m[x.id] } : x) };
   }
-  async function hit(b) { need(HITS.includes(b.t) && /^[a-z0-9-]{3,90}$/.test(b.id || ""), "hit"); if (known[b.id] || await store.get("pub/" + b.id)) await store.set(`ev/${b.id}/${today()}/${b.t}/${rnd(6)}`, 1); return { ok: true }; }
+  async function hit(b) { need(HITS.includes(b.t) && /^[a-z0-9-]{3,90}$/.test(b.id || ""), "hit"); if (known[b.id] || await store.get("pub/" + b.id) || await findBiz(b.id)) await store.set(`ev/${b.id}/${today()}/${b.t}/${rnd(6)}`, 1); return { ok: true }; }
 
   // The founder's Desk. Closed until MAN_ADMIN_KEY (12+ characters) is set in Netlify.
   function guard(given) { const k = env.MAN_ADMIN_KEY || ""; if (k.length < 12) throw new Bad("deskNotSet", 503); if (!given || !same(given, k)) throw new Bad("deskKey", 401); }
