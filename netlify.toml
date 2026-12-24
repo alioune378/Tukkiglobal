@@ -1,7 +1,11 @@
-# Private prototype: static build of prototype/dist. No build step on Netlify.
+# The site is the static build in prototype/dist (python3 prototype/build.py). Netlify only installs and bundles the server functions.
 [build]
   publish = "prototype/dist"
   command = ""
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
 
 [[headers]]
   for = "/*"

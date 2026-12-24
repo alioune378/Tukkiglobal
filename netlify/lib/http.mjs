@@ -1,0 +1,36 @@
+// Turns requests into calls to core.mjs. Shared by the Netlify functions and the local test server.
+const J = (o, status = 200, h = {}) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex", ...h } });
+const e = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const page = (title, body, status = 200) => new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${e(title)}</title><body style="font:18px/1.5 system-ui;max-width:34em;margin:12vh auto;padding:0 20px;color:#103B32"><h1 style="font-size:26px">My African Network</h1>${body}</body></html>`, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+
+export async function handle(req, core, { store, geo } = {}) {
+  const url = new URL(req.url), path = url.pathname.replace(/^\/api\//, "");
+  try {
+    if (req.method === "GET") {
+      if (path === "live") return J(await core.live(), 200, { "cache-control": "public, max-age=0, must-revalidate", "netlify-cdn-cache-control": "public, s-maxage=30, stale-while-revalidate=120" });
+      if (path === "where") return J({ city: geo?.city || "", country: geo?.country?.code || "" });
+      if (path.startsWith("img/")) { const id = path.slice(4); const f = /^[a-f0-9]{24}$/.test(id) && await store.getBin("img/" + id); if (!f) return new Response("Not found", { status: 404 }); return new Response(f.data, { headers: { "content-type": f.type, "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'", "cache-control": "public, max-age=3600", "x-robots-tag": "noindex" } }); }
+      if (path === "confirm" || path === "stop") { const s = await core.subscription(url.searchParams.get("i"), url.searchParams.get("k"), "read"), fr = s.lang === "fr", stop = path === "stop";
+        return page("My African Network", `<p>${fr ? (stop ? "Ne plus recevoir ces messages ?" : "Confirmer votre abonnement ?") : (stop ? "Stop these emails?" : "Confirm your subscription?")}</p><form method="post"><button style="font:inherit;font-weight:600;padding:12px 22px;border:0;border-radius:12px;background:#103B32;color:#fff">${fr ? (stop ? "Me désabonner" : "Confirmer") : (stop ? "Unsubscribe" : "Confirm")}</button></form>`); }
+      return J({ error: "notFound" }, 404);
+    }
+    if (req.method !== "POST") return J({ error: "method" }, 405);
+    if (path === "confirm" || path === "stop") { const s = await core.subscription(url.searchParams.get("i"), url.searchParams.get("k"), path); return page("My African Network", `<p>${s.lang === "fr" ? "C’est fait. Merci." : "Done. Thank you."}</p><p><a href="/">${s.lang === "fr" ? "Retour au site" : "Back to the site"}</a></p>`); }
+    const origin = req.headers.get("origin"); if (origin && new URL(origin).host !== url.host) return J({ error: "origin" }, 403);
+    const raw = await req.text(); if (raw.length > 1300000) return J({ error: "size" }, 413);
+    let b; try { b = JSON.parse(raw); } catch { return J({ error: "json" }, 400); } if (!b || typeof b !== "object") return J({ error: "json" }, 400);
+    if (path === "desk") return J(await core.desk(req.headers.get("x-desk-key"), b));
+    const fn = { submit: core.submit, mine: core.mine, edit: core.edit, image: core.image, remove: core.remove, hit: core.hit }[path];
+    return fn ? J(await fn(b)) : J({ error: "notFound" }, 404);
+  } catch (err) { if (err.status) return J({ error: err.message }, err.status); console.error(err); return J({ error: "server" }, 500); }
+}
+
+// /b/<id>: short address for WhatsApp, social media and QR codes. Gives a proper link preview, then opens the profile.
+export async function share(req, core, { store, known, site }) {
+  const url = new URL(req.url), id = decodeURIComponent(url.pathname.split("/")[2] || ""); if (!/^[a-z0-9-]{3,90}$/.test(id)) return Response.redirect(url.origin + "/", 302);
+  const x = await store.get("pub/" + id), k = known[id]; if (!x && !k) return Response.redirect(url.origin + "/", 302);
+  const [name, city, desc] = x ? [x.name, x.city, Object.values(x.desc || {})[0]] : k;
+  if (url.searchParams.get("s") === "qr") await core.hit({ id, t: "qr" }).catch(() => {});
+  const to = "/#biz/" + id, d = [desc, city].filter(Boolean).join(" · ").slice(0, 180);
+  return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${e(name)} · My African Network</title><meta property="og:title" content="${e(name)}"><meta property="og:description" content="${e(d)}"><meta property="og:site_name" content="My African Network"><meta property="og:type" content="website"><meta property="og:image" content="${url.origin}${x && x.logo ? "/api/img/" + x.logo : "/social-card.png"}"><meta http-equiv="refresh" content="0;url=${to}"></head><body style="font:18px system-ui;padding:15vh 20px;text-align:center"><a href="${to}">${e(name)}</a></body></html>`, { headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex", "cache-control": "no-store" } });
+}

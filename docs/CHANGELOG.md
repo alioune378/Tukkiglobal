@@ -1,6 +1,19 @@
 # My African Network — Development changelog
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
+## 2026-12-23 — Community platform: server functions, search, replies, dashboards
+
+- First server functions (`netlify/functions`, logic in `netlify/lib/core.mjs`), data in Netlify Blobs store `my-african-network`,
+  one record per key. Nothing is public before approval at the Desk (`#desk`, passphrase in `MAN_ADMIN_KEY`).
+  Netlify Forms still receive a copy, as notification and fallback.
+- Search reads the need, city and language in a sentence (EN/FR), across businesses, jobs, spaces, events and organizations.
+- Community requests with public replies; the replier's email goes only to the person who asked.
+- Private dashboard link for each submission: edits, logo and photos, 30-day counts, removal. No accounts.
+- New: local offers, announcements, weekly page per city, founding program page (free through 2027), privacy page,
+  short links `/b/<id>` with link previews, QR codes and window signs. Fundraising events can be announced; no donations handled.
+- Job alerts and weekly emails are written (`netlify/lib/mailer.mjs`) but off until `RESEND_API_KEY` and `MAIL_FROM` are set.
+- Tests: `test_network.py` (site + server), `test_mailer.mjs`, `test_v2.py`.
+
 ## 2026-12-22 — Redesign v3 (founder brief): jobs, business network, community
 
 - Home: "Your African community. Wherever you are.", four main actions, businesses, work, community, settling in.

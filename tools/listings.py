@@ -14,7 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIR = ROOT / "content" / "listings"
 BIZ_CATS = {"grocery", "restaurant", "beauty", "fashion", "pro", "construction", "realestate", "travel", "health", "training", "tech", "other"}
 ORG_TYPES = {"student", "professional", "cultural", "worship", "charity", "support", "education"}
-EV_TYPES = {"cultural", "networking", "religious", "education", "family"}
+EV_TYPES = {"cultural", "networking", "religious", "education", "family", "fundraiser"}
 REGULATED = {"realestate", "health", "construction", "pro"}
 ALLOWED = {"first", "apply", "elig", "comp", "industry", "experience", "pay_min", "pay_per", "source_id", "added_on", "id", "kind", "cat", "type", "name", "desc", "services", "country", "city", "area", "address", "langs", "contact",
            "hours", "licence", "screened_on", "consent_on", "founder_related", "date", "time", "venue", "org", "price", "link",

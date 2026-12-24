@@ -77,10 +77,13 @@ jsubs = {
     "{{RESOURCES_JSON}}": "[]",
 }
 if V2:
+    js = js.replace("{{NETWORK_JS}}", (SRC / "network.js").read_text(encoding="utf-8"))
     jsubs["{{MODE}}"] = "preview" if V2_PREVIEW else "live"
     import listings as listings_mod   # tools/listings.py: screened listings, public fields only
     FIXTURE = "--fixture-listings" in sys.argv   # tests only: fictitious listings, output dist-v2-fixture
     lst = listings_mod.validate(listings_mod.load(ROOT / "prototype/tests/fixtures/listings.json" if FIXTURE else None))
+    if not FIXTURE and not V2_PREVIEW:   # names the server functions may recognize: claims, visits, link previews
+        (ROOT / "netlify" / "lib" / "known.json").write_text(json.dumps({x["id"]: [x["name"], x["city"], (x["desc"].get("en") or x["desc"].get("fr"))] for x in lst}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     jsubs["{{LISTINGS_JSON}}"] = json.dumps(lst, ensure_ascii=False).replace("</", "<\\/")
 if not SAMPLES:
     cols = content_import.load_collections()

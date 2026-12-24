@@ -1,0 +1,90 @@
+"""Live site + server functions end to end (in-memory store): publish, approve, reply, claim, stats, search, QR."""
+import json, pathlib, subprocess, sys, time, urllib.request, urllib.error
+from playwright.sync_api import sync_playwright
+import cv2, numpy as np
+H = pathlib.Path(__file__).resolve().parent; U = "http://127.0.0.1:8899"; P = F = 0
+SHOT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
+def check(n, ok, info=""):
+    global P, F
+    print(("PASS  " if ok else "FAIL  ") + n + (f"  [{str(info)[:400]}]" if info and not ok else "")); P += bool(ok); F += not ok
+def api(path, b=None, h={}):
+    r = urllib.request.Request(U + "/api/" + path, json.dumps(b).encode() if b is not None else None, {"content-type": "application/json", **h})
+    try: return 200, json.loads(urllib.request.urlopen(r).read())
+    except urllib.error.HTTPError as e: return e.code, json.loads(e.read())
+D = {"x-desk-key": "test-passphrase-1"}
+srv = subprocess.Popen(["node", str(H / "dev_server.mjs"), "8899"]); time.sleep(1)
+try:
+  day = lambda n: time.strftime("%Y-%m-%d", time.gmtime(time.time() + n * 86400))
+  own = {"owner_name": "Secret Person", "owner_email": "secret@example.com", "consent": "yes", "lang": "en"}
+  c, j = api("submit", {"kind": "job", "fields": {**own, "name": "Cashier, Wolof", "employer": "Test Shop", "desc": "Serve customers", "country": "US", "city": "Columbus", "jobtype": "parttime", "industry": "retail", "experience": "none", "pay": "$18/hour", "langs_req": "Wolof, English", "expiry": day(20), "phone": "+16145550000"}})
+  check("job accepted and waits: nothing public yet", c == 200 and api("live")[1]["items"] == [], j)
+  check("a job restricted by origin is refused by the server too", api("submit", {"kind": "job", "fields": {**own, "name": "Cashier", "employer": "S", "desc": "Senegalese only", "country": "US", "city": "Columbus", "jobtype": "parttime", "industry": "retail", "experience": "none", "pay": "$1", "expiry": day(20), "phone": "+16145550000"}})[1].get("error") == "jobBlocked")
+  check("no consent → refused; javascript: link → refused", api("submit", {"kind": "notice", "fields": {**own, "consent": ""}})[0] == 422 and api("submit", {"kind": "notice", "fields": {**own, "name": "a", "org": "b", "desc": "c", "country": "US", "city": "X", "expiry": day(9), "link": "javascript:alert(1)"}})[1]["error"] == "link")
+  check("Desk refuses a wrong passphrase", api("desk", {"action": "list"}, {"x-desk-key": "nope"})[0] == 401 and api("desk", {"action": "list"})[0] == 401)
+  check("dashboard refuses a wrong private key", api("mine", {"id": j["id"], "key": "x"})[0] == 404)
+  q = api("desk", {"action": "list"}, D)[1]; check("Desk shows the job with private details and never the key", len(q["waiting"]) == 1 and q["waiting"][0]["priv"]["owner_email"] == "secret@example.com" and "key" not in q["waiting"][0])
+  api("desk", {"action": "approve", "id": j["id"]}, D); L = api("live")[1]; check("approved → public, without private data", len(L["items"]) == 1 and "ecret" not in json.dumps(L), L)
+  _, ev = api("submit", {"kind": "event", "fields": {**own, "name": "Mosque fundraising dinner", "org": "Test Masjid", "type": "fundraiser", "desc": "Dinner", "country": "US", "city": "Columbus", "date": day(6), "venue": "Hall"}}); api("desk", {"action": "approve", "id": ev["id"]}, D)
+  _, of = api("submit", {"kind": "offer", "fields": {**own, "name": "10% off yams", "org": "Test Shop", "desc": "This week", "country": "US", "city": "Columbus", "expiry": day(6)}}); api("desk", {"action": "approve", "id": of["id"]}, D)
+  _, sp = api("submit", {"kind": "opportunity", "fields": {**own, "name": "Shared commercial kitchen", "type": "space", "desc": "By the hour", "country": "US", "city": "Columbus", "expiry": day(30), "apply": "Call"}}); api("desk", {"action": "approve", "id": sp["id"]}, D)
+  check("email subscription stored, not public", api("submit", {"kind": "digest", "fields": {**own, "country": "US", "city": "Columbus"}})[1] == {"ok": True} and api("desk", {"action": "list"}, D)[1]["subs"]["digest"] == 1)
+  with sync_playwright() as p:
+    b = p.chromium.launch(); m = b.new_page(viewport={"width": 390, "height": 844}); errs = []; m.on("pageerror", lambda e: errs.append(str(e)))
+    def shot(n, full=False): SHOT and m.screenshot(path=str(SHOT / (n + ".png")), full_page=bool(full))
+    go = lambda h, w=250: (m.goto(U + "/" + h), m.wait_for_timeout(w))
+    m.goto(U); m.click("button[data-lang=en]"); m.wait_for_timeout(400)
+    check("home: three actions, new items, city suggestion", m.locator(".quick a").count() == 3 and "New and coming up" in m.inner_text("#view") and m.locator("[data-near]").count() == 1); shot("home", 1)
+    m.click("[data-near]"); m.wait_for_timeout(200); check("one tap sets Columbus everywhere", m.inner_text("#place-label") == "Columbus" and "Businesses in Columbus" in m.inner_text("#view"))
+    S = {"A Senegalese restaurant in Columbus": ("restaurants in Columbus", None), "A French-speaking accountant in Montréal": ("accounting and tax, speaking French in Montréal", None), "An African grocery store selling fresh cassava": ("african groceries in Columbus", "Call to check"),
+         "A Wolof-speaking cashier position": ("jobs, speaking Wolof in Columbus", "Cashier, Wolof"), "A braiding salon in Laval": ("beauty & hair in Laval", None), "An African wedding photographer in London": ("photographers in London", "Ask for it"),
+         "A mosque organizing a fundraising event": ("events", "Mosque fundraising dinner"), "A commercial kitchen available for rent": ("commercial spaces to rent", "Shared commercial kitchen")}
+    for q, (a, z) in S.items():
+        go("#search/" + urllib.request.quote(q)); t = m.inner_text("#view"); u = m.inner_text(".under b") if m.locator(".under b").count() else ""
+        check("search: " + q, a.lower() in u.lower() and (not z or z in t), u + " | " + t[:260])
+    go("#search/" + urllib.request.quote("A Senegalese restaurant in Columbus")); shot("search")
+    m.click("button[data-lang=fr]"); go("#search/" + urllib.request.quote("Comptable francophone à Montréal")); check("search in French", "comptabilité et impôts, parlant français" in m.inner_text(".under b"), m.inner_text("#view")[:300]); m.click("button[data-lang=en]")
+    # ask → approve → reply → approve → both see it
+    go("#search/caterer%20for%20a%20wedding"); m.click(".panel.dark a.btn"); m.wait_for_timeout(200)
+    check("search turns into a request with the text filled in", m.input_value("#f-name") == "caterer for a wedding" and m.input_value("#f-type") == "service" and m.input_value("#f-city") == "Columbus")
+    m.fill("#f-desc", "80 guests"); m.fill("#f-first", "Awa"); m.fill("#f-owner_email", "awa@example.com"); m.check("[name=consent]"); m.click("[data-submit] [type=submit]"); m.wait_for_timeout(400)
+    check("the sender gets a private link", m.locator("a[href^='#manage/']").count() == 1, m.inner_text("#view")); dash = m.get_attribute("a[href^='#manage/']", "href"); ask = dash.split("/")[1]
+    go("#desk"); m.fill("#dk", "wrong-passphrase"); m.click("[data-desk] button"); m.wait_for_timeout(250); check("Desk screen: wrong passphrase", "Wrong" in m.inner_text("#desk-err"))
+    m.fill("#dk", "test-passphrase-1"); m.click("[data-desk] button"); m.wait_for_timeout(300); check("Desk screen lists the request", "caterer for a wedding" in m.inner_text("#view") and "awa@example.com" in m.inner_text("#view")); shot("desk")
+    m.click("[data-act=approve]"); m.wait_for_timeout(400); check("Desk: approved, nothing left", "Nothing is waiting" in m.inner_text("#view"))
+    m.goto("about:blank"); go("#reply/" + ask, 500); m.goto(U + "/#home"); m.wait_for_timeout(300); go("#reply/" + ask); m.fill("#f-desc", "We cater Senegalese weddings"); m.fill("#f-owner_name", "Test Catering"); m.fill("#f-owner_email", "chef@example.com"); m.check("[name=consent]"); m.click("[data-submit] [type=submit]"); m.wait_for_timeout(300)
+    w = api("desk", {"action": "list"}, D)[1]["waiting"]; check("reply waits for review", len(w) == 1 and w[0]["kind"] == "reply", w); api("desk", {"action": "approve", "id": w[0]["id"]}, D)
+    m.goto("about:blank"); go("#home", 500); go("#ask/" + ask); t = m.inner_text("#view"); check("reply is public under the request, its email is not", "We cater Senegalese weddings" in t and "chef@example.com" not in t and "chef@" not in json.dumps(api("live")[1])); shot("ask")
+    go(dash, 500); check("the person who asked sees the reply and the email", "chef@example.com" in m.inner_text("#view"), m.inner_text("#view")[:300])
+    # claim → photo → approve → public page, stats
+    biz = next(k for k, v in json.load(open(H.parents[1] / "netlify/lib/known.json")).items() if v[1] == "Columbus")
+    go("#claim/" + biz); m.select_option("#f-proof", "phone"); m.fill("#f-owner_name", "O"); m.fill("#f-owner_email", "o@example.com"); m.check("[name=owner]"); m.check("[name=consent]"); m.click("[data-submit] [type=submit]"); m.wait_for_timeout(400); m.click("a[href^='#manage/']"); m.wait_for_timeout(500)
+    im = np.full((900, 1200, 3), 90, np.uint8); cv2.imwrite("/tmp/p.jpg", im)
+    m.set_input_files("[data-pic=photo]", "/tmp/p.jpg"); m.wait_for_timeout(200); check("a picture needs the rights box", "own these pictures" in m.inner_text("#pic-err"))
+    m.check("#rights"); m.set_input_files("[data-pic=photo]", "/tmp/p.jpg"); m.wait_for_timeout(700); m.check("#rights"); m.set_input_files("[data-pic=logo]", "/tmp/p.jpg"); m.wait_for_timeout(700); check("logo and photo uploaded", m.locator(".pics img").count() == 2, m.inner_text("#view")[:500])
+    m.fill("#e-langs", "Wolof, French"); m.fill("#e-hours", "9-18"); m.click("[data-edit] [type=submit]"); m.wait_for_timeout(1300); check("changes sent for review", "short review" in m.inner_text("#view"), m.inner_text("#view")[-600:]); mdash = m.url
+    check("before approval the public page is unchanged", api("live")[1]["items"] and not any(x["kind"] == "claimed" for x in api("live")[1]["items"]))
+    w = api("desk", {"action": "list"}, D)[1]["waiting"]; api("desk", {"action": "approve", "id": w[0]["id"]}, D)
+    m.goto("about:blank"); go("#home", 500); go("#biz/" + biz, 400); t = m.inner_text("#view"); check("claimed page: confirmed by the owner, logo, photo, languages; no 'claim' box", "Confirmed by the owner" in t and "Wolof, French" in t and m.locator(".gal img").count() == 1 and m.locator("img.ini").count() >= 1 and "Claim this business" not in t, t[:700]); shot("biz", 1)
+    check("the picture loads", m.evaluate("document.querySelector('.gal img').naturalWidth") > 0)
+    m.evaluate("fetch('/b/%s?s=qr')" % biz); m.wait_for_timeout(200); m.goto("about:blank"); m.goto(mdash); m.wait_for_timeout(700); t = m.inner_text(".stats"); check("owner sees views and QR scans", "1\npage views" in t and "1\nQR scans" in t, t); shot("dash", 1)
+    html = urllib.request.urlopen(U + "/b/" + biz).read().decode(); check("short link carries a preview title and opens the page", 'og:title' in html and "#biz/" + biz in html)
+    go("#sign/" + biz, 300); shot("sign"); m.locator(".qr").screenshot(path="/tmp/qr.png"); txt = cv2.QRCodeDetector().detectAndDecode(cv2.resize(cv2.imread("/tmp/qr.png"), None, fx=3, fy=3, interpolation=cv2.INTER_NEAREST))[0]; check("QR code scans to the business page", txt == U + "/b/" + biz + "?s=qr", txt)
+    bad = []
+    for n in range(12, 200, 9):
+        s = "https://a.co/" + "x" * (n - 13) if n > 13 else "x" * n; svg = m.evaluate("s=>{const q=qrMatrix(s);return q&&q.map(r=>r.map(Number))}", s)
+        a = np.pad((1 - np.array(svg, np.uint8)) * 255, 4, constant_values=255)
+        if not any(cv2.QRCodeDetector().detectAndDecode(cv2.resize(a, None, fx=k, fy=k, interpolation=cv2.INTER_NEAREST))[0] == s for k in (3, 4, 6, 8)): bad.append(n)
+    check("QR codes of every size decode", not bad, bad)
+    over = []
+    for l in ("en", "fr"):
+        go("#home"); m.click(f"button[data-lang={l}]")
+        for h in ["#home", "#offers", "#weekly", "#founding", "#privacy", "#search/", "#submit/offer", "#submit/notice", "#submit/digest", "#sign/" + biz, "#ask/" + ask, "#community", "#explore", "#me", "#opportunities/employment"]:
+            m.set_viewport_size({"width": 360, "height": 800}); go(h, 120)
+            if m.evaluate("document.documentElement.scrollWidth") > 360: over.append(l + h + str(m.evaluate("""[...document.querySelectorAll('body *')].filter(e=>e.scrollWidth>e.clientWidth+1&&e.clientWidth).slice(0,9).map(e=>[e.tagName,e.className,e.textContent.slice(0,30),e.scrollWidth,e.clientWidth].join('|'))""")) + str(m.evaluate("document.documentElement.scrollWidth")))
+            if "undefined" in m.inner_text("#view"): over.append("undefined " + h)
+    check("new screens fit a 360 px phone in both languages", not over, over); m.set_viewport_size({"width": 390, "height": 844}); m.click("button[data-lang=en]")
+    go("#weekly", 300); shot("weekly"); go("#home", 200); shot("home2")
+    m.goto(U + "/" + dash); m.wait_for_timeout(500); m.click("[data-erase]"); m.click("[data-erase]"); m.wait_for_timeout(400); check("the owner can remove a request, replies included", not any(x["id"] == ask for x in api("live")[1]["items"]) and api("mine", {"id": ask, "key": dash.split("/")[2]})[0] == 404)
+    check("no script errors", not errs, errs)
+finally: srv.kill()
+print(f"\n{P} passed, {F} failed"); sys.exit(bool(F))
