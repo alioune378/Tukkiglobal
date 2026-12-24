@@ -22,7 +22,11 @@ const d = await I.demand(); assert.deepEqual(d.unmet, [{ q: "childcare", c: "mon
 const core = makeCore({ store, env: {} }); assert.throws(() => core.guard("x"), /deskNotSet/);
 const T = makeIntel({ store, env: { ANTHROPIC_API_KEY: "k" }, clock: () => now, fetch: async (u, o) => { const b = JSON.parse(o.body), a = JSON.parse(b.messages[0].content); return { ok: true, json: async () => ({ usage: { input_tokens: 9, output_tokens: 9 }, content: [{ text: JSON.stringify(a.map((x, i) => ({ i: x.i, title: (i ? "T " : "9999 ") + x.title, summary: x.summary }))) }] }) }; } });
 assert.deepEqual(await makeIntel({ store }).translate(), { off: true }); const tr = await T.translate(); assert(tr.done > 0 && tr.dropped === 1);   // changed number → thrown away
-assert((await T.items()).some(x => x.auto)); 
+assert((await T.items()).some(x => x.auto));
+for (let i = 0; i < 6; i++) await T.translate(); const n1 = (await store.get("aiuse")).calls; await T.translate(); assert.equal((await store.get("aiuse")).calls, n1);   // refused items are tried twice, then left: no endless calls
+{ const k = (await T.items()).find(x => x.auto), d = await store.get("intel/" + k.src), y = d.items.find(x => x.id === k.id); (y.t.en || y.t.fr).title += " (amended)"; await store.set("intel/" + k.src, d); assert(!(await T.items()).find(x => x.id === k.id).auto); }   // an edited original drops its old translation
+await store.set("aiuse", { mo: now.toISOString().slice(0, 7), calls: 250, in: 0, out: 0 }); assert.deepEqual(await T.translate(), { cap: true });
+{ const h = await T.health(); assert(h.translation.bilingual > 0 && h.translation.calls === 250); }
 // quality rules
 { const g = async (u, o) => u.includes("grants.gov") ? { ok: true, json: async () => ({ data: { oppHits: [["1", "Celebrating U.S. - Morocco relations", "U.S. Mission to Morocco", "02/16/2027"], ["2", "Kirschstein NRSA Individual Predoctoral Fellowship", "NIH", "05/07/2028"], ["3", "Graduate Fellowship Pilot", "DOE", "01/12/2027"], ["4", "Postdoctoral Fellowships", "NSF", "10/07/2076"], ["5", "Art exchange", "U.S. Mission to Japan", "02/16/2027"]].map(([id, title, agencyName, closeDate]) => ({ id, title, agencyName, openDate: "12/20/2026", closeDate })) } }) } : mock(u, o);
   const M = new Map(), st = { get: async k => M.get(k) || null, set: async (k, v) => void M.set(k, v), del: async () => {}, list: async () => [] }, G = makeIntel({ store: st, clock: () => new Date("2026-12-24T12:00:00Z"), fetch: g, wait: async () => {} }); await G.runSource("grantsgov");
