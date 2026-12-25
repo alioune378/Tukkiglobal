@@ -2,6 +2,13 @@
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
 
+## 2026-12-25 — Holidays
+
+- The site dresses itself for eleven feasts and undresses alone: Christmas, New Year, Ethiopian/Eritrean/Coptic Christmas, Ramadan, Eid al-Fitr, Easter, Orthodox Easter, Africa Day, Eid al-Adha, Mawlid, Enkutatash. Greeting line and hanging band on every page, band above the footer, first picture of the slideshow. Eight languages. Visitors can hide it; it returns for the next feast.
+- Dates: `prototype/holidays.py`, worked out until 2031 at build time. Muslim feasts follow the Umm al-Qura forecast; the moon can move them a day.
+- Pictures are drawings in the brand's colours (`prototype/holiday_art.py`). A photograph takes the place of one by replacing `h-<name>-1600.webp` and `-960.webp`.
+- Everyone sees the same greeting. Nothing is asked or guessed about religion.
+
 ## 2026-12-25 — Real addresses, terms and community rules, safety copies
 
 - **Addresses.** Every public page has its own: `/en/jobs/us/columbus`, `/fr/guides/settle-paris`, `/de/businesses/grocery/gb/london`. Language, page, category and city are all in it, so a shared link opens exactly as shared. One table, `prototype/src/v2/routes.js`, serves the page and the server (the build copies it to `netlify/lib/routes.mjs`). Inside the application pages are still written `#find/grocery`; `address.js` turns them into addresses. Every earlier `#` link and `/b/<id>` still works.

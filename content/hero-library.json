@@ -1,5 +1,5 @@
 {
- "about": "Pictures of the homepage hero. AI-generated illustrations supplied by the founder on 24 Dec 2026: no real members, businesses or places. To add one: put <id>-1600.webp and <id>-960.webp (about 2.5:1) in prototype/assets/photos/hero, add a row here, run build.py. focus_x: 0 = left, 1 = right, the part kept on computers. countries: shown only there (flags, landmarks, typical streets); empty = everywhere. seasons: spring, summer, autumn, winter; empty = all year.",
+ "about": "Pictures of the homepage hero. AI-generated illustrations supplied by the founder on 24 Dec 2026: no real members, businesses or places. To add one: put <id>-1600.webp and <id>-960.webp (about 2.5:1) in prototype/assets/photos/hero, add a row here, run build.py. focus_x: 0 = left, 1 = right, the part kept on computers. countries: shown only there (flags, landmarks, typical streets); empty = everywhere. seasons: spring, summer, autumn, winter; empty = all year. holidays: shown first in the slideshow during each holiday, [picture, focus_x]; drawn by prototype/holiday_art.py until a photograph (h-<name>-1600.webp and -960.webp) takes its place.",
  "openers": [
   "connection-opportunity",
   "business-entrepreneurship",
@@ -362,5 +362,73 @@
     "autumn"
    ]
   }
- ]
+ ],
+ "holidays": {
+  "christmas": [
+   [
+    "h-christmas",
+    1
+   ]
+  ],
+  "newyear": [
+   [
+    "h-newyear",
+    1
+   ]
+  ],
+  "genna": [
+   [
+    "h-genna",
+    1
+   ]
+  ],
+  "ramadan": [
+   [
+    "h-ramadan",
+    1
+   ]
+  ],
+  "eidfitr": [
+   [
+    "h-eidfitr",
+    1
+   ]
+  ],
+  "eidadha": [
+   [
+    "h-eidadha",
+    1
+   ]
+  ],
+  "mawlid": [
+   [
+    "h-mawlid",
+    1
+   ]
+  ],
+  "easter": [
+   [
+    "h-easter",
+    1
+   ]
+  ],
+  "fasika": [
+   [
+    "h-fasika",
+    1
+   ]
+  ],
+  "africaday": [
+   [
+    "h-africaday",
+    1
+   ]
+  ],
+  "enkutatash": [
+   [
+    "h-enkutatash",
+    1
+   ]
+  ]
+ }
 }
