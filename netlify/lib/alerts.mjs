@@ -1,6 +1,6 @@
 // My Alerts: free subscriptions matched against the Intelligence Engine, the Business Discovery Engine and what members publish.
 // No account. An address is written to only after its owner confirms it. One profile per address, several alerts per profile, one message per run.
-// Storage: al/<id> profile · alx/<hash of address> its id · alp/<id> waiting for confirmation · alr/<hash>/<day> attempts · alcity towns already located · use/mail what was sent
+// Storage: al/<id> profile · alx/<hash of address> its id · alp/<id> waiting for confirmation · alr/<hash>/<day> attempts · altown towns already located · use/mail what was sent
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { norm } from "./core.mjs"; import { jobFits, officialFits, mailReady } from "./mailer.mjs"; import { makeMeter } from "./meter.mjs"; import { dist } from "./places.mjs"; import { confirmMail, linkMail, alertMail } from "./alertmail.mjs"; import TXT from "./alerts-text.json" with { type: "json" };
 export const CATS = ["business", "jobs", "housing", "scholarships", "training", "grants", "contracts", "immigration", "health", "events", "news"], FREQS = ["immediate", "daily", "weekly"], SCOPES = ["local", "regional", "national", "international"], KMS = [0, 10, 25, 50, 100], LANGS = Object.keys(TXT);
@@ -25,9 +25,11 @@ export function makeAlerts({ store, core, intel, biz, places, env = {}, site = "
   async function post(m, keep = 0) { if (!ready || await quota(keep) < 1) return { ok: false, full: ready }; await meter.start("mail"); const r = await send(m).catch(e => ({ ok: false, err: e.message })); await meter.end("mail", r.ok ? "" : r.err || "refused"); return r; }
 
   async function placeOf(p) {
-    const country = S(p && p.country, 2).toUpperCase(), city = S(p && p.city, 60); need(/^[A-Z]{2}$/.test(country), "country"); if (!city || !places) return { country, city };
-    const l = (await places.find(city, country, 6).catch(() => [])).filter(x => x.country === country), k = norm(city), x = l.find(x => !x.adm && norm(x.city) === k) || l.find(x => x.adm && norm(x.region) === k) || l.find(x => !x.adm && String(p.id || "") === String(x.id));
-    return x ? { country, city: x.adm ? "" : city, region: x.region, st: x.st || undefined, lat: x.lat, lon: x.lon } : { country, city }; }
+    p = p || {}; const country = S(p.country, 2).toUpperCase(), adm = !!p.adm || (!p.city && !!p.region), city = S(p.city || p.region, 60); need(/^[A-Z]{2}$/.test(country), "country"); if (!city) return { country, city: "" };
+    const x = adm ? places && (await places.find(city, country, 8).catch(() => [])).find(x => x.adm && x.country === country && norm(x.region) === norm(city)) : await town(country, city); if (adm) return { country, city: "", region: x ? x.region : city, st: x && x.st || undefined };
+    return x ? { country, city, region: x.region, st: x.st || undefined, lat: x.lat, lon: x.lon } : { country, city }; }
+  // The index knows a city under its own name ("New York City", "Washington, D.C."): the same name first, then a name that starts the same, then another name of a big city.
+  async function town(cc, city) { const k = norm(city), l = places ? (await places.find(city, cc, 6).catch(() => [])).filter(x => x.country === cc && !x.adm) : []; return l.find(x => norm(x.city) === k) || l.find(x => norm(x.city).startsWith(k) && x.pop > 4e4) || l.find(x => x.pop > 4e4) || null; }
   async function readAlert(a, old = {}) {
     a = a || {}; const cats = CATS.filter(c => (a.cats || []).includes(c)); need(cats.length, "cats"); need(FREQS.includes(a.freq), "freq");
     const o = { id: old.id || "a" + rnd(5).toLowerCase(), cats, place: await placeOf(a.place || {}), km: KMS.includes(+a.km) ? +a.km : 25, scope: SCOPES.filter(s => s === "local" || (a.scope || []).includes(s)), freq: a.freq, on: today() }, kw = S(a.kw, 120); if (kw) o.kw = kw; if (a.off) o.off = true;
@@ -41,20 +43,22 @@ export function makeAlerts({ store, core, intel, biz, places, env = {}, site = "
     for (const p of bz) for (const x of p.items) out.push({ id: x.id, k: "biz", cats: x.cat === "health" ? ["business", "health"] : ["business"], country: x.cc, city: x.city, area: x.area, st: x.st, lat: x.lat, lon: x.lon, t: { en: { title: x.name } }, url: `${site}/b/${x.id}`, org: x.address, first: x.first, cat: x.cat, tag: x.tag, sig: "", raw: x });
     return out; }
   // Towns named by official items get coordinates and a region from the place index, once each.
-  let CITY, dirty; async function townOf(cc, city) { CITY = CITY || await store.get("alcity") || {}; const k = cc + "|" + norm(city); if (!(k in CITY)) { const x = places && (await places.find(city, cc, 6).catch(() => [])).find(x => x.country === cc && !x.adm && norm(x.city) === norm(city)); if (!places) return null; CITY[k] = x ? [x.lat, x.lon, x.region, x.st || ""] : 0; dirty = true; } return CITY[k] || null; }
-  const saveTowns = async () => { if (dirty) { dirty = false; await store.set("alcity", Object.fromEntries(Object.entries(CITY).slice(-4000))); } };
+  let CITY, dirty; const tk = (cc, c) => cc + "|" + norm(c);
+  async function warm(l) { if (!places) return; CITY = CITY || await store.get("altown") || {}; const m = [...new Map(l.filter(x => x.city && !x.lat && !(tk(x.country, x.city) in CITY)).map(x => [tk(x.country, x.city), x])).values()].slice(0, 600); for (let i = 0; i < m.length; i += 50) await Promise.all(m.slice(i, i + 50).map(async x => { const t = await town(x.country, x.city); CITY[tk(x.country, x.city)] = t ? [t.lat, t.lon, t.region, t.st || ""] : 0; dirty = true; })); }
+  const townOf = (cc, city) => (CITY || {})[tk(cc, city)] || null;
+  const saveTowns = async () => { if (dirty) { dirty = false; await store.set("altown", Object.fromEntries(Object.entries(CITY).slice(-4000))); } };
 
   // local, regional, national, international, or null when it is not for this person.
   async function scopeOf(a, x) {
     const P = a.place, has = s => a.scope.includes(s); if (x.country !== P.country) return has("international") && x.cats.some(c => a.cats.includes(c) && ABROAD.includes(c)) ? "international" : null;
     if (!x.city) return !P.city && !P.region || has("national") ? "national" : null; if (!P.city && !P.region) return "national";
     if (P.city && [x.city, x.area].some(c => c && norm(c) === norm(P.city))) return "local";
-    const pos = x.lat ? [x.lat, x.lon] : await townOf(x.country, x.city); if (P.city && a.km && pos && P.lat && dist(P.lat, P.lon, pos[0], pos[1]) <= a.km) return "local";
+    const pos = x.lat ? [x.lat, x.lon] : townOf(x.country, x.city); if (P.city && a.km && pos && P.lat && dist(P.lat, P.lon, pos[0], pos[1]) <= a.km) return "local";
     if (!has("regional") && P.city) return null; const st = x.st && x.country === "US" ? x.st : pos && pos[3], reg = x.st && x.country === "CA" ? CAREG[x.st] : pos && pos[2];
     return P.region && ((st && P.st && st === P.st) || (reg && norm(reg) === norm(P.region))) ? (P.city ? "regional" : "local") : null; }
   const words = (a, x) => { if (!a.kw) return true; const w = norm([...Object.values(x.t).flatMap(t => [t.title, t.sum]), x.org, x.cat, x.tag].join(" ")); return norm(a.kw).split(/[,;]/).map(s => s.trim()).filter(Boolean).some(k => k.split(/\s+/).every(p => w.includes(p))); };
   const job = (a, x) => !a.f || !x.cats.includes("jobs") || (x.k === "off" ? officialFits(x.raw, a.f) : jobFits(x.raw, a.f));
-  async function hits(a, P) { const o = []; for (const x of P) { if (!x.cats.some(c => a.cats.includes(c)) || !job(a, x) || !words(a, x)) continue; const s = await scopeOf(a, x); if (s) o.push([s, x]); } return o; }
+  async function hits(a, P) { const o = [], l = P.filter(x => x.cats.some(c => a.cats.includes(c)) && job(a, x) && words(a, x)); if (a.place.city || a.place.region) await warm(l.filter(x => x.country === a.place.country)); for (const x of l) { const s = await scopeOf(a, x); if (s) o.push([s, x]); } return o; }
   const when = x => x.deadline || (x.date && x.date >= today() ? x.date : "") || "9999", order = l => l.sort((a, b) => SCOPES.indexOf(a[0]) - SCOPES.indexOf(b[0]) || (b[1].first || "").localeCompare(a[1].first || "") || when(a[1]).localeCompare(when(b[1])));
   const view = (s, x, lang) => { const l = x.t[lang] ? lang : x.t.en ? "en" : Object.keys(x.t)[0]; return { id: x.id, k: x.k, s, title: x.t[l].title, l, url: x.t[l].url || x.url, sum: x.k === "biz" ? "" : S(x.t[l].sum, 170), org: x.org, city: x.city, country: x.country, src: x.src, pub: x.k === "biz" ? undefined : x.pub, added: x.k === "biz" ? x.first : undefined, deadline: x.deadline, date: x.date, until: x.until, eff: x.eff, pay: x.pay, cat: x.cats[0], what: x.cat }; };
 
