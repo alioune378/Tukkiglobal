@@ -1,3 +1,4 @@
+import { makeGeo } from "../lib/geo.mjs";
 import { makeCore } from "../lib/core.mjs";
 import { handle } from "../lib/http.mjs";
 import { makeIntel } from "../lib/intel.mjs";
@@ -5,6 +6,6 @@ import { makeMailer } from "../lib/mailer.mjs";
 import { blobStore, env } from "../lib/store.mjs";
 import { makeBiz } from "../lib/biz.mjs"; import listed from "../lib/listed.json" with { type: "json" };
 import known from "../lib/known.json" with { type: "json" };
-export default async (req, context) => { const store = blobStore(), v = env(), site = context.site.url || new URL(req.url).origin, mailer = makeMailer({ env: v, site }), biz = makeBiz({ store, listed });
-  return handle(req, makeCore({ store, env: v, known, notify: mailer.notify, findBiz: biz.byId }), { store, geo: context.geo, intel: makeIntel({ store, env: v, site }), biz, later: p => context.waitUntil(p.catch(console.error)) }); };
+export default async (req, context) => { const store = blobStore(), v = env(), site = context.site.url || new URL(req.url).origin, mailer = makeMailer({ env: v, site }), places = makeGeo({ store }), biz = makeBiz({ store, listed, geo: places });
+  return handle(req, makeCore({ store, env: v, known, notify: mailer.notify, findBiz: biz.byId }), { store, geo: context.geo, intel: makeIntel({ store, env: v, site }), biz, places, later: p => context.waitUntil(p.catch(console.error)) }); };
 export const config = { path: "/api/*", excludedPath: "/api/desk", rateLimit: { windowLimit: 120, windowSize: 60, aggregateBy: ["ip", "domain"] } };

@@ -176,9 +176,10 @@ fr: {
   foot:"My African Network — Créer des liens. Travailler. Trouver sa place. Aperçu privé V2 construit avec le contenu approuvé de la plateforme en ligne."
 }};
 const t = k => T[lang][k] ?? T.en[k] ?? k;
-const nameOf = iso => (ALL.find(c => c.iso2 === iso) || {})[lang] || iso || "";
-const placeName = p => p && p.country ? [p.city, nameOf(p.country)].filter(Boolean).join(", ") : t("everywhere");
-const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString(lang === "fr" ? "fr-CA" : "en-CA", {day: "numeric", month: "long", year: "numeric"});
+const DN = {}, LOC = () => ({fr: "fr-CA", en: "en-CA", pt: "pt-PT", ar: "ar-EG-u-nu-latn"})[lang] || lang;
+const nameOf = iso => { if (!iso) return ""; const c = (ALL.find(c => c.iso2 === iso) || {})[lang]; if (c) return c; try { return (DN[lang] = DN[lang] || new Intl.DisplayNames([lang], {type: "region"})).of(iso) || iso; } catch (e) { return iso; } };
+const placeName = p => p && p.country ? [p.city || (p.adm ? p.region : ""), nameOf(p.country)].filter(Boolean).join(", ") : t("everywhere");
+const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString(LOC(), {day: "numeric", month: "long", year: "numeric"});
 const tt = a => a.t[lang] || a.t.en;
 const CONT = {CA:"North America",US:"North America",FR:"Europe",GB:"Europe",ES:"Europe",IT:"Europe",TR:"Europe",AE:"Middle East",CN:"Asia"};
 OTHER.forEach(c => { CONT[c.iso2] = CONT[c.iso2] || c.cont; });
@@ -272,7 +273,7 @@ function applies(a, p){
   return a.scope === "global" || (a.scope === "regional" && !a.country && a.region === contOf(p.country));
 }
 const specific = (a, p) => p && p.country && (a.country === p.country || (a.relatedCountries || []).includes(p.country));
-const inPlace = (x, p) => !p || !p.country || (x.country === p.country && (!p.city || !x.city || x.city === p.city || (x.kind === "biz" && (p.city.startsWith(x.city + " ") || p.city.startsWith(x.city + "-") || p.city.startsWith(x.city + "–"))) || x.city + " City" === p.city || x.city === p.city + " City" || x.city === "Montréal" && p.city === "Laval" || x.city === "Laval" && p.city === "Montréal"));
+const inPlace = (x, p) => !p || !p.country || (x.country === p.country && (p.adm ? inArea(x, p) : !p.city || inArea(x, p) || !x.city || x.city === p.city || (x.kind === "biz" && (p.city.startsWith(x.city + " ") || p.city.startsWith(x.city + "-") || p.city.startsWith(x.city + "–"))) || x.city + " City" === p.city || x.city === p.city + " City" || x.city === "Montréal" && p.city === "Laval" || x.city === "Laval" && p.city === "Montréal"));
 const PRI = {high:3, standard:2, low:1};
 const rank = (a, p) => (specific(a, p) ? 10 : 0) + (PRI[a.priority] || 1);
 const guidesFor = (p, f) => ARTICLES.filter(a => applies(a, p) && (!f || f(a))).sort((x, y) => rank(y, p) - rank(x, p));
@@ -484,9 +485,9 @@ function vExplore(){
   ${own.length ? `<section class="sec">${H2(fmt(t("startHere"), {place: placeName(p)}))}<ul class="list guides">${own.slice(0, 12).map(guideItem).join("")}</ul></section>` : ""}</div>`;
 }
 function vFind(cat){
-  const p = place, ex = examples().filter(x => x.kind === "biz" && inPlace(x, p) && (!cat || x.cat === cat)), real = realIn(p, x => x.kind === "biz" && (!cat || x.cat === cat));
+  const p = known(place); readTown(p); const ex = examples().filter(x => x.kind === "biz" && inPlace(x, p) && (!cat || x.cat === cat)), real = realIn(p, x => x.kind === "biz" && (!cat || x.cat === cat));
   return `<div class="wrap"><section class="hero"><h1 class="big">${esc(cat ? t("cat_" + cat) : t("a_biz"))}</h1>${searchForm("q-f", t("dirSearch"))}</section>
-  ${catPills(cat, p)}${cityFilter(p)}${cat && REGULATED.has(cat) ? `<div class="risk">${esc(t("regulated"))}</div>` : ""}
+  ${catPills(cat, p)}${cityFilter(p)}${kmPick(p)}${townNote(p)}${cat && REGULATED.has(cat) ? `<div class="risk">${esc(t("regulated"))}</div>` : ""}
   <p class="count">${esc(countLine(real))}${ex.length ? " · " + esc(fmt(t("exN"), {n: ex.length})) : ""}</p>${real.length ? `<ul class="cards">${rows(p.country ? real : mixCities(real))}</ul><div class="btns" style="margin:16px 0">${submitBtn("business", t("listBiz"))}</div>` : bzWait ? `<p class="count" role="status">${esc(t("updWait"))}</p>` : emptyBox(t("dirEmpty"), t("dirEmptyP"), submitBtn("business", t("listBiz"), true))}${sgBox("", p, 0)}${bzCredit(real)}
   ${ex.length ? `<ul class="list">${ex.map(exItem).join("")}</ul>` : ""}</div>`;
 }
@@ -499,14 +500,17 @@ const CITIES = (() => { const m = new Map(), add = (c, k, n) => { if (!c || !k) 
 let pickMode = "mine";
 function pickList(q){
   const w = norm(q).trim(), b = (c, l, s) => `<li><button type="button" data-place="${esc(c)}"><b>${esc(l)}</b><span>${esc(s)}</span></button></li>`;
-  const cs = CITIES.filter(c => !w || norm(c.city).split(/[\s-]/).some(x => x.startsWith(w)) || norm(c.city).startsWith(w)).slice(0, w ? 12 : 10), ct = w ? ALL.filter(c => norm(c[lang]).startsWith(w) || norm(c.en).startsWith(w)).slice(0, 6) : [];
-  return (w ? "" : b("|", t("pickAll"), "")) + (cs.length + ct.length ? cs.map(c => b(c.country + "|" + c.city, c.city, nameOf(c.country) + (c.n ? " · " + c.n : ""))).join("") + ct.map(c => b(c.iso2 + "|", c[lang], "")).join("") : `<li class="muted">${esc(t("pickNone"))}</li>`);
+  const cs = CITIES.filter(c => !w || norm(c.city).split(/[\s-]/).some(x => x.startsWith(w)) || norm(c.city).startsWith(w)).slice(0, w ? 12 : 10), ct = w ? ALL.filter(c => norm(nameOf(c.iso2)).startsWith(w) || norm(c.en).startsWith(w)).slice(0, 6) : [];
+  const fl = w ? pickFar(q) : "", ff = (fl || []).filter(x => x.adm || !cs.some(c => c.country === x.country && norm(c.city) === norm(x.city))); ff.forEach(keepSpot);
+  if (ff.length) return cs.slice(0, 4).map(c => b(c.country + "|" + c.city, c.city, nameOf(c.country) + (c.n ? " · " + c.n : ""))).join("") + ff.map(x => b(x.country + "|" + (x.adm ? "~" + norm(x.region) : x.city), x.adm ? x.region : x.city + (x.zip ? " " + x.zip : ""), [x.adm ? "" : x.region, nameOf(x.country)].filter(Boolean).join(", "))).join("") + ct.map(c => b(c.iso2 + "|", nameOf(c.iso2), "")).join("");
+  if (fl === null && !cs.length && !ct.length) return `<li class="muted" role="status">${esc(t("geoWait"))}</li>`;
+  return (w ? "" : b("|", t("pickAll"), "")) + (cs.length + ct.length ? cs.map(c => b(c.country + "|" + c.city, c.city, nameOf(c.country) + (c.n ? " · " + c.n : ""))).join("") + ct.map(c => b(c.iso2 + "|", nameOf(c.iso2), "")).join("") : `<li class="muted">${esc(t("pickNone"))}</li>`);
 }
-function openPicker(mode){ pickMode = mode; dialog(`<div class="pk"><div class="pk-h"><h2>${esc(t("pickT"))}</h2><button class="icon-btn" type="button" data-close aria-label="${esc(t("close"))}">✕</button></div><label class="sr-only" for="pk-q">${esc(t("pickPh"))}</label><input id="pk-q" type="text" placeholder="${esc(t("pickPh"))}" autocomplete="off" data-pkq><ul id="pk-l">${pickList("")}</ul></div>`); $("pk-q").focus(); }
+function openPicker(mode){ pickMode = mode; dialog(`<div class="pk"><div class="pk-h"><h2>${esc(t("pickT"))}</h2><button class="icon-btn" type="button" data-close aria-label="${esc(t("close"))}">✕</button></div><label class="sr-only" for="pk-q">${esc(t("pickPh"))}</label><input id="pk-q" type="text" placeholder="${esc(t("pickPh"))}" autocomplete="off" data-pkq><p class="muted" style="margin:6px 0 0;font-size:14px">${esc(t("pickHint"))}</p><ul id="pk-l">${pickList("")}</ul><p class="muted" style="font-size:12px"><a href="https://www.geonames.org" target="_blank" rel="noopener noreferrer">${esc(t("geoCr"))}</a></p></div>`); $("pk-q").focus(); }
 document.addEventListener("input", e => { if (e.target.dataset && e.target.dataset.pkq !== undefined) $("pk-l").innerHTML = pickList(e.target.value); });
 document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "pk-q") { const b = document.querySelector("#pk-l button"); if (b) b.click(); } });
-const samePlace = (a, b) => a.country === b.country && (a.city || "") === (b.city || "");
-const browseBar = () => samePlace(place, pref) ? "" : `<div class="bbar"><div class="wrap"><span>${esc(fmt(t("exploring"), {place: placeName(place)}))}</span>${pref.country ? `<button type="button" data-place="${esc(pref.country + "|" + pref.city)}">${esc(fmt(t("backTo"), {place: pref.city || nameOf(pref.country)}))}</button>` : ""}${place.country ? `<button type="button" data-mine>${esc(t("makeMine"))}</button>` : ""}</div></div>`;
+const samePlace = (a, b) => a.country === b.country && (a.city || "") === (b.city || "") && (a.region || "") === (b.region || "") || a.country === b.country && !!a.city && a.city === b.city;
+const browseBar = () => samePlace(place, pref) ? "" : `<div class="bbar"><div class="wrap"><span>${esc(fmt(t("exploring"), {place: placeName(place)}))}</span>${pref.country ? `<button type="button" data-place="${esc(pref.country + "|" + (pref.adm ? "~" + norm(pref.region) : pref.city))}">${esc(fmt(t("backTo"), {place: pref.city || nameOf(pref.country)}))}</button>` : ""}${place.country ? `<button type="button" data-mine>${esc(t("makeMine"))}</button>` : ""}</div></div>`;
 
 // --- views ----------------------------------------------------------------------------------
 
@@ -794,8 +798,9 @@ addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
 
 // --- events ---------------------------------------------------------------------------------
 const go = h => { if (location.hash === h) render(); else location.hash = h; };
-function setPlace(country, city){ place = {country: country || "", city: (country && city) || ""}; pref = {...place}; store.set("adunyaa.v2.place", place); }
-const browsePlace = (country, city) => { place = {country: country || "", city: (country && city) || ""}; };
+const placeRec = (country, city) => { const g = city && GEOP[city[0] === "~" ? country + "|" + city : pk(country, city)]; return !country ? {country: "", city: ""} : g ? {...g, city: g.adm ? "" : city} : {country, city: city || ""}; };
+function setPlace(country, city){ place = placeRec(country, city); pref = {...place}; store.set("adunyaa.v2.place", place); }
+const browsePlace = (country, city) => { place = placeRec(country, city); };
 const place_ = () => place;
 function dialog(html){ $("dlg-in").innerHTML = html; $("dlg").showModal(); }
 document.addEventListener("click", e => {
@@ -805,7 +810,7 @@ document.addEventListener("click", e => {
   if (el.id === "illus-toggle") { illusOn = !illusOn; store.set("adunyaa.v2.illus", illusOn); render(); return; }
   if (el.id === "place-chip") { openPicker("mine"); return; }
   if (el.dataset.pick) { openPicker(el.dataset.pick); return; }
-  if (el.dataset.mine !== undefined) { setPlace(place.country, place.city); render(); return; }
+  if (el.dataset.mine !== undefined) { setPlace(place.country, place.adm ? "~" + norm(place.region) : place.city); render(); return; }
   if (el.dataset.jreset !== undefined) { jf = {q:"", ind:"", type:"", exp:"", lang:"", min:"", per:"hour"}; render(); return; }
   if (el.dataset.place !== undefined) { const [c, ci2] = el.dataset.place.split("|"), inD = $("dlg").open; if (inD) $("dlg").close(); if (inD && pickMode === "browse" && pref.country) browsePlace(c, ci2); else setPlace(c, ci2); render(); return; }
   if (el.dataset.go) { go(el.dataset.go); return; }

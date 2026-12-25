@@ -77,7 +77,9 @@ jsubs = {
     "{{RESOURCES_JSON}}": "[]",
 }
 if V2:
-    js = js.replace("{{NETWORK_JS}}", (SRC / "network.js").read_text(encoding="utf-8")).replace("{{INTEL_JS}}", (SRC / "intel.js").read_text(encoding="utf-8")).replace("{{EXT_JS}}", (SRC / "ext.js").read_text(encoding="utf-8") + (SRC / "biz.js").read_text(encoding="utf-8"))
+    js = js.replace("{{NETWORK_JS}}", (SRC / "network.js").read_text(encoding="utf-8")).replace("{{INTEL_JS}}", (SRC / "intel.js").read_text(encoding="utf-8")).replace("{{EXT_JS}}", (SRC / "ext.js").read_text(encoding="utf-8") + (SRC / "biz.js").read_text(encoding="utf-8") + (SRC / "geo.js").read_text(encoding="utf-8"))
+    import re as _re2   # the first cities and their coordinates, shared with the discovery engine
+    jsubs["{{METROS_JSON}}"] = json.dumps({f"{c}|{n}": [float(a), float(o)] for n, c, a, o in _re2.findall(r'\["([^"]+)","([A-Z]{2})",(-?[\d.]+),(-?[\d.]+)', (ROOT / "netlify/lib/places.mjs").read_text(encoding="utf-8"))}, ensure_ascii=False)
     jsubs["{{MODE}}"] = "preview" if V2_PREVIEW else "live"
     import listings as listings_mod   # tools/listings.py: screened listings, public fields only
     FIXTURE = "--fixture-listings" in sys.argv   # tests only: fictitious listings, output dist-v2-fixture
