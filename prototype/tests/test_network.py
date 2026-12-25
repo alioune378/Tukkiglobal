@@ -28,7 +28,7 @@ try:
   _, ev = api("submit", {"kind": "event", "fields": {**own, "name": "Mosque fundraising dinner", "org": "Test Masjid", "type": "fundraiser", "desc": "Dinner", "country": "US", "city": "Columbus", "date": day(6), "venue": "Hall"}}); api("desk", {"action": "approve", "id": ev["id"]}, D)
   _, of = api("submit", {"kind": "offer", "fields": {**own, "name": "10% off yams", "org": "Test Shop", "desc": "This week", "country": "US", "city": "Columbus", "expiry": day(6)}}); api("desk", {"action": "approve", "id": of["id"]}, D)
   _, sp = api("submit", {"kind": "opportunity", "fields": {**own, "name": "Shared commercial kitchen", "type": "space", "desc": "By the hour", "country": "US", "city": "Columbus", "expiry": day(30), "apply": "Call"}}); api("desk", {"action": "approve", "id": sp["id"]}, D)
-  check("email subscription stored, not public", api("submit", {"kind": "digest", "fields": {**own, "country": "US", "city": "Columbus"}})[1] == {"ok": True} and api("desk", {"action": "list"}, D)[1]["subs"]["digest"] == 1)
+  check("alert stored, not public", (lambda r: r["ok"] and not r["mail"])(api("alerts/new", {"email": "secret@example.com", "consent": True, "lang": "en", "alert": {"cats": ["news"], "freq": "weekly", "place": {"country": "US", "city": "Columbus"}}})[1]) and api("desk", {"action": "list"}, D)[1]["al"]["waiting"] == 1)
   with sync_playwright() as p:
     b = p.chromium.launch(); m = b.new_page(viewport={"width": 390, "height": 844}); errs = []; m.on("pageerror", lambda e: errs.append(str(e)))
     def shot(n, full=False): SHOT and m.screenshot(path=str(SHOT / (n + ".png")), full_page=bool(full))
@@ -105,7 +105,7 @@ try:
     over = []
     for l in ("en", "fr"):
         go("#home"); (m.evaluate(f"setLang('{l}', true)"), m.wait_for_timeout(60))
-        for h in ["#home", "#offers", "#weekly", "#founding", "#privacy", "#updates", "#today", "#updates/contracts", "#info/worldbank-op00485827", "#search/", "#submit/offer", "#submit/notice", "#submit/digest", "#sign/" + biz, "#ask/" + ask, "#community", "#explore", "#me", "#opportunities/employment"]:
+        for h in ["#home", "#offers", "#weekly", "#founding", "#privacy", "#updates", "#today", "#updates/contracts", "#info/worldbank-op00485827", "#search/", "#submit/offer", "#submit/notice", "#alerts", "#alerts/new/all/weekly", "#sign/" + biz, "#ask/" + ask, "#community", "#explore", "#me", "#opportunities/employment"]:
             m.set_viewport_size({"width": 360, "height": 800}); go(h, 120)
             if m.evaluate("document.documentElement.scrollWidth") > 360: over.append(l + h + str(m.evaluate("""[...document.querySelectorAll('body *')].filter(e=>e.scrollWidth>e.clientWidth+1&&e.clientWidth).slice(0,9).map(e=>[e.tagName,e.className,e.textContent.slice(0,30),e.scrollWidth,e.clientWidth].join('|'))""")) + str(m.evaluate("document.documentElement.scrollWidth")))
             if "undefined" in m.inner_text("#view"): over.append("undefined " + h)

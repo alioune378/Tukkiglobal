@@ -36,12 +36,12 @@ Adapters that need a key were tested with sample answers only. The first real an
 | Careerjet | Many countries | Needs each visitor's IP address and browser details | Free | none | Not built: privacy decision |
 | Ticketmaster | Events | Terms limit earning money from the data | Free key, 5,000 calls a day | none | Not built: ask first |
 | Arbeitnow | Europe | Agreed monthly fee | Paid, on request | none | Not built |
-| Resend | Email alerts | Normal commercial service | Free to 3,000 emails a month (100 a day), then $20 a month for 50,000 | RESEND_API_KEY, MAIL_FROM | Built, needs account and domain |
+| Resend | Email alerts | Normal commercial service | Free to 3,000 emails a month (100 a day), then $20 a month for 50,000 | RESEND_API_KEY, MAIL_FROM, MAIL_POSTAL | Built, needs account and domain |
 
 On now, free, no key: NYC Jobs, Paris and Montréal events, Grants.gov, GOV.UK (outside search), and Teaching Vacancies (14th feed: school support jobs in England).
 Limits: every provider has a monthly limit and a daily limit of a tenth of it. Calls are counted before they are made. Answers are remembered for six hours (Adzuna: one hour).
 The UK "Find a job" service (findajob.dwp.gov.uk) showed "This site is now closed" on 23 December 2026, so it is not linked.
-Email alerts match employer and official jobs. They do not search outside providers: check each licence before adding that.
+Email alerts match what the site itself holds (official sources, discovered businesses, members’ posts). They do not search outside providers: check each licence before adding that.
 
 ## Employer feeds (24 December 2026)
 Lever: published postings are documented as public and open to third parties. One line per employer in `EMPLOYERS`; only everyday jobs, under 180 days old, with a real city. Facts and link only.

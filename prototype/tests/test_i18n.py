@@ -10,7 +10,7 @@ D = ROOT / "dist-v2-fixture"
 h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(D)); http.server.SimpleHTTPRequestHandler.log_message = lambda *a: None
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), h); threading.Thread(target=srv.serve_forever, daemon=True).start(); U = f"http://127.0.0.1:{srv.server_address[1]}/"
 FILES = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in (D / "i18n").glob("*.json")}
-ROUTES = ["#home", "#explore", "#find", "#opportunities", "#opportunities/job", "#community", "#play", "#me", "#submit", "#submit/business", "#submit/job", "#submit/request", "#submit/alert", "#weekly", "#founding", "#privacy", "#updates", "#today", "#suggest", "#data", "#need/newhere", "#guide/settle-paris", "#search/bank"]
+ROUTES = ["#home", "#explore", "#find", "#opportunities", "#opportunities/job", "#community", "#play", "#me", "#submit", "#submit/business", "#submit/job", "#submit/request", "#alerts", "#alerts/new/all", "#weekly", "#founding", "#privacy", "#updates", "#today", "#suggest", "#data", "#need/newhere", "#guide/settle-paris", "#search/bank"]
 with sync_playwright() as p:
     b = p.chromium.launch(); m = b.new_page(); m.goto(U); m.wait_for_timeout(300)
     EN = m.evaluate("T.en"); FR = m.evaluate("T.fr")

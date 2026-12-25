@@ -78,7 +78,7 @@ jsubs = {
     "{{RESOURCES_JSON}}": "[]",
 }
 if V2:
-    js = js.replace("{{NETWORK_JS}}", (SRC / "network.js").read_text(encoding="utf-8")).replace("{{INTEL_JS}}", (SRC / "intel.js").read_text(encoding="utf-8")).replace("{{EXT_JS}}", (SRC / "ext.js").read_text(encoding="utf-8") + (SRC / "biz.js").read_text(encoding="utf-8") + (SRC / "geo.js").read_text(encoding="utf-8") + (SRC / "i18n.js").read_text(encoding="utf-8") + (SRC / "design.js").read_text(encoding="utf-8"))
+    js = js.replace("{{NETWORK_JS}}", (SRC / "network.js").read_text(encoding="utf-8")).replace("{{INTEL_JS}}", (SRC / "intel.js").read_text(encoding="utf-8")).replace("{{EXT_JS}}", (SRC / "ext.js").read_text(encoding="utf-8") + (SRC / "biz.js").read_text(encoding="utf-8") + (SRC / "geo.js").read_text(encoding="utf-8") + (SRC / "i18n.js").read_text(encoding="utf-8") + (SRC / "design.js").read_text(encoding="utf-8") + (SRC / "alerts.js").read_text(encoding="utf-8"))
     # Languages: one text file each in src/i18n ("key=text", "_name", "_locale", "_dir", "_examples"). A new file is a new language.
     import hashlib
     L10N = {"en": {"n": "English", "loc": "en-CA", "dir": "ltr"}, "fr": {"n": "Français", "loc": "fr-CA", "dir": "ltr"}}; TEXTS = {}

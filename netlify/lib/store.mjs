@@ -9,5 +9,5 @@ export function blobStore() {
     getBin: async k => { const r = await s.getWithMetadata(k, { type: "arrayBuffer" }); return r && { data: r.data, type: r.metadata.type }; }
   };
 }
-const KEYS = ["MAN_ADMIN_KEY", "RESEND_API_KEY", "MAIL_FROM", "ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL", "AUTO_TRANSLATE", ...PROVIDERS.flatMap(p => [...p.env, p.licence]).filter(Boolean)];
+const KEYS = ["MAN_ADMIN_KEY", "RESEND_API_KEY", "MAIL_FROM", "MAIL_POSTAL", "MAIL_DAY", "MAIL_MONTH", "ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL", "AUTO_TRANSLATE", ...PROVIDERS.flatMap(p => [...p.env, p.licence]).filter(Boolean)];
 export const env = () => Object.fromEntries(KEYS.map(k => [k, Netlify.env.get(k)]));

@@ -2,6 +2,19 @@
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
 
+## 2026-12-25 — My Alerts
+
+- One feature replaces the job-alert form, the weekly-email form and their two Netlify forms. Earlier subscriptions are carried over by the hourly job (`adopt`). "Follow this search" stays on the device as before.
+- Page `#alerts` (choose, confirm, change, pause, delete, private link) in eight languages; buttons on jobs, businesses, opportunities, community, needs, updates, weekly, home, menu, My space.
+- Engine `netlify/lib/alerts.mjs`: eleven subjects, town + distance, region, country, abroad (scholarships, training, grants, contracts only), keywords, job details. Pool = Intelligence Engine + Business Discovery Engine + what members publish. Local, regional, nationwide and international are separate sections of each message. Nothing expired, nothing twice; a changed deadline, date, place or pay counts as an update.
+- Frequencies: immediate (hourly job at :26, four messages a day at most), daily and weekly in the reader's morning. One message groups every alert that is due.
+- Privacy: no account; double opt-in; the confirmation code exists only in the email; the page shows a masked address; one profile per address; unsubscribe key separate from the private link; one-click unsubscribe headers (RFC 8058); unconfirmed addresses deleted after 14 days (180 while emails are off); deletion is immediate.
+- Hard limits before every send: 95 a day and 2,900 a month (`MAIL_DAY`, `MAIL_MONTH`), 15 kept for confirmations. What does not fit waits for the next run.
+- **Off until three variables exist in Netlify: `RESEND_API_KEY`, `MAIL_FROM`, `MAIL_POSTAL`** (a postal address is required by law in subscription emails: CAN-SPAM, CASL). Until then alerts are kept, the page says so and shows today's matches.
+- More ways out (browser, app): add a function to `CHANNELS` in `alerts.mjs` and its name to `profile.ch`.
+- Not there: a source of homes to rent. The housing alert says so.
+- Tests: `test_alerts.mjs` (engine, 70 checks), `test_alerts.py` (whole journey in a browser with a pretend email service: `MAIL=1`, `/outbox`, `/tick?h=`).
+
 ## 2026-12-24 — Homepage pictures that change; local and nationwide separated
 
 - Hero: seven pictures a week, one per theme (connection, employment, business, new beginnings, family, health and professional services, belonging), crossfade every 8.5 s, another opening picture each day. Chosen in the page from the date: no service, no schedule, no cost. Slogan, gold line, search and layout never move.

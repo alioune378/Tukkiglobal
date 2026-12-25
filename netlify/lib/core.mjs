@@ -56,7 +56,7 @@ export function publicFields(kind, d, lang, today) {
 const PRIV = ["owner_name","owner_role","owner_email","owner_phone","neq","registration","bizreg","heard","proof","details","logo","consent_version","profile","request"];
 const POSTS = ["business","organization","event","job","opportunity","request","offer","notice"];
 
-export function makeCore({ store, env = {}, clock = () => new Date(), known = {}, notify = async () => {}, findBiz = async () => null }) {
+export function makeCore({ store, env = {}, clock = () => new Date(), known = {}, notify = async () => {}, findBiz = async () => null, alertStats = null }) {
   const today = () => clock().toISOString().slice(0, 10);
   const all = async prefix => (await Promise.all((await store.list(prefix)).map(k => store.get(k)))).filter(Boolean);
   const rec = async (id, key) => { need(/^[a-z0-9-]{3,90}$/.test(id || "") && typeof key === "string" && key.length < 80, "notFound"); const r = await store.get("rec/" + id); if (!r || !same(sha(key), r.key)) throw new Bad("notFound", 404); return r; };
@@ -146,7 +146,7 @@ export function makeCore({ store, env = {}, clock = () => new Date(), known = {}
     if (b.action === "list") {
       const q = await store.list("queue/"), waiting = (await Promise.all(q.map(k => store.get("rec/" + k.slice(6))))).filter(Boolean).map(({ key, ...r }) => r).sort((a, b2) => a.created < b2.created ? -1 : 1);
       const subs = await all("sub/"), pubs = await all("pub/");
-      return { waiting, live: pubs.map(x => ({ id: x.claim || x.id, page: x.id, name: x.name || (known[x.id] || [])[0], kind: x.kind, city: x.city, on: x.screened_on })).concat((await all("reply/")).map(x => ({ id: x.id, name: x.name + ": " + x.msg.slice(0, 60), kind: "reply", on: x.on }))), subs: { alert: subs.filter(s => s.kind === "alert").length, digest: subs.filter(s => s.kind === "digest").length }, email: !!(env.RESEND_API_KEY && env.MAIL_FROM) };
+      return { waiting, live: pubs.map(x => ({ id: x.claim || x.id, page: x.id, name: x.name || (known[x.id] || [])[0], kind: x.kind, city: x.city, on: x.screened_on })).concat((await all("reply/")).map(x => ({ id: x.id, name: x.name + ": " + x.msg.slice(0, 60), kind: "reply", on: x.on }))), subs: { alert: subs.filter(s => s.kind === "alert").length, digest: subs.filter(s => s.kind === "digest").length }, email: !!(env.RESEND_API_KEY && env.MAIL_FROM && env.MAIL_POSTAL), ...(alertStats ? { al: await alertStats() } : {}) };
     }
     need(/^[a-z0-9-]{3,90}$/.test(b.id || ""), "notFound"); const r = await store.get("rec/" + b.id); if (!r) throw new Bad("notFound", 404);
     if (b.action === "approve") {
@@ -165,6 +165,5 @@ export function makeCore({ store, env = {}, clock = () => new Date(), known = {}
     if (b.action === "remove") { await erase(r); return { ok: true }; }
     throw new Bad("action");
   }
-  async function subscription(id, token, act) { need(/^(alert|digest)-[a-z0-9]{3,20}$/.test(id || ""), "notFound"); const s = await store.get("sub/" + id); if (!s || !token || !same(token, s.token)) throw new Bad("notFound", 404); if (act === "stop") await store.del("sub/" + id); else if (act === "confirm") { s.confirmed = true; await store.set("sub/" + id, s); } return s; }
-  return { guard, submit, mine, edit, image, remove, live, hit, desk, stats, subscription, all, today };
+  return { guard, submit, mine, edit, image, remove, live, hit, desk, stats, all, today };
 }

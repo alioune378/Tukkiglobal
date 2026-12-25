@@ -91,3 +91,8 @@ select{min-height:44px;border:1px solid #8E9691;background:#fff;padding:0 10px}
 #hero-b{position:absolute;inset-inline-end:max(14px,calc((100vw - 1296px)/2));bottom:52px;width:44px;height:44px;border:0;padding:10px;background:none;color:var(--iv);cursor:pointer}#hero-b svg{position:static;width:24px;height:24px;padding:4px;background:rgba(11,61,44,.72)}#hero-b:hover svg,#hero-b:focus-visible svg{background:var(--green)}
 @media (max-width:899px){#hero-b{bottom:auto;top:4px;inset-inline-end:6px}}
 .comhero img{object-position:50% 30%!important}
+
+/* My Alerts: lines and the green of the brand, no new shapes */
+.alb{margin:14px 0}.alq{list-style:none;margin:14px 0 0;padding:0}.alq li{margin:0;border-top:1px solid var(--rule)}.panel .alq{padding:0;margin:0}.alq a{display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 0;font-weight:600;color:var(--green)}.alq a:hover{text-decoration:underline}.alq svg{width:22px;height:22px;flex:none}
+@media(min-width:760px){.alq{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}}
+.situ.one{grid-template-columns:1fr}.situ label small{display:block;font-weight:400;color:var(--muted)}.alc{margin-top:18px}.alc .rl{margin:4px 0 14px}.f small:not([hidden]){display:block;margin-top:6px;color:var(--muted)}.situ input{flex:none}

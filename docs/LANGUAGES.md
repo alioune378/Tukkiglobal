@@ -15,3 +15,5 @@
 **Still English or French only.** Emails, the Desk, the 92 articles (English and French originals), official items.
 
 The six files were written by Claude and have not been read by native speakers yet.
+
+Emails of My Alerts have their own texts, one block per language, in `netlify/lib/alerts-text.json`.
