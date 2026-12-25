@@ -3,7 +3,7 @@
 // Second store: d/<day> one file {at, n, sum, rows: [[key, value]]} · img/<id> pictures, once each · last what happened
 // Main store: gone/<key> a deletion made on purpose. A restore brings back what vanished, never what was deleted.
 import { createHash } from "node:crypto";
-export const KEEP = 14, PRE = ["pub/", "rec/", "reply/", "queue/", "al/", "alx/", "alp/", "sub/", "sg/", "bzx/", "tr/", "cb/", "md/", "bi/", "bt/", "rp/", "rr/", "ro/", "lg/", "pic/"], ONE = ["intelcfg", "bzcfg", "mk", "vis", "sfcfg", "sfkey", "fps"];
+export const KEEP = 14, PRE = ["pub/", "rec/", "reply/", "queue/", "al/", "alx/", "alp/", "sub/", "sg/", "bzx/", "tr/", "cb/", "md/", "wk/", "bi/", "bt/", "rp/", "rr/", "ro/", "lg/", "pic/"], ONE = ["intelcfg", "bzcfg", "mk", "vis", "sfcfg", "sfkey", "fps"];
 const mine = k => PRE.some(p => k.startsWith(p)) || k.startsWith("img/"), sum = rows => createHash("sha256").update(JSON.stringify(rows)).digest("hex");
 // Every deletion of something people gave us leaves its key and the day, nothing else.
 export const marked = (s, clock = () => new Date()) => ({ ...s, raw: s.del, del: async k => { if (mine(k)) await s.set("gone/" + k, clock().toISOString().slice(0, 10)); return s.del(k); } });

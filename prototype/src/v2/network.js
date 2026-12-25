@@ -250,7 +250,7 @@ const recCard = r => `<article class="card" data-rec="${esc(r.id)}"><div class="
 function vDesk(){
   if (!deskD) return vSignIn(t("deskT"));
   return `<div class="wrap desk"><section class="hero"><h1 class="big">${esc(t("deskT"))}</h1><div class="btns" style="margin:10px 0"><a class="btn solid" href="#trust">${esc(t("tsT"))}</a>${isMod() ? "" : `<a class="btn" href="#marketing">${esc(t("mkT"))}</a>`}<button class="btn" type="button" data-ts="out">${esc(t("tsOut"))}</button></div><p class="lede">${deskD.al ? esc(fmt(t("al_dk"), {p: deskD.al.people, a: deskD.al.alerts, w: deskD.al.waiting + deskD.al.old, d: deskD.al.day[0], dc: deskD.al.day[1], m: deskD.al.month[0], mc: deskD.al.month[1]})) + (deskD.email ? "" : " " + esc(fmt(t("al_dkM"), {k: deskD.al.miss.join(", ")}))) + (deskD.al.err ? " (" + esc(deskD.al.err) + ")" : "") : ""}</p></section>
-  <section class="sec">${H2(fmt(t("deskWait"), {n: deskD.waiting.length}))}${quickLane()}${deskD.waiting.length ? deskD.waiting.map(recCard).join("") : `<p>${esc(t("deskNone"))}</p>`}</section>
+  ${isMod() ? "" : wkHtml()}<section class="sec">${H2(fmt(t("deskWait"), {n: deskD.waiting.length}))}${quickLane()}${deskD.waiting.length ? deskD.waiting.map(recCard).join("") : `<p>${esc(t("deskNone"))}</p>`}</section>
   ${isMod() ? "" : copyDesk() + bizDesk() + engineDesk()}
   <section class="sec">${H2(fmt(t("deskLive"), {n: deskD.live.length}))}<ul class="list">${deskD.live.map(x => `<li data-rec="${esc(x.id)}" style="display:flex;gap:12px;align-items:center;padding:8px 0"><span style="flex:1"><b>${esc(x.name)}</b> <small class="muted">${metaLine([x.kind, x.city, x.on])}</small></span><button class="btn" type="button" data-act="remove">${esc(t("unpub"))}</button></li>`).join("")}</ul></section></div>`;
 }

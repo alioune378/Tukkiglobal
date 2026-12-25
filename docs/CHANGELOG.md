@@ -9,7 +9,8 @@
 - Risk order at the Desk, one tap for posts of known people, trust lost after one removal, new contact details of a trusted person wait.
 - Switch for each part of the site. A suspension can be undone.
 - Hourly watch with cost estimate and automatic brake. Weekly rehearsal of the way back, return from a kept file, undo.
-- Tests before every publication (`prototype/tests/gate.mjs`).
+- Tests before every publication (`prototype/tests/gate.mjs`). The live site shows when they last ran: `/checked.json`.
+- Weekly summary for the founder at the top of the Desk: visits, returns, owners, unanswered searches, silent sources, decisions waiting.
 
 ## 2026-12-25 — Trust, safety and security
 

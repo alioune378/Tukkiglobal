@@ -219,5 +219,5 @@ export function makeCore({ store, env = {}, clock = () => new Date(), known = {}
       if (r.status === "unverified" && on < d(7) || ["rejected", "removed"].includes(r.status) && on < d(90) && !(r.appeal && !r.appeal.no)) { await erase(r); gone++; continue; }
       if (safe && safe.ready && r.late && r.status === "unverified" && sent < 20) { const t = rnd(18); r.vt = sha(t); if (await verifyLink(r, t)) { delete r.late; await store.set(k, r); sent++; } }
       if (r.who && (r.whoOn || "") < d(30)) { delete r.who; delete r.whoOn; await store.set(k, r); } } return { sent, gone }; }
-  return { guard, verify, appeal, hold, tick, mayShow, act, badges, downAll, upAll, autos, submit, mine, edit, image, remove, live, hit, desk, stats, all, today };
+  return { stat4: alertStats, guard, verify, appeal, hold, tick, mayShow, act, badges, downAll, upAll, autos, submit, mine, edit, image, remove, live, hit, desk, stats, all, today };
 }
