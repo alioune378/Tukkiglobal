@@ -100,13 +100,14 @@ export function makeBiz({ store, clock = () => new Date(), fetch: f = fetch, lis
     const lock = await store.get("bzlock"); if (lock && clock() - lock < 45000) return { did: [], busy: true }; await store.set("bzlock", +clock());
     if ((await spent()).sec > CAPSEC) { await store.del("bzlock"); return { did: [], capped: true }; }
     const t0 = Date.now(), st = await state(), C = await cfg(), W = await wants(), log = { at: clock().toISOString(), by, did: [] }, touched = new Set(); let slow = false;   // one OpenStreetMap failure per run at most
+    if (geo) { const g = await geo.step(); if (g) log.did.push(g); }   // the place index first: every search depends on it
     for (const t of await due(st, C)) { if (Date.now() - t0 > budget - 5000) break; if (t.s.id === "osm" && (slow || Date.now() - t0 > 9000)) continue; const z = st[t.key] || {}, m = t.area === "all" ? null : t.area, cc = m ? m.cc : t.s.cc, k = `bz/${cc}/${t.s.id}/${m ? m.id : "all"}`;
       try { let l; if (t.s.id === "overture") { l = await overture(m, st, t0, W); if (!l) { log.did.push(t.key + " …" + st[t.key].cur + "/" + st[t.key].of); await store.set("bzs", st); break; } } else { const raw = t.s.id === "osm" ? await osm(m, z.fail || 0, t0) : await t.s.load(get(t.s.id)); l = raw.map(x => item(x, t.s, m, W)).filter(Boolean); st[t.key] = { read: raw.length, rv: RV }; if (t.s.id === "osm") await wait(1500); }
         const old = await store.get(k) || []; if (z.rv === RV && old.length > 25 && l.length < old.length * .4) throw new Error("list too short");
         const ids = new Set(); l = l.filter(x => !ids.has(x.id) && ids.add(x.id)); l = await keepUseful(l, cc, t.s.id === "overture" ? m : null); await store.set(k, l); st[t.key] = { ...st[t.key], at: clock().toISOString(), n: l.length }; await meter.end(t.s.id); touched.add(cc); log.did.push(`${t.key} ${l.length}`);
       } catch (e) { const er = e.name === "TimeoutError" ? "no answer in time" : /^(HTTP \d+|list too short|busy|unreadable answer)$/.test(e.message) ? e.message : "unreadable answer"; console.error("biz", t.key, e.message); if (t.s.id === "osm") slow = true; st[t.key] = { ...z, fail: (z.fail || 0) + 1, failAt: clock().toISOString(), err: er }; await meter.end(t.s.id, er); log.did.push(t.key + " failed: " + er); }
       await store.set("bzs", st); }
-    for (const cc of touched) await rebuild(cc); if (geo && Date.now() - t0 < budget - 4000 && !log.did.some(d => d.includes("…"))) { const g = await geo.step(); if (g) log.did.push(g); }
+    for (const cc of touched) await rebuild(cc); 
     if (Date.now() - t0 < budget - 4000) { const n = await sites(t0); if (n) log.did.push("sites " + n); } await store.del("bzlock"); if (log.did.length) await spent((Date.now() - t0) / 1000); if (log.did.length) { log.ms = Date.now() - t0; await store.set("bzlog", [log, ...(await store.get("bzlog") || [])].slice(0, 40)); } return log;
   }
 
