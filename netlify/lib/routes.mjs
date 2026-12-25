@@ -7,7 +7,7 @@ const RT_ONE = {explore: "living-abroad", today: "today", weekly: "weekly", offe
 const RT_ARG = {guide: "guides", biz: "business", info: "notice", need: "help"};                                    // needs something after it
 const RT_OPT = {find: "businesses", opportunities: "opportunities", community: "community", updates: "updates"};     // may have a category
 const RT_PLACE = ["home", "find", "opportunities", "community", "updates", "today", "weekly"];
-const RT_HASH = ["listing", "search", "me", "submit", "reply", "claim", "journeys", "ask", "manage", "desk", "sign", "place", "contribute", "contribute-page", "article", "guides", "stories", "businesses", "destinations", "resources", "how", "credits", "alerts"];
+const RT_HASH = ["listing", "search", "me", "submit", "reply", "claim", "journeys", "ask", "manage", "desk", "marketing", "sign", "place", "contribute", "contribute-page", "article", "guides", "stories", "businesses", "destinations", "resources", "how", "credits", "alerts"];
 const rtFlip = o => Object.fromEntries(Object.entries(o).map(([a, b]) => [b, a])), RT_ONE_ = rtFlip(RT_ONE), RT_ARG_ = rtFlip(RT_ARG), RT_OPT_ = rtFlip(RT_OPT);
 const rtSlug = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const isRoute = h => { const r = String(h).replace(/^#/, "").split("/")[0]; return r === "home" || r in RT_ONE || r in RT_ARG || r in RT_OPT || RT_HASH.includes(r); };

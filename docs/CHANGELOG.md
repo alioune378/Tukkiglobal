@@ -2,6 +2,15 @@
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
 
+## 2026-12-25 — Marketing manager
+
+- Private page `#marketing`, behind the Desk passphrase (`prototype/src/v2/marketing.js`, `netlify/lib/marketing.mjs`). English and French. The 90-day plan itself is sent by the server only after the passphrase.
+- Launch gates checked automatically. The 90 days start by themselves when the hourly function first runs on the site's own domain. Real figures against the plan, advice computed from them.
+- Ambassadors with a personal link (`?via=code`, remembered 30 days on the device), message and flyer with QR code. Businesses to contact by launch city, one personal message each, "no" is final. Posts and pictures written from what is on the site. Video scripts. Holidays can be moved a day or skipped.
+- Nothing is sent or published automatically. No paid service.
+- Visits: each device says once a day that it came, first time or not, and by which community link. Rolled into daily totals; the privacy page says so in eight languages.
+- Fixed: lights over the "Looking at" line; white logo on white on printed posters.
+
 ## 2026-12-25 — Holidays
 
 - The site dresses itself for eleven feasts and undresses alone: Christmas, New Year, Ethiopian/Eritrean/Coptic Christmas, Ramadan, Eid al-Fitr, Easter, Orthodox Easter, Africa Day, Eid al-Adha, Mawlid, Enkutatash. Greeting line and hanging band on every page, band above the footer, first picture of the slideshow. Eight languages. Visitors can hide it; it returns for the next feast.

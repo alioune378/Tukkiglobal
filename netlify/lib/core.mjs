@@ -65,7 +65,7 @@ export function makeCore({ store, env = {}, clock = () => new Date(), known = {}
   async function submit(b) {
     const kind = str(b, "kind", 20), d = b.fields || {}, lang = /^[a-z]{2}$/.test(d.lang || "") ? d.lang : "en";
     if (d["bot-field"]) return { ok: true };
-    const key = rnd(18), r = { kind, lang, key: sha(key), created: clock().toISOString(), status: "pending", priv: {} };
+    const key = rnd(18), r = { kind, lang, key: sha(key), created: clock().toISOString(), status: "pending", priv: {}, ...(/^[a-z0-9]{3,16}$/.test(b.via || "") ? { via: b.via } : {}) };
     if (kind === "alert" || kind === "digest") {
       need(d.consent === "yes", "consent"); const email = mail(d, "owner_email"); need(email, "owner_email");
       if (kind === "digest") need(/^[A-Z]{2}$/.test(d.country || "") && str(d, "city"), "city");

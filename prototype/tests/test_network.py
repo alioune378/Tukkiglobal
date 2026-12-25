@@ -95,7 +95,7 @@ try:
     check("the picture loads", m.evaluate("document.querySelector('.gal img').naturalWidth") > 0)
     m.evaluate("fetch('/b/%s?s=qr')" % biz); m.wait_for_timeout(200); m.goto("about:blank"); m.goto(mdash); m.wait_for_timeout(700); t = m.inner_text(".stats"); check("owner sees views and QR scans", "1\npage views" in t and "1\nQR scans" in t, t); shot("dash", 1)
     html = urllib.request.urlopen(U + "/b/" + biz).read().decode(); check("short link carries a preview title and opens the page", 'og:title' in html and "/business/" + biz in html)
-    go("#sign/" + biz, 300); shot("sign"); m.locator(".qr").screenshot(path="/tmp/qr.png"); txt = cv2.QRCodeDetector().detectAndDecode(cv2.resize(cv2.imread("/tmp/qr.png"), None, fx=3, fy=3, interpolation=cv2.INTER_NEAREST))[0]; check("QR code scans to the business page", txt == U + "/b/" + biz + "?s=qr", txt)
+    go("#sign/" + biz, 300); shot("sign"); m.evaluate("document.querySelector('.qr').scrollIntoView({block: 'center'})"); m.locator(".qr").screenshot(path="/tmp/qr.png"); txt = cv2.QRCodeDetector().detectAndDecode(cv2.resize(cv2.imread("/tmp/qr.png"), None, fx=3, fy=3, interpolation=cv2.INTER_NEAREST))[0]; check("QR code scans to the business page", txt == U + "/b/" + biz + "?s=qr", txt)
     bad = []
     for n in range(12, 200, 9):
         s = "https://a.co/" + "x" * (n - 13) if n > 13 else "x" * n; svg = m.evaluate("s=>{const q=qrMatrix(s);return q&&q.map(r=>r.map(Number))}", s)

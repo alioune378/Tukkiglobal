@@ -1,0 +1,24 @@
+// The marketing manager's server side: node prototype/tests/test_marketing.mjs
+import { makeMarketing, ownDomain } from "../../netlify/lib/marketing.mjs";
+let n = 0, bad = 0; const ok = (t, c, x) => { n++; if (!c) { bad++; console.log("FAIL", t, x ?? ""); } };
+const mk = () => { const d = new Map(); return { d, get: async k => d.has(k) ? structuredClone(d.get(k)) : null, set: async (k, v) => void d.set(k, structuredClone(v)), del: async k => void d.delete(k), list: async p => [...d.keys()].filter(k => k.startsWith(p)) }; };
+let now = new Date("2027-01-10T10:00:00Z"); const store = mk(), core = { live: async () => ({ items: [{ kind: "claimed", id: "a" }, { kind: "job", id: "b" }] }), all: async p => p === "rec/" ? [{ via: "awa" }] : [] };
+const at = site => makeMarketing({ store, core, site, clock: () => now }); let m = at("https://adunyaa.netlify.app");
+ok("own domain", ownDomain("https://myafricannetwork.com") && !ownDomain("https://adunyaa.netlify.app") && !ownDomain("https://x--adunyaa.netlify.app") && !ownDomain("http://127.0.0.1:80") && !ownDomain("http://localhost") && !ownDomain(""));
+await m.tick(); ok("no start before the domain", (await m.state()).day === 0);
+let s = await m.desk({ action: "mkamb", name: "Awa Diop", kind: "faith", city: "Columbus", lang: "fr" }); ok("code from the name", s.amb[0].code === "awadiop" && s.amb[0].kind === "faith", s.amb);
+s = await m.desk({ action: "mkamb", name: "Awa <b>Diop" }); s = await m.desk({ action: "mkamb", name: "Āwā Diop" }); ok("codes are unique, markup removed", new Set(s.amb.map(a => a.code)).size === 3 && !s.amb[1].name.includes("<"), s.amb);
+await m.desk({ action: "mkamb", name: "أوا" }).then(r => ok("a name in Arabic gets a code", /^[a-z0-9]{3,16}$/.test(r.amb.at(-1).code), r.amb.at(-1)));
+ok("a name is required", await m.desk({ action: "mkamb", name: " " }).then(() => 0, e => e.status === 422));
+await m.visit({ n: 1, via: "awadiop" }); await m.visit({ n: 0, via: "awadiop" }); await m.visit({ n: 1, via: "../x" }); s = await m.state();
+ok("visits counted the same day", s.n.people === 2 && s.n.visits30 === 3 && s.amb[0].v.join() === "2,1", s.n);
+now = new Date("2027-01-11T10:00:00Z"); await m.tick(); s = await m.state(); ok("rolled into numbers, marks deleted", s.n.people === 2 && s.n.visits30 === 3 && s.amb[0].v.join() === "2,1" && !(await store.list("vi/")).length, s.n);
+await m.tick(); ok("rolling twice changes nothing", (await m.state()).n.visits30 === 3); ok("nothing kept that identifies", !/ip|agent|email/.test(JSON.stringify(await store.get("vis"))));
+s = await m.desk({ action: "mkout", id: "us-oh-1", s: "no" }); ok("a no is kept", s.out["us-oh-1"].s === "no"); s = await m.desk({ action: "mkout", id: "us-oh-1", s: "" }); ok("undo", !s.out["us-oh-1"]);
+s = await m.desk({ action: "mkdone", k: "a.shops" }); ok("task done", s.done["a.shops"] === "2027-01-11"); s = await m.desk({ action: "mkdone", k: "a.shops" }); ok("task undone", !s.done["a.shops"]);
+s = await m.desk({ action: "mkhol", id: "ramadan", shift: 9 }); ok("a feast moves two days at most", s.hol.ramadan.shift === 2); await m.desk({ action: "mkhol", id: "easter", off: 1 }); ok("feasts given to the site", (await m.feasts()).easter.off === 1); s = await m.desk({ action: "mkhol", id: "ramadan", shift: 0 }); ok("back to the calculated date", !s.hol.ramadan);
+ok("unknown feast refused", await m.desk({ action: "mkhol", id: "x" }).then(() => 0, () => 1));
+ok("gates", !s.gates.domain && !s.gates.mail && s.n.firms === 1 && s.n.jobs === 1, s.gates);
+m = at("https://myafricannetwork.com"); await m.tick(); s = await m.state(); ok("the 90 days start with the domain", s.day === 1 && s.gates.domain); now = new Date("2027-01-20T10:00:00Z"); await m.tick(); ok("and keep their first day", (await m.state()).day === 10);
+await store.set("mk", null); ok("a new store works", (await at("").state()).amb.length === 0);
+console.log(`${n - bad} of ${n} ok`); process.exit(bad ? 1 : 0);
