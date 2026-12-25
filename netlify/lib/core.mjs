@@ -2,7 +2,7 @@
 // Rule: nothing a visitor sends is public until the founder approves it at the Desk.
 // Storage keys: rec/<id> full record (private) · pub/<id> public copy · queue/<id> waiting for review ·
 // reply/<ask>/<id> approved replies · sub/<id> alert and weekly subscriptions · img/<id> pictures · ev/<listing>/<day>/<type>/<x> one contact or view
-import { HOW, bare } from "./safety.mjs"; import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { HOW, bare } from "./safety.mjs"; import { tight, near } from "./screen.mjs"; import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 
 const BIZ_CATS = ["grocery","restaurant","beauty","fashion","pro","construction","travel","training","tech","other"], REGULATED = ["construction","pro"];
 const ORG_TYPES = ["student","professional","cultural","worship","charity","support","education"], EV_TYPES = ["cultural","networking","religious","education","family","fundraiser"];
@@ -56,7 +56,7 @@ export function publicFields(kind, d, lang, today) {
 const PRIV = ["owner_name","owner_role","owner_email","owner_phone","neq","registration","bizreg","heard","proof","details","logo","consent_version","profile","request"];
 const POSTS = ["business","organization","event","job","opportunity","request","offer","notice"];
 
-export function makeCore({ store, env = {}, clock = () => new Date(), known = {}, notify = async () => {}, findBiz = async () => null, alertStats = null, safe = null, listed = null }) {
+export function makeCore({ store, env = {}, clock = () => new Date(), known = {}, notify = async () => {}, findBiz = async () => null, alertStats = null, safe = null, listed = null, namesOf = null }) {
   const today = () => clock().toISOString().slice(0, 10);
   const all = async prefix => (await Promise.all((await store.list(prefix)).map(k => store.get(k)))).filter(Boolean);
   const rec = async (id, key) => { need(/^[a-z0-9-]{3,90}$/.test(id || "") && typeof key === "string" && key.length < 80, "notFound"); const r = await store.get("rec/" + id); if (!r || !same(sha(key), r.key)) throw new Bad("notFound", 404); return r; };
@@ -69,6 +69,12 @@ export function makeCore({ store, env = {}, clock = () => new Date(), known = {}
   async function verify(b) { need(/^[a-z0-9-]{3,90}$/.test(b.id || "") && typeof b.t === "string" && b.t.length < 60, "notFound"); const r = await store.get("rec/" + b.id); if (!r || !r.vt || !same(sha(b.t), r.vt)) throw new Bad("notFound", 404); if (r.status === "unverified") { r.mail = today(); await safe.note(r, "verified"); await arrive(r); } return { ok: true, title: r.title }; }
   // Something about the page itself changed: what a hijacker or a patient scammer would touch first.
   const sameTown = d => (listed || []).some(x => x[3] === d.country && norm(x[2]) === norm(d.city) && norm(x[1]) === norm(d.name));
+
+  // Posts in the name of a business or an association already on the site, by someone who does not run it.
+  async function poses(r) { const d = r.draft || {}, nm = r.kind === "business" || r.kind === "organization" ? d.name : r.kind === "job" ? d.employer : d.org, q = tight(nm || ""); if (!safe || q.length < 6) return []; const digits = s => String(s || "").replace(/\D/g, "").slice(-9), c = d.contact || {}, mine = [c.phone, c.whatsapp].map(digits).filter(Boolean), me = await safe.person(r.priv.owner_email);
+    const pubs = await all("pub/"), l = [...(listed || []).filter(x => x[3] === d.country).map(x => ({ id: x[0], n: x[1], p: x[4], city: x[2] })), ...pubs.filter(x => ["biz", "org"].includes(x.kind) && x.country === d.country).map(x => ({ id: x.id, n: x.name, p: (x.contact || {}).phone, city: x.city })), ...(namesOf ? (await namesOf(d.country).catch(() => [])).map(x => ({ id: x.id, n: x.name, p: x.phone, city: x.city })) : [])];
+    const hit = l.filter(x => { const t = tight(x.n || ""); return t === q || q.length > 9 && near(t, q, 1); }); if (!hit.length) return []; const own = async id => { for (const r2 of [...pubs.filter(x => x.kind === "claimed" && x.id === id).map(x => x.claim), id]) { const y = await store.get("rec/" + r2); if (y && y.priv && await safe.person(y.priv.owner_email) === me) return true; } return false; }; for (const h of hit) if (await own(h.id)) return [];
+    const phoneOk = hit.some(h => h.p && mine.includes(digits(h.p))); if (phoneOk) return []; const o = [[r.kind === "business" || r.kind === "organization" ? "likeKnown" : "usesName", 22]]; if (mine.length && hit.some(h => h.p)) o.push(["notTheirPhone", 20]); return o; }
 
   async function submit(b, cx = {}) {
     const kind = str(b, "kind", 20), d = b.fields || {}, lang = /^[a-z]{2}$/.test(d.lang || "") ? d.lang : "en";
@@ -90,7 +96,7 @@ export function makeCore({ store, env = {}, clock = () => new Date(), known = {}
     else if (kind === "reply") { const a = await store.get("pub/" + str(d, "ask_id", 90)); need(a && a.kind === "ask", "ask_id"); r.target = a.id; r.id = "reply-" + randomBytes(6).toString("hex"); r.title = a.name; r.draft = { name: str(d, "owner_name", 80), msg: str(d, "desc", 1500), biz: known[d.biz] ? d.biz : undefined }; need(r.draft.name, "owner_name"); need(r.draft.msg, "desc"); need(!BAD.test(norm(r.draft.msg)), "r_blocked"); }
     else if (kind === "correction") { r.id = "fix-" + randomBytes(6).toString("hex"); r.title = str(d, "profile", 200); need(r.title && r.priv.details, "details"); }
     else throw new Bad("kind");
-    if (who) { r.who = who; r.whoOn = today(); } const x = { t: b.ticket }; if (safe && kind === "business") x.exists = sameTown(r.draft); if (safe && kind === "claim") { x.file = await fileOf(r.target); x.taken = (await ownersOf(r.target)).length > 0; }
+    if (who) { r.who = who; r.whoOn = today(); } const x = { t: b.ticket }; if (safe && ["business", "organization", "job", "offer", "notice", "event"].includes(kind)) x.more = await poses(r); if (safe && kind === "business") x.exists = sameTown(r.draft); if (safe && kind === "claim") { x.file = await fileOf(r.target); x.taken = (await ownersOf(r.target)).length > 0; }
     const wait = await receive(r, x); return { ok: true, id: r.id, key, ...(wait ? { verify: true } : {}) };
   }
 
@@ -121,20 +127,20 @@ export function makeCore({ store, env = {}, clock = () => new Date(), known = {}
   }
   const forgetImages = async (...lists) => { for (const i of new Set(lists.flat().filter(Boolean))) await Promise.all([store.del("img/" + i), store.del("pic/" + i)]); };
   // A picture nobody approved opens only with its own key, given to its sender and to the Desk.
-  const looks = async r => Object.fromEntries((await Promise.all([...new Set([...imgs(r.draft), ...imgs(r.pub)])].map(async i => [i, ((await store.get("pic/" + i)) || {}).k]))).filter(x => x[1])), seen = async p => { for (const i of imgs(p)) { const q = await store.get("pic/" + i); if (q && q.k) await store.set("pic/" + i, { on: today() }); } };
+  const looks = async r => Object.fromEntries((await Promise.all([...new Set([...imgs(r.draft), ...imgs(r.pub)])].map(async i => [i, ((await store.get("pic/" + i)) || {}).k]))).filter(x => x[1])), seen = async p => { for (const i of imgs(p)) { const q = await store.get("pic/" + i); if (q && q.k) await store.set("pic/" + i, { on: today(), h: q.h }); } };
   async function mayShow(i, k) { const q = await store.get("pic/" + i); return !q || !q.k || (typeof k === "string" && k.length < 60 && same(k, q.k)); }
   const imgs = p => p ? [p.logo, ...(p.photos || [])] : [];
   async function image(b) {
-    const r = await rec(b.id, b.key); need(["business", "claim", "organization"].includes(r.kind), "kind"); need(r.status !== "removed", "removed");
+    const r = await rec(b.id, b.key); need(["business", "claim", "organization"].includes(r.kind), "kind"); need(r.status !== "removed", "removed"); if (safe && !b.remove) await safe.open4("pictures");
     r.draft = r.draft || { ...(r.pub || {}) };
     if (b.remove) { if (r.draft.logo === b.remove) delete r.draft.logo; r.draft.photos = (r.draft.photos || []).filter(i => i !== b.remove); if (!imgs(r.pub).includes(b.remove)) await store.del("img/" + b.remove); }
     else {
       need(b.rights === true, "rights"); const buf = Buffer.from(String(b.data || ""), "base64"); need(buf.length > 100 && buf.length < 900000, "size");
       const pic = bare(buf); need(pic && pic.w <= 6000 && pic.h <= 6000, "type"); need(!safe || await safe.count("i", r.id, 30), "tooMany");
-      const i = randomBytes(12).toString("hex");
+      const i = randomBytes(12).toString("hex"), h = sha(pic.data.toString("latin1")), was = safe ? await safe.picture(r, h) : ""; need(was !== "bad", "type"); if (was === "other" && r.safe && !r.safe.flags.includes("samePicture")) { r.safe.flags.push("samePicture"); r.safe.score += 25; if (r.safe.level === "ok") r.safe.level = "look"; }
       if (b.slot === "logo") { const old = r.draft.logo; r.draft.logo = i; if (old && !imgs(r.pub).includes(old)) await store.del("img/" + old); }
       else { need((r.draft.photos || []).length < 6, "tooMany"); r.draft.photos = [...(r.draft.photos || []), i]; }
-      await store.setBin("img/" + i, pic.data, pic.type); await store.set("pic/" + i, { k: rnd(15), on: today() });
+      await store.setBin("img/" + i, pic.data, pic.type); await store.set("pic/" + i, { k: rnd(15), on: today(), h });
     }
     if (["rejected"].includes(r.status)) r.status = "pending";
     await store.set("rec/" + r.id, trim(r)); if (r.status !== "unverified") await enqueue(r); return { ok: true, draft: r.draft, pics: await looks(r) };
@@ -160,15 +166,18 @@ export function makeCore({ store, env = {}, clock = () => new Date(), known = {}
   const desk = async (given, b) => { guard(given); return act(b); };
   async function act(b) {
     if (b.action === "list") {
-      const q = await store.list("queue/"), waiting = (await Promise.all(q.map(k => store.get("rec/" + k.slice(6))))).filter(Boolean); for (const r of waiting) { delete r.key; delete r.vt; delete r.who; r.pics = await looks(r); if (safe) r.by = await safe.about(r.priv.owner_email); if (r.kind === "claim") { r.file = await fileOf(r.target); r.owners = (await ownersOf(r.target)).filter(x => x.claim !== r.id).length; } } const held = r => r.status === "held" || r.appeal && !r.appeal.no ? 0 : 1; waiting.sort((a, b2) => held(a) - held(b2) || (a.created < b2.created ? -1 : 1));
+      const q = await store.list("queue/"), waiting = (await Promise.all(q.map(k => store.get("rec/" + k.slice(6))))).filter(Boolean); for (const r of waiting) { delete r.key; delete r.vt; delete r.who; r.pics = await looks(r); if (safe) r.by = await safe.about(r.priv.owner_email); if (r.kind === "claim") { r.file = await fileOf(r.target); r.owners = (await ownersOf(r.target)).filter(x => x.claim !== r.id).length; } } for (const r of waiting) if (safe) Object.assign(r, safe.lane(r, r.by)); const held = r => r.status === "held" || r.appeal && !r.appeal.no ? 0 : 1; waiting.sort((a, b2) => held(a) - held(b2) || (b2.risk || 0) - (a.risk || 0) || (a.created < b2.created ? -1 : 1));
       const subs = await all("sub/"), pubs = await all("pub/");
       return { waiting, live: pubs.map(x => ({ id: x.claim || x.id, page: x.id, name: x.name || (known[x.id] || [])[0], kind: x.kind, city: x.city, on: x.screened_on, ver: x.ver, how: x.how, biz: ["claimed", "biz"].includes(x.kind) })).concat((await all("reply/")).map(x => ({ id: x.id, name: x.name + ": " + x.msg.slice(0, 60), kind: "reply", on: x.on }))), subs: { alert: subs.filter(s => s.kind === "alert").length, digest: subs.filter(s => s.kind === "digest").length }, email: !!(env.RESEND_API_KEY && env.MAIL_FROM && env.MAIL_POSTAL), ...(alertStats ? { al: await alertStats() } : {}) };
     }
+    // Several at once: only those the server itself finds quick, looked at again at this moment.
+    if (b.action === "approvemany") { need(safe && Array.isArray(b.ids), "action"); const done = [], left = []; for (const id of b.ids.slice(0, 40)) { const r = /^[a-z0-9-]{3,90}$/.test(id) && await store.get("rec/" + id), on = r && await store.get("queue/" + id); if (on) r.pics = await looks(r); if (!on || safe.lane(r, await safe.about(r.priv.owner_email)).lane !== "quick") { left.push(id); continue; } delete r.pics; await publish(r, "desk"); done.push(id); } return { ok: true, done, left }; }
     need(/^[a-z0-9-]{3,90}$/.test(b.id || ""), "notFound"); const r = await store.get("rec/" + b.id); if (!r) throw new Bad("notFound", 404);
     if (b.action === "approve") {
       if (r.kind === "correction") { await erase(r); return { ok: true }; }
       // A second, deliberate yes: quarantined content, or an email address nobody proved.
       const open = safe && (r.status === "held" || r.safe && r.safe.level === "hold" || safe.ready && !r.mail && r.kind !== "claim" || safe.ready && !r.mail); need(!open || b.sure === true, "needSure");
+      if (safe && (r.safe || {}).flags?.includes("regulated") && !r.reg) { need(b.reg === true || [].concat(b.how || []).includes("register"), "needReg"); r.reg = today(); }
       if (safe && r.kind === "claim" && !(r.how || []).length) { const how = (Array.isArray(b.how) ? b.how : []).filter(h => HOW.includes(h)); need(how.length, "needHow"); r.how = how; r.howOn = today(); }
       if (r.kind === "claim") { const o = (await ownersOf(r.target)).filter(x => x.claim !== r.id); need(!o.length || b.over === true, "needOver"); for (const x of o) { const y = await store.get("rec/" + x.claim); if (y) await takeDown(y, "replaced"); } }
       return publish(r, "desk"); }
@@ -177,7 +186,7 @@ export function makeCore({ store, env = {}, clock = () => new Date(), known = {}
     if (b.action === "restore") { need(["removed", "held", "rejected"].includes(r.status) && (r.pub || r.draft), "kind"); if (safe) await safe.phones(r, false); return publish(r, "desk"); }
     if (b.action === "appealno") { need(r.appeal, "kind"); r.appeal.no = today(); r.appeal.why = str(b, "note", 500); if (r.appeal.why) r.note = r.appeal.why; await store.set("rec/" + r.id, r); await store.del("queue/" + r.id); if (safe) await safe.say(r, "n", r.note); return { ok: true }; }
     // The badge: two separate checks, one year, never for money. It falls when the name or a contact changes.
-    if (b.action === "verify") { const k = r.kind === "claim" ? "pub/claim/" + r.id : "pub/" + r.id, p = await store.get(k), how = [...new Set((Array.isArray(b.how) ? b.how : []).filter(h => HOW.includes(h)))]; need(p && ["business", "claim"].includes(r.kind), "kind"); need(how.length >= 2, "needTwo"); p.how = how; p.ver = { on: today(), until: new Date(+clock() + 365 * 864e5).toISOString().slice(0, 10) }; await store.set(k, p); return { ok: true, until: p.ver.until }; }
+    if (b.action === "verify") { const k = r.kind === "claim" ? "pub/claim/" + r.id : "pub/" + r.id, p = await store.get(k), how = [...new Set((Array.isArray(b.how) ? b.how : []).filter(h => HOW.includes(h)))]; need(p && ["business", "claim"].includes(r.kind), "kind"); need(how.length >= 2, "needTwo"); need(!(r.safe || {}).flags?.includes("regulated") || how.includes("register"), "needReg"); p.how = how; p.ver = { on: today(), until: new Date(+clock() + 365 * 864e5).toISOString().slice(0, 10) }; await store.set(k, p); return { ok: true, until: p.ver.until }; }
     if (b.action === "unverify") { const k = r.kind === "claim" ? "pub/claim/" + r.id : "pub/" + r.id, p = await store.get(k); need(p && p.ver, "kind"); delete p.ver; await store.set(k, p); return { ok: true }; }
     if (b.action === "reject") { r.note = str(b, "note", 500); r.done = clock().toISOString(); if (!r.pub) r.status = "rejected"; else delete r.draft; await store.set("rec/" + r.id, trim(r)); await store.del("queue/" + r.id); if (safe) { await safe.note(r, "no"); if (b.bad === true) { await safe.block(r); await safe.phones(r, true); } await safe.say(r, "n", r.note, back(r)); } return { ok: true }; }
     throw new Bad("action");
@@ -185,7 +194,7 @@ export function makeCore({ store, env = {}, clock = () => new Date(), known = {}
   // The private link cannot be written again (only its mark is kept), so the message says where to find it.
   const back = () => null;
   // Off the site everywhere at once: lists, search, alerts and shared pages all read the public copy.
-  async function takeDown(r, why) { await Promise.all([store.del("pub/" + (r.kind === "claim" ? "claim/" : "") + r.id), store.del("queue/" + r.id), r.kind === "reply" ? store.del(`reply/${r.target}/${r.id}`) : null]); for (const i of imgs(r.pub)) await store.set("pic/" + i, { k: rnd(15), on: today() }); r.status = "removed"; r.why = why; r.done = clock().toISOString(); r.pub = r.pub || r.draft; await store.set("rec/" + r.id, trim(r)); }
+  async function takeDown(r, why) { await Promise.all([store.del("pub/" + (r.kind === "claim" ? "claim/" : "") + r.id), store.del("queue/" + r.id), r.kind === "reply" ? store.del(`reply/${r.target}/${r.id}`) : null]); for (const i of imgs(r.pub)) { const q = await store.get("pic/" + i) || {}; await store.set("pic/" + i, { k: rnd(15), on: today(), h: q.h }); } r.status = "removed"; r.why = why; r.done = clock().toISOString(); r.pub = r.pub || r.draft; await store.set("rec/" + r.id, trim(r)); }
   // Reports from several people: hidden first, looked at next.
   async function hold(id) { const r = await store.get("rec/" + id); if (!r || !r.pub || r.status !== "live") return false; await takeDown(r, "reports"); r.status = "held"; r.draft = r.draft || r.pub; await store.set("rec/" + r.id, r); await enqueue(r); return true; }
   async function publish(r, by) { const t = today();
@@ -196,15 +205,19 @@ export function makeCore({ store, env = {}, clock = () => new Date(), known = {}
         if (r.kind === "claim") await store.set("pub/claim/" + r.id, { ...p, kind: "claimed", id: r.target, claim: r.id }); else await store.set("pub/" + r.id, { ...p, id: r.id });
         await forgetImages(old.filter(i => i && !imgs(r.pub).includes(i)));
       }
-      const first = r.status !== "live"; r.status = "live"; r.done = clock().toISOString(); if (by === "trusted") r.auto = 1; delete r.note; delete r.why; if (r.appeal) r.appeal.no = t; await store.set("rec/" + r.id, r); await store.del("queue/" + r.id); if (safe) { if (first) await safe.note(r, "ok"); if (by === "trusted") await safe.log("published without waiting (trusted)", r.id, r.title, "site"); } if (safe) await safe.say(r, "l", "", [safe.T(r.lang).lA, `${env.SITE || ""}/b/${r.kind === "claim" ? r.target : r.kind === "reply" ? r.target : r.id}`]); await notify("approved", r); return { ok: true };
+      const first = r.status !== "live"; r.status = "live"; r.done = clock().toISOString(); if (by === "trusted") r.auto = 1; delete r.note; delete r.why; if (r.appeal) r.appeal.no = t; await store.set("rec/" + r.id, r); await store.del("queue/" + r.id); if (safe) { if (first && by !== "back") await safe.note(r, "ok"); if (by === "trusted") await safe.log("published without waiting (trusted)", r.id, r.title, "site"); } if (safe && by !== "back") await safe.say(r, "l", "", [safe.T(r.lang).lA, `${env.SITE || ""}/b/${r.kind === "claim" ? r.target : r.kind === "reply" ? r.target : r.id}`]); await notify("approved", r); return { ok: true };
   }
   // A suspended person: everything he published leaves with him. His private links still open, so he can ask for a second look.
-  async function downAll(mark, note) { let n = 0; for (const r of await all("rec/")) if (r.priv && r.priv.owner_email && await safe.person(r.priv.owner_email) === mark && r.status !== "removed" && r.kind !== "correction") { if (note) r.note = str({ note }, "note", 500); await takeDown(r, "suspended"); n++; } return n; }
+  async function downAll(mark, note) { let n = 0; for (const r of await all("rec/")) if (r.priv && r.priv.owner_email && await safe.person(r.priv.owner_email) === mark && r.status !== "removed" && r.kind !== "correction") { if (note) r.note = str({ note }, "note", 500); r.by4 = r.status; await takeDown(r, "suspended"); await safe.phones(r, true); n++; } return n; }
+  // The end of a suspension brings back what was public before it; what was waiting waits again.
+  async function upAll(mark) { let n = 0; for (const r of await all("rec/")) if (r.why === "suspended" && r.priv && await safe.person(r.priv.owner_email) === mark) { await safe.phones(r, false); const live = r.by4 === "live"; delete r.by4; if (live) { await publish(r, "back"); n++; } else { delete r.why; delete r.note; r.draft = r.draft || r.pub; delete r.pub; r.status = "pending"; await store.set("rec/" + r.id, trim(r)); await enqueue(r); } } return n; }
+  // What trusted people published alone in the last 30 days, so that it is still seen by a person.
+  const autos = async () => (await all("rec/")).filter(r => r.auto && r.status === "live" && r.done > new Date(+clock() - 30 * 864e5).toISOString()).sort((a, b) => a.done < b.done ? 1 : -1).slice(0, 40).map(r => ({ id: r.id, page: r.kind === "reply" ? r.target : r.id, title: r.title, kind: r.kind, on: r.done.slice(0, 10) }));
   const badges = async () => (await all("pub/")).filter(p => p.how && ["claimed", "biz"].includes(p.kind) || p.kind === "claimed").map(p => ({ id: p.claim || p.id, page: p.id, name: p.name || (known[p.id] || [])[0], how: p.how, ver: p.ver })).sort((a, b) => ((a.ver || {}).until || "9").localeCompare((b.ver || {}).until || "9"));
   // Every hour: confirmation links that could not leave, and what is kept too long.
   async function tick() { let sent = 0, gone = 0; const d = n => new Date(+clock() - n * 864e5).toISOString().slice(0, 10); for (const k of await store.list("rec/")) { const r = await store.get(k); if (!r) continue; const on = (r.done || r.created || "").slice(0, 10);
       if (r.status === "unverified" && on < d(7) || ["rejected", "removed"].includes(r.status) && on < d(90) && !(r.appeal && !r.appeal.no)) { await erase(r); gone++; continue; }
       if (safe && safe.ready && r.late && r.status === "unverified" && sent < 20) { const t = rnd(18); r.vt = sha(t); if (await verifyLink(r, t)) { delete r.late; await store.set(k, r); sent++; } }
       if (r.who && (r.whoOn || "") < d(30)) { delete r.who; delete r.whoOn; await store.set(k, r); } } return { sent, gone }; }
-  return { guard, verify, appeal, hold, tick, mayShow, act, badges, downAll, submit, mine, edit, image, remove, live, hit, desk, stats, all, today };
+  return { guard, verify, appeal, hold, tick, mayShow, act, badges, downAll, upAll, autos, submit, mine, edit, image, remove, live, hit, desk, stats, all, today };
 }

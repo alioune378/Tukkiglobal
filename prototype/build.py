@@ -202,6 +202,7 @@ if V2 and not V2_PREVIEW and not FIXTURE:   # what the server needs to answer a 
              "listed": [[x["id"], x["name"], x["city"], x["country"], x.get("cat", ""), x.get("address", ""), (x["desc"].get("en") or x["desc"].get("fr") or "") if isinstance(x["desc"], dict) else ""] for x in lst if x["kind"] == "biz"]}
     (lib / "pages.json").write_text(json.dumps(pages, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     (lib / "shell.json").write_text(json.dumps({"html": html}, ensure_ascii=False) + "\n", encoding="utf-8")
+    import hashlib as _h; (lib / "build.json").write_text(json.dumps({"index": _h.sha256(html.encode()).hexdigest()}) + "\n", encoding="utf-8")   # the hourly watch compares the live front page with this
     (lib / "routes.mjs").write_text("// Copied by prototype/build.py from prototype/src/v2/routes.js. Do not edit here.\n" + (SRC / "routes.js").read_text(encoding="utf-8") + "export { toPath, fromPath, pageName, rtSlug, isRoute, RT_PLACE };\n", encoding="utf-8")
     # One switch for search engines: content/site.json. Closed = every file and every page says noindex.
     (out.parent / "_headers").write_text("# Written by prototype/build.py from content/site.json\n" + ("" if site["open_to_search"] else "/*\n  X-Robots-Tag: noindex, nofollow\n"), encoding="utf-8")

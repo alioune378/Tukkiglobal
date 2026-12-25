@@ -2,6 +2,15 @@
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
 
+## 25 December 2026: second layer of protection
+- Screening in eight languages, plus frauds without obvious words, regulated professions, borrowed business names, linked accounts.
+- Moderators with their own sign-in and few rights. The first administrator set-up needs a second word (`MAN_SETUP_CODE`).
+- Organised reports count as one voice. Repeated ownership requests are limited and remembered. Pictures are opened and checked.
+- Risk order at the Desk, one tap for posts of known people, trust lost after one removal, new contact details of a trusted person wait.
+- Switch for each part of the site. A suspension can be undone.
+- Hourly watch with cost estimate and automatic brake. Weekly rehearsal of the way back, return from a kept file, undo.
+- Tests before every publication (`prototype/tests/gate.mjs`).
+
 ## 2026-12-25 — Trust, safety and security
 
 - **Sign-in at the Desk:** passphrase, then a 6-digit code (TOTP). Session in an HttpOnly, Secure, SameSite=Strict cookie, 2 idle hours, 12 at most. Six wrong tries: 15 minutes. Eight recovery codes. A new `MAN_ADMIN_KEY` ends every session and starts a new phone set-up. Private downloads ask for a new code. The `x-desk-key` header is gone.

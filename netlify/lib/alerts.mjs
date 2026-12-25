@@ -17,12 +17,12 @@ const twin = a => JSON.stringify([a.cats, a.place.country, norm(a.place.city || 
 const sig = (...v) => sha(v.map(x => x || "").join("|")).slice(0, 4), hid = id => sha(id).slice(0, 10);
 
 export function makeAlerts({ store, core, intel, biz, places, env = {}, site = "", clock = () => new Date(), send = async () => ({ ok: false }) }) {
-  const today = () => clock().toISOString().slice(0, 10), days = d => (Date.parse(today()) - Date.parse(d)) / 864e5, meter = makeMeter({ store, clock }), ready = mailReady(env), CAP = { day: +env.MAIL_DAY || 95, month: +env.MAIL_MONTH || 2900 }, RESERVE = Math.min(15, Math.floor(CAP.day / 5));
+  const today = () => clock().toISOString().slice(0, 10), days = d => (Date.parse(today()) - Date.parse(d)) / 864e5, meter = makeMeter({ store, clock }), ready = mailReady(env), CAP = { day: +env.MAIL_DAY || 95, month: +env.MAIL_MONTH || 2900 }, RESERVE = Math.min(30, Math.floor(CAP.day / 3));
   const all = async p => { const k = await store.list(p), o = []; for (let i = 0; i < k.length; i += 50) o.push(...await Promise.all(k.slice(i, i + 50).map(x => store.get(x)))); return o.filter(Boolean); };
   const mailOf = v => { v = S(v, 160); need(/^[^@\s"]+@[^@\s"]+\.[a-z]{2,}$/i.test(v), "owner_email"); return v; }, mask = e => e.replace(/^(.)[^@]*/, "$1•••");
   const quota = async keep => { const u = await meter.read("mail"); return Math.max(0, Math.min(CAP.day - u.dn, CAP.month - u.n) - keep); };
   // Every message passes here: counted before it leaves, so the free allowance can never be exceeded.
-  async function post(m, keep = 0) { if (!ready || await quota(keep) < 1) return { ok: false, full: ready }; await meter.start("mail"); const r = await send(m).catch(e => ({ ok: false, err: e.message })); await meter.end("mail", r.ok ? "" : r.err || "refused"); return r; }
+  async function post(m, keep = 0) { if (!ready || ((await store.get("sfcfg") || {}).stop || []).includes("mail") || await quota(keep) < 1) return { ok: false, full: ready }; await meter.start("mail"); const r = await send(m).catch(e => ({ ok: false, err: e.message })); await meter.end("mail", r.ok ? "" : r.err || "refused"); return r; }
 
   async function placeOf(p) {
     p = p || {}; const country = S(p.country, 2).toUpperCase(), adm = !!p.adm || (!p.city && !!p.region), city = S(p.city || p.region, 60); need(/^[A-Z]{2}$/.test(country), "country"); if (!city) return { country, city: "" };

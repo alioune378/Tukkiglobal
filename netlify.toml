@@ -1,7 +1,11 @@
-# The site is the static build in prototype/dist (python3 prototype/build.py). Netlify only installs and bundles the server functions.
+# The site is the static build in prototype/dist (python3 prototype/build.py). Before each publication Netlify runs the security checks and the server tests:
+# one failure and the site online stays as it is.
 [build]
   publish = "prototype/dist"
-  command = ""
+  command = "node prototype/tests/gate.mjs"
+
+[build.environment]
+  NODE_VERSION = "22"
 
 [functions]
   directory = "netlify/functions"
