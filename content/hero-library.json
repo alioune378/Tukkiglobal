@@ -1,0 +1,366 @@
+{
+ "about": "Pictures of the homepage hero. AI-generated illustrations supplied by the founder on 24 Dec 2026: no real members, businesses or places. To add one: put <id>-1600.webp and <id>-960.webp (about 2.5:1) in prototype/assets/photos/hero, add a row here, run build.py. focus_x: 0 = left, 1 = right, the part kept on computers. countries: shown only there (flags, landmarks, typical streets); empty = everywhere. seasons: spring, summer, autumn, winter; empty = all year.",
+ "openers": [
+  "connection-opportunity",
+  "business-entrepreneurship",
+  "family-everyday-life",
+  "employment-careers"
+ ],
+ "source": "AI-generated",
+ "images": [
+  {
+   "id": "01-01-generations-sharing-knowledge",
+   "theme": "connection-opportunity",
+   "alt_en": "Four adults of different generations share ideas around a laptop in a community workspace.",
+   "focus_x": 0.15,
+   "countries": [],
+   "seasons": []
+  },
+  {
+   "id": "01-02-mentoring-and-networking",
+   "theme": "connection-opportunity",
+   "alt_en": "Three adults discuss an opportunity together in a bright neighborhood meeting space.",
+   "focus_x": 0.5,
+   "countries": [],
+   "seasons": []
+  },
+  {
+   "id": "01-03-neighborhood-introduction",
+   "theme": "connection-opportunity",
+   "alt_en": "Three people make an introduction at an outdoor neighborhood café.",
+   "focus_x": 0.3,
+   "countries": [
+    "FR"
+   ],
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ]
+  },
+  {
+   "id": "01-04-public-library-advice",
+   "theme": "connection-opportunity",
+   "alt_en": "An older mentor helps two younger adults in a public library.",
+   "focus_x": 0.5,
+   "countries": [
+    "CA"
+   ],
+   "seasons": []
+  },
+  {
+   "id": "01-05-community-collaboration",
+   "theme": "connection-opportunity",
+   "alt_en": "Three adults collaborate around a table in a shared workspace.",
+   "focus_x": 0.45,
+   "countries": [],
+   "seasons": []
+  },
+  {
+   "id": "02-01-job-interview",
+   "theme": "employment-careers",
+   "alt_en": "A job seeker and employer discuss a résumé across a desk.",
+   "focus_x": 0.6,
+   "countries": [],
+   "seasons": []
+  },
+  {
+   "id": "02-02-skilled-trades",
+   "theme": "employment-careers",
+   "alt_en": "An experienced automotive technician guides an apprentice in a workshop.",
+   "focus_x": 0.5,
+   "countries": [
+    "CA"
+   ],
+   "seasons": []
+  },
+  {
+   "id": "02-03-language-training",
+   "theme": "employment-careers",
+   "alt_en": "Adults practice a language together in a welcoming classroom.",
+   "focus_x": 0.35,
+   "countries": [
+    "IT"
+   ],
+   "seasons": []
+  },
+  {
+   "id": "02-04-warehouse-employment",
+   "theme": "employment-careers",
+   "alt_en": "A warehouse supervisor trains a colleague on an inventory scanner.",
+   "focus_x": 0.4,
+   "countries": [],
+   "seasons": []
+  },
+  {
+   "id": "02-05-professional-career",
+   "theme": "employment-careers",
+   "alt_en": "Two engineering professionals review an architectural model and plans.",
+   "focus_x": 0.6,
+   "countries": [],
+   "seasons": []
+  },
+  {
+   "id": "03-01-grocery-entrepreneur",
+   "theme": "business-entrepreneurship",
+   "alt_en": "A grocery store owner and customer discuss an opportunity in a neighborhood shop.",
+   "focus_x": 0.35,
+   "countries": [],
+   "seasons": []
+  },
+  {
+   "id": "03-02-salon-owner",
+   "theme": "business-entrepreneurship",
+   "alt_en": "A hair stylist consults with a customer in a salon.",
+   "focus_x": 0.7,
+   "countries": [
+    "FR",
+    "BE",
+    "CH"
+   ],
+   "seasons": []
+  },
+  {
+   "id": "03-03-food-business",
+   "theme": "business-entrepreneurship",
+   "alt_en": "A takeaway restaurant owner greets a customer collecting food.",
+   "focus_x": 0.5,
+   "countries": [],
+   "seasons": []
+  },
+  {
+   "id": "03-04-tailor-boutique",
+   "theme": "business-entrepreneurship",
+   "alt_en": "A tailor and customer discuss fabrics in a neighborhood clothing shop.",
+   "focus_x": 0.5,
+   "countries": [
+    "PT"
+   ],
+   "seasons": []
+  },
+  {
+   "id": "03-05-small-business-planning",
+   "theme": "business-entrepreneurship",
+   "alt_en": "Two small-business owners review their plans together.",
+   "focus_x": 0.4,
+   "countries": [],
+   "seasons": []
+  },
+  {
+   "id": "04-01-arrival",
+   "theme": "new-beginnings",
+   "alt_en": "A friend welcomes a newcomer with luggage outside an apartment.",
+   "focus_x": 0.5,
+   "countries": [
+    "FR",
+    "BE",
+    "CH",
+    "LU",
+    "ES",
+    "PT",
+    "IT",
+    "DE",
+    "AT",
+    "NL"
+   ],
+   "seasons": []
+  },
+  {
+   "id": "04-02-student-arrival",
+   "theme": "new-beginnings",
+   "alt_en": "Two students discuss directions outside a university campus.",
+   "focus_x": 0.55,
+   "countries": [
+    "CA"
+   ],
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ]
+  },
+  {
+   "id": "04-03-settlement-assistance",
+   "theme": "new-beginnings",
+   "alt_en": "A newcomer receives advice at a community resource desk.",
+   "focus_x": 0.5,
+   "countries": [],
+   "seasons": []
+  },
+  {
+   "id": "04-04-transport-orientation",
+   "theme": "new-beginnings",
+   "alt_en": "Two friends consult a phone at a city transit stop.",
+   "focus_x": 0.5,
+   "countries": [
+    "FR",
+    "BE",
+    "CH",
+    "LU",
+    "ES",
+    "PT",
+    "IT",
+    "DE",
+    "AT",
+    "NL"
+   ],
+   "seasons": []
+  },
+  {
+   "id": "04-05-new-home",
+   "theme": "new-beginnings",
+   "alt_en": "A couple receives a warm welcome while unpacking in their new apartment.",
+   "focus_x": 0.6,
+   "countries": [],
+   "seasons": []
+  },
+  {
+   "id": "05-01-family-neighborhood",
+   "theme": "family-everyday-life",
+   "alt_en": "A family walks together in a city neighborhood.",
+   "focus_x": 0.35,
+   "countries": [
+    "CA"
+   ],
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ]
+  },
+  {
+   "id": "05-02-school-enrollment",
+   "theme": "family-everyday-life",
+   "alt_en": "Parents and a child meet a teacher in a school classroom.",
+   "focus_x": 0.25,
+   "countries": [],
+   "seasons": []
+  },
+  {
+   "id": "05-03-childcare",
+   "theme": "family-everyday-life",
+   "alt_en": "Parents talk with a childcare provider in a daycare room.",
+   "focus_x": 0.5,
+   "countries": [],
+   "seasons": []
+  },
+  {
+   "id": "05-04-family-shopping",
+   "theme": "family-everyday-life",
+   "alt_en": "A family chooses produce at an outdoor market.",
+   "focus_x": 0.5,
+   "countries": [
+    "FR",
+    "BE",
+    "CH",
+    "LU",
+    "ES",
+    "PT",
+    "IT",
+    "DE",
+    "AT",
+    "NL"
+   ],
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ]
+  },
+  {
+   "id": "05-05-housing",
+   "theme": "family-everyday-life",
+   "alt_en": "A couple tours a rental apartment with a housing advisor.",
+   "focus_x": 0.35,
+   "countries": [
+    "GB",
+    "IE"
+   ],
+   "seasons": []
+  },
+  {
+   "id": "06-01-medical-consultation",
+   "theme": "health-professional-services",
+   "alt_en": "A physician consults with a patient at a clinic.",
+   "focus_x": 0.55,
+   "countries": [],
+   "seasons": []
+  },
+  {
+   "id": "06-02-dental-care",
+   "theme": "health-professional-services",
+   "alt_en": "A dental professional meets a father and daughter.",
+   "focus_x": 0.3,
+   "countries": [],
+   "seasons": []
+  },
+  {
+   "id": "06-03-legal-guidance",
+   "theme": "health-professional-services",
+   "alt_en": "An attorney discusses paperwork with a couple.",
+   "focus_x": 0.55,
+   "countries": [],
+   "seasons": []
+  },
+  {
+   "id": "06-04-financial-advice",
+   "theme": "health-professional-services",
+   "alt_en": "An accountant reviews documents with a business owner.",
+   "focus_x": 0.5,
+   "countries": [],
+   "seasons": []
+  },
+  {
+   "id": "06-05-community-pharmacy",
+   "theme": "health-professional-services",
+   "alt_en": "A pharmacist answers a customer’s question.",
+   "focus_x": 0.55,
+   "countries": [],
+   "seasons": []
+  },
+  {
+   "id": "07-01-neighborhood-gathering",
+   "theme": "community-belonging",
+   "alt_en": "Neighbors exchange ideas at a community association meeting.",
+   "focus_x": 0.5,
+   "countries": [],
+   "seasons": []
+  },
+  {
+   "id": "07-02-faith-community",
+   "theme": "community-belonging",
+   "alt_en": "People welcome a newcomer outside a mosque community center.",
+   "focus_x": 0.5,
+   "countries": [],
+   "seasons": []
+  },
+  {
+   "id": "07-03-church-community",
+   "theme": "community-belonging",
+   "alt_en": "A family is welcomed by community members outside a church.",
+   "focus_x": 0.35,
+   "countries": [],
+   "seasons": []
+  },
+  {
+   "id": "07-04-community-volunteering",
+   "theme": "community-belonging",
+   "alt_en": "Community volunteers prepare and distribute supplies.",
+   "focus_x": 0.35,
+   "countries": [],
+   "seasons": []
+  },
+  {
+   "id": "07-05-cross-generational-friends",
+   "theme": "community-belonging",
+   "alt_en": "People of different generations chat in a public park.",
+   "focus_x": 0.6,
+   "countries": [],
+   "seasons": [
+    "spring",
+    "summer",
+    "autumn"
+   ]
+  }
+ ]
+}

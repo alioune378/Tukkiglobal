@@ -14,3 +14,9 @@
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Homepage pictures keep their name for good: browsers may keep them a month (a changed picture gets a new id).
+[[headers]]
+  for = "/photos/hero/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"

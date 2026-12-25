@@ -2,6 +2,15 @@
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
 
+## 2026-12-24 — Homepage pictures that change; local and nationwide separated
+
+- Hero: seven pictures a week, one per theme (connection, employment, business, new beginnings, family, health and professional services, belonging), crossfade every 8.5 s, another opening picture each day. Chosen in the page from the date: no service, no schedule, no cost. Slogan, gold line, search and layout never move.
+- Library: `content/hero-library.json` + `prototype/assets/photos/hero` (35 pictures, two sizes). Add a picture = two files and one row; the build checks both. `countries` limits pictures with a flag, a landmark or a typical street to those countries; `seasons` keeps summer trees out of winter. Every theme always has a neutral picture.
+- Weight: one picture at first, the next only when needed. Pause button; reduced motion or data saving = one still picture; hidden tab = no change.
+- The pictures are AI-generated illustrations supplied by the founder. The footer says so in eight languages. Real photographs can replace them one by one.
+- Home and "Today": what belongs to the visitor's town and what applies to the whole country are two sections; every item without a town says "Nationwide". Nothing local = the page says it.
+- Tests: `prototype/tests/test_hero.py`.
+
 ## 2026-12-24 — New design (approved by the founder)
 
 - Look: deep forest green #0B3D2C, warm gold #C9A227, off-white #F8F5F0, sage #E8F0EB, charcoal #1A1A1A, terracotta #C45C26 (large dates only; #9A4318 for small text). Outfit for titles, Instrument Sans for text (both SIL OFL, self-hosted). No rounded boxes, no shadows. Text on gold is always charcoal.
