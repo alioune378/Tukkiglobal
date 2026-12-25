@@ -2,6 +2,14 @@
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
 
+## 25 December 2026, evening: embassies and consulates
+
+- New page `/en/embassies/us/<city>` and `/ca/<city>` in eight languages: the African embassies and consulates in the United States and Canada, one tap to call, write, open the website or find the way. In the menu, Explore, the search box and My Space ("Your embassy").
+- Sources, read by the server (`netlify/lib/missions.mjs`, inside the `check` function): US State Department for the US, Government of Québec protocol directory for Ottawa and Québec. Every page again after 7 days. An unreadable page changes nothing, an office unread for 60 days disappears, names of diplomats are never kept.
+- Washington street addresses come from the Congressional Directory of October 2022, only where the phone is still the same, and the page says so.
+- Not covered: consulates in the other Canadian provinces (link to the federal list) and other countries.
+- Tests: `test_missions.mjs` (24, part of the gate), `test_embassies.py` (21).
+
 ## 25 December 2026: notifications, listing checks, cost warnings
 - Browser notifications in My Alerts: asked only by a tap, by city, country and subject, at once, daily or weekly, silent from 21:00 to 8:00, four a day at most, stopped in one tap. Encrypted for one browser, sent through the browser makers' free services. Works without email.
 - The founder can receive urgent warnings on his own device.

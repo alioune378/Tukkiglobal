@@ -140,7 +140,7 @@ export const WAITING = [
   { cat: "education", need: "partner", name: "University scholarship offices", url: "", why: "Most publish pages, not feeds. Invite them to post their own calls, free, through the site." },
   { cat: "events", cc: ["CA"], city: "Toronto", need: "build", name: "City of Toronto festivals and events", url: "https://open.toronto.ca/dataset/festivals-events/", why: "Open licence, but one file of about 267 MB: too heavy for the current functions." },
   { cat: "contracts", need: "permission", name: "African Development Bank (tenders, vacancies)", url: "https://www.afdb.org/en/rss-feeds", why: "Public feeds exist; reuse terms must be confirmed in writing first." },
-  { cat: "admin", need: "partner", name: "African embassies and consulates", url: "", why: "No official open feeds found. They can publish free community notices through the site." },
+  { cat: "admin", need: "partner", name: "African embassies and consulates", url: "", why: "Their contacts come from the lists of the US State Department and the Government of Québec. No open feed of their notices was found. They can publish free community notices through the site." },
   { cat: "immigration", need: "permission", name: "Immigration Canada, full summaries", url: "https://www.canada.ca/en/transparency/terms.html", why: "Written permission needed for commercial republishing. Headlines and links work today." },
   { cat: "contracts", need: "build", name: "African Union", url: "https://au.int", why: "The public feed mixes old and new items, so it is not reliable enough." }
 ];
