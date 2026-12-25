@@ -89,6 +89,7 @@ function infoFor(r, p){
     .map(x => ({x, s: ws.filter(w => hay(x).includes(w)).length + (r.lang ? (r.lang[1].test(norm(x.langs || "")) ? 3 : cat === "jobs" ? -9 : 0) : 0)})).filter(o => o.s >= (cat ? 0 : Math.max(2, ws.length))).sort((a, b) => b.s - a.s || infoRank(a.x, b.x)).map(o => o.x);
 }
 function answerLine(r, p, found, off, here = null){
+  if (bzWait && !found.length && !off.length) return `<p class="ans" role="status">${esc(t("loading"))}</p>`;
   if (here !== null && infoState !== "wait") return `<p class="ans">${esc(fmt(t(here ? "ansH" : "ansH0"), {a: here, m: found.length - here, c: p.city}))}</p>`;
   const w = p.country ? fmt(t("ansW"), {p: placeName(p)}) : "", s = infoState === "off" && !off.length ? (found.length ? t("ansA") + " " : "") + t("ansOff") : infoState === "wait" && !found.length ? t("updWait") : t(found.length && off.length ? "ansF" : found.length ? "ansA" : off.length ? "ansB" : "ansN");
   return `<p class="ans">${esc(fmt(s, {a: found.length, b: off.length, w}).replace(/\b1 results/, "1 result"))}</p>${r.kind && r.kind[0] === "immigration" ? `<p class="muted">${esc(t("adviceI"))}</p>` : r.kind && r.kind[0] === "grant" ? `<p class="muted">${esc(t("adviceG"))}</p>` : ""}`;

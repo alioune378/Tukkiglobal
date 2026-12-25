@@ -873,4 +873,4 @@ document.addEventListener("submit", e => {
     window.scrollTo(0, 0);
   }
 });
-if (T[lang]) render(); else setLang(new URLSearchParams(location.search).get("lang") || lang);
+{ const l = new URLSearchParams(location.search).get("lang"); if (L10N[l] && l !== lang) setLang(l); else if (T[lang]) render(); else setLang(lang); }
