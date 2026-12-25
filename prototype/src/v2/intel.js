@@ -22,7 +22,7 @@ Object.assign(T.fr, {
 const ICATS = ["jobs", "education", "grants", "newcomer", "events", "contracts", "immigration", "admin"], CATIC = {jobs:"pro", education:"study", newcomer:"community", events:"bell", immigration:"immigration", grants:"money", contracts:"business", admin:"all"};
 let INFO = [], INFOSRC = {}, infoState = LIVE ? "wait" : "ready", eng = null;
 const inL = c => c === "fr" || c === "en" ? t(c === "fr" ? "inFr" : "inEn") : langName(c), it = x => x.t[lang] || x.t.en || x.t.fr, itLang = x => x.t[lang] ? lang : x.t.en ? "en" : "fr";
-if (LIVE) api("intel").then(d => { MAIL = !!d.mail; INFO = d.items || []; INFOSRC = d.sources || {}; infoState = "ready"; if (/^#(alerts|updates|info|search|today|desk|opportunities|me)/.test(location.hash)) render(); else quietRender(); }).catch(() => { infoState = "off"; if (/^#(alerts|updates|info|search|today)/.test(location.hash)) render(); });
+if (LIVE) api("intel").then(d => { MAIL = !!d.mail; INFO = d.items || []; INFOSRC = d.sources || {}; infoState = "ready"; if (/^#(alerts|updates|info|search|today|desk|opportunities|me)/.test(here())) render(); else quietRender(); }).catch(() => { infoState = "off"; if (/^$|^#(home|alerts|updates|info|search|today|opportunities)/.test(here())) render(); });
 const infoHere = (x, p) => !p || !p.country || (x.country === p.country && (!x.city || !p.city || norm(x.city) === norm(p.city) || (norm(x.city) === "montreal" && norm(p.city) === "laval")));
 const infoRank = (a, b) => (a.cat === "events" && b.cat === "events" ? a.date.localeCompare(b.date) : 0) || String(b.pub || b.first || "").localeCompare(String(a.pub || a.first || ""));
 const infoIn = (p, cat) => INFO.filter(x => (!cat || x.cat === cat) && infoHere(x, p)).sort(infoRank);

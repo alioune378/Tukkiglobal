@@ -10,7 +10,7 @@ const alPanel = () => `<section class="sec" id="alp"><div class="panel"><div><h3
 let alKey = store.get("adunyaa.v2.alerts", null), alD = null, alF = null, alMsg = "", alBad = false;
 const alKeep = k => { alKey = k; alD = null; store.set("adunyaa.v2.alerts", k); };
 const alNew = cats => ({id: "", cats: cats || [], km: 25, scope: ["national"], kw: cats && cats.includes("jobs") ? jf.q : "", freq: "daily", f: cats && cats.includes("jobs") ? {industry: jf.ind, jobtype: jf.type, experience: jf.exp, langs: jf.lang, pay_min: jf.min, pay_per: jf.min ? jf.per : ""} : {}, email: "", ok: false, lang});
-const alHere = () => location.hash.startsWith("#alerts");
+const alHere = () => here().startsWith("#alerts");
 const alLoad = () => { const k = alKey; return api("alerts/get", {...k, lang}).then(d => { if (alKey !== k) return; alD = d; alD.at = lang; if (alHere()) render(); }).catch(e => { if (e.status === 404 && alKey === k) { alBad = true; alKeep(null); } else alD = {err: 1, at: lang, alerts: []}; if (alHere()) render(); }); };
 const alErr = e => t(e.status === 429 || e.code === "tooMany" ? "al_eT" : e.code === "cats" ? "al_eC" : e.code === "country" ? "al_eP" : e.code === "owner_email" || e.code === "consent" ? "al_eM" : "al_e");
 const alKm = (k, c) => k ? kmTxt(k, c) : t("al_km0");
@@ -36,8 +36,8 @@ const alHead = (h, p) => `<section class="hero"><h1 class="big">${esc(h)}</h1>${
 function vAlerts(a){
   const [w, x, y] = a.split("/");
   if (w === "c") return `<div class="wrap">${alHead(t("al_cH"))}<div class="btns"><button class="btn solid" type="button" data-alc="${esc(x)}|${esc(y)}">${esc(t("al_cB"))}</button></div><div class="err" id="al-err" role="alert"></div></div>`;
-  if (w === "k") { alKeep({id: x, key: y}); history.replaceState(null, "", "#alerts"); return vAlerts(""); }
-  if (w === "new" || w === "edit") { const k = a; if (!alF || alF.k !== k) { const e = w === "edit" && alD && alD.alerts.find(z => z.id === x); if (w === "edit" && !e) { history.replaceState(null, "", "#alerts"); return vAlerts(""); }
+  if (w === "k") { alKeep({id: x, key: y}); setAddr("#alerts"); return vAlerts(""); }
+  if (w === "new" || w === "edit") { const k = a; if (!alF || alF.k !== k) { const e = w === "edit" && alD && alD.alerts.find(z => z.id === x); if (w === "edit" && !e) { setAddr("#alerts"); return vAlerts(""); }
       if (e) { alF = {...e, f: e.f || {}, kw: e.kw || "", k}; browsePlace(e.place.country, e.place.city || (e.place.region ? "~" + norm(e.place.region) : "")); if (!e.place.city && e.place.region) place = {...place, city: "", region: e.place.region, adm: true}; } else { const c = x === "all" ? AL_CATS : (x || "").split(",").filter(z => AL_CATS.includes(z)); alF = {...alNew(c), k, freq: AL_FR.includes(y) ? y : "daily"}; } }
     return `<div class="wrap">${alHead(t("al_h"), t("al_p"))}${alForm()}</div>`; }
   alF = null; const note = (alMsg ? `<div class="empty" role="status"><b>${esc(alMsg)}</b></div>` : "") + (alBad ? `<p class="risk" role="status">${esc(t("al_gone"))}</p>` : "");
@@ -49,7 +49,7 @@ function vAlerts(a){
 // what is on the form survives a change of city, language or page part
 const alRead = fm => { const g = n => fm[n] ? fm[n].value : "", all = n => [...fm.querySelectorAll(`[name=${n}]:checked`)].map(i => i.value); Object.assign(alF, {cats: all("cats"), scope: all("scope"), freq: all("freq")[0] || "daily", kw: g("kw").trim(), f: Object.fromEntries(["industry","jobtype","experience","langs","pay_min","pay_per"].map(k => [k, g(k).trim()]))}); if (fm.km) alF.km = +fm.km.value; if (fm.email) Object.assign(alF, {email: g("email").trim(), ok: fm.ok.checked, lang: g("lang") || lang}); return alF; };
 const alBody = f => ({id: f.id || undefined, cats: f.cats, scope: f.scope, freq: f.freq, kw: f.kw, km: f.km, off: f.off, f: f.cats.includes("jobs") ? f.f : {}, place: {country: place.country, city: place.adm ? "" : place.city, region: place.adm ? place.region : ""}});
-addEventListener("hashchange", () => { if (!alHere() || location.hash.startsWith("#alerts/new")) { alMsg = ""; alBad = false; } });
+onRoute.push(() => { if (!alHere() || here().startsWith("#alerts/new")) { alMsg = ""; alBad = false; } });
 document.addEventListener("input", e => { const fm = e.target.closest("form[data-alform]"); if (!fm || !alF) return; alRead(fm); $("al-err").textContent = ""; $("al-ho").hidden = !alF.cats.includes("housing"); $("al-jf").hidden = !alF.cats.includes("jobs"); });
 document.addEventListener("change", e => { if (e.target.dataset.alla !== undefined && alKey) api("alerts/save", {...alKey, lang: e.target.value}).then(alLoad).catch(x => { $("al-err").textContent = alErr(x); }); });
 document.addEventListener("submit", async e => {
@@ -63,6 +63,6 @@ document.addEventListener("click", async e => {
   if (D.ale) { alF = null; go("#alerts/edit/" + D.ale); return; }
   if (D.alsee !== undefined) { const f = alRead(b.closest("form")), n = $("al-n"); if (!f.cats.length || !place.country) { n.textContent = t(f.cats.length ? "al_eP" : "al_eC"); return; } n.textContent = t("updWait"); try { const r = await api("alerts/preview", {alert: alBody(f)}); n.textContent = r.n ? fmt(t("al_n"), {n: r.n}) + " (" + Object.entries(r.cats).filter(c => c[1]).map(([c, k]) => alCat(c) + " " + k).join(", ") + ")" : t("al_n0"); } catch (x) { n.textContent = alErr(x); } return; }
   if (D.ald && !D.sure) { D.sure = "1"; b.textContent = t("al_sure"); return; } b.disabled = true; alMsg = ""; alBad = false;
-  try { if (D.alc) { const [id, code] = D.alc.split("|"), r = await api("alerts/confirm", {id, code}); alKeep({id: r.id, key: r.key}); alMsg = t("al_cOk"); history.replaceState(null, "", "#alerts"); render(); return; }
+  try { if (D.alc) { const [id, code] = D.alc.split("|"), r = await api("alerts/confirm", {id, code}); alKeep({id: r.id, key: r.key}); alMsg = t("al_cOk"); setAddr("#alerts"); render(); return; }
     if (D.alp) { const a = alD.alerts.find(z => z.id === D.alp); await api("alerts/save", {...alKey, alert: {...a, off: !a.off}}); }
     if (D.ald) { await api("alerts/drop", {...alKey, aid: D.ald === "*" ? undefined : D.ald}); if (D.ald === "*" || alD.alerts.length < 2) { alKeep(null); render(); return; } } alLoad(); } catch (x) { fail(x); } });

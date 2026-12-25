@@ -1,7 +1,10 @@
-import { getStore } from "@netlify/blobs"; import { PROVIDERS } from "./ext.mjs";
+import { getStore } from "@netlify/blobs"; import { PROVIDERS } from "./ext.mjs"; import { marked } from "./backup.mjs";
 // One record per key; strong reads, so an approval or a removal is effective at once.
-export function blobStore() {
-  const s = getStore({ name: "my-african-network", consistency: "strong" });
+export const blobStore = () => marked(open("my-african-network"));
+// A second, separate store: only backup.mjs writes there.
+export const copyStore = () => open("my-african-network-copies");
+function open(name) {
+  const s = getStore({ name, consistency: "strong" });
   return {
     get: k => s.get(k, { type: "json" }), set: (k, v) => s.setJSON(k, v), del: k => s.delete(k),
     list: async p => (await s.list({ prefix: p })).blobs.map(b => b.key),

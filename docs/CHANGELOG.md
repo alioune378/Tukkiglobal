@@ -2,6 +2,18 @@
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
 
+## 2026-12-25 — Real addresses, terms and community rules, safety copies
+
+- **Addresses.** Every public page has its own: `/en/jobs/us/columbus`, `/fr/guides/settle-paris`, `/de/businesses/grocery/gb/london`. Language, page, category and city are all in it, so a shared link opens exactly as shared. One table, `prototype/src/v2/routes.js`, serves the page and the server (the build copies it to `netlify/lib/routes.mjs`). Inside the application pages are still written `#find/grocery`; `address.js` turns them into addresses. Every earlier `#` link and `/b/<id>` still works.
+- **Never in an address sent to a server:** private keys (manage, alert links), search words, the Desk, forms. Those pages stay behind `#`.
+- **Answered as real pages** by `netlify/functions/page.mjs` (`netlify/lib/page.mjs`): title, description, first content, canonical, eight languages (two for guides), structured data, 404 for what does not exist. Kept an hour near visitors, so most visits start no function.
+- **Still closed to search engines.** One switch: `content/site.json`, `open_to_search`. Opening it removes `noindex`, starts `/sitemap.xml`, and keeps empty lists and unconfirmed discovered businesses out of search results.
+- **Terms of use and community rules**, twelve points each, eight languages (`legal.js`, date in `LAW_DATE`), in the footer of every page and before the send button of every form. Not reviewed by a lawyer.
+- **Safety copies** (`netlify/lib/backup.mjs`, daily 03:41 UTC): posts, private records, alerts, pictures, Desk decisions and translations go to a second store, 14 days, read back and compared after writing. At the Desk: copy now, download, bring back what is missing. A restore never overwrites and never revives what was deleted on purpose. The copies are in the same Netlify account: download one now and then.
+- Privacy page: two additions (city in the address, safety copies).
+- Fixed on the way: a reply or claim link opened directly now shows its form; the jobs page no longer waits for ever when the official feed is down.
+- Tests: `test_address.py` (191), `test_open.mjs`, `test_backup.mjs`.
+
 ## 2026-12-25 — My Alerts
 
 - One feature replaces the job-alert form, the weekly-email form and their two Netlify forms. Earlier subscriptions are carried over by the hourly job (`adopt`). "Follow this search" stays on the device as before.

@@ -43,7 +43,7 @@ try:
         m.evaluate("([a, b]) => setPlace(a, b)", [co, city]); 
         for h in ("#home", "#today"):
             m.goto(U + "?z" + h); m.wait_for_timeout(500)
-            z = m.evaluate("""() => [...document.querySelectorAll('#view .sec')].filter(s => s.querySelector('a[href^="#info/"]')).map(s => [s.querySelector('h2') ? s.querySelector('h2').textContent : '', [...s.querySelectorAll('.card.info a[href^="#info/"]')].map(a => { const x = INFO.find(i => i.id === a.getAttribute('href').slice(6)); return [x.id, x.city || '', a.closest('.card').textContent.includes(x.city || 'Nationwide')]; })])""")
+            z = m.evaluate("""() => [...document.querySelectorAll('#view .sec')].filter(s => s.querySelector('a[data-h^="#info/"]')).map(s => [s.querySelector('h2') ? s.querySelector('h2').textContent : '', [...s.querySelectorAll('.card.info a[data-h^="#info/"]')].map(a => { const x = INFO.find(i => i.id === a.dataset.h.slice(6)); return [x.id, x.city || '', a.closest('.card').textContent.includes(x.city || 'Nationwide')]; })])""")
             wrong = [(t, i) for t, l in z for i in l if (" in " + city in t and not i[1]) or ("Nationwide" in t and i[1]) or not i[2]]
             check(f"{city} {h}: nothing national under the town's name, national items say so", not wrong and (city != "Saint Ann" or "Nothing local to Saint Ann" in m.inner_text("#view") and any("Nationwide" in t for t, _ in z)), [wrong, z])
     check("no script error", not errs, errs); b.close()

@@ -4,7 +4,7 @@ const J = (o, status = 200, h = {}) => new Response(JSON.stringify(o), { status,
 const e = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const page = (title, body, status = 200, lang = "en") => new Response(`<!doctype html><html lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${e(title)}</title><body style="font:18px/1.5 system-ui;max-width:34em;margin:12vh auto;padding:0 20px;color:#0B3D2C"><h1 style="font-size:26px">My African Network</h1>${body}</body></html>`, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
 
-export async function handle(req, core, { store, geo, intel, biz, places, later, alerts, ip } = {}) {
+export async function handle(req, core, { store, geo, intel, biz, places, later, alerts, copies, ip } = {}) {
   const url = new URL(req.url), path = url.pathname.replace(/^\/api\//, "");
   try {
     if (req.method === "GET") {
@@ -28,7 +28,7 @@ export async function handle(req, core, { store, geo, intel, biz, places, later,
     const origin = req.headers.get("origin"); if (origin && new URL(origin).host !== url.host) return J({ error: "origin" }, 403);
     const raw = await req.text(); if (raw.length > 1300000) return J({ error: "size" }, 413);
     let b; try { b = JSON.parse(raw); } catch { return J({ error: "json" }, 400); } if (!b || typeof b !== "object") return J({ error: "json" }, 400);
-    if (path === "desk") { const k = req.headers.get("x-desk-key"); if (["engine", "sync", "pause", "hide", "allow", "limit"].includes(b.action)) { core.guard(k); return J(await intel.desk(b)); } if (/^(biz|sg)/.test(b.action || "")) { core.guard(k); return J(await biz.desk(b)); } return J(await core.desk(k, b)); }
+    if (path === "desk") { const k = req.headers.get("x-desk-key"); if (["engine", "sync", "pause", "hide", "allow", "limit"].includes(b.action)) { core.guard(k); return J(await intel.desk(b)); } if (/^cop(y|ies)/.test(b.action || "")) { core.guard(k); return J(await copies.desk(b)); } if (/^(biz|sg)/.test(b.action || "")) { core.guard(k); return J(await biz.desk(b)); } return J(await core.desk(k, b)); }
     const fn = { submit: core.submit, mine: core.mine, edit: core.edit, image: core.image, remove: core.remove, hit: core.hit, ask: b => intel.ask(b), suggest: b => biz.suggest(b), explore: b => biz.explore(b), lookup: b => biz.lookup(b), ...(alerts ? { "alerts/new": b => alerts.create(b, ip), "alerts/confirm": alerts.confirm, "alerts/get": alerts.get, "alerts/save": alerts.save, "alerts/drop": alerts.drop, "alerts/link": alerts.link, "alerts/preview": alerts.preview } : {}) }[path];
     return fn ? J(await fn(b)) : J({ error: "notFound" }, 404);
   } catch (err) { if (err.status) return J({ error: err.message }, err.status); console.error(err); return J({ error: "server" }, 500); }
@@ -40,6 +40,6 @@ export async function share(req, core, { store, known, site, biz }) {
   const x = await store.get("pub/" + id), y = known[id] || x ? null : biz && await biz.byId(id), k = known[id] || (y && [y.name, y.city, ""]); if (!x && !k) return Response.redirect(url.origin + "/", 302);
   const [name, city, desc] = x ? [x.name, x.city, Object.values(x.desc || {})[0]] : k;
   if (url.searchParams.get("s") === "qr") await core.hit({ id, t: "qr" }).catch(() => {});
-  const to = "/#biz/" + id, d = [desc, city].filter(Boolean).join(" · ").slice(0, 180);
+  const to = "/business/" + id, d = [desc, city].filter(Boolean).join(" · ").slice(0, 180);
   return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${e(name)} · My African Network</title><meta property="og:title" content="${e(name)}"><meta property="og:description" content="${e(d)}"><meta property="og:site_name" content="My African Network"><meta property="og:type" content="website"><meta property="og:image" content="${url.origin}${x && x.logo ? "/api/img/" + x.logo : "/social-card.png"}"><meta http-equiv="refresh" content="0;url=${to}"></head><body style="font:18px system-ui;padding:15vh 20px;text-align:center"><a href="${to}">${e(name)}</a></body></html>`, { headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex", "cache-control": "no-store" } });
 }

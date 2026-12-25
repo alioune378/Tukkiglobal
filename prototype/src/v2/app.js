@@ -609,7 +609,7 @@ function vGuide(slug){
   if (!a) return `<div class="wrap"><p>${esc(t("loadErr"))}</p></div>`;
   const full = BODY[slug];
   if (!full) {
-    fetch(`content/${slug}.json`).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { BODY[slug] = d; if (location.hash === "#guide/" + slug) render(); })
+    fetch(`content/${slug}.json`).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { BODY[slug] = d; if (here() === "#guide/" + slug) render(); })
       .catch(() => { const l = document.querySelector(".art .loading"); if (l) l.textContent = t("loadErr"); });
   }
   const x = full ? full.t[lang] || full.t.en : null;
@@ -725,7 +725,7 @@ function vSubmit(kind, claimed, param){
   const closed = LIVE && !PILOT.includes(kind);
   return `<div class="wrap"><section class="hero"><div class="kick">${claimed ? `<a href="#biz/${esc(claimed.id)}">← ${esc(claimed.name)}</a>` : `<a href="#submit">← ${esc(t("addT"))}</a>`}</div><h1 class="big">${esc(t("k_" + kind))}</h1><p class="lede">${esc(["correction", "claim", "opportunity", "request", "alert", "reply", "offer", "notice", "digest"].includes(kind) ? tm("kp_" + kind) : kind === "job" ? t("kp_job") : t("addP"))}</p>${kind === "job" ? `<p class="muted">${esc(t("jobNote"))}</p>` : LIVE && ["business", "organization", "event"].includes(kind) ? `<p class="muted">${esc(t("pilotNote"))}</p>` : ""}</section>
   ${closed ? `<div class="empty" role="note"><b>${esc(t("closedT"))}</b><p>${esc(t("closedP"))}</p><div class="btns">${submitBtn("job", t("postJob"), true)}${submitBtn("business", t("listBiz"))}${submitBtn("event", t("addEvent"))}</div></div>` : ""}
-  <form class="sub"${closed ? " hidden" : ""} name="${LIVE ? "partner-" + kind : kind}" data-submit="${kind}" novalidate><input type="hidden" name="form-name" value="partner-${kind}"><input type="hidden" name="lang" value="${lang}"><p hidden><label>Leave empty <input name="bot-field"></label></p>${body}<p class="muted" style="font-size:13.5px">* ${esc(t("required"))}</p><div class="btns"><button class="btn solid" type="submit"${closed ? " disabled" : ""}>${esc(closed ? t("closedT") : kind === "correction" ? t("send") : kind === "claim" ? t("claimSend") : kind === "reply" ? t("send") : t("submit"))}</button></div><div id="form-err" class="err" role="alert"></div></form></div>`;
+  <form class="sub"${closed ? " hidden" : ""} name="${LIVE ? "partner-" + kind : kind}" data-submit="${kind}" novalidate><input type="hidden" name="form-name" value="partner-${kind}"><input type="hidden" name="lang" value="${lang}"><p hidden><label>Leave empty <input name="bot-field"></label></p>${body}<p class="muted" style="font-size:13.5px">* ${esc(t("required"))}</p>${kind === "correction" ? "" : agreeLine()}<div class="btns"><button class="btn solid" type="submit"${closed ? " disabled" : ""}>${esc(closed ? t("closedT") : kind === "correction" ? t("send") : kind === "claim" ? t("claimSend") : kind === "reply" ? t("send") : t("submit"))}</button></div><div id="form-err" class="err" role="alert"></div></form></div>`;
 }
 
 function vJourneys(){
@@ -758,33 +758,33 @@ function render(flash){
   if (place.country) bzLoad(place.country);
   document.documentElement.lang = lang; document.documentElement.dir = L10N[lang].dir;
   // addresses from the previous site keep working
-  const old = location.hash;
-  if (old.startsWith("#place/")) { setPlace(old.slice(7, 9).toUpperCase(), ""); history.replaceState(null, "", "#explore"); }
-  else if (old === "#contribute-page" || old === "#contribute") history.replaceState(null, "", "#submit");
-  else if (["#article", "#guides", "#stories", "#businesses", "#destinations", "#resources", "#how", "#credits"].includes(old)) history.replaceState(null, "", old === "#businesses" ? "#find" : old === "#destinations" ? "#explore" : old === "#stories" ? "#play" : "#home");
-  if (old === "#submit/alert" || old === "#submit/digest") history.replaceState(null, "", old === "#submit/alert" ? "#alerts/new/jobs" : "#alerts/new/all/weekly");
-  if (!location.hash.startsWith("#manage/")) dash = null;
-  if (LIVE && (old === "#journeys" || old.startsWith("#listing/"))) history.replaceState(null, "", "#home");
-  const h = decodeURIComponent(location.hash.slice(1) || "home"), [r, a] = [h.split("/")[0], h.split("/").slice(1).join("/")];
+  const old = here();
+  if (old.startsWith("#place/")) { setPlace(old.slice(7, 9).toUpperCase(), ""); setAddr("#explore"); }
+  else if (old === "#contribute-page" || old === "#contribute") setAddr("#submit");
+  else if (["#article", "#guides", "#stories", "#businesses", "#destinations", "#resources", "#how", "#credits"].includes(old)) setAddr(old === "#businesses" ? "#find" : old === "#destinations" ? "#explore" : old === "#stories" ? "#play" : "#home");
+  if (old === "#submit/alert" || old === "#submit/digest") setAddr(old === "#submit/alert" ? "#alerts/new/jobs" : "#alerts/new/all/weekly");
+  if (!here().startsWith("#manage/")) dash = null;
+  if (LIVE && (old === "#journeys" || old.startsWith("#listing/"))) setAddr("#home");
+  const h = decodeURIComponent(here().slice(1) || "home"), [r, a] = [h.split("/")[0], h.split("/").slice(1).join("/")];
   const views = {home: vHome, alerts: () => vAlerts(a), need: () => vNeed(a), explore: vExplore, find: () => vFind(a), listing: () => vListing(a), opportunities: () => vOpps(a), community: () => vCommunity(a),
-    suggest: () => vSuggest(a), data: vData, play: vPlay, search: () => vSearch(a), guide: () => vGuide(a), biz: () => vBiz(a), me: () => vMe(flash), submit: () => { const [k, ...x] = a.split("/"); return vSubmit(k, null, x.join("/")); }, reply: () => vSubmit("reply", null, a), claim: () => vClaim(a), journeys: vJourneys, ask: () => vAsk(a), offers: vOffers, weekly: vWeekly, founding: vFounding, privacy: vPrivacy, manage: () => vManage(a), desk: vDesk, updates: () => vUpdates(a), today: vToday, info: () => vInfo(a), sign: () => vSign(a)};
+    suggest: () => vSuggest(a), data: vData, play: vPlay, search: () => vSearch(a), guide: () => vGuide(a), biz: () => vBiz(a), me: () => vMe(flash), submit: () => { const [k, ...x] = a.split("/"); return vSubmit(k, null, x.join("/")); }, reply: () => vSubmit("reply", null, a), claim: () => vClaim(a), journeys: vJourneys, ask: () => vAsk(a), offers: vOffers, weekly: vWeekly, founding: vFounding, privacy: vPrivacy, terms: () => vLaw("terms"), rules: () => vLaw("rules"), manage: () => vManage(a), desk: vDesk, updates: () => vUpdates(a), today: vToday, info: () => vInfo(a), sign: () => vSign(a)};
   { const h2 = langNote() + browseBar() + (views[r] || vHome)(); $("view").innerHTML = isRtl(lang) ? h2.replace(/[→←]/g, c => c === "→" ? "←" : "→") : h2; }
   const on = document.querySelector(".chips [aria-pressed=true]"); if (on) on.parentElement.scrollLeft = Math.max(0, on.offsetLeft - on.parentElement.offsetLeft - 24);
-  const nav = r === "opportunities" && a === "employment" || r === "submit" && a === "job" || r === "biz" && (LISTINGS.find(x => x.id === a) || {}).kind === "job" ? "jobs" : {need: "home", find: "find", listing: "find", biz: "find", claim: "find", need: "explore", guide: "explore", play: "explore", search: "explore", reply: "community", ask: "community", weekly: "community", offers: "explore", founding: "home", privacy: "home", manage: "me", alerts: "me", desk: "me", sign: "explore", updates: "explore", today: "home", info: "explore", submit: {job: "opportunities", opportunity: "opportunities", request: "community", event: "community", organization: "community", notice: "community", offer: "explore", business: "explore"}[a.split("/")[0]] || "me", journeys: "home"}[r] || r;
+  const nav = r === "opportunities" && a === "employment" || r === "submit" && a === "job" || r === "biz" && (LISTINGS.find(x => x.id === a) || {}).kind === "job" ? "jobs" : {need: "home", find: "find", listing: "find", biz: "find", claim: "find", need: "explore", guide: "explore", play: "explore", search: "explore", reply: "community", ask: "community", weekly: "community", offers: "explore", founding: "home", privacy: "home", terms: "home", rules: "home", manage: "me", alerts: "me", desk: "me", sign: "explore", updates: "explore", today: "home", info: "explore", submit: {job: "opportunities", opportunity: "opportunities", request: "community", event: "community", organization: "community", notice: "community", offer: "explore", business: "explore"}[a.split("/")[0]] || "me", journeys: "home"}[r] || r;
   document.querySelectorAll("[data-nav]").forEach(x => { if (x.dataset.nav === nav || nav === "find" && x.dataset.nav === "explore" && x.closest(".tabs")) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); });
   document.querySelectorAll("[data-t]").forEach(x => { x.textContent = t(x.dataset.t); });
   { const o = $("lang-more"); o.setAttribute("aria-label", t("langT") + ": " + L10N[lang].n); o.querySelector("span").innerHTML = `<i>${esc(L10N[lang].n)}</i><i>${lang.toUpperCase()}</i>`; }
   $("place-label").textContent = place.country ? place.city || nameOf(place.country) : t("choosePlace");
   if (!LIVE) $("illus-toggle").textContent = illusOn ? t("illusOn") : t("illusOff");
   document.querySelector('meta[name="description"]').content = t("metaDesc");
-  $("foot").innerHTML = `<p class="slo">${esc(t("tagline"))}</p><p><b>My African Network</b></p><p>${esc(t("foot1"))} ${esc(t("footBeta"))}</p><div class="fl"><a href="#submit/business">${esc(t("f_add"))}</a><a href="#suggest">${esc(t("sgH"))}</a><a href="#submit/job">${esc(t("f_job"))}</a><a href="#submit/offer">${esc(t("addOffer"))}</a><a href="#today">${esc(t("todT"))}</a><a href="#updates">${esc(t("updT"))}</a><a href="#founding">${esc(t("foundT"))}</a><a href="#weekly">${esc(t("weekH"))}</a><a href="#alerts">${esc(t("al_h"))}</a><a href="#submit/correction">${esc(t("f_fix"))}</a><a href="#privacy">${esc(t("privacyL"))}</a><a href="#me">${esc(t("navMe"))}</a></div><p>${esc(t("labels"))} ${esc(t("aiNote"))}</p><p><a href="https://dalaltechnologies.com" target="_blank" rel="noopener">${esc(t("madeBy"))}</a></p>`;
-  document.title = (r === "guide" && ARTICLES.find(x => x.slug === a) ? tt(ARTICLES.find(x => x.slug === a)).title + " · " : r === "biz" && LISTINGS.find(x => x.id === a) ? LISTINGS.find(x => x.id === a).name + " · " : "") + (LIVE ? "My African Network — " + t("tagline") : "My African Network V2 — preview");
+  $("foot").innerHTML = `<p class="slo">${esc(t("tagline"))}</p><p><b>My African Network</b></p><p>${esc(t("foot1"))} ${esc(t("footBeta"))}</p><div class="fl"><a href="#submit/business">${esc(t("f_add"))}</a><a href="#suggest">${esc(t("sgH"))}</a><a href="#submit/job">${esc(t("f_job"))}</a><a href="#submit/offer">${esc(t("addOffer"))}</a><a href="#today">${esc(t("todT"))}</a><a href="#updates">${esc(t("updT"))}</a><a href="#founding">${esc(t("foundT"))}</a><a href="#weekly">${esc(t("weekH"))}</a><a href="#alerts">${esc(t("al_h"))}</a><a href="#submit/correction">${esc(t("f_fix"))}</a><a href="#terms">${esc(t("termsT"))}</a><a href="#rules">${esc(t("rulesT"))}</a><a href="#privacy">${esc(t("privacyL"))}</a><a href="#me">${esc(t("navMe"))}</a></div><p>${esc(t("labels"))} ${esc(t("aiNote"))}</p><p><a href="https://dalaltechnologies.com" target="_blank" rel="noopener">${esc(t("madeBy"))}</a></p>`;
+  { const art = r === "guide" && ARTICLES.find(x => x.slug === a), z = r === "biz" && LISTINGS.find(x => x.id === a), o = r === "info" && INFO.find(x => x.id === a), n = pageName("#" + h, new Proxy({}, {get: (_, k) => (T[lang] || {})[k] || T.en[k]}), place.country ? place.city || place.region || nameOf(place.country) : "", art ? tt(art).title : z ? z.name : o ? it(o).title : ""); document.title = (n ? n + " · " : "") + (LIVE ? "My African Network" + (n ? "" : " — " + t("tagline")) : "My African Network V2 — preview"); }
+  syncAddr(); if (onRoute.real) onRoute.real();
   const sel = $("f-category"); if (sel) sel.addEventListener("change", () => { $("reg-note").hidden = !REGULATED.has(sel.value); });
 }
-addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
 
 // --- events ---------------------------------------------------------------------------------
-const go = h => { if (location.hash === h) render(); else location.hash = h; };
+const go = h => { if (here() === h) return render(); setAddr(h, true); if (PATHS) { routed(); render(); scrollTo(0, 0); } };
 const placeRec = (country, city) => { const g = city && GEOP[city[0] === "~" ? country + "|" + city : pk(country, city)]; return !country ? {country: "", city: ""} : g ? {...g, city: g.adm ? "" : city} : {country, city: city || ""}; };
 function setPlace(country, city){ place = placeRec(country, city); pref = {...place}; store.set("adunyaa.v2.place", place); }
 const browsePlace = (country, city) => { place = placeRec(country, city); };
@@ -805,14 +805,14 @@ document.addEventListener("click", e => {
   if (el.dataset.place !== undefined) { const [c, ci2] = el.dataset.place.split("|"), inD = $("dlg").open; if (inD) $("dlg").close(); if (inD && pickMode === "browse" && pref.country) browsePlace(c, ci2); else setPlace(c, ci2); render(); return; }
   if (el.dataset.go) { go(el.dataset.go); return; }
   if (el.dataset.setplace !== undefined) { const [c, ci] = el.dataset.setplace.split("|"); if (c) browsePlace(c, ci); return; }
-  if (el.dataset.save) { const [kind, id] = el.dataset.save.split(":"); saved = isSaved(kind, id) ? saved.filter(s => !(s.kind === kind && s.id === id)) : saved.concat({kind, id, ...(kind === "info" ? (x => x ? {title: it(x).title, url: it(x).url || x.url} : {})(INFO.find(i => i.id === id)) : {})}); store.set("adunyaa.v2.saved", saved); const on = isSaved(kind, id); if (location.hash === "#me") render(); else { el.setAttribute("aria-pressed", on); if (!el.classList.contains("sv")) el.textContent = on ? "✓ " + t("saved") : t("save"); } return; }
+  if (el.dataset.save) { const [kind, id] = el.dataset.save.split(":"); saved = isSaved(kind, id) ? saved.filter(s => !(s.kind === kind && s.id === id)) : saved.concat({kind, id, ...(kind === "info" ? (x => x ? {title: it(x).title, url: it(x).url || x.url} : {})(INFO.find(i => i.id === id)) : {})}); store.set("adunyaa.v2.saved", saved); const on = isSaved(kind, id); if (here() === "#me") render(); else { el.setAttribute("aria-pressed", on); if (!el.classList.contains("sv")) el.textContent = on ? "✓ " + t("saved") : t("save"); } return; }
   if (el.dataset.preset) { e.preventDefault(); const [o, d, c, s, h] = el.dataset.preset.split("|");
     if (d) { me = {origin: o, dest: d, city: c, situation: s, interests: []}; store.set("adunyaa.v2.me", me); setPlace(d, c); }
     go(h); return; }
   if (el.dataset.clearPlace !== undefined) { setPlace("", ""); render(); return; }
   if (el.dataset.forget !== undefined) { me = {origin: "", dest: "", city: "", situation: "", interests: []}; store.set("adunyaa.v2.me", me); render(); return; }
   if (el.dataset.more !== undefined) { const ul = el.closest("ul"), h = [...ul.querySelectorAll("li[hidden]")]; h.slice(0, 60).forEach(li => { li.hidden = false; }); if (h.length > 60) el.textContent = fmt(t("moreN"), {n: h.length - 60}); else el.closest("li").remove(); h[0] && h[0].querySelector("a").focus({preventScroll: true}); return; }
-  if (el.dataset.share !== undefined) { const bz = /^#biz\/([a-z0-9-]+)/.exec(location.hash), u = LIVE && bz ? bizUrl(bz[1]) : location.href; if (bz) track(bz[1], "share"); if (navigator.share) navigator.share({url: u, title: document.title}).catch(() => {}); else navigator.clipboard && navigator.clipboard.writeText(u).then(() => { el.textContent = t("copied"); }); return; }
+  if (el.dataset.share !== undefined) { const bz = /^#biz\/([a-z0-9-]+)/.exec(here()), u = LIVE && bz ? bizUrl(bz[1]) : location.href; if (bz) track(bz[1], "share"); if (navigator.share) navigator.share({url: u, title: document.title}).catch(() => {}); else navigator.clipboard && navigator.clipboard.writeText(u).then(() => { el.textContent = t("copied"); }); return; }
   if (el.dataset.close !== undefined) { $("dlg").close(); return; }
   if (el.dataset.inquiry) { dialog(`<h2>${esc(t("inqT"))}</h2><p class="muted">${esc(t("inqP"))}</p><form data-inq><div class="f"><label for="i-n">${esc(t("inqName"))} *</label><input id="i-n" type="text" required></div><div class="f"><label for="i-e">${esc(t("inqEmail"))} *</label><input id="i-e" type="email" required></div><div class="f"><label for="i-m">${esc(t("inqMsg"))} *</label><textarea id="i-m" required maxlength="1000"></textarea></div><div class="btns"><button class="btn solid" type="submit">${esc(t("send"))}</button><button class="btn" type="button" data-close>${esc(t("cancel"))}</button></div></form>`); return; }
   if (el.dataset.report) { dialog(`<h2>${esc(t("repT"))}</h2><p class="muted">${esc(t("repP"))}</p><form data-rep><fieldset class="f"><legend>${esc(t("repWhy"))}</legend>${[1,2,3,4].map(i => `<label class="chk"><input type="radio" name="why" value="${i}" required> <span>${esc(t("rep" + i))}</span></label>`).join("")}</fieldset><div class="btns"><button class="btn solid" type="submit">${esc(t("send"))}</button><button class="btn" type="button" data-close>${esc(t("cancel"))}</button></div></form>`); return; }
@@ -859,4 +859,4 @@ document.addEventListener("submit", e => {
     window.scrollTo(0, 0);
   }
 });
-{ const l = new URLSearchParams(location.search).get("lang"); if (L10N[l] && l !== lang) setLang(l); else if (T[lang]) render(); else setLang(lang); }
+{ const q = new URLSearchParams(location.search).get("lang"), f = PATHS && fromPath(location.pathname, URL_LANGS); lang = f && f.lang || (L10N[q] ? q : lang); readAddr(history.state); if (T[lang]) render(); else setLang(lang); }

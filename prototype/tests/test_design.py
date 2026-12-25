@@ -16,13 +16,13 @@ try:
     seen = set()
     for k in ("new", "work", "biz", "fam"):
         m.goto(U + "?a#home"); m.wait_for_timeout(300); m.click(f"[data-jr={k}]"); m.wait_for_timeout(100); seen.add(m.inner_text(".path"))
-        l = m.eval_on_selector_all(".path a", "a => a.map(x => x.getAttribute('href'))"); bad = []
+        l = m.eval_on_selector_all(".path a", "a => a.map(x => x.dataset.h)"); bad = []
         for h in l:
             m.goto(U + "?a" + h); m.wait_for_timeout(250)
             if m.locator(".hd").count() or len(m.inner_text("#view")) < 120: bad.append(h)
         check(f"journey '{k}': five steps, each opens a real page", len(l) == 5 and not bad, bad)
     m.goto(U + "?a#home"); m.wait_for_timeout(300); check("four different journeys, the last one is remembered", len(seen) == 4 and m.get_attribute("[data-jr=fam]", "aria-pressed") == "true")
-    m.click("#menu-b"); n = m.locator(".menu a").count(); m.click(".menu a[href='#me']"); m.wait_for_timeout(200); check("menu opens, then opens a page and closes", n == 13 and "#me" in m.url and not m.evaluate("document.getElementById('dlg').open"), m.url)
+    m.click("#menu-b"); n = m.locator(".menu a").count(); m.click(".menu a[data-h='#me']"); m.wait_for_timeout(200); check("menu opens, then opens a page and closes", n == 13 and "#me" in m.url and not m.evaluate("document.getElementById('dlg').open"), m.url)
     for l in ("en", "fr", "es", "pt", "it", "de", "nl", "ar"):
         bad = []; m.evaluate(f"setLang('{l}', true)")
         for w in (320, 360, 390, 768, 900, 1024, 1101, 1280, 1321, 1440, 1501):
