@@ -63,7 +63,7 @@ export function makeCore({ store, env = {}, clock = () => new Date(), known = {}
   const enqueue = r => store.set("queue/" + r.id, { on: clock().toISOString() });
 
   async function submit(b) {
-    const kind = str(b, "kind", 20), d = b.fields || {}, lang = d.lang === "fr" ? "fr" : "en";
+    const kind = str(b, "kind", 20), d = b.fields || {}, lang = /^[a-z]{2}$/.test(d.lang || "") ? d.lang : "en";
     if (d["bot-field"]) return { ok: true };
     const key = rnd(18), r = { kind, lang, key: sha(key), created: clock().toISOString(), status: "pending", priv: {} };
     if (kind === "alert" || kind === "digest") {

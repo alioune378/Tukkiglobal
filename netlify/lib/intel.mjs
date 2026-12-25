@@ -56,7 +56,7 @@ export function makeIntel({ store, env = {}, clock = () => new Date(), fetch: f 
     const r = await Promise.all(due.map(id => runSource(id, by))); await prune(); await store.set("synclock", 0); const sum = k => r.reduce((n, x) => n + (x[k] || 0), 0), one = { at: clock().toISOString(), by, ran: due.length, failed: r.filter(x => !x.ok).length, read: sum("read"), off: sum("off"), bad: sum("bad"), exp: sum("exp"), dup: sum("dup"), n: sum("n"), added: sum("added"), gone: sum("gone"), ms: Date.now() - t0 };
     await store.set("syncruns", [one, ...(await store.get("syncruns") || [])].slice(0, 80)); return one;
   }
-  async function prune() { const lim = new Date(clock() - 180 * 864e5).toISOString().slice(0, 10); for (const k of await store.list("dq/")) if (k.split("/")[1] < lim) await store.del(k); await ext.prune(); }
+  async function prune() { const lim = new Date(clock() - 180 * 864e5).toISOString().slice(0, 10); for (const p of ["dq/", "dl/"]) for (const k of await store.list(p)) if (k.split("/")[1] < lim) await store.del(k); await ext.prune(); }
   async function items() {
     const c = await cfg(), t = today(), out = [];
     for (const [s, d, tr] of await Promise.all(SOURCES.map(async s => [s, await store.get("intel/" + s.id), await store.get("tr/" + s.id)]))) {
@@ -90,13 +90,15 @@ export function makeIntel({ store, env = {}, clock = () => new Date(), fetch: f 
 
   // What people look for, without who: need, city, found or not. No free text beyond a few cleaned words, deleted after 180 days.
   async function ask(b) {
+    if (b.want) { if (/^[a-z]{2}$/.test(b.want)) await store.set(`dl/${today()}/${b.want}/${Math.random().toString(36).slice(2, 10)}`, 1); return { ok: true }; }   // a vote for the next language
     const k = norm(b.k).replace(/[^a-z ]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 40), c = norm(b.c).replace(/[^a-z ]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 40) || "-"; if (!k || /\d|@/.test(String(b.k))) return { ok: true };
-    await store.set(`dq/${today()}/${b.n > 0 ? 1 : 0}/${c}/${k}/${b.w ? "w" : "n"}/${Math.random().toString(36).slice(2, 10)}`, 1); return { ok: true }; }
+    await store.set(`dq/${today()}/${b.n > 0 ? 1 : 0}/${c}/${k}/${b.w ? "w" : "n"}/${Math.random().toString(36).slice(2, 10)}${/^[a-z]{2}$/.test(b.l || "") ? "~" + b.l : ""}`, 1); return { ok: true }; }
   const needOf = q => /\bjobs$/.test(q) ? "jobs" : ({ grant: "grants", immigration: "immigration", newcomer: "newcomer", event: "events", scholarship: "education", contract: "contracts", worship: "org", student: "org", cultural: "org", charity: "org" })[q.split(" ").pop()] || "biz";
   async function demand() {
-    const from = new Date(clock() - 30 * 864e5).toISOString().slice(0, 10), m = {}, cells = {}; let total = 0;
-    for (const k of await store.list("dq/")) { const [, day, found, c, q, w] = k.split("/"); if (day < from) continue; total++; { const g = ((cells[c] = cells[c] || {})[needOf(q)] = cells[c][needOf(q)] || [0, 0]); g[0]++; if (found === "0") g[1]++; } const o = m[q + "|" + c] = m[q + "|" + c] || { q, c, w, n: 0, miss: 0 }; o.n++; if (found === "0") o.miss++; }
-    const l = Object.values(m).filter(x => x.w === "n" || x.n >= 3), by = f => [...l].sort((a, b) => b[f] - a[f]).filter(x => x[f]).slice(0, 15).map(({ w, ...x }) => x); return { total, top: by("n"), unmet: by("miss"), cells }; }
+    const from = new Date(clock() - 30 * 864e5).toISOString().slice(0, 10), m = {}, cells = {}, langs = {}, want = {}; let total = 0, ok = 0;
+    for (const k of await store.list("dl/")) { const l = k.split("/")[2]; want[l] = (want[l] || 0) + 1; }
+    for (const k of await store.list("dq/")) { const [, day, found, c, q, w, z = ""] = k.split("/"); if (day < from) continue; total++; if (found === "1") ok++; { const l = z.split("~")[1]; if (l) langs[l] = (langs[l] || 0) + 1; } { const g = ((cells[c] = cells[c] || {})[needOf(q)] = cells[c][needOf(q)] || [0, 0]); g[0]++; if (found === "0") g[1]++; } const o = m[q + "|" + c] = m[q + "|" + c] || { q, c, w, n: 0, miss: 0 }; o.n++; if (found === "0") o.miss++; }
+    const l = Object.values(m).filter(x => x.w === "n" || x.n >= 3), by = f => [...l].sort((a, b) => b[f] - a[f]).filter(x => x[f]).slice(0, 15).map(({ w, ...x }) => x); return { total, ok, langs, want, top: by("n"), unmet: by("miss"), cells }; }
   async function desk(b) {
     if (b.action === "engine") { const c = await cfg(), it = await items(); return { sources: await Promise.all(SOURCES.map(async s => ({ id: s.id, name: s.name, site: s.site, cats: s.cats, country: s.country, method: s.method, every: s.every, terms: s.terms, paused: c.paused.includes(s.id), n: it.filter(x => x.src === s.id).length, ...(l => ({ log: l.slice(0, 5), lastOk: (l.find(x => x.ok) || {}).at }))(await store.get("synclog/" + s.id) || []) }))), runs: (await store.get("syncruns") || []).filter(r => r.ran).slice(0, 12), held: await held(), archived: (await Promise.all(SOURCES.map(s => store.get("arch/" + s.id)))).flatMap(x => x || []).sort((a, b) => b.on.localeCompare(a.on)).slice(0, 40), waiting: WAITING, demand: await demand(), items: it.sort((a, b2) => b2.first.localeCompare(a.first)).slice(0, 60).map(x => ({ id: x.id, src: x.src, title: (x.t.en || x.t.fr).title })), hidden: c.hidden.length, providers: await ext.report(), use: Object.fromEntries(await Promise.all(SOURCES.map(async s => [s.id, (await meter.read(s.id)).n]))), ai: { on: canTranslate, cap: capAi(c), ...(await store.get("aiuse") || {}) } }; }
     if (b.action === "sync") return b.id ? runSource(b.id, "desk") : runDue(true, "desk");

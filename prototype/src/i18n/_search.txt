@@ -1,0 +1,69 @@
+# Words people search with, by language. First column: the word the search engine understands. "_" joins words of one expression.
+african | it africano africana africani africane | es africano africana africanos africanas | pt africano africana africanos africanas | de afrikanisch afrikanische afrikanischer afrikanisches afrikanischen | nl afrikaans afrikaanse | ar افريقي افريقية افارقة افريقيا
+restaurant | it ristorante ristoranti trattoria | es restaurante restaurantes | pt restaurante restaurantes | de gaststatte gaststaette | nl eethuis eetcafe | ar مطعم مطاعم
+grocery | it alimentari spesa supermercato generi_alimentari negozio_di_alimentari | es tienda_de_alimentos comestibles supermercado abarrotes tienda_de_alimentacion | pt mercearia mercearias supermercado mercado | de lebensmittel lebensmittelladen supermarkt markt | nl levensmiddelen supermarkt winkel toko | ar بقالة سوبرماركت متجر_اغذية سوق
+hairdresser braiding | it treccine trecce parrucchiere parrucchiera parrucchieri acconciature | es trenzas peluqueria peluquero peluquera trenzadora | pt trancas cabeleireiro cabeleireira trancista tranca | de friseur friseurin zopfe flechten flechtfrisuren haarsalon | nl kapper kapsalon vlechten vlechtster | ar ضفائر حلاقة كوافير تضفير صالون_شعر
+barber | it barbiere barbieri | es barbero barberia | pt barbeiro barbearia | de barbier herrenfriseur | nl barbier herenkapper | ar حلاق
+shipping | it spedizioni spedire spedizione corriere pacchi | es envios enviar paqueteria encomiendas flete | pt envios encomendas remessas frete | de versand paketversand verschicken fracht | nl verzending verzenden pakketten vracht | ar شحن ارسال_طرود طرود
+money_transfer | it trasferimento_denaro inviare_denaro inviare_soldi rimesse | es envio_de_dinero enviar_dinero transferencia_de_dinero remesas | pt transferencia_de_dinheiro enviar_dinheiro remessa_de_dinheiro | de geldtransfer geld_senden geld_uberweisen | nl geld_overmaken geld_sturen | ar تحويل_اموال تحويل_الاموال ارسال_اموال حوالة
+lawyer | it avvocato avvocati | es abogado abogada abogados | pt advogado advogada advogados | de anwalt anwaltin rechtsanwalt | nl advocaat advocaten | ar محام محامي محامون
+immigration | it immigrazione | es inmigracion extranjeria | pt imigracao | de einwanderung einwanderungsrecht migrationsrecht auslanderrecht | nl immigratie vreemdelingenrecht | ar هجرة
+visa | it visto visti permesso_di_soggiorno | es visado visados permiso_de_residencia | pt visto vistos autorizacao_de_residencia | de visum aufenthaltstitel aufenthaltserlaubnis | nl visum verblijfsvergunning | ar تاشيرة اقامة
+accountant | it commercialista contabile | es contador contable asesor_fiscal gestoria | pt contabilista contador | de steuerberater buchhalter | nl boekhouder belastingadviseur | ar محاسب
+translation | it traduzione traduttore interprete | es traduccion traductor | pt traducao tradutor | de ubersetzung ubersetzer dolmetscher | nl vertaling vertaler tolk | ar ترجمة مترجم
+doctor | it medico medici dottore | es medico medicos doctora | pt medico medicos | de arzt arztin arzte hausarzt | nl arts huisarts dokter | ar طبيب اطباء
+pharmacy | it farmacia farmacie | es farmacia farmacias | pt farmacia farmacias | de apotheke | nl apotheek | ar صيدلية
+jobs | it lavoro lavori offerte_di_lavoro impiego | es empleo empleos trabajo trabajos | pt emprego empregos trabalho vagas | de arbeit stellen stellenangebote arbeitsplatz | nl werk vacatures vacature baan banen | ar وظيفة وظائف عمل شغل
+driver | it autista autisti | es conductor chofer | pt motorista condutor | de fahrer kraftfahrer | nl chauffeur bestuurder | ar سائق
+cleaning | it pulizie | es limpieza | pt limpeza limpezas | de reinigung putzen | nl schoonmaak schoonmaker | ar تنظيف
+warehouse | it magazzino magazziniere | es almacen mozo_de_almacen | pt armazem | de lager lagerarbeiter | nl magazijn | ar مستودع مخزن
+cook | it cuoco cuoca | es cocinero cocinera | pt cozinheiro cozinheira | de koch kochin | nl kok | ar طباخ
+housing | it alloggio alloggi affitto case_popolari | es vivienda viviendas alquiler | pt habitacao alojamento arrendamento | de wohnung wohnungen wohnen unterkunft | nl woning woningen huisvesting | ar سكن مسكن ايجار
+scholarship | it borsa_di_studio borse_di_studio | es beca becas | pt bolsa_de_estudo bolsas_de_estudo bolsa bolsas | de stipendium stipendien | nl studiebeurs beurs beurzen | ar منحة منح_دراسية منح
+events | it eventi evento | es eventos evento | pt eventos | de veranstaltung veranstaltungen | nl evenement evenementen | ar فعالية فعاليات
+grants | it finanziamenti contributi | es subvencion subvenciones ayudas_para_empresas | pt subsidios financiamento apoios | de forderung fordermittel zuschuss | nl subsidie subsidies | ar تمويل
+tender | it gara_d_appalto appalto appalti bandi | es licitacion licitaciones | pt concurso_publico concursos_publicos licitacao | de ausschreibung ausschreibungen | nl aanbesteding aanbestedingen | ar مناقصة مناقصات
+church | it chiesa chiese | es iglesia iglesias | pt igreja igrejas | de kirche kirchen gemeinde | nl kerk kerken | ar كنيسة كنائس
+mosque | it moschea moschee | es mezquita mezquitas | pt mesquita mesquitas | de moschee moscheen | nl moskee moskeeen | ar مسجد مساجد
+associations | it associazione associazioni | es asociacion asociaciones | pt associacao associacoes | de verein vereine | nl vereniging verenigingen | ar جمعية جمعيات
+tailor | it sarto sarta sartoria | es taller_de_costura sastre costurera modista | pt alfaiate costureira | de schneider schneiderei schneiderin | nl kleermaker naaister | ar خياط خياطة
+clothing | it vestiti abbigliamento tessuti | es ropa telas | pt roupa roupas tecidos | de kleidung stoffe | nl kleding stoffen | ar ملابس اقمشة
+fabric | it stoffa stoffe | es tela tejidos | pt tecido | de stoff | nl stof | ar قماش
+butcher | it macelleria | es carniceria | pt talho acougue | de metzgerei fleischerei | nl slager slagerij | ar ملحمة جزار
+bakery | it panetteria | es panaderia | pt padaria | de backerei | nl bakkerij | ar مخبز
+mechanic | it meccanico officina | es mecanico taller | pt mecanico oficina | de autowerkstatt werkstatt mechaniker | nl garage monteur | ar ميكانيكي ورشة
+taxi | it tassista | es taxista | pt taxista | nl taxichauffeur | ar تاكسي سيارة_اجرة
+travel_agency | it agenzia_viaggi agenzia_di_viaggi | es agencia_de_viajes | pt agencia_de_viagens | de reiseburo | nl reisbureau | ar وكالة_سفر
+contractor construction | it impresa_edile muratore ristrutturazioni edilizia | es albanil reformas construccion | pt pedreiro empreiteiro obras construcao | de bauunternehmen handwerker bau | nl aannemer klusjesman bouw | ar مقاول بناء
+plumber | it idraulico | es fontanero plomero | pt canalizador encanador | de klempner | nl loodgieter | ar سباك
+electrician | it elettricista | es electricista | pt eletricista | de elektriker | nl elektricien | ar كهربائي
+insurance | it assicurazione | es seguro seguros | pt seguro seguros | de versicherung | nl verzekering | ar تامين
+catering | es servicio_de_catering | pt buffet | de partyservice | ar ضيافة تموين
+food | it cibo cucina | es comida cocina | pt comida cozinha | de essen kuche | nl eten keuken | ar طعام اكل
+training | it formazione corsi corso | es formacion cursos curso | pt formacao cursos | de ausbildung kurse kurs weiterbildung | nl opleiding cursus cursussen | ar تدريب دورات
+apprenticeship | it apprendistato | es aprendizaje | pt estagio aprendizagem | de lehrstelle ausbildungsplatz | nl leerbaan | ar تلمذة_مهنية
+language_classes newcomer | it corso_di_italiano corsi_di_lingua | es clases_de_idiomas | pt aulas_de_portugues | de sprachkurs deutschkurs integrationskurs | nl taalles inburgering | ar دروس_لغة
+food_bank | it banco_alimentare | es banco_de_alimentos | pt banco_alimentar | de tafel lebensmitteltafel | nl voedselbank | ar بنك_الطعام
+childcare | it asilo_nido asilo | es guarderia | pt creche | de kindergarten kinderbetreuung kita | nl kinderopvang | ar حضانة
+school | it scuola scuole | es escuela escuelas colegio | pt escola escolas | de schule schulen | nl scholen | ar مدرسة مدارس
+senegalese | it senegalese senegalesi | es senegales senegalesa senegaleses | pt senegales senegalesa | de senegalesisch senegalesische senegalesisches | nl senegalees senegalese | ar سنغالي سنغالية
+nigerian | it nigeriano nigeriana nigeriani | es nigeriano nigeriana | pt nigeriano nigeriana | de nigerianisch nigerianische nigerianisches | nl nigeriaans nigeriaanse | ar نيجيري نيجيرية
+ethiopian | it etiope etiopi | es etiope etiopes | pt etiope etiopes | de athiopisch athiopische athiopisches | nl ethiopisch ethiopische | ar اثيوبي اثيوبية
+eritrean | it eritreo eritrea eritrei | es eritreo eritrea | pt eritreu eritreia | de eritreisch eritreische | nl eritrees eritrese | ar اريتري اريترية
+moroccan | it marocchino marocchina marocchini | es marroqui marroquies | pt marroquino marroquina | de marokkanisch marokkanische marokkanisches | nl marokkaans marokkaanse | ar مغربي مغربية
+ghanaian | it ghanese ghanesi | es ghanes ghanesa | pt ganes ganesa | de ghanaisch ghanaische | nl ghanees ghanese | ar غاني غانية
+somali | it somalo somala | es somali | pt somali | de somalisch somalische | nl somalisch somalische | ar صومالي صومالية
+congolese | it congolese congolesi | es congoleno congolena | pt congoles congolesa | de kongolesisch kongolesische | nl congolees congolese | ar كونغولي كونغولية
+cameroonian | it camerunese camerunesi | es camerunes camerunesa | pt camarones camaronesa | de kamerunisch kamerunische | nl kameroens kameroense | ar كاميروني كاميرونية
+ivorian | it ivoriano ivoriana | es marfileno marfilena | pt marfinense marfinenses | de ivorisch ivorische | nl ivoriaans ivoriaanse | ar ايفواري ايفوارية
+cape_verdean | it capoverdiano capoverdiana | es caboverdiano caboverdiana | pt cabo_verdiano cabo_verdiana cabo-verdiano cabo-verdiana caboverdiano caboverdiana | de kapverdisch kapverdische | nl kaapverdisch kaapverdische | ar راس_اخضري
+angolan | it angolano angolana | es angoleno angolena | pt angolano angolana | de angolanisch angolanische | nl angolees angolese | ar انغولي انغولية
+egyptian | it egiziano egiziana | es egipcio egipcia | pt egipcio egipcia | de agyptisch agyptische | nl egyptisch egyptische | ar مصري مصرية
+tunisian | it tunisino tunisina | es tunecino tunecina | pt tunisino tunisina | de tunesisch tunesische | nl tunesisch tunesische | ar تونسي تونسية
+algerian | it algerino algerina | es argelino argelina | pt argelino argelina | de algerisch algerische | nl algerijns algerijnse | ar جزائري جزائرية
+near_me | it vicino_a_me qui_vicino | es cerca_de_mi | pt perto_de_mim | de in_meiner_nahe in_der_nahe | nl bij_mij_in_de_buurt in_de_buurt | ar قريب_مني بالقرب_مني
+in | it a nel nella vicino_a | es en cerca_de | pt em no na perto_de | de im nahe bei | nl bij te | ar في قرب
+french | it francese | es frances francesa | pt frances francesa | de franzosisch franzosische | nl frans franse | ar فرنسية فرنسي
+arabic | it arabo araba | es arabe | pt arabe | de arabisch arabische | nl arabisch arabische | ar عربية عربي
+speaking | it che_parla che_parlano parla | es que_habla que_hablan habla | pt que_fala que_falam fala | de spricht sprechend | nl spreekt sprekend | ar يتحدث تتحدث
+african grocery | it negozio_africano negozi_africani | es tienda_africana tiendas_africanas | pt loja_africana lojas_africanas | de afrikanischer_laden afroshop afro_shop afrikaladen | nl afrikaanse_winkel afrikaanse_winkels afrikaanse_toko | ar متجر_افريقي متاجر_افريقية محل_افريقي

@@ -77,7 +77,26 @@ jsubs = {
     "{{RESOURCES_JSON}}": "[]",
 }
 if V2:
-    js = js.replace("{{NETWORK_JS}}", (SRC / "network.js").read_text(encoding="utf-8")).replace("{{INTEL_JS}}", (SRC / "intel.js").read_text(encoding="utf-8")).replace("{{EXT_JS}}", (SRC / "ext.js").read_text(encoding="utf-8") + (SRC / "biz.js").read_text(encoding="utf-8") + (SRC / "geo.js").read_text(encoding="utf-8"))
+    js = js.replace("{{NETWORK_JS}}", (SRC / "network.js").read_text(encoding="utf-8")).replace("{{INTEL_JS}}", (SRC / "intel.js").read_text(encoding="utf-8")).replace("{{EXT_JS}}", (SRC / "ext.js").read_text(encoding="utf-8") + (SRC / "biz.js").read_text(encoding="utf-8") + (SRC / "geo.js").read_text(encoding="utf-8") + (SRC / "i18n.js").read_text(encoding="utf-8"))
+    # Languages: one text file each in src/i18n ("key=text", "_name", "_locale", "_dir", "_examples"). A new file is a new language.
+    import hashlib
+    L10N = {"en": {"n": "English", "loc": "en-CA", "dir": "ltr"}, "fr": {"n": "Français", "loc": "fr-CA", "dir": "ltr"}}; TEXTS = {}
+    for f in sorted((ROOT / "prototype/src/i18n").glob("[a-z]*.txt"), key=lambda f: ["es", "pt", "it", "de", "nl", "ar"].index(f.stem) if f.stem in ("es", "pt", "it", "de", "nl", "ar") else 99):
+        raw = f.read_text(encoding="utf-8"); kv = dict(l.split("=", 1) for l in raw.splitlines() if "=" in l)
+        TEXTS[f.stem] = {k: v for k, v in kv.items() if k[0] != "_"}
+        L10N[f.stem] = {"n": kv["_name"], "loc": kv["_locale"], "dir": kv["_dir"], "ex": kv["_examples"].split("|"), "v": hashlib.sha1(raw.encode()).hexdigest()[:8]}
+    lex = {}
+    for l in (ROOT / "prototype/src/i18n/_search.txt").read_text(encoding="utf-8").splitlines():
+        if l.startswith("#") or "|" not in l: continue
+        en, *cols = [c.split() for c in l.split("|")]
+        for c in cols:
+            lex.setdefault(c[0], []).extend([[w.replace("_", " "), " ".join(en).replace("_", " ")] for w in c[1:]])
+    jsubs["{{L10N_JSON}}"] = json.dumps(L10N, ensure_ascii=False); jsubs["{{LEXICON_JSON}}"] = json.dumps(lex, ensure_ascii=False, separators=(",", ":"))
+    # Right-to-left: the stylesheet is written once; its left and right become start and end.
+    a, b = html.index("<style>"), html.index("</style>"); css = html[a:b]
+    for x, y in ((r"\b(margin|padding|border)-left\b", r"\1-inline-start"), (r"\b(margin|padding|border)-right\b", r"\1-inline-end"), (r"(?<=[;{])left:", "inset-inline-start:"), (r"(?<=[;{])right:", "inset-inline-end:"), (r"text-align:left", "text-align:start"), (r"text-align:right", "text-align:end")):
+        css = re.sub(x, y, css)
+    html = html[:a] + css + html[b:]
     import re as _re2   # the first cities and their coordinates, shared with the discovery engine
     jsubs["{{METROS_JSON}}"] = json.dumps({f"{c}|{n}": [float(a), float(o)] for n, c, a, o in _re2.findall(r'\["([^"]+)","([A-Z]{2})",(-?[\d.]+),(-?[\d.]+)', (ROOT / "netlify/lib/places.mjs").read_text(encoding="utf-8"))}, ensure_ascii=False)
     jsubs["{{MODE}}"] = "preview" if V2_PREVIEW else "live"
@@ -131,6 +150,10 @@ if jsubs["{{ARTICLES_JSON}}"] != "[]":
     (out.parent / "content").mkdir()
     for slug, b in bodies.items():
         (out.parent / "content" / f"{slug}.json").write_text(json.dumps(b, ensure_ascii=False), encoding="utf-8")
+if V2:
+    shutil.rmtree(out.parent / "i18n", ignore_errors=True); (out.parent / "i18n").mkdir()
+    for l, d in TEXTS.items():
+        (out.parent / "i18n" / f"{l}.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 for sub in ("photos", "fonts"):
     if (out.parent / sub).exists():
         shutil.rmtree(out.parent / sub)

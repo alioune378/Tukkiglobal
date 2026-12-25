@@ -2,6 +2,13 @@
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
 
+## 24 December 2026 — Eight languages, any town in the world
+
+- Spanish, Portuguese, Italian, German, Dutch and Arabic (right to left) beside English and French; one text file per language, see `docs/LANGUAGES.md`.
+- Search understands the eight languages, whatever the language of the page. Dates, countries, distances and phone numbers follow local habits. Original texts are labelled; free translation on the visitor's device.
+- Any town, region or postal code (GeoNames, CC BY 4.0, 237,941 places). A town nobody has read yet is read from Overture when a visitor asks, inside a 10-hour monthly processing cap. A missing name is looked up in Overture, then once in OpenStreetMap's Nominatim.
+- Desk: share of searches that found something, languages used and asked for.
+
 ## 24 December 2026: Business Discovery Engine
 - Why businesses were missing: the directory was a single import of 536 listings, with none in Cleveland or Laval, and name search had no tolerance for typos.
 - `netlify/functions/discover.mjs` runs every 10 minutes and stops at once when nothing is due. Logic in `netlify/lib/biz.mjs`; sources: Overture Maps (city by city),

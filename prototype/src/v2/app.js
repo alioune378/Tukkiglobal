@@ -23,7 +23,10 @@ const store = {
   get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 };
-let lang = (() => { try { const v = localStorage.getItem("adunyaa.lang"); if (v) return v.replace(/"/g, "") === "fr" ? "fr" : "en"; } catch (e) {} return (navigator.language || "en").slice(0, 2) === "fr" ? "fr" : "en"; })();
+const L10N = {{L10N_JSON}};   // every interface language: own name, regional format, direction (prototype/src/i18n)
+let savedLang = (() => { try { const v = (localStorage.getItem("adunyaa.lang") || "").replace(/"/g, ""); return L10N[v] ? v : ""; } catch (e) { return ""; } })();
+// The choice kept on this device, or the first browser language we have. Never the visitor's location.
+let lang = savedLang || (navigator.languages && navigator.languages.length ? [...navigator.languages] : [navigator.language || "en"]).map(l => String(l).slice(0, 2).toLowerCase()).find(l => L10N[l]) || "en";
 let me = store.get("adunyaa.v2.me", {origin: "", dest: "", city: "", situation: "", interests: []});
 let place = store.get("adunyaa.v2.place", {country: me.dest || "", city: me.city || ""});
 let pref = {...place};   // the visitor's own city; "place" can point elsewhere while browsing
@@ -175,12 +178,12 @@ fr: {
   footLive:"My African Network — Créer des liens. Travailler. Trouver sa place. Guides documentés à partir de sources officielles ; chaque fiche indique si elle est vérifiée ou publique ; contenu sponsorisé toujours indiqué.",
   foot:"My African Network — Créer des liens. Travailler. Trouver sa place. Aperçu privé V2 construit avec le contenu approuvé de la plateforme en ligne."
 }};
-const t = k => T[lang][k] ?? T.en[k] ?? k;
-const DN = {}, LOC = () => ({fr: "fr-CA", en: "en-CA", pt: "pt-PT", ar: "ar-EG-u-nu-latn"})[lang] || lang;
+const t = k => (T[lang] || T.en)[k] ?? T.en[k] ?? k;
+const DN = {}, LOC = () => L10N[lang].loc;
 const nameOf = iso => { if (!iso) return ""; const c = (ALL.find(c => c.iso2 === iso) || {})[lang]; if (c) return c; try { return (DN[lang] = DN[lang] || new Intl.DisplayNames([lang], {type: "region"})).of(iso) || iso; } catch (e) { return iso; } };
 const placeName = p => p && p.country ? [p.city || (p.adm ? p.region : ""), nameOf(p.country)].filter(Boolean).join(", ") : t("everywhere");
 const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString(LOC(), {day: "numeric", month: "long", year: "numeric"});
-const tt = a => a.t[lang] || a.t.en;
+const tt = a => a.t[lang] || a.t.en, ttLang = a => a.t[lang] ? lang : "en";
 const CONT = {CA:"North America",US:"North America",FR:"Europe",GB:"Europe",ES:"Europe",IT:"Europe",TR:"Europe",AE:"Middle East",CN:"Asia"};
 OTHER.forEach(c => { CONT[c.iso2] = CONT[c.iso2] || c.cont; });
 const contOf = iso => !iso ? null : AFRICA.some(c => c.iso2 === iso) ? "Africa" : CONT[iso] || null;
@@ -262,7 +265,7 @@ const countLine = l => { const n = l.filter(x => lvl(x) === 0).length; return (l
 const homePick = (l, p) => { const s = [...l].sort((a, b) => lvl(a) - lvl(b)); if (p.country) return s; const seen = new Set(); return s.filter(x => !isPub(x) || (!seen.has(x.city) && seen.add(x.city))); };
 const nBiz = (c, p) => realIn(p, x => x.kind === "biz" && (!c || x.cat === c)).length;
 const nOrg = (o, p) => realIn(p, x => x.kind === "org" && (!o || x.type === o)).length;
-const ltx = (x, k) => x[k] ? (x[k][lang] || x[k].en || x[k].fr) : null;
+const ltx = (x, k) => k === "desc" && x.auto && lang !== "en" && lang !== "fr" ? autoDesc(x) : x[k] ? (x[k][lang] || x[k].en || x[k].fr || x[k][Object.keys(x[k])[0]]) : null;
 const initials = n => (n.normalize("NFD").match(/[A-Za-z0-9][A-Za-z0-9\u0300-\u036f'’]*/g) || ["•"]).filter((w, i, a) => a.length < 3 || !/^(the|de|la|le|and|of|et)$/i.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 const avatar = x => x.logo ? `<img class="ini lg" src="${imgUrl(x.logo)}" alt="">` : x.kind === "biz" ? `<span class="ini" aria-hidden="true">${esc(initials(x.name))}</span>` : "";
 
@@ -288,7 +291,7 @@ const isSaved = (kind, id) => saved.some(s => s.kind === kind && s.id === id);
 const saveBtn = (kind, id) => `<button class="btn" type="button" data-save="${kind}:${id}" aria-pressed="${isSaved(kind, id)}">${isSaved(kind, id) ? "✓ " + esc(t("saved")) : esc(t("save"))}</button>`;
 const where = a => a.scope === "global" ? t("everywhere") : a.city && a.scope === "city" ? `${a.city}, ${nameOf(a.country)}` : a.country ? nameOf(a.country) : (a.region || "");
 const guideItem = a => `<li><a class="item" href="#guide/${a.slug}"><b>${esc(tt(a).title)}</b><span class="meta"><span>${esc(a.section === "play" ? t("play") : a.format === "curated" ? t("story") : t("guide"))}</span><span>${esc(where(a))}</span><span>${esc(fmt(t("minRead"), {n: tt(a).minutes || 1}))}</span></span></a></li>`;
-const exTitle = x => x.name[lang];
+const exTitle = x => x.name[lang] || x.name.en;
 const exType = x => x.kind === "biz" ? `<span class="type biz">${esc(t("listing"))}</span>` : x.kind === "org" ? `<span class="type org">${esc(t("org"))}</span>` : x.kind === "event" ? `<span class="type event">${esc(t("event"))}</span>` : `<span class="type opp">${esc(t("opp"))}</span>`;
 const exSub = x => x.kind === "biz" ? t("cat_" + x.cat) : x.kind === "org" ? t("org_" + x.type) : x.kind === "event" ? `${t("ev_" + x.type)} · ${fmtDate(x.date)}` : `${t("opp_" + x.type)} · ${fmt(t("expires"), {date: fmtDate(x.expires)})}`;
 const exItem = x => `<li class="illus"><span class="flag">${esc(t("illusFlag"))}</span><a class="item" href="#listing/${x.id}">${exType(x)}<b>${esc(exTitle(x))}</b><span class="meta"><span>${esc([x.city, nameOf(x.country)].join(", "))}</span><span>${esc(exSub(x))}</span></span></a></li>`;
@@ -364,7 +367,7 @@ const CICON = {
   chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>', wa:'<path d="M4 20l1.300-4A8 8 0 1 1 8 18.800z"/>'
 };
 const ci = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CICON[k] || ICON[k] || CICON.other}</svg>`;
-const pic = (k, sizes, eager) => { const p = PHOTOS[k]; return p ? `<img src="photos/${k}-800.webp" srcset="photos/${k}-800.webp 800w, photos/${k}.webp ${p.w}w" sizes="${sizes || "50vw"}" alt="${esc(p[lang])}" style="object-position:${p.pos}"${eager ? ` fetchpriority="high"` : ` loading="lazy"`}>` : ""; };
+const pic = (k, sizes, eager) => { const p = PHOTOS[k]; return p ? `<img src="photos/${k}-800.webp" srcset="photos/${k}-800.webp 800w, photos/${k}.webp ${p.w}w" sizes="${sizes || "50vw"}" alt="${esc(p[lang] || p.en)}" style="object-position:${p.pos}"${eager ? ` fetchpriority="high"` : ` loading="lazy"`}>` : ""; };
 const mapUrl = x => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.name + ", " + x.address)}`;
 const cityN = () => new Set(LISTINGS.filter(x => x.kind === "biz").map(x => x.country + x.city)).size;
 const saveIcon = x => `<button class="ab sv" type="button" data-save="listing:${x.id}" aria-pressed="${isSaved("listing", x.id)}" aria-label="${esc(t(isSaved("listing", x.id) ? "saved" : "save") + ": " + x.name)}">${ci("heart")}</button>`;
@@ -541,14 +544,14 @@ function cityFilter(p){
 function vListing(id){
   const x = EXAMPLES.find(e => e.id === id);
   if (!x || !illusOn) return `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("dirEmpty"))}</h1></section></div>`;
-  const services = x.services ? x.services[lang] : null;
+  const services = x.services ? x.services[lang] || x.services.en : null;
   return `<div class="wrap"><article class="art"><div class="illus"><span class="flag">${esc(t("illusFlag"))}</span><div class="muted">${esc(t("illusNote"))}</div></div>
-  <div class="kick">${exType(x)} ${esc(exSub(x))}</div><h1>${esc(exTitle(x))}</h1><p class="lede">${esc(x.desc[lang])}</p>
+  <div class="kick">${exType(x)} ${esc(exSub(x))}</div><h1>${esc(exTitle(x))}</h1><p class="lede">${esc(x.desc[lang] || x.desc.en)}</p>
   <div class="meta"><span>${esc([x.city, nameOf(x.country)].join(", "))}</span><span class="lab">${esc(t("screening"))}: ${esc(t("notScreened"))}</span></div>
   ${x.kind === "biz" && REGULATED.has(x.cat) ? `<div class="risk">${esc(t("regulated"))}</div>` : ""}
   <div class="btns" style="margin:14px 0">${x.kind === "event" || x.kind === "opp" ? "" : `<button class="btn tc" type="button" data-inquiry="${x.id}">${esc(t("inquiry"))}</button>`}${saveBtn("listing", x.id)}<button class="btn" type="button" data-share>${esc(t("share"))}</button><button class="btn" type="button" data-report="${x.id}">${esc(t("report"))}</button></div>
   ${services && services.length ? `<h2 style="font-size:19px;margin-top:18px">${esc(t("services"))}</h2><ul>${services.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
-  ${x.area ? `<p><b>${esc(t("area"))}:</b> ${esc(x.area[lang])}</p>` : ""}${x.langs ? `<p><b>${esc(t("languages"))}:</b> ${esc(x.langs)}</p>` : ""}${x.hours ? `<p><b>${esc(t("hours"))}:</b> ${esc(x.hours[lang])}</p>` : ""}
+  ${x.area ? `<p><b>${esc(t("area"))}:</b> ${esc(x.area[lang] || x.area.en)}</p>` : ""}${x.langs ? `<p><b>${esc(t("languages"))}:</b> ${esc(x.langs)}</p>` : ""}${x.hours ? `<p><b>${esc(t("hours"))}:</b> ${esc(x.hours[lang] || x.hours.en)}</p>` : ""}
   <p class="muted">${esc(t("contactVia"))}</p></article></div>`;
 }
 
@@ -583,14 +586,14 @@ function vBiz(id){
   const evLine = x.kind === "event" ? `<p class="lede" style="font-weight:700">${esc(fmtDate(x.date))}${x.time ? " · " + esc(x.time) : ""} · ${esc(x.venue)}</p><p><b>${esc(t("f_org"))}:</b> ${esc(x.org)}${x.price ? ` · <b>${esc(t("f_price").split(" (")[0])}:</b> ${esc(x.price)}` : ""}</p>${x.link ? `<p><a class="btn tc" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${esc(t("f_link").split(" ")[0])} ↗</a></p>` : ""}` : "";
   track(x.id, "view");
   return `<div class="wrap"><article class="art" data-l="${esc(x.id)}"><div class="kick"><a href="${x.kind === "offer" ? "#offers" : x.kind === "notice" ? "#community" : x.kind === "biz" ? "#find/" + x.cat : x.kind === "opp" ? "#opportunities/" + x.type : "#community" + (x.kind === "org" ? "/" + x.type : "")}">← ${esc(x.kind === "offer" ? t("offerH") : x.kind === "notice" ? t("noticeH") : x.kind === "biz" ? t("cat_" + x.cat) : x.kind === "opp" ? t("opp_" + x.type) : x.kind === "event" ? t("ev_" + x.type) : t("org_" + x.type))}</a></div>
-  <div class="prof c-${x.cat || ""}">${avatar(x)}<h1>${esc(x.name)}</h1></div>${evLine}${x.kind === "opp" ? `<p><b>${esc(fmt(t("endsOn"), {date: fmtDate(x.expires)}))}</b></p>${[["f_elig", x.elig], ["f_comp", x.comp], ["f_apply", x.apply]].filter(r => r[1]).map(r => `<p><b>${esc(t(r[0]))}:</b> ${/^https:\/\//.test(r[1]) ? `<a href="${esc(r[1])}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">${esc(r[1])}</a>` : esc(r[1])}</p>`).join("")}` : ""}${x.kind === "offer" || x.kind === "notice" ? `<p><b>${esc(x.org)}</b> · ${esc(fmt(t("endsOn"), {date: fmtDate(x.expires)}))}${x.code ? ` · <b>${esc(x.code)}</b>` : ""}</p>${x.link ? `<p><a class="btn tc" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${esc(t("c_website"))} ↗</a></p>` : ""}` : ""}<p class="lede">${esc(ltx(x, "desc"))}</p>
+  <div class="prof c-${x.cat || ""}">${avatar(x)}<h1>${esc(x.name)}</h1></div>${evLine}${x.kind === "opp" ? `<p><b>${esc(fmt(t("endsOn"), {date: fmtDate(x.expires)}))}</b></p>${[["f_elig", x.elig], ["f_comp", x.comp], ["f_apply", x.apply]].filter(r => r[1]).map(r => `<p><b>${esc(t(r[0]))}:</b> ${/^https:\/\//.test(r[1]) ? `<a href="${esc(r[1])}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">${esc(r[1])}</a>` : esc(r[1])}</p>`).join("")}` : ""}${x.kind === "offer" || x.kind === "notice" ? `<p><b>${esc(x.org)}</b> · ${esc(fmt(t("endsOn"), {date: fmtDate(x.expires)}))}${x.code ? ` · <b>${esc(x.code)}</b>` : ""}</p>${x.link ? `<p><a class="btn tc" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${esc(t("c_website"))} ↗</a></p>` : ""}` : ""}${x.auto ? "" : trBar(srcLang(x))}<p class="lede" data-trs lang="${x.auto ? lang : srcLang(x) || lang}">${esc(ltx(x, "desc"))}</p>
   <div class="meta"><span>${esc([x.area || x.city, nameOf(x.country)].join(", "))}</span><span class="lab">${esc(mark(x))}</span></div>
   ${buttons ? `<h2 style="font-size:19px;margin-top:18px">${esc(t("contactT"))}</h2><div class="btns" style="margin:8px 0 14px">${buttons}</div>` : ""}
   <div class="btns">${saveBtn("listing", x.id)}<a class="btn" target="_blank" rel="noopener" href="${esc(waShare(x.name, bizUrl(x.id)))}">${ci("wa")}${esc(t("shareWa"))}</a><button class="btn" type="button" data-share>${esc(t("share"))}</button>${x.kind === "biz" ? `<a class="btn" href="#sign/${esc(x.id)}">${esc(t("qrB"))}</a>` : ""}</div>
   ${(x.photos || []).length ? `<h2 style="font-size:19px;margin-top:18px">${esc(t("photosT"))}</h2><div class="gal">${x.photos.map(i => `<img src="${imgUrl(i)}" alt="${esc(x.name)}" loading="lazy">`).join("")}</div>` : ""}
   ${x.kind === "biz" ? (() => { const l = realIn(null, y => y.biz === x.id || (y.kind === "job" && norm(y.employer) === norm(x.name) && y.city === x.city)); return l.length ? `<h2 style="font-size:19px;margin-top:18px">${esc(t("fromBiz"))}</h2><ul class="cards">${l.map(realItem).join("")}</ul>` : ""; })() : ""}
-  ${services && services.length ? `<h2 style="font-size:19px;margin-top:18px">${esc(t("services"))}</h2><ul>${services.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
-  ${x.address ? `<p><b>${esc(t("address"))}:</b> ${esc(x.address)}</p>` : ""}${x.langs ? `<p><b>${esc(t("languages"))}:</b> ${esc(x.langs)}</p>` : ""}${isRaw(x) && REGULATED.has(x.cat) ? `<div class="risk">${esc(t("rawReg"))}</div>` : ""}${ltx(x, "hours") ? `<p><b>${esc(t("hours"))}:</b> ${esc(ltx(x, "hours"))}</p>` : ""}${x.licence ? `<p><b>${esc(t("quals"))}:</b> ${esc(x.licence)}</p>` : ""}
+  ${services && services.length ? `<h2 style="font-size:19px;margin-top:18px">${esc(t("services"))}</h2><ul data-trs lang="${srcLang(x, "services") || lang}">${services.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
+  ${x.address ? `<p><b>${esc(t("address"))}:</b> <bdi>${esc(x.address)}</bdi></p>` : ""}${c.phone ? `<p><b>${esc(t("telL"))}:</b> <a href="tel:${esc(c.phone)}" dir="ltr">${esc(telFmt(c.phone, x.country))}</a></p>` : ""}${x.langs ? `<p><b>${esc(t("languages"))}:</b> ${esc(x.langs)}</p>` : ""}${isRaw(x) && REGULATED.has(x.cat) ? `<div class="risk">${esc(t("rawReg"))}</div>` : ""}${ltx(x, "hours") ? `<p><b>${esc(t("hours"))}:</b> ${esc(ltx(x, "hours"))}</p>` : ""}${x.licence ? `<p><b>${esc(t("quals"))}:</b> ${esc(x.licence)}</p>` : ""}
   ${isPub(x) ? `<div class="note" style="margin-top:18px"><b>${esc(t("k_claim"))}</b><p style="margin:6px 0 10px">${esc(t("claimP"))}</p><div class="btns"><a class="btn solid" href="#claim/${esc(x.id)}">${esc(t("claimBtn"))}</a><a class="btn" href="#submit/correction">${esc(t("reportWrong"))}</a></div></div>` : ""}${x.kind === "biz" ? `<div class="panel" style="margin-top:12px"><div><h3>${esc(t("emplH"))}</h3><p>${esc(t("hireP"))}</p><a class="btn" href="#submit/job/${esc(x.id)}">${esc(t("postJob"))}</a></div></div>` : ""}
   ${bzProof(x)}<p class="muted"${x.auto ? " hidden" : ""}>${esc(fmt(t(["screenedOn", "publicOn", "rawOn"][lvl(x)]), {date: fmtDate(x.added_on || x.checked_on || x.screened_on)}))} <a href="#submit/correction" style="text-decoration:underline">${esc(t(isPub(x) ? "publicOwner" : "k_correction"))}</a></p></article></div>`;
 }
@@ -626,18 +629,18 @@ function vGuide(slug){
   }
   const x = full ? full.t[lang] || full.t.en : null;
   return `<div class="wrap"><article class="art"><div class="kick"><a href="javascript:history.back()">← ${esc(t("back"))}</a> · ${esc(where(a))}</div>
-  <h1>${esc(tt(a).title)}</h1><p class="lede">${esc(tt(a).excerpt)}</p>
+  <h1 lang="${ttLang(a)}">${esc(tt(a).title)}</h1><p class="lede" lang="${ttLang(a)}">${esc(tt(a).excerpt)}</p>
   <div class="who ed"><b>${ci("study")}${esc(t("edLab"))}</b><span>${esc(t("edExp"))}</span></div><div class="byline"><b>${esc(t("fmt_" + a.format) || "")}</b><span class="muted">${esc(a.status === "published" && a.approvedBy ? fmt(t("approvedOn"), {name: a.approvedBy, date: fmtDate(a.published)}) : t("awaiting"))}</span></div>
   <div class="btns">${saveBtn("guide", a.slug)}<button class="btn" type="button" data-share>${esc(t("share"))}</button>${a.watchUrl ? `<a class="btn tc" href="${esc(a.watchUrl)}" target="_blank" rel="noopener noreferrer">${esc(t("watch"))} ↗</a>` : ""}</div>
   <div class="note">${esc(fmt(t("changeNote"), {date: fmtDate(a.checked)}))}</div>
-  ${x ? `<div class="body">${md(x.body, slug)}</div>${x.disclaimer ? `<p class="muted">${esc(x.disclaimer)}</p>` : ""}
+  ${x ? `${trBar(ttLang(a))}<div class="body" data-trs lang="${ttLang(a)}" dir="${L10N[ttLang(a)].dir}">${md(x.body, slug)}</div>${x.disclaimer ? `<p class="muted">${esc(x.disclaimer)}</p>` : ""}
   <h2 style="font-size:20px;margin-top:22px" id="src">${esc(t("sourcesT"))}</h2><ol class="srcs">${full.sources.map(s => `<li id="src-${s.n || ""}">${/^https?:\/\/([\w-]+\.)*(apme\.cm|douanes-senegal\.com)\//.test(s.url) ? `${esc(lang === "fr" ? (s.title_fr || s.label_fr || s.title || s.url) : (s.title_en || s.label_en || s.title || s.url))} ↗ <small class="muted">(${esc(t("heldSrc"))})</small>` : `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(lang === "fr" ? (s.title_fr || s.label_fr || s.title || s.url) : (s.title_en || s.label_en || s.title || s.url))} ↗</a>`} <span class="muted">${esc(s.organization || s.publisher || "")}</span></li>`).join("")}</ol>` : `<p class="loading muted">${esc(t("loading"))}</p>`}
   </article></div>`;
 }
 
 // My space: optional preferences, saved items, my submissions
 function vMe(flash){
-  const opts = (list, v) => list.slice().sort((a, b) => a[lang].localeCompare(b[lang], lang)).map(c => `<option value="${c.iso2}"${c.iso2 === v ? " selected" : ""}>${esc(c[lang])}</option>`).join("");
+  const opts = (list, v) => list.slice().sort((a, b) => nameOf(a.iso2).localeCompare(nameOf(b.iso2), lang)).map(c => `<option value="${c.iso2}"${c.iso2 === v ? " selected" : ""}>${esc(nameOf(c.iso2))}</option>`).join("");
   const savedHtml = saved.map(s => { if (s.kind === "guide") { const a = ARTICLES.find(x => x.slug === s.id); return a ? guideItem(a) : ""; } if (s.kind === "info") return savedInfo(s); const real = LISTINGS.find(l => l.id === s.id); if (real) return realItem(real); const x = EXAMPLES.find(e => e.id === s.id); return x && illusOn ? exItem(x) : ""; }).join("");
   return `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("meT"))}</h1><p class="lede">${esc(t("meP"))}</p></section>
   ${flash ? `<div class="empty" role="status"><b>${esc(flash)}</b></div>` : ""}
@@ -666,7 +669,7 @@ function field(name, label, type, opt){
   if (type === "textarea") return `<div class="f">${lab}<textarea id="f-${name}" name="${name}" maxlength="${opt.max || 2000}"${req}></textarea>${help}</div>`;
   return `<div class="f">${lab}<input id="f-${name}" name="${name}" type="${type}"${opt.value ? ` value="${esc(opt.value)}"` : ""}${opt.list ? ` list="dl-${name}"` : ""}${type === "number" ? ` min="0" step="any" inputmode="decimal"` : ""}${opt.min ? ` min="${opt.min}"` : ""}${opt.maxd ? ` max="${opt.maxd}"` : ""}${type === "url" ? ` pattern="https://.*" placeholder="https://"` : ""}${req}>${opt.list ? `<datalist id="dl-${name}">${[...new Set(opt.list)].map(v => `<option value="${esc(v)}">`).join("")}</datalist>` : ""}${help}</div>`;
 }
-const countrySel = () => ALL.slice().sort((a, b) => a[lang].localeCompare(b[lang], lang)).map(c => [c.iso2, c[lang]]);
+const countrySel = () => ALL.slice().sort((a, b) => nameOf(a.iso2).localeCompare(nameOf(b.iso2), lang)).map(c => [c.iso2, nameOf(c.iso2)]);
 const check = (name, label) => `<label class="chk"><input type="checkbox" name="${name}" required> <span>${esc(label)} *</span></label>`;
 // Founding-partner forms (Montréal/Laval pilot). On the live site they post to Netlify Forms: the
 // submission waits privately in the founder's Netlify account; nothing is public until he approves it
@@ -770,7 +773,7 @@ function vJourneys(){
 // --- router ---------------------------------------------------------------------------------
 function render(flash){
   if (place.country) bzLoad(place.country);
-  document.documentElement.lang = lang;
+  document.documentElement.lang = lang; document.documentElement.dir = L10N[lang].dir;
   // addresses from the previous site keep working
   const old = location.hash;
   if (old.startsWith("#place/")) { setPlace(old.slice(7, 9).toUpperCase(), ""); history.replaceState(null, "", "#explore"); }
@@ -781,12 +784,12 @@ function render(flash){
   const h = decodeURIComponent(location.hash.slice(1) || "home"), [r, a] = [h.split("/")[0], h.split("/").slice(1).join("/")];
   const views = {home: vHome, need: () => vNeed(a), explore: vExplore, find: () => vFind(a), listing: () => vListing(a), opportunities: () => vOpps(a), community: () => vCommunity(a),
     suggest: () => vSuggest(a), data: vData, play: vPlay, search: () => vSearch(a), guide: () => vGuide(a), biz: () => vBiz(a), me: () => vMe(flash), submit: () => { const [k, ...x] = a.split("/"); return vSubmit(k, null, x.join("/")); }, reply: () => vSubmit("reply", null, a), claim: () => vClaim(a), journeys: vJourneys, ask: () => vAsk(a), offers: vOffers, weekly: vWeekly, founding: vFounding, privacy: vPrivacy, manage: () => vManage(a), desk: vDesk, updates: () => vUpdates(a), today: vToday, info: () => vInfo(a), sign: () => vSign(a)};
-  $("view").innerHTML = browseBar() + (views[r] || vHome)();
+  { const h2 = langNote() + browseBar() + (views[r] || vHome)(); $("view").innerHTML = isRtl(lang) ? h2.replace(/[→←]/g, c => c === "→" ? "←" : "→") : h2; }
   const on = document.querySelector(".chips [aria-pressed=true]"); if (on) on.parentElement.scrollLeft = Math.max(0, on.offsetLeft - on.parentElement.offsetLeft - 24);
   const nav = {need: "home", find: "explore", listing: "explore", biz: "explore", claim: "explore", need: "explore", guide: "explore", play: "explore", search: "explore", reply: "community", ask: "community", weekly: "community", offers: "explore", founding: "home", privacy: "home", manage: "me", desk: "me", sign: "explore", updates: "explore", today: "home", info: "explore", submit: {job: "opportunities", opportunity: "opportunities", alert: "opportunities", request: "community", event: "community", organization: "community", notice: "community", digest: "community", offer: "explore", business: "explore"}[a.split("/")[0]] || "me", journeys: "home"}[r] || r;
   document.querySelectorAll("[data-nav]").forEach(x => { if (x.dataset.nav === nav) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); });
   document.querySelectorAll("[data-t]").forEach(x => { x.textContent = t(x.dataset.t); });
-  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang)); { const o = $("lang-more"), x = lang !== "en" && lang !== "fr"; document.documentElement.toggleAttribute("data-more", x); o.setAttribute("aria-pressed", x); o.setAttribute("aria-label", t("langT") + ": " + L10N[lang].n); o.querySelector("span").textContent = x ? lang.toUpperCase() : "+" + (Object.keys(L10N).length - 2); }
   $("place-label").textContent = place.country ? place.city || nameOf(place.country) : t("choosePlace");
   if (!LIVE) $("illus-toggle").textContent = illusOn ? t("illusOn") : t("illusOff");
   document.querySelector('meta[name="description"]').content = t("metaDesc");
@@ -804,9 +807,10 @@ const browsePlace = (country, city) => { place = placeRec(country, city); };
 const place_ = () => place;
 function dialog(html){ $("dlg-in").innerHTML = html; $("dlg").showModal(); }
 document.addEventListener("click", e => {
-  const el = e.target.closest("[data-lang],[data-save],[data-go],[data-preset],[data-inquiry],[data-report],[data-share],[data-close],[data-more],[data-clear-place],[data-forget],[data-setplace],[data-pick],[data-place],[data-mine],[data-jreset],#place-chip,#illus-toggle");
+  const el = e.target.closest("[data-lang],[data-tr],[data-wantl],#lang-more,[data-save],[data-go],[data-preset],[data-inquiry],[data-report],[data-share],[data-close],[data-more],[data-clear-place],[data-forget],[data-setplace],[data-pick],[data-place],[data-mine],[data-jreset],#place-chip,#illus-toggle");
   if (!el) return;
-  if (el.dataset.lang) { lang = el.dataset.lang; try { localStorage.setItem("adunyaa.lang", lang); } catch (e2) {} render(); return; }
+  if (el.dataset.lang) { if ($("dlg").open) $("dlg").close(); setLang(el.dataset.lang, true); return; } if (el.id === "lang-more") { langMenu(); return; } if (el.dataset.tr !== undefined) { translateNear(el); return; }
+  if (el.dataset.wantl) { const w = el.dataset.wantl, had = store.get("adunyaa.v2.wantl", []); if (!had.includes(w)) { store.set("adunyaa.v2.wantl", [...had, w]); if (LIVE) fetch("/api/ask", {method: "POST", body: JSON.stringify({want: w})}).catch(() => {}); } el.setAttribute("aria-pressed", "true"); $("lg-s").textContent = t("langVoted"); return; }
   if (el.id === "illus-toggle") { illusOn = !illusOn; store.set("adunyaa.v2.illus", illusOn); render(); return; }
   if (el.id === "place-chip") { openPicker("mine"); return; }
   if (el.dataset.pick) { openPicker(el.dataset.pick); return; }
@@ -869,4 +873,4 @@ document.addEventListener("submit", e => {
     window.scrollTo(0, 0);
   }
 });
-render();
+if (T[lang]) render(); else setLang(new URLSearchParams(location.search).get("lang") || lang);
