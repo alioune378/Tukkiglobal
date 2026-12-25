@@ -1,6 +1,6 @@
 // My African Network Intelligence Engine: fetch → validate → clean → deduplicate → store → expire.
 // Storage: intel/<source> {at, items} · synclog/<source> last runs · intelcfg {paused, hidden} · tr/<source> translations
-import { SOURCES, WAITING, RULES } from "./sources.mjs"; import { norm } from "./core.mjs"; import { plain } from "./text.mjs"; import { makeExt, PROVIDERS } from "./ext.mjs";
+import { SOURCES, WAITING, RULES } from "./sources.mjs"; import { norm } from "./core.mjs"; import { plain } from "./text.mjs"; import { hijacked } from "./screen.mjs"; import { makeExt, PROVIDERS } from "./ext.mjs";
 export { plain };
 const isDay = d => /^\d{4}-\d\d-\d\d$/.test(d || "") && !isNaN(Date.parse(d));
 // Never published by the machine: anything that invites people to put money in. It waits for a person at the Desk.
@@ -38,13 +38,16 @@ export function makeIntel({ store, env = {}, clock = () => new Date(), fetch: f 
     const t0 = Date.now(), t = today(), old = await store.get("intel/" + id) || { items: [] }, was = new Map(old.items.map(x => [x.id, x])), run = { at: clock().toISOString(), by, v: RULES, calls: 0 };
     try {
       let timer; const raw = await Promise.race([s.load((...a) => get(run, ...a), t), new Promise((_, no) => { timer = setTimeout(() => no(new Error("no answer within 20 seconds")), 20000); })]).finally(() => clearTimeout(timer)), seen = new Set(), items = [], c = { invalid: 0, expired: 0, dup: 0 };
-      for (const x of raw) { const w = {}, o = clean(x, s, t, w); if (!o) { c[w.r]++; continue; } const dup = norm((o.t.en || o.t.fr).title) + "|" + (o.city || "") + "|" + (o.date || o.deadline || ""); if (seen.has(o.id) || seen.has(dup)) { c.dup++; continue; } seen.add(o.id).add(dup); o.first = (was.get(o.id) || {}).first || t; items.push(o); }
+      for (const x of raw) { const w = {}, o = clean(x, s, t, w); if (!o) { c[w.r]++; continue; } const dup = norm((o.t.en || o.t.fr).title) + "|" + (o.city || "") + "|" + (o.date || o.deadline || ""); if (seen.has(o.id) || seen.has(dup)) { c.dup++; continue; } if (hijacked(Object.values(o.t).map(y => y.title + " " + (y.sum || "")).join(" "))) { c.odd = (c.odd || 0) + 1; continue; } seen.add(o.id).add(dup); o.first = (was.get(o.id) || {}).first || t; items.push(o); }
       const read = raw.total ?? raw.length; if (!read && old.items.length) throw new Error("the source answered with nothing");
+      // A page that starts selling pills, or loses most of its content at once, was perhaps hijacked or broken: the last good reading stays until a second one agrees.
+      if (c.odd > 2) throw new Error(`suspicious content: ${c.odd} items`);
+      const alive = old.items.filter(x => !expired(x, s, t)).length; if (!s.rolling && old.v === RULES && alive >= 20 && items.length < alive * .3 && !(old.low && Math.abs(old.low - items.length) <= 3)) { await store.set("intel/" + id, { ...old, low: items.length || 1 }); throw new Error(`suspicious drop: ${alive} items, now ${items.length}`); }
       if (s.rolling && old.v === RULES) for (const x of old.items) if (!seen.has(x.id) && !expired(x, s, t)) { seen.add(x.id); items.push(x); }   // feeds that only carry the latest entries
       const now = new Set(items.map(x => x.id));
       const left = old.items.filter(x => !now.has(x.id)).map(x => ({ id: x.id, title: (x.t.en || x.t.fr).title, url: x.url, on: t, why: expired(x, s, t) ? "expired" : old.v !== RULES ? "filtered" : "withdrawn" }));
       if (left.length) await store.set("arch/" + id, [...left, ...(await store.get("arch/" + id) || []).filter(x => !left.some(y => y.id === x.id))].slice(0, 200));
-      Object.assign(run, { ok: true, read, off: read - raw.length, bad: c.invalid, exp: c.expired, dup: c.dup, held: items.filter(needsReview).length, n: items.length, added: items.filter(x => !was.has(x.id)).length, gone: left.length });
+      Object.assign(run, { ok: true, read, off: read - raw.length, bad: c.invalid + (c.odd || 0), exp: c.expired, dup: c.dup, held: items.filter(needsReview).length, n: items.length, added: items.filter(x => !was.has(x.id)).length, gone: left.length });
       await store.set("intel/" + id, { at: run.at, v: RULES, items });
     } catch (e) { Object.assign(run, { ok: false, err: String(e.message || e).slice(0, 160) }); console.error("sync", id, run.err); }   // the previous items stay
     run.ms = Date.now() - t0; await meter.start(id, run.calls); await meter.end(id, run.ok ? "" : run.err);

@@ -2,11 +2,11 @@
 // Inside the application a page is still "#find/grocery". What people see, share and what search engines read is
 // "/en/businesses/grocery/us/columbus". Pages that carry a private key or a visitor's own words (manage, alert links,
 // search, desk) stay behind "#": that part of an address is never sent to any server.
-const RT_ONE = {explore: "living-abroad", today: "today", weekly: "weekly", offers: "offers", play: "culture", founding: "free-listing", privacy: "privacy", terms: "terms", rules: "community-rules", data: "sources", suggest: "suggest-business", alerts: "alerts"};
+const RT_ONE = {explore: "living-abroad", today: "today", weekly: "weekly", offers: "offers", play: "culture", founding: "free-listing", privacy: "privacy", terms: "terms", rules: "community-rules", data: "sources", suggest: "suggest-business", alerts: "alerts", safety: "safety"};
 const RT_ARG = {guide: "guides", biz: "business", info: "notice", need: "help"};                                    // needs something after it
 const RT_OPT = {find: "businesses", opportunities: "opportunities", community: "community", updates: "updates"};     // may have a category
 const RT_PLACE = ["home", "find", "opportunities", "community", "updates", "today", "weekly"];
-const RT_HASH = ["listing", "search", "me", "submit", "reply", "claim", "journeys", "ask", "manage", "desk", "marketing", "sign", "place", "contribute", "contribute-page", "article", "guides", "stories", "businesses", "destinations", "resources", "how", "credits", "alerts"];
+const RT_HASH = ["listing", "search", "me", "submit", "reply", "claim", "journeys", "ask", "manage", "desk", "marketing", "trust", "ok", "sign", "place", "contribute", "contribute-page", "article", "guides", "stories", "businesses", "destinations", "resources", "how", "credits", "alerts"];
 const rtFlip = o => Object.fromEntries(Object.entries(o).map(([a, b]) => [b, a])), RT_ONE_ = rtFlip(RT_ONE), RT_ARG_ = rtFlip(RT_ARG), RT_OPT_ = rtFlip(RT_OPT);
 const rtSlug = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const isRoute = h => { const r = String(h).replace(/^#/, "").split("/")[0]; return r === "home" || r in RT_ONE || r in RT_ARG || r in RT_OPT || RT_HASH.includes(r); };
@@ -35,4 +35,4 @@ function pageName(h, T, where, x){
   if (x) return x; if (r === "find") return a ? j(t("cat_" + a), where) : where ? g("bizAf") : t("a_biz");
   if (r === "opportunities") return a === "employment" ? j(t("jobs"), where) : j(a ? t("opp_" + a) : t("o_h"), where);
   if (r === "community") return j(a ? t("org_" + a) : t("navCommunity"), where); if (r === "updates") return j(a ? t("u_" + a) : t("updT"), where);
-  if (r === "need") return t("n_" + a); if (r === "home" || !r) return where; return j({explore: t("nvLive"), today: t("todT"), weekly: t("weekH"), offers: t("offerH"), play: t("play"), founding: t("foundT"), privacy: t("privacyT"), terms: t("termsT"), rules: t("rulesT"), data: t("dataT") || t("srcAll"), suggest: t("sgH"), alerts: t("al_h"), me: t("navMe"), submit: t("addT"), search: t("searchAria")}[r], RT_PLACE.includes(r) ? where : ""); }
+  if (r === "need") return t("n_" + a); if (r === "home" || !r) return where; return j({explore: t("nvLive"), today: t("todT"), weekly: t("weekH"), offers: t("offerH"), play: t("play"), founding: t("foundT"), privacy: t("privacyT"), terms: t("termsT"), rules: t("rulesT"), safety: t("sfT"), data: t("dataT") || t("srcAll"), suggest: t("sgH"), alerts: t("al_h"), me: t("navMe"), submit: t("addT"), search: t("searchAria")}[r], RT_PLACE.includes(r) ? where : ""); }

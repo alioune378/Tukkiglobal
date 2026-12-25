@@ -79,7 +79,7 @@ jsubs = {
 }
 if V2:
     sys.path.insert(0, str(ROOT / "prototype")); import holidays; hols = holidays.table(); holidays_js = (SRC / "holidays.js").read_text(encoding="utf-8").replace("{{HOLIDAYS_JSON}}", json.dumps(hols, separators=(",", ":"))).replace("{{NATIONAL_JSON}}", json.dumps(holidays.NATIONAL, separators=(",", ":")))
-    js = js.replace("{{NETWORK_JS}}", (SRC / "routes.js").read_text(encoding="utf-8") + holidays_js + (SRC / "address.js").read_text(encoding="utf-8") + (SRC / "network.js").read_text(encoding="utf-8")).replace("{{INTEL_JS}}", (SRC / "intel.js").read_text(encoding="utf-8")).replace("{{EXT_JS}}", (SRC / "ext.js").read_text(encoding="utf-8") + (SRC / "biz.js").read_text(encoding="utf-8") + (SRC / "geo.js").read_text(encoding="utf-8") + (SRC / "i18n.js").read_text(encoding="utf-8") + (SRC / "design.js").read_text(encoding="utf-8") + (SRC / "alerts.js").read_text(encoding="utf-8") + (SRC / "legal.js").read_text(encoding="utf-8") + (SRC / "copies.js").read_text(encoding="utf-8") + (SRC / "marketing.js").read_text(encoding="utf-8"))
+    js = js.replace("{{NETWORK_JS}}", (SRC / "routes.js").read_text(encoding="utf-8") + holidays_js + (SRC / "address.js").read_text(encoding="utf-8") + (SRC / "network.js").read_text(encoding="utf-8")).replace("{{INTEL_JS}}", (SRC / "intel.js").read_text(encoding="utf-8")).replace("{{EXT_JS}}", (SRC / "ext.js").read_text(encoding="utf-8") + (SRC / "biz.js").read_text(encoding="utf-8") + (SRC / "geo.js").read_text(encoding="utf-8") + (SRC / "i18n.js").read_text(encoding="utf-8") + (SRC / "design.js").read_text(encoding="utf-8") + (SRC / "alerts.js").read_text(encoding="utf-8") + (SRC / "legal.js").read_text(encoding="utf-8") + (SRC / "copies.js").read_text(encoding="utf-8") + (SRC / "trust.js").read_text(encoding="utf-8") + (SRC / "marketing.js").read_text(encoding="utf-8"))
     # Languages: one text file each in src/i18n ("key=text", "_name", "_locale", "_dir", "_examples"). A new file is a new language.
     import hashlib
     L10N = {"en": {"n": "English", "loc": "en-CA", "dir": "ltr"}, "fr": {"n": "Français", "loc": "fr-CA", "dir": "ltr"}}; TEXTS = {}
@@ -115,7 +115,7 @@ if V2:
     if not FIXTURE and not V2_PREVIEW:   # names the server functions may recognize: claims, visits, link previews
         (ROOT / "netlify" / "lib" / "known.json").write_text(json.dumps({x["id"]: [x["name"], x["city"], (x["desc"].get("en") or x["desc"].get("fr"))] for x in lst}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     if not FIXTURE and not V2_PREVIEW:   # already listed: the discovery engine never adds these twice
-        (ROOT / "netlify" / "lib" / "listed.json").write_text(json.dumps([[x["id"], x["name"], x["city"], x["country"], (x.get("contact") or {}).get("phone", ""), x.get("address", "")] for x in lst if x["kind"] == "biz"], ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+        (ROOT / "netlify" / "lib" / "listed.json").write_text(json.dumps([[x["id"], x["name"], x["city"], x["country"], (x.get("contact") or {}).get("phone", ""), x.get("address", ""), (x.get("contact") or {}).get("website", "")] for x in lst if x["kind"] == "biz"], ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     jsubs["{{LISTINGS_JSON}}"] = json.dumps(lst, ensure_ascii=False).replace("</", "<\\/")
 if not SAMPLES:
     cols = content_import.load_collections()
@@ -196,7 +196,7 @@ if V2 and not V2_PREVIEW and not FIXTURE:   # what the server needs to answer a 
     texts = json.loads(subprocess.run(["node", str(ROOT / "prototype/texts.mjs"), str(out.parent / "app.js")], capture_output=True, text=True, check=True).stdout); 
     for l, d in TEXTS.items():   # as in the page: an English sentence already translated under another key
         by = {texts["en"][k]: v for k, v in reversed(list(d.items())) if k in texts["en"]}; texts[l] = {k: d.get(k) or by.get(v) or v for k, v in texts["en"].items()}
-    keep = re.compile(r"^(cat_|u_|opp_|org_|n_)|^(metaDesc|tagline|h1|h1p|bizIn|bizAf|a_biz|nvBiz|jobs|o_h|o_p|navCommunity|c_p|updT|updP|nvLive|todT|weekH|offerH|play|foundT|foundP|privacyT|privacyB|privacyL|termsT|termsB|rulesT|rulesB|dataT|dataP|sgH|al_h|al_p|navMe|addT|searchAria|j_p|sourcesT|dl|openOff|adviceI|adviceG|bizAll|todAll|seeAll)$")
+    keep = re.compile(r"^(cat_|u_|opp_|org_|n_)|^(metaDesc|tagline|h1|h1p|bizIn|bizAf|a_biz|nvBiz|jobs|o_h|o_p|navCommunity|c_p|updT|updP|nvLive|todT|weekH|offerH|play|foundT|foundP|privacyT|privacyB|privacyL|termsT|termsB|rulesT|rulesB|sfT|sfB|sfTip|dataT|dataP|sgH|al_h|al_p|navMe|addT|searchAria|j_p|sourcesT|dl|openOff|adviceI|adviceG|bizAll|todAll|seeAll)$")
     pages = {"open": bool(site["open_to_search"]), "langs": {l: [L10N[l]["loc"], L10N[l]["dir"]] for l in L10N}, "t": {l: {k: v for k, v in d.items() if keep.match(k)} for l, d in texts.items()},
              "guides": {a["slug"]: {"cc": a["country"], "city": a["city"], "pack": a["pack"], "on": a["checked"], "t": {l: [a["t"][l]["title"], a["t"][l]["excerpt"]] for l in a["t"]}} for a in articles},
              "listed": [[x["id"], x["name"], x["city"], x["country"], x.get("cat", ""), x.get("address", ""), (x["desc"].get("en") or x["desc"].get("fr") or "") if isinstance(x["desc"], dict) else ""] for x in lst if x["kind"] == "biz"]}
@@ -205,4 +205,7 @@ if V2 and not V2_PREVIEW and not FIXTURE:   # what the server needs to answer a 
     (lib / "routes.mjs").write_text("// Copied by prototype/build.py from prototype/src/v2/routes.js. Do not edit here.\n" + (SRC / "routes.js").read_text(encoding="utf-8") + "export { toPath, fromPath, pageName, rtSlug, isRoute, RT_PLACE };\n", encoding="utf-8")
     # One switch for search engines: content/site.json. Closed = every file and every page says noindex.
     (out.parent / "_headers").write_text("# Written by prototype/build.py from content/site.json\n" + ("" if site["open_to_search"] else "/*\n  X-Robots-Tag: noindex, nofollow\n"), encoding="utf-8")
+    # Where to tell us about a security problem (RFC 9116). Renewed at every build.
+    import datetime as _dt; wk = out.parent / ".well-known"; wk.mkdir(exist_ok=True); base = site.get("url", "https://adunyaa.netlify.app")
+    (wk / "security.txt").write_text(f"Contact: {base}/en/#submit/correction\nPolicy: {base}/en/safety\nPreferred-Languages: en, fr\nExpires: {(_dt.date.today() + _dt.timedelta(days=330)).isoformat()}T00:00:00Z\n", encoding="utf-8")
 print(f"built {'V2 PREVIEW' if V2_PREVIEW else 'V2 LIVE' if V2 else 'V1' if V1 else 'STAGING' if STAGING else 'SAMPLES'}{'' if SAMPLES else ' (all articles, drafts labelled)' if (STAGING or SHOW_IN_REVIEW_LIVE) else ' (approved articles only)'} {len(articles) if not SAMPLES else 0} articles, {out} ({len(html)//1024} KB html, {len(js)//1024} KB js), {len(photos)} photos, {len(africa)} African countries, {len(priority)} priority destinations")

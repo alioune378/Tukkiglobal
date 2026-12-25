@@ -2,6 +2,9 @@
 import json, pathlib, subprocess, time, urllib.request, urllib.error
 from playwright.sync_api import sync_playwright
 H = pathlib.Path(__file__).resolve().parent; P = F = 0; SHOT = pathlib.Path("/tmp/mk"); SHOT.mkdir(exist_ok=True)
+def sign_in(m, u):   # passphrase, then the code of the phone (held by the test server)
+    import urllib.request as q
+    m.fill("#dk", "test-passphrase-1"); m.click("[data-desk] [type=submit]"); m.wait_for_selector("#dc"); m.fill("#dc", q.urlopen(u.rstrip("/") + "/totp").read().decode()); m.click("[data-desk] [type=submit]"); m.wait_for_selector("#dc", state="detached", timeout=20000)
 def check(n, ok, x=""):
     global P, F
     if ok: P += 1
@@ -16,7 +19,7 @@ try:
     check("one visit a day, with its link", len(hits) == 1 and json.loads(hits[0]) == {"n": 1, "via": "awadiop"}, hits)
     c = br.new_context(viewport={"width": 390, "height": 844}, permissions=["clipboard-read", "clipboard-write"], accept_downloads=True); m = c.new_page(); errs = []; m.on("pageerror", lambda e: errs.append(str(e))); t = lambda: m.inner_text("#view")
     m.goto(U + "#marketing"); m.wait_for_timeout(1200); check("asks for the passphrase", m.locator("#view input[type=password]").count() == 1 and m.locator("#mk-now").count() == 0, t())
-    m.fill("#view input[type=password]", "test-passphrase-1"); m.click("#view form [type=submit]"); m.wait_for_timeout(6000); 
+    sign_in(m, U); m.wait_for_timeout(5000)
     if m.locator("#mk-now").count() == 0: m.goto(U + "#marketing"); m.wait_for_timeout(2500)
     check("opens", m.locator("#mk-now li").count() >= 2, t()); check("visit counted, nothing invented", "1 visits, 1 by newcomers" in t(), t()[:1500])
     check("businesses to contact in Columbus", m.locator("#mk-out .mkl").count() == 8 and m.locator("#mk-out a[href^='https://wa.me/1']").count() == 8, m.locator("#mk-out .mkl").count())

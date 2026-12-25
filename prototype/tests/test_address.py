@@ -2,6 +2,9 @@
 import json, pathlib, re, subprocess, sys, time, urllib.request, urllib.error
 from playwright.sync_api import sync_playwright
 H = pathlib.Path(__file__).resolve().parent; P = F = 0; SHOT = pathlib.Path("/tmp/tr/shots"); SHOT.mkdir(parents=True, exist_ok=True); U = "http://127.0.0.1:8892"
+def sign_in(m, u):   # passphrase, then the code of the phone (held by the test server)
+    import urllib.request as q
+    m.fill("#dk", "test-passphrase-1"); m.click("[data-desk] [type=submit]"); m.wait_for_selector("#dc"); m.fill("#dc", q.urlopen(u.rstrip("/") + "/totp").read().decode()); m.click("[data-desk] [type=submit]"); m.wait_for_selector("#dc", state="detached", timeout=20000)
 def check(n, ok, x=""):
     global P, F
     if ok: P += 1
@@ -48,7 +51,7 @@ try:
     D = {"x-desk-key": "test-passphrase-1"}; day = time.strftime("%Y-%m-%d", time.gmtime(time.time() + 9 * 86400)); post("submit", {"kind": "notice", "fields": {"owner_email": "x@example.com", "owner_name": "X", "consent": "yes", "name": "Kept notice", "org": "House", "desc": "Text", "country": "US", "city": "Columbus", "expiry": day, "phone": "+12125550000", "lang": "en"}}); post("desk", {"action": "approve", "id": post("desk", {"action": "list"}, D)["waiting"][0]["id"]}, D)
     try: post("desk", {"action": "copyget", "day": "2026-12-25"}); check("copies need the passphrase", False)
     except urllib.error.HTTPError as e: check("copies need the passphrase", e.code == 401, e.code)
-    m.goto(U + "/#desk"); w(500); m.fill("#dk", "test-passphrase-1"); m.click("[data-desk] [type=submit]"); w(1200); check("Desk says there is no copy yet", "No copy yet" in m.inner_text("#copies")); m.click("[data-cp=now]"); w(1200); check("copy made", re.search(r"Last copy: .* [1-9]\d* records", m.inner_text("#copies")), m.inner_text("#copies"))
+    m.goto(U + "/#desk"); w(500); sign_in(m, U); w(1200); check("Desk says there is no copy yet", "No copy yet" in m.inner_text("#copies")); m.click("[data-cp=now]"); w(1200); check("copy made", re.search(r"Last copy: .* [1-9]\d* records", m.inner_text("#copies")), m.inner_text("#copies"))
     with m.expect_download() as d: m.click("[data-cp=get]")
     f = json.loads(pathlib.Path(d.value.path()).read_text()); check("the file holds the notice", "Kept notice" in json.dumps(f) and f["n"] == len(f["rows"])); m.click("[data-cp=back]"); check("asks once more", m.locator("[data-cp=back][data-sure]").count() == 1); m.click("[data-cp=back]"); w(1000); check("nothing missing, nothing changed", "Brought back: 0" in m.inner_text("#cp-s"), m.inner_text("#cp-s")); m.locator("#copies").screenshot(path=str(SHOT / "copies.png"))
     check("no script errors", not errs, errs[:4]); br.close()

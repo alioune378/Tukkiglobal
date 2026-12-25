@@ -1,0 +1,98 @@
+{
+ "en": {
+  "vS": "Confirm your email for My African Network",
+  "vB": "You sent us “{t}”. Confirm your address within 7 days and a person will review it. If you sent nothing, ignore this message: nothing will be published.",
+  "vA": "Confirm my email",
+  "lS": "You are live on My African Network",
+  "lB": "“{t}” is now on the site.",
+  "lA": "See the page",
+  "nS": "Our answer about your post",
+  "nB": "We could not accept “{t}” as it is. The private link you received when you sent it shows the reason and lets you correct it or ask for a second look.",
+  "oS": "Your page was taken off My African Network",
+  "oB": "“{t}” is no longer on the site. The private link you received when you sent it shows the reason and lets you ask for a second look."
+ },
+ "fr": {
+  "vS": "Confirmez votre courriel pour My African Network",
+  "vB": "Vous nous avez envoyé « {t} ». Confirmez votre adresse sous 7 jours et une personne le relira. Si vous n’avez rien envoyé, ignorez ce message : rien ne sera publié.",
+  "vA": "Confirmer mon courriel",
+  "lS": "Vous êtes en ligne sur My African Network",
+  "lB": "« {t} » est maintenant sur le site.",
+  "lA": "Voir la page",
+  "nS": "Notre réponse sur votre publication",
+  "nB": "Nous n’avons pas pu accepter « {t} » tel quel. Le lien privé reçu lors de l’envoi montre la raison et permet de corriger ou de demander un second avis.",
+  "oS": "Votre page a été retirée de My African Network",
+  "oB": "« {t} » n’est plus sur le site. Le lien privé reçu lors de l’envoi montre la raison et permet de demander un second avis."
+ },
+ "es": {
+  "vS": "Confirma tu correo para My African Network",
+  "vB": "Nos enviaste «{t}». Confirma tu dirección en 7 días y una persona lo revisará. Si no enviaste nada, ignora este mensaje: no se publicará nada.",
+  "vA": "Confirmar mi correo",
+  "lS": "Ya estás en My African Network",
+  "lB": "«{t}» ya está en el sitio.",
+  "lA": "Ver la página",
+  "nS": "Nuestra respuesta sobre tu publicación",
+  "nB": "No hemos podido aceptar «{t}» tal como está. El enlace privado que recibiste al enviarlo muestra el motivo y permite corregirlo o pedir una segunda revisión.",
+  "oS": "Tu página se ha retirado de My African Network",
+  "oB": "«{t}» ya no está en el sitio. El enlace privado que recibiste al enviarlo muestra el motivo y permite pedir una segunda revisión."
+ },
+ "pt": {
+  "vS": "Confirme o seu email para My African Network",
+  "vB": "Enviou-nos “{t}”. Confirme o seu endereço em 7 dias e uma pessoa fará a revisão. Se não enviou nada, ignore esta mensagem: nada será publicado.",
+  "vA": "Confirmar o meu email",
+  "lS": "Já está em My African Network",
+  "lB": "“{t}” já está no site.",
+  "lA": "Ver a página",
+  "nS": "A nossa resposta sobre a sua publicação",
+  "nB": "Não pudemos aceitar “{t}” tal como está. A ligação privada que recebeu no envio mostra o motivo e permite corrigir ou pedir uma segunda análise.",
+  "oS": "A sua página foi retirada de My African Network",
+  "oB": "“{t}” já não está no site. A ligação privada que recebeu no envio mostra o motivo e permite pedir uma segunda análise."
+ },
+ "it": {
+  "vS": "Conferma la tua email per My African Network",
+  "vB": "Ci hai inviato “{t}”. Conferma il tuo indirizzo entro 7 giorni e una persona lo esaminerà. Se non hai inviato nulla, ignora questo messaggio: non verrà pubblicato nulla.",
+  "vA": "Conferma la mia email",
+  "lS": "Sei su My African Network",
+  "lB": "“{t}” è ora sul sito.",
+  "lA": "Vedi la pagina",
+  "nS": "La nostra risposta sulla tua pubblicazione",
+  "nB": "Non abbiamo potuto accettare “{t}” così com’è. Il link privato ricevuto all’invio mostra il motivo e permette di correggere o chiedere un secondo esame.",
+  "oS": "La tua pagina è stata tolta da My African Network",
+  "oB": "“{t}” non è più sul sito. Il link privato ricevuto all’invio mostra il motivo e permette di chiedere un secondo esame."
+ },
+ "de": {
+  "vS": "Bestätige deine E-Mail für My African Network",
+  "vB": "Du hast uns „{t}“ geschickt. Bestätige deine Adresse innerhalb von 7 Tagen, dann prüft es ein Mensch. Wenn du nichts geschickt hast, ignoriere diese Nachricht: Es wird nichts veröffentlicht.",
+  "vA": "Meine E-Mail bestätigen",
+  "lS": "Du bist auf My African Network",
+  "lB": "„{t}“ ist jetzt auf der Seite.",
+  "lA": "Seite ansehen",
+  "nS": "Unsere Antwort zu deinem Beitrag",
+  "nB": "Wir konnten „{t}“ so nicht annehmen. Der private Link, den du beim Senden bekommen hast, zeigt den Grund und lässt dich korrigieren oder eine zweite Prüfung verlangen.",
+  "oS": "Deine Seite wurde von My African Network entfernt",
+  "oB": "„{t}“ ist nicht mehr auf der Seite. Der private Link, den du beim Senden bekommen hast, zeigt den Grund und lässt dich eine zweite Prüfung verlangen."
+ },
+ "nl": {
+  "vS": "Bevestig je e-mail voor My African Network",
+  "vB": "Je stuurde ons “{t}”. Bevestig je adres binnen 7 dagen, dan bekijkt een persoon het. Heb je niets gestuurd, negeer dit bericht dan: er wordt niets gepubliceerd.",
+  "vA": "Mijn e-mail bevestigen",
+  "lS": "Je staat op My African Network",
+  "lB": "“{t}” staat nu op de site.",
+  "lA": "Bekijk de pagina",
+  "nS": "Ons antwoord over je bericht",
+  "nB": "We konden “{t}” zo niet aannemen. De privélink die je bij het versturen kreeg, toont de reden en laat je verbeteren of een tweede beoordeling vragen.",
+  "oS": "Je pagina is van My African Network gehaald",
+  "oB": "“{t}” staat niet meer op de site. De privélink die je bij het versturen kreeg, toont de reden en laat je een tweede beoordeling vragen."
+ },
+ "ar": {
+  "vS": "أكّد بريدك لدى My African Network",
+  "vB": "أرسلت إلينا «{t}». أكّد عنوانك خلال 7 أيام ليراجعه شخص منا. إن لم ترسل شيئًا فتجاهل هذه الرسالة: لن يُنشر شيء.",
+  "vA": "تأكيد بريدي",
+  "lS": "أنت الآن على My African Network",
+  "lB": "«{t}» منشور الآن على الموقع.",
+  "lA": "عرض الصفحة",
+  "nS": "ردّنا بشأن منشورك",
+  "nB": "لم نتمكن من قبول «{t}» كما هو. يوضح الرابط الخاص الذي تلقيته عند الإرسال السبب ويتيح لك التصحيح أو طلب مراجعة ثانية.",
+  "oS": "أُزيلت صفحتك من My African Network",
+  "oB": "لم يعد «{t}» على الموقع. يوضح الرابط الخاص الذي تلقيته عند الإرسال السبب ويتيح لك طلب مراجعة ثانية."
+ }
+}

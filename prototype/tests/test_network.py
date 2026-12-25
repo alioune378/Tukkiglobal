@@ -5,6 +5,9 @@ from playwright.sync_api import sync_playwright
 import cv2, numpy as np
 H = pathlib.Path(__file__).resolve().parent; U = "http://127.0.0.1:8899"; P = F = 0
 SHOT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
+def sign_in(m, u):   # passphrase, then the code of the phone (held by the test server)
+    import urllib.request as q
+    m.fill("#dk", "test-passphrase-1"); m.click("[data-desk] [type=submit]"); m.wait_for_selector("#dc"); m.fill("#dc", q.urlopen(u.rstrip("/") + "/totp").read().decode()); m.click("[data-desk] [type=submit]"); m.wait_for_selector("#dc", state="detached", timeout=20000)
 def check(n, ok, info=""):
     global P, F
     print(("PASS  " if ok else "FAIL  ") + n + (f"  [{str(info)[:400]}]" if info and not ok else "")); P += bool(ok); F += not ok
@@ -21,7 +24,7 @@ try:
   check("job accepted and waits: nothing public yet", c == 200 and api("live")[1]["items"] == [], j)
   check("a job restricted by origin is refused by the server too", api("submit", {"kind": "job", "fields": {**own, "name": "Cashier", "employer": "S", "desc": "Senegalese only", "country": "US", "city": "Columbus", "jobtype": "parttime", "industry": "retail", "experience": "none", "pay": "$1", "expiry": day(20), "phone": "+16145550000"}})[1].get("error") == "jobBlocked")
   check("no consent → refused; javascript: link → refused", api("submit", {"kind": "notice", "fields": {**own, "consent": ""}})[0] == 422 and api("submit", {"kind": "notice", "fields": {**own, "name": "a", "org": "b", "desc": "c", "country": "US", "city": "X", "expiry": day(9), "link": "javascript:alert(1)"}})[1]["error"] == "link")
-  check("Desk refuses a wrong passphrase", api("desk", {"action": "list"}, {"x-desk-key": "nope"})[0] == 401 and api("desk", {"action": "list"})[0] == 401)
+  check("Desk refuses a wrong passphrase", api("desk", {"action": "list"}, {"x-desk-key": "nope"})[0] == 401 and api("desk", {"action": "list"})[0] in (401, 403))
   check("dashboard refuses a wrong private key", api("mine", {"id": j["id"], "key": "x"})[0] == 404)
   q = api("desk", {"action": "list"}, D)[1]; check("Desk shows the job with private details and never the key", len(q["waiting"]) == 1 and q["waiting"][0]["priv"]["owner_email"] == "secret@example.com" and "key" not in q["waiting"][0])
   api("desk", {"action": "approve", "id": j["id"]}, D); L = api("live")[1]; check("approved → public, without private data", len(L["items"]) == 1 and "ecret" not in json.dumps(L), L)
@@ -73,13 +76,13 @@ try:
     m.fill("#f-desc", "80 guests"); m.fill("#f-first", "Awa"); m.fill("#f-owner_email", "awa@example.com"); m.check("[name=consent]"); m.click("[data-submit] [type=submit]"); m.wait_for_timeout(400)
     check("the sender gets a private link", m.locator("a[data-h^='#manage/']").count() == 1, m.inner_text("#view")); dash = m.get_attribute("a[data-h^='#manage/']", "data-h"); ask = dash.split("/")[1]
     go("#desk"); m.fill("#dk", "wrong-passphrase"); m.click("[data-desk] button"); m.wait_for_timeout(250); check("Desk screen: wrong passphrase", "Wrong" in m.inner_text("#desk-err"))
-    m.fill("#dk", "test-passphrase-1"); m.click("[data-desk] button"); m.wait_for_timeout(300); check("Desk screen lists the request", "caterer for a wedding" in m.inner_text("#view") and "awa@example.com" in m.inner_text("#view")); shot("desk")
+    sign_in(m, U); m.wait_for_timeout(500); check("Desk screen lists the request", "caterer for a wedding" in m.inner_text("#view") and "awa@example.com" in m.inner_text("#view")); shot("desk")
     check("Desk shows the engine: sources, unconnected ones, demand", m.locator(".eng tbody tr").count() >= 13 and "USAJOBS" in m.inner_text("#view") and "photographers · london" in m.inner_text("#view"), m.inner_text("#engine")[:300]); m.locator("#engine").screenshot(path="/tmp/eng.png")
     m.click("[data-eng=pause][data-id=worldbank]"); m.wait_for_timeout(400); check("Desk can pause a source", not any(x["src"] == "worldbank" for x in api("intel")[1]["items"])); m.click("[data-eng=pause][data-id=worldbank]"); m.wait_for_timeout(400)
-    check("engine actions need the passphrase", api("desk", {"action": "sync"})[0] == 401)
+    check("engine actions need the passphrase", api("desk", {"action": "sync"})[0] in (401, 403))
     m.click("[data-act=approve]"); m.wait_for_timeout(400); check("Desk: approved, nothing left", "Nothing is waiting" in m.inner_text("#view"))
     m.goto("about:blank"); go("#reply/" + ask, 500); m.goto(U + "/#home"); m.wait_for_timeout(300); go("#reply/" + ask); m.fill("#f-desc", "We cater Senegalese weddings"); m.fill("#f-owner_name", "Test Catering"); m.fill("#f-owner_email", "chef@example.com"); m.check("[name=consent]"); m.click("[data-submit] [type=submit]"); m.wait_for_timeout(300)
-    w = api("desk", {"action": "list"}, D)[1]["waiting"]; check("reply waits for review", len(w) == 1 and w[0]["kind"] == "reply", w); api("desk", {"action": "approve", "id": w[0]["id"]}, D)
+    w = api("desk", {"action": "list"}, D)[1]["waiting"]; check("reply waits for review", len(w) == 1 and w[0]["kind"] == "reply", w); api("desk", {"action": "approve", "id": w[0]["id"], "how": ["call"]}, D)
     m.goto("about:blank"); go("#home", 500); go("#ask/" + ask); t = m.inner_text("#view"); check("reply is public under the request, its email is not", "We cater Senegalese weddings" in t and "chef@example.com" not in t and "chef@" not in json.dumps(api("live")[1])); shot("ask")
     go(dash, 500); check("the person who asked sees the reply and the email", "chef@example.com" in m.inner_text("#view"), m.inner_text("#view")[:300])
     # claim → photo → approve → public page, stats
@@ -90,7 +93,7 @@ try:
     m.check("#rights"); m.set_input_files("[data-pic=photo]", "/tmp/p.jpg"); m.wait_for_timeout(700); m.check("#rights"); m.set_input_files("[data-pic=logo]", "/tmp/p.jpg"); m.wait_for_timeout(700); check("logo and photo uploaded", m.locator(".pics img").count() == 2, m.inner_text("#view")[:500])
     m.fill("#e-langs", "Wolof, French"); m.fill("#e-hours", "9-18"); m.click("[data-edit] [type=submit]"); m.wait_for_timeout(1300); check("changes sent for review", "short review" in m.inner_text("#view"), m.inner_text("#view")[-600:]); mdash = m.url
     check("before approval the public page is unchanged", api("live")[1]["items"] and not any(x["kind"] == "claimed" for x in api("live")[1]["items"]))
-    w = api("desk", {"action": "list"}, D)[1]["waiting"]; api("desk", {"action": "approve", "id": w[0]["id"]}, D)
+    w = api("desk", {"action": "list"}, D)[1]["waiting"]; api("desk", {"action": "approve", "id": w[0]["id"], "how": ["call"]}, D)
     m.goto("about:blank"); go("#home", 500); go("#biz/" + biz, 400); t = m.inner_text("#view"); check("claimed page: confirmed by the owner, logo, photo, languages; no 'claim' box", "Confirmed by the owner" in t and "Wolof, French" in t and m.locator(".gal img").count() == 1 and m.locator("img.ini").count() >= 1 and "Claim this business" not in t, t[:700]); shot("biz", 1)
     check("the picture loads", m.evaluate("document.querySelector('.gal img').naturalWidth") > 0)
     m.evaluate("fetch('/b/%s?s=qr')" % biz); m.wait_for_timeout(200); m.goto("about:blank"); m.goto(mdash); m.wait_for_timeout(700); t = m.inner_text(".stats"); check("owner sees views and QR scans", "1\npage views" in t and "1\nQR scans" in t, t); shot("dash", 1)
@@ -127,7 +130,7 @@ try:
     go("#search/" + urllib.parse.quote("cleaner jobs in Birmingham"), 1500); v = m.inner_text("#view"); check("search: the same job in another city of the country is offered", m.locator("#far").count() == 1 and "Cleaner" in m.inner_text("#far"), v[:500])
     m.evaluate("browsePlace('GB','Birmingham'); go('#opportunities/employment')"); m.wait_for_timeout(300); m.fill("#jf-q", "cleaner"); m.wait_for_timeout(500); check("jobs: same on the job page", m.locator("#far").count() == 1 and "Cleaner" in m.inner_text("#job-results")); m.fill("#jf-q", ""); m.wait_for_timeout(300); m.evaluate("browsePlace('US','Columbus')")
     go("#submit/alert", 300); check("alert form is honest while emails are off", "Emails are not being sent yet" in m.inner_text("#view"))
-    go("#desk", 300); m.fill("#dk", "test-passphrase-1") if m.locator("#dk").count() else None; m.click("[data-desk] button") if m.locator("[data-desk] button").count() else None; m.wait_for_timeout(500); v = m.inner_text("#providers"); check("Desk: providers, what is missing, limits", "ADZUNA_APP_KEY" in v and "Off, needs a key" in v and "On" in v, v[:500])
+    go("#desk", 300); sign_in(m, U) if m.locator("#dk").count() else None; m.wait_for_timeout(500); v = m.inner_text("#providers"); check("Desk: providers, what is missing, limits", "ADZUNA_APP_KEY" in v and "Off, needs a key" in v and "On" in v, v[:500])
     m.fill("[data-limit=usajobs] input", "7"); m.click("[data-limit=usajobs] button"); m.wait_for_timeout(500); check("Desk: a limit is kept", m.input_value("[data-limit=usajobs] input") == "7" and "1" in m.inner_text("#providers"))
     v = m.inner_text("#coverage"); check("Desk: coverage by city and what to fix first", "Montréal" in v and "Where to improve first" in v and "Connect" in v, v[-900:]); 
     if SHOT: m.locator("#providers").screenshot(path=str(SHOT / "prov.png")); m.locator("#coverage").screenshot(path=str(SHOT / "cov.png"))

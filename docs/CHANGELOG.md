@@ -2,6 +2,20 @@
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
 
+## 2026-12-25 — Trust, safety and security
+
+- **Sign-in at the Desk:** passphrase, then a 6-digit code (TOTP). Session in an HttpOnly, Secure, SameSite=Strict cookie, 2 idle hours, 12 at most. Six wrong tries: 15 minutes. Eight recovery codes. A new `MAN_ADMIN_KEY` ends every session and starts a new phone set-up. Private downloads ask for a new code. The `x-desk-key` header is gone.
+- **Before a post reaches the Desk:** daily limits per device and per email, honeypot, form ticket, rule-based screening in English and French (`netlify/lib/screen.mjs`), copies of earlier or refused texts, phone numbers of removed frauds, email confirmation as soon as emails are on. Serious content waits in quarantine and needs a deliberate second yes.
+- **Reports** on every page, weighted, one per person; three people about money or danger hide a member's page until someone looks. Never a business of the directory, never a page already found honest. **Second looks** on every refusal or removal.
+- **Businesses:** a claim needs a named check; a second claimant is quarantined; the "Verified business" badge needs two different checks, lasts one year, falls when the name or a contact changes, and is never linked to payment.
+- **Trust and Safety page** (`#trust`): quarantine, reports, people, badges, stop switch, own blocked words, sessions, history.
+- **Safety Center** (`/en/safety`) in eight languages, official reporting addresses, `/.well-known/security.txt`.
+- **Pictures:** place data and hidden files removed on the server; unapproved ones cannot be opened by link.
+- **Headers** on every answer (`netlify/lib/headers.mjs`): content policy without inline code, HSTS, no framing.
+- **Official sources:** hijacked or suddenly emptied sources keep their last good reading.
+- **Less private data:** the form service only hears that something arrived. Visits and clicks are counted once a day per device with a scrambled mark. Refused and removed posts are erased after 90 days.
+- Tests: `test_safety.mjs` (154), `test_safety.py` (41). Procedures: `docs/SECURITY.md`.
+
 ## 2026-12-25 — Days of one country or community
 
 - National days of 53 countries, with bunting in the flag's colours, plus the Grand Magal of Touba (Senegal), Timkat and Meskel (Ethiopia, Eritrea), Adwa (Ethiopia), Yennayer (Algeria 12 January, Morocco 14 January), the Vodun festival (Benin, second Friday of January by the law of 30 July 2024, and its eve) and Heritage Day (South Africa).
