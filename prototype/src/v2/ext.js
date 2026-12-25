@@ -22,7 +22,7 @@ const xCard = x => `<li><div class="card ext"><span class="off out">↗ ${esc(t(
 function xLinks(c, q, p, links){
   const out = (links || []).map(l => [l.url, fmt(t("xGo"), {src: l.name})]), had = new Set(out.map(o => o[0]));
   if (c === "biz") out.push(["https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([q, p.city, p.country && nameOf(p.country)].filter((x, i) => x && (!i || !norm(q).includes(norm(x)))).join(" ")), t("xMaps")], ["https://www.openstreetmap.org/search?query=" + encodeURIComponent([q, p.city].filter((x, i) => x && (!i || !norm(q).includes(norm(x)))).join(" ")), t("osmL")]);
-  else { INFO.filter(x => x.cat === c && x.country === p.country && (!x.city || !p.city || norm(x.city) === norm(p.city))).forEach(x => { const s = INFOSRC[x.src]; if (s && !had.has(s.site) && out.length < 4) { had.add(s.site); out.push([s.site, fmt(t("xSee"), {src: s.name})]); } });
+  else { INFO.filter(x => x.cat === c && x.country === p.country && (!x.city || !p.city || norm(x.city) === norm(p.city))).forEach(x => { const s = x.src !== "employers" && INFOSRC[x.src]; if (s && !had.has(s.site) && out.length < 4) { had.add(s.site); out.push([s.site, fmt(t("xSee"), {src: s.name})]); } });
     if (c === "jobs" && p.country === "CA") RESOURCES.filter(x => x.category === "careers" && x.country === "CA").forEach(x => out.push([x.url, lang === "fr" ? x.title_fr : x.title_en])); }
   return out.length ? `<h3 class="q2">${esc(t("xLinks"))}</h3><div class="btns">${out.map(([u, l]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l)} ↗</a>`).join("")}</div>` : "";
 }
