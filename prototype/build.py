@@ -78,7 +78,7 @@ jsubs = {
     "{{RESOURCES_JSON}}": "[]",
 }
 if V2:
-    sys.path.insert(0, str(ROOT / "prototype")); import holidays; hols = holidays.table(); holidays_js = (SRC / "holidays.js").read_text(encoding="utf-8").replace("{{HOLIDAYS_JSON}}", json.dumps(hols, separators=(",", ":")))
+    sys.path.insert(0, str(ROOT / "prototype")); import holidays; hols = holidays.table(); holidays_js = (SRC / "holidays.js").read_text(encoding="utf-8").replace("{{HOLIDAYS_JSON}}", json.dumps(hols, separators=(",", ":"))).replace("{{NATIONAL_JSON}}", json.dumps(holidays.NATIONAL, separators=(",", ":")))
     js = js.replace("{{NETWORK_JS}}", (SRC / "routes.js").read_text(encoding="utf-8") + holidays_js + (SRC / "address.js").read_text(encoding="utf-8") + (SRC / "network.js").read_text(encoding="utf-8")).replace("{{INTEL_JS}}", (SRC / "intel.js").read_text(encoding="utf-8")).replace("{{EXT_JS}}", (SRC / "ext.js").read_text(encoding="utf-8") + (SRC / "biz.js").read_text(encoding="utf-8") + (SRC / "geo.js").read_text(encoding="utf-8") + (SRC / "i18n.js").read_text(encoding="utf-8") + (SRC / "design.js").read_text(encoding="utf-8") + (SRC / "alerts.js").read_text(encoding="utf-8") + (SRC / "legal.js").read_text(encoding="utf-8") + (SRC / "copies.js").read_text(encoding="utf-8") + (SRC / "marketing.js").read_text(encoding="utf-8"))
     # Languages: one text file each in src/i18n ("key=text", "_name", "_locale", "_dir", "_examples"). A new file is a new language.
     import hashlib
@@ -106,7 +106,7 @@ if V2:
     hero = json.loads((ROOT / "content/hero-library.json").read_text(encoding="utf-8")); HD = ASSETS / "photos/hero"
     assert len({x["id"] for x in hero["images"]}) == len(hero["images"]) and {f"{x['id']}-{w}.webp" for x in hero["images"] for w in (1600, 960)} == {f.name for f in HD.glob("*.webp") if not f.name.startswith("h-")}, "hero library and files differ"
     assert all(0 <= x["focus_x"] <= 1 and set(x["seasons"]) <= {"spring", "summer", "autumn", "winter"} for x in hero["images"]) and all(any(y["theme"] == x["theme"] and not y["countries"] and not y["seasons"] for y in hero["images"]) for x in hero["images"]), "every theme needs a picture for everywhere and all year"
-    assert {h[0] for h in hols} == set(hero["holidays"]) and all((HD / f"{i}-{w}.webp").exists() for l in hero["holidays"].values() for i, _ in l for w in (1600, 960)), "every holiday needs a picture"
+    assert {h[0] for h in hols} | {"nat"} == set(hero["holidays"]) and all((HD / f"{i}-{w}.webp").exists() for l in hero["holidays"].values() for i, _ in l for w in (1600, 960)), "every holiday needs a picture"
     jsubs["{{HERO_JSON}}"] = json.dumps({"open": hero["openers"], "l": [[x["id"], x["theme"], x["focus_x"], x["countries"], x["seasons"]] for x in hero["images"]], "h": hero["holidays"]}, separators=(",", ":"))
     jsubs["{{MODE}}"] = "preview" if V2_PREVIEW else "live"
     import listings as listings_mod   # tools/listings.py: screened listings, public fields only

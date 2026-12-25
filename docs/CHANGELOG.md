@@ -2,6 +2,13 @@
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
 
+## 2026-12-25 — Days of one country or community
+
+- National days of 53 countries, with bunting in the flag's colours, plus the Grand Magal of Touba (Senegal), Timkat and Meskel (Ethiopia, Eritrea), Adwa (Ethiopia), Yennayer (Algeria 12 January, Morocco 14 January), the Vodun festival (Benin, second Friday of January by the law of 30 July 2024, and its eve) and Heritage Day (South Africa).
+- Shown only to a visitor who chose that country in My space. The choice stays on the device. Language, city and name are never used to guess.
+- National days: `prototype/holidays.py`, Swedish Foreign Ministry list compared with Wikipedia. Algeria, Morocco and Tanzania keep both days. Ethiopia has Adwa instead of 28 May.
+- Marketing page: list of the coming country days, move (Magal) or skip, ready text and picture for the next one.
+
 ## 2026-12-25 — Marketing manager
 
 - Private page `#marketing`, behind the Desk passphrase (`prototype/src/v2/marketing.js`, `netlify/lib/marketing.mjs`). English and French. The 90-day plan itself is sent by the server only after the passphrase.

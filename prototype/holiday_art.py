@@ -1,6 +1,6 @@
 """Draws the holiday pictures of the homepage slideshow in the site's own colours: python3 prototype/holiday_art.py
 Drawings, not photographs. A real photograph can take their place: see "holidays" in content/hero-library.json."""
-import io, math, pathlib, random
+import io, math, pathlib, random, sys
 from PIL import Image
 from playwright.sync_api import sync_playwright
 OUT = pathlib.Path(__file__).resolve().parent / "assets/photos/hero"; W, H = 1600, 640
@@ -57,6 +57,8 @@ ART = {
  "mawlid": lambda: sky("#0b2f22", "#3f8a63", "#13573f") + dots(90, "#fff") + africa(X - 20, Y + 30, S - 10, o=.6) + moon(1270, 150, 80) + town("mosque", "#05201a", GO, 12),
  "easter": lambda: sky("#F6D9A0", "#FDF6E3", "#FBE7BE") + glow(1180, 420, 520, "#fff", .95) + "".join(f'<path d="M1180 430L{1180 + 1500 * math.cos(a):.0f} {430 + 1500 * math.sin(a):.0f}" stroke="#fff" stroke-width="16" opacity=".35"/>' for a in [math.pi + i * math.pi / 14 for i in range(15)]) + africa(X, Y + 10, S, "#B8860B", o=.8) + "".join(lily(x, y, s, a) for x, y, s, a in [(120, 420, 1.2, -8), (290, 470, 1, 6), (470, 440, 1.1, -4), (680, 480, .95, 8), (900, 470, 1, -6), (1460, 450, 1.1, 8), (1560, 500, .9, -4)]),
  "fasika": lambda: sky("#7a3b12", "#F3D38A", "#D98A2B") + glow(1190, 330, 460, "#FFF1C2", .9) + africa(X, Y + 10, S, IV, o=.85) + "".join(f'<rect x="{x}" y="{H - h}" width="12" height="{h}" fill="#FFF6DC"/><ellipse cx="{x + 6}" cy="{H - h - 14}" rx="7" ry="13" fill="#fff"/>' + glow(x + 6, H - h - 14, 60, "#fff", .7) for x, h in [(40 + i * 88, 60 + (i * 41) % 60) for i in range(18)]) + "".join(flower(x, 600, 40, IV, GO, 6) for x in range(90, W, 220)),
+ "nat": lambda: sky("#0B3D2C", "#2c7355", "#14543f") + dots(50, "#fff", 240) + glow(1190, 270, 420, GO, .4) + africa(X, 70, 400, lights=[GO, IV]) + "".join(f'<path d="M{x} {y}h58l-29 66z" fill="{c}" opacity=".95"/>' for x, y, c in [(-20 + i * 74, 150 + 60 * math.sin(math.pi * ((i % 11) / 11)), [GO, IV, TE, "#8FD6A8"][i % 4]) for i in range(12)]) + '<path d="M' + "L".join(f"{-20 + i * 74} {150 + 60 * math.sin(math.pi * ((i % 11) / 11)):.0f}" for i in range(12)) + f'" fill="none" stroke="{GO}" stroke-width="3"/>' + town("", "#062419", GO, 11),
+ "magal": lambda: sky("#F2C879", "#FDF1D2", "#F8DEA6") + glow(720, 470, 420, "#fff", .9) + africa(X, Y - 10, S, "#8A6A12", o=.8) + town("mosque", "#1D6B4F", None, 15),
  "africaday": lambda: sky("#0B3D2C", "#14543f") + glow(1190, 270, 420, GO, .35) + africa(X, 40, 420, lights=[GO, "#F0723A", IV]) + cloth(520, 120),
  "enkutatash": lambda: sky("#8FC7DA", "#F7E9B6", "#CDE6DA") + africa(X, Y - 20, S, "#B8860B", o=.75) + f'<path d="M0 {H}V470Q400 400 800 460T1600 430V{H}Z" fill="#5E9A4E"/><path d="M0 {H}V540Q500 480 900 530T1600 510V{H}Z" fill="#3E7D3A"/>' + "".join(flower(R.randint(0, W), R.randint(470, 640), R.randint(22, 46), "#F6C21C", "#C45C26") for R in [random.Random(4)] for _ in range(90)),
 }
@@ -64,6 +66,7 @@ if __name__ == "__main__":
     with sync_playwright() as pw:
         b = pw.chromium.launch(); p = b.new_page(viewport={"width": W, "height": H})
         for k, f in ART.items():
+            if len(sys.argv) > 1 and k not in sys.argv[1:]: continue
             p.set_content(f'<style>body{{margin:0}}</style><svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{f()}</svg>'); i = Image.open(io.BytesIO(p.screenshot())).convert("RGB")
             i.save(OUT / f"h-{k}-1600.webp", quality=80, method=6); i.resize((960, 384), Image.LANCZOS).save(OUT / f"h-{k}-960.webp", quality=80, method=6)
         b.close()

@@ -429,6 +429,54 @@
     "h-enkutatash",
     1
    ]
+  ],
+  "nat": [
+   [
+    "h-nat",
+    1
+   ]
+  ],
+  "magal": [
+   [
+    "h-magal",
+    1
+   ]
+  ],
+  "timkat": [
+   [
+    "h-genna",
+    1
+   ]
+  ],
+  "meskel": [
+   [
+    "h-enkutatash",
+    1
+   ]
+  ],
+  "adwa": [
+   [
+    "h-africaday",
+    1
+   ]
+  ],
+  "yennayer": [
+   [
+    "h-africaday",
+    1
+   ]
+  ],
+  "vodun": [
+   [
+    "h-africaday",
+    1
+   ]
+  ],
+  "heritage": [
+   [
+    "h-africaday",
+    1
+   ]
   ]
  }
 }

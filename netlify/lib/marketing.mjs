@@ -2,7 +2,7 @@
 // Visitors: each device says once a day that it came, whether it is its first time, and which community link brought it. No name, no address, no identifier.
 // Storage: mk {start, amb, out, done, hol} · vi/<day>/<1 first time|0>/<code or ->/<random> · vis {days: {day: [visits, new]}, via: {code: [visits, new]}}
 import { randomBytes } from "node:crypto"; import P from "./pages.json" with { type: "json" };
-const CODE = /^[a-z0-9]{3,16}$/, KINDS = ["whatsapp", "association", "faith", "students", "creator", "business"], OUT = ["contacted", "yes", "no"], FEASTS = ["christmas", "newyear", "genna", "ramadan", "eidfitr", "eidadha", "mawlid", "easter", "fasika", "africaday", "enkutatash"], CONTACT = ["call", "web", "map", "wa", "email"];
+const CODE = /^[a-z0-9]{3,16}$/, KINDS = ["whatsapp", "association", "faith", "students", "creator", "business"], OUT = ["contacted", "yes", "no"], FEASTS = ["christmas", "newyear", "genna", "ramadan", "eidfitr", "eidadha", "mawlid", "easter", "fasika", "africaday", "enkutatash", "magal", "timkat", "meskel", "adwa", "yennayer", "vodun", "heritage"], CONTACT = ["call", "web", "map", "wa", "email"];
 const S = (v, n) => String(v ?? "").replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n), bad = (c, status = 422) => Object.assign(new Error(c), { status });
 // Kept on the server so the plan is not in the public code. the plan: [first day, last day, [businesses, ambassadors, people], tasks en|fr]
 const PLAN = [
@@ -31,7 +31,7 @@ export function makeMarketing({ store, core, copies = null, site = "", mail = fa
     else if (a === "mkambx") m.amb = m.amb.filter(x => x.code !== b.code);
     else if (a === "mkout") { if (!/^[a-z0-9-]{3,90}$/.test(b.id || "")) throw bad("id"); if (OUT.includes(b.s)) m.out[b.id] = { s: b.s, on: day() }; else delete m.out[b.id]; }
     else if (a === "mkdone") { const k = S(b.k, 40); if (!/^[a-z0-9.]+$/.test(k)) throw bad("k"); if (m.done[k]) delete m.done[k]; else m.done[k] = day(); }
-    else if (a === "mkhol") { if (!FEASTS.includes(b.id)) throw bad("id"); const s = Math.max(-2, Math.min(2, Math.round(+b.shift || 0))); if (b.off || s) m.hol[b.id] = { ...(b.off ? { off: 1 } : {}), ...(s ? { shift: s } : {}) }; else delete m.hol[b.id]; }
+    else if (a === "mkhol") { if (!FEASTS.includes(b.id) && !/^nat-[A-Z]{2}$/.test(b.id || "")) throw bad("id"); const s = Math.max(-2, Math.min(2, Math.round(+b.shift || 0))); if (b.off || s) m.hol[b.id] = { ...(b.off ? { off: 1 } : {}), ...(s ? { shift: s } : {}) }; else delete m.hol[b.id]; }
     if (a !== "mk") await save(m); return state(); }
   const feasts = async () => (await store.get("mk") || {}).hol || {};
   return { visit, tick, state, desk, feasts };

@@ -630,7 +630,7 @@ function vMe(flash){
   return `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("meT"))}</h1><p class="lede">${esc(t("meP"))}</p></section>
   ${flash ? `<div class="empty" role="status"><b>${esc(flash)}</b></div>` : ""}
   <form class="sub" data-me>
-    <div class="f row"><div><label for="me-o">${esc(t("origin"))}</label><select id="me-o" name="origin"><option value=""></option>${opts(AFRICA, me.origin)}</select></div>
+    <div class="f row"><div><label for="me-o">${esc(t("origin"))}</label><select id="me-o" name="origin"><option value=""></option>${opts(AFRICA, me.origin)}</select><small class="muted">${esc(t("meHol"))}</small></div>
     <div><label for="me-d">${esc(t("dest"))}</label><select id="me-d" name="dest"><option value=""></option><optgroup label="Diaspora">${opts(PRIORITY.concat(OTHER), me.dest)}</optgroup><optgroup label="Africa">${opts(AFRICA, me.dest)}</optgroup></select></div></div>
     <div class="f"><label for="me-c">${esc(t("city"))}</label><input id="me-c" name="city" type="text" value="${esc(me.city)}"></div>
     <fieldset class="f"><legend>${esc(t("situations"))}</legend><div class="situ">${["newcomer","student","entrepreneur","jobseeker","professional","returning","established"].map(s => `<label><input type="radio" name="situation" value="${s}"${me.situation === s ? " checked" : ""}>${esc(t("s_" + s))}</label>`).join("")}</div></fieldset>
