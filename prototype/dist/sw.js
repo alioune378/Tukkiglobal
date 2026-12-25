@@ -1,0 +1,5 @@
+// Shows the notifications a reader asked for, and nothing else: it keeps no pages and follows nobody.
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
+self.addEventListener("push", e => { let d = {}; try { d = e.data.json(); } catch {} e.waitUntil(self.registration.showNotification(String(d.t || "My African Network").slice(0, 120), { body: String(d.b || "").slice(0, 220), lang: d.l, dir: d.l === "ar" ? "rtl" : "ltr", tag: d.k, icon: "/app-icon-192.png", badge: "/app-icon-192.png", data: { u: d.u } })); });
+self.addEventListener("notificationclick", e => { e.notification.close(); let u = "/"; try { const x = new URL((e.notification.data || {}).u || "/", self.location.origin); if (x.origin === self.location.origin) u = x.href; } catch {} e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(l => { const c = l[0]; return c && c.navigate ? c.focus().then(() => c.navigate(u)).catch(() => self.clients.openWindow(u)) : self.clients.openWindow(u); })); });

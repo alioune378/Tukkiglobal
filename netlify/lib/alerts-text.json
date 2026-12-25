@@ -49,7 +49,8 @@
   "stopOne": "Stop this alert",
   "askAll": "Stop all your alerts and delete your address?",
   "askOne": "Stop this alert?",
-  "stopped": "Done. You will not receive these messages any more."
+  "stopped": "Done. You will not receive these messages any more.",
+  "test": "It works. Your alerts will arrive like this."
  },
  "fr": {
   "cats": [
@@ -101,7 +102,8 @@
   "stopOne": "Arrêter cette alerte",
   "askAll": "Arrêter toutes vos alertes et supprimer votre adresse ?",
   "askOne": "Arrêter cette alerte ?",
-  "stopped": "C’est fait. Vous ne recevrez plus ces messages."
+  "stopped": "C’est fait. Vous ne recevrez plus ces messages.",
+  "test": "Tout fonctionne. Vos alertes arriveront ainsi."
  },
  "es": {
   "cats": [
@@ -153,7 +155,8 @@
   "stopOne": "Detener esta alerta",
   "askAll": "¿Detener todas tus alertas y borrar tu dirección?",
   "askOne": "¿Detener esta alerta?",
-  "stopped": "Hecho. Ya no recibirás estos mensajes."
+  "stopped": "Hecho. Ya no recibirás estos mensajes.",
+  "test": "Funciona. Tus alertas llegarán así."
  },
  "pt": {
   "cats": [
@@ -205,7 +208,8 @@
   "stopOne": "Parar este alerta",
   "askAll": "Parar todos os seus alertas e apagar o seu endereço?",
   "askOne": "Parar este alerta?",
-  "stopped": "Feito. Já não vai receber estas mensagens."
+  "stopped": "Feito. Já não vai receber estas mensagens.",
+  "test": "Funciona. Os seus alertas vão chegar assim."
  },
  "it": {
   "cats": [
@@ -257,7 +261,8 @@
   "stopOne": "Ferma questo avviso",
   "askAll": "Fermare tutti gli avvisi e cancellare il tuo indirizzo?",
   "askOne": "Fermare questo avviso?",
-  "stopped": "Fatto. Non riceverai più questi messaggi."
+  "stopped": "Fatto. Non riceverai più questi messaggi.",
+  "test": "Funziona. I tuoi avvisi arriveranno così."
  },
  "de": {
   "cats": [
@@ -309,7 +314,8 @@
   "stopOne": "Diese Benachrichtigung beenden",
   "askAll": "Alle Benachrichtigungen beenden und deine Adresse löschen?",
   "askOne": "Diese Benachrichtigung beenden?",
-  "stopped": "Erledigt. Du erhältst diese Nachrichten nicht mehr."
+  "stopped": "Erledigt. Du erhältst diese Nachrichten nicht mehr.",
+  "test": "Es funktioniert. So kommen deine Benachrichtigungen an."
  },
  "nl": {
   "cats": [
@@ -361,7 +367,8 @@
   "stopOne": "Deze melding stoppen",
   "askAll": "Al je meldingen stoppen en je adres verwijderen?",
   "askOne": "Deze melding stoppen?",
-  "stopped": "Klaar. Je ontvangt deze berichten niet meer."
+  "stopped": "Klaar. Je ontvangt deze berichten niet meer.",
+  "test": "Het werkt. Zo komen je meldingen binnen."
  },
  "ar": {
   "cats": [
@@ -413,6 +420,7 @@
   "stopOne": "إيقاف هذا التنبيه",
   "askAll": "هل تريد إيقاف كل تنبيهاتك وحذف عنوانك؟",
   "askOne": "هل تريد إيقاف هذا التنبيه؟",
-  "stopped": "تم. لن تصلك هذه الرسائل بعد الآن."
+  "stopped": "تم. لن تصلك هذه الرسائل بعد الآن.",
+  "test": "يعمل. ستصل تنبيهاتك بهذا الشكل."
  }
 }

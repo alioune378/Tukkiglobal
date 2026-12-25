@@ -136,7 +136,7 @@ with sync_playwright() as p:
     check("live: Opportunities leads with jobs", lv.locator("a.jobhero[data-h='#opportunities/employment']").count() == 1 and lv.locator("a[data-h='#submit/job']").count() >= 1)
     lv.goto(L + "#opportunities/employment"); lv.wait_for_timeout(700)
     check("live: with no job yet, the job page says so honestly and offers an alert and employer posting", "The first jobs are on their way" in lv.inner_text("#view") and lv.locator("a[data-h='#alerts/new/jobs']").count() == 1 and lv.locator(".card.job").count() == 0, [lv.url, lv.locator("a[data-h='#alerts/new/jobs']").count(), lv.locator(".card.job").count(), lv.inner_text("#view")[:300]])
-    lv.click(".moref summary"); lv.select_option("#jf-ind", "beauty"); lv.fill("#jf-lang", "Wolof"); lv.click("[data-jobs] [type=submit]"); lv.wait_for_timeout(100); lv.click("a[data-h='#alerts/new/jobs']"); lv.wait_for_timeout(150)
+    lv.click(".moref summary"); lv.select_option("#jf-ind", "beauty"); lv.fill("#jf-lang", "Wolof"); lv.click("[data-jobs] [type=submit]"); lv.wait_for_timeout(100); lv.click("a[data-h='#alerts/new/jobs']"); lv.wait_for_timeout(150); [lv.uncheck("[name=ch][value=push]"), lv.check("[name=ch][value=email]")] if lv.locator("[name=ch][value=push]").count() else None
     check("live: the alert form keeps the search choices", lv.input_value("#f-industry") == "beauty" and lv.input_value("#f-langs") == "Wolof")
     lv.evaluate("setPlace('CA','Montréal'); render()"); lv.fill("#f-email", "a@example.com"); lv.check("[name=ok]"); lv.click("[data-alform] [type=submit]"); lv.wait_for_timeout(300)
     check("live: alert is sent (fails honestly on the local server)", "did not work" in lv.inner_text("#al-err"))

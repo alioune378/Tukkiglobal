@@ -2,6 +2,12 @@
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
 
+## 25 December 2026: notifications, listing checks, cost warnings
+- Browser notifications in My Alerts: asked only by a tap, by city, country and subject, at once, daily or weekly, silent from 21:00 to 8:00, four a day at most, stopped in one tap. Encrypted for one browser, sent through the browser makers' free services. Works without email.
+- The founder can receive urgent warnings on his own device.
+- Listing checks twice an hour: websites that stopped answering, addresses for sale or taken over, impossible phone numbers, another phone on the business's own site, closures, doubles, broken links in the guides. Machines remove only dead links and impossible numbers; the rest waits at the Desk.
+- Hosting: warnings at 50, 75 and 90 percent; listing checks pause at 75, discovery and translation at 90, all imports at 100. Essentials never pause.
+
 ## 25 December 2026: second layer of protection
 - Screening in eight languages, plus frauds without obvious words, regulated professions, borrowed business names, linked accounts.
 - Moderators with their own sign-in and few rights. The first administrator set-up needs a second word (`MAN_SETUP_CODE`).
