@@ -90,3 +90,4 @@ select{min-height:44px;border:1px solid #8E9691;background:#fff;padding:0 10px}
 .hi{transition:opacity .9s linear}.hi.in{opacity:0}
 #hero-b{position:absolute;inset-inline-end:max(14px,calc((100vw - 1296px)/2));bottom:52px;width:44px;height:44px;border:0;padding:10px;background:none;color:var(--iv);cursor:pointer}#hero-b svg{position:static;width:24px;height:24px;padding:4px;background:rgba(11,61,44,.72)}#hero-b:hover svg,#hero-b:focus-visible svg{background:var(--green)}
 @media (max-width:899px){#hero-b{bottom:auto;top:4px;inset-inline-end:6px}}
+.comhero img{object-position:50% 30%!important}

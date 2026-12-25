@@ -764,6 +764,6 @@ ownP=Tu página es gratis. Confirma tus datos, responde a los clientes, publica 
 c_short=Tiendas|Restaurantes|Empleo|Vivienda|Salud|Peluquería|Comunidad|Más
 picPause=Detener las imágenes
 picPlay=Pasar las imágenes
-aiNote=Las imágenes grandes de la página de inicio son ilustraciones hechas con IA. No muestran miembros ni negocios reales.
+aiNote=Las imágenes grandes de la página de inicio y de la página Comunidad son ilustraciones hechas con IA. No muestran miembros ni negocios reales.
 natIn=En todo el país · {place}
 todNoLoc=Hoy no hay nada propio de {place} en nuestras fuentes oficiales. Lo que se aplica a todo el país aparece aparte.

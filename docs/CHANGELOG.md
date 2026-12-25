@@ -9,6 +9,7 @@
 - Weight: one picture at first, the next only when needed. Pause button; reduced motion or data saving = one still picture; hidden tab = no change.
 - The pictures are AI-generated illustrations supplied by the founder. The footer says so in eight languages. Real photographs can replace them one by one.
 - Home and "Today": what belongs to the visitor's town and what applies to the whole country are two sections; every item without a town says "Nationwide". Nothing local = the page says it.
+- Community page: a neighborhood meeting (same library) replaces the musicians.
 - Tests: `prototype/tests/test_hero.py`.
 
 ## 2026-12-24 — New design (approved by the founder)

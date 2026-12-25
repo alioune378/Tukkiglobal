@@ -764,6 +764,6 @@ ownP=Deine Seite ist gratis. Bestätige deine Angaben, antworte Kunden, veröffe
 c_short=Läden|Restaurants|Jobs|Wohnen|Gesundheit|Haare|Community|Mehr
 picPause=Bilder anhalten
 picPlay=Bilder abspielen
-aiNote=Die großen Bilder der Startseite sind mit KI erstellte Illustrationen. Sie zeigen keine echten Mitglieder oder Geschäfte.
+aiNote=Die großen Bilder der Startseite und der Community-Seite sind mit KI erstellte Illustrationen. Sie zeigen keine echten Mitglieder oder Geschäfte.
 natIn=Landesweit · {place}
 todNoLoc=Heute gibt es in unseren offiziellen Quellen nichts speziell für {place}. Was für das ganze Land gilt, steht getrennt.

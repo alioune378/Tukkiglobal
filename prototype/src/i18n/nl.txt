@@ -764,6 +764,6 @@ ownP=Je pagina is gratis. Bevestig je gegevens, antwoord klanten, plaats een vac
 c_short=Winkels|Restaurants|Banen|Wonen|Gezondheid|Haar|Gemeenschap|Meer
 picPause=Beelden stoppen
 picPlay=Beelden afspelen
-aiNote=De grote beelden op de startpagina zijn illustraties gemaakt met AI. Ze tonen geen echte leden of zaken.
+aiNote=De grote beelden op de startpagina en de gemeenschapspagina zijn illustraties gemaakt met AI. Ze tonen geen echte leden of zaken.
 natIn=Landelijk · {place}
 todNoLoc=Vandaag staat er in onze officiële bronnen niets speciaal voor {place}. Wat voor het hele land geldt, staat apart.
