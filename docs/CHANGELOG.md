@@ -2,6 +2,17 @@
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
 
+## 2026-12-24 — New design (approved by the founder)
+
+- Look: deep forest green #0B3D2C, warm gold #C9A227, off-white #F8F5F0, sage #E8F0EB, charcoal #1A1A1A, terracotta #C45C26 (large dates only; #9A4318 for small text). Outfit for titles, Instrument Sans for text (both SIL OFL, self-hosted). No rounded boxes, no shadows. Text on gold is always charcoal.
+- Signature: the gold line and dots of the logo shape the hero photo, link the four journeys and mark their steps (`prototype/src/v2/design.js`).
+- Slogan: "Connect. Grow. Thrive." in the eight languages. Reverse logo on the green bar, same artwork, web palette.
+- Home: search (what, where), "What brings you here today?" with four journeys of five steps (every step opens an existing page), coming up and jobs, today's list, categories, businesses, community, guides, good to know (emergency number, official help, currency), free listing.
+- Navigation: Businesses, Jobs, Opportunities, Living abroad, Community; on phones Home, Explore, Jobs, Community, Menu. One language button.
+- Styles: `index.html` keeps the structure, `design.css` holds the design. Nothing changed in search, directory, feeds, translation or server functions, apart from the colours of emails and small server pages.
+- Photos `home-*.webp` are crops of licensed photos already listed in `docs/photo-rights`. City photos exist for Paris, Montréal and New York only; other cities show people, never another city.
+- Tests: `prototype/tests/test_design.py` (journeys, menu, header in eight languages from 320 to 1501 px, contrast).
+
 ## 24 December 2026 — Eight languages, any town in the world
 
 - Spanish, Portuguese, Italian, German, Dutch and Arabic (right to left) beside English and French; one text file per language, see `docs/LANGUAGES.md`.

@@ -33,8 +33,8 @@ try:
     b = p.chromium.launch(); m = b.new_page(viewport={"width": 390, "height": 844}); errs = []; m.on("pageerror", lambda e: errs.append(str(e)))
     def shot(n, full=False): SHOT and m.screenshot(path=str(SHOT / (n + ".png")), full_page=bool(full))
     go = lambda h, w=250: (m.goto(U + "/" + h), m.wait_for_timeout(w))
-    m.goto(U); m.click("button[data-lang=en]"); m.wait_for_timeout(400)
-    check("home: three actions, new items, city suggestion", m.locator(".quick a").count() == 3 and "New and coming up" in m.inner_text("#view") and m.locator("[data-near]").count() == 1); shot("home", 1)
+    m.goto(U); (m.evaluate("setLang('en', true)"), m.wait_for_timeout(60)); m.wait_for_timeout(400)
+    check("home: add a business, post a job, ask; new items, city suggestion", all(m.locator(f"#view a[href='{h}']").count() for h in ("#submit/business", "#submit/job", "#submit/request")) and "New and coming up" in m.inner_text("#view") and m.locator("[data-near]").count() == 1); shot("home", 1)
     m.click("[data-near]"); m.wait_for_timeout(200); check("one tap sets Columbus everywhere", m.inner_text("#place-label") == "Columbus" and "Businesses in Columbus" in m.inner_text("#view"))
     S = {"A Senegalese restaurant in Columbus": ("restaurants in Columbus", None), "A French-speaking accountant in Montréal": ("accounting and tax, speaking French in Montréal", None), "An African grocery store selling fresh cassava": ("african groceries in Columbus", "Call to check"),
          "A Wolof-speaking cashier position": ("jobs, speaking Wolof in Columbus", "Cashier, Wolof"), "A braiding salon in Laval": ("beauty & hair in Laval", None), "An African wedding photographer in London": ("photographers in London", "Ask for it"),
@@ -43,7 +43,7 @@ try:
         go("#search/" + urllib.request.quote(q)); t = m.inner_text("#view"); u = m.inner_text(".under b") if m.locator(".under b").count() else ""
         check("search: " + q, a.lower() in u.lower() and (not z or z in t), u + " | " + t[:260])
     go("#search/" + urllib.request.quote("A Senegalese restaurant in Columbus")); shot("search")
-    m.click("button[data-lang=fr]"); go("#search/" + urllib.request.quote("Comptable francophone à Montréal")); check("search in French", "comptabilité et impôts, parlant français" in m.inner_text(".under b"), m.inner_text("#view")[:300]); m.click("button[data-lang=en]")
+    (m.evaluate("setLang('fr', true)"), m.wait_for_timeout(60)); go("#search/" + urllib.request.quote("Comptable francophone à Montréal")); check("search in French", "comptabilité et impôts, parlant français" in m.inner_text(".under b"), m.inner_text("#view")[:300]); (m.evaluate("setLang('en', true)"), m.wait_for_timeout(60))
     go("#search/African%20grocery%20in%20Tupelo"); m.wait_for_selector("text=Tupelo Example African Market", timeout=9000); v = m.inner_text("#view"); check("a town nobody covered is read at once and shown", "Tupelo" in v and m.locator("[data-km]").count() == 1, v[:400])
     go("#search/Zuntu%20Tupelo"); m.wait_for_selector("#lk", timeout=9000); v = m.inner_text("#lk"); check("an unknown name is found in open map data, apart from the directory", "Zuntu Hardware" in v and "not checked by us" in v and m.locator("[data-lkadd]").count() == 1, v)
     go("#search/immigration%20lawyer%20Columbus"); m.wait_for_selector("#useful", timeout=9000); v = m.inner_text("#useful"); check("useful services are labelled as such", "Example Law Office" in v and "do not know who owns them" in v, v)
@@ -104,12 +104,12 @@ try:
     check("QR codes of every size decode", not bad, bad)
     over = []
     for l in ("en", "fr"):
-        go("#home"); m.click(f"button[data-lang={l}]")
+        go("#home"); (m.evaluate(f"setLang('{l}', true)"), m.wait_for_timeout(60))
         for h in ["#home", "#offers", "#weekly", "#founding", "#privacy", "#updates", "#today", "#updates/contracts", "#info/worldbank-op00485827", "#search/", "#submit/offer", "#submit/notice", "#submit/digest", "#sign/" + biz, "#ask/" + ask, "#community", "#explore", "#me", "#opportunities/employment"]:
             m.set_viewport_size({"width": 360, "height": 800}); go(h, 120)
             if m.evaluate("document.documentElement.scrollWidth") > 360: over.append(l + h + str(m.evaluate("""[...document.querySelectorAll('body *')].filter(e=>e.scrollWidth>e.clientWidth+1&&e.clientWidth).slice(0,9).map(e=>[e.tagName,e.className,e.textContent.slice(0,30),e.scrollWidth,e.clientWidth].join('|'))""")) + str(m.evaluate("document.documentElement.scrollWidth")))
             if "undefined" in m.inner_text("#view"): over.append("undefined " + h)
-    check("new screens fit a 360 px phone in both languages", not over, over); m.set_viewport_size({"width": 390, "height": 844}); m.click("button[data-lang=en]")
+    check("new screens fit a 360 px phone in both languages", not over, over); m.set_viewport_size({"width": 390, "height": 844}); (m.evaluate("setLang('en', true)"), m.wait_for_timeout(60))
     go("#weekly", 300); shot("weekly"); go("#home", 200); shot("home2")
     m.goto(U + "/" + dash); m.wait_for_timeout(500); m.click("[data-erase]"); m.click("[data-erase]"); m.wait_for_timeout(400); check("the owner can remove a request, replies included", not any(x["id"] == ask for x in api("live")[1]["items"]) and api("mine", {"id": ask, "key": dash.split("/")[2]})[0] == 404)
     # outside search, followed searches, saved official items
@@ -131,7 +131,7 @@ try:
     m.fill("[data-limit=usajobs] input", "7"); m.click("[data-limit=usajobs] button"); m.wait_for_timeout(500); check("Desk: a limit is kept", m.input_value("[data-limit=usajobs] input") == "7" and "1" in m.inner_text("#providers"))
     v = m.inner_text("#coverage"); check("Desk: coverage by city and what to fix first", "Montréal" in v and "Where to improve first" in v and "Connect" in v, v[-900:]); 
     if SHOT: m.locator("#providers").screenshot(path=str(SHOT / "prov.png")); m.locator("#coverage").screenshot(path=str(SHOT / "cov.png"))
-    m.click("button[data-lang=fr]"); m.wait_for_timeout(300); check("Desk in French", "undefined" not in m.inner_text("#view") and "À améliorer" in m.inner_text("#view")); m.click("button[data-lang=en]")
+    (m.evaluate("setLang('fr', true)"), m.wait_for_timeout(60)); m.wait_for_timeout(300); check("Desk in French", "undefined" not in m.inner_text("#view") and "À améliorer" in m.inner_text("#view")); (m.evaluate("setLang('en', true)"), m.wait_for_timeout(60))
     # business discovery, name search, suggestions
     m.evaluate("browsePlace('US','Columbus')"); S = lambda q, w=900: (go("#search/" + urllib.parse.quote(q), w), m.inner_text("#view"))[1]; first = lambda: m.locator("#view .cards .t").first.inner_text()
     v = S("Example African Market"); check("biz: found by its name", "Example African Market" in first(), first())
@@ -145,7 +145,7 @@ try:
     bid = next(x["id"] for x in api("biz?cc=US")[1]["items"] if "Teranga" in x["name"]); m.goto("about:blank"); go("#biz/" + bid, 900); v = m.inner_text("#view"); check("biz: page opens from a link, source and date shown", "Overture Maps" in v and "has not confirmed it yet" in v and "Senegalese restaurant" in v, v[:700]); shot("bizpage", 1); m.click(f"a[href='#claim/{bid}']"); m.wait_for_timeout(300); check("biz: can be claimed", m.locator("form[data-submit=claim]").count() == 1)
     go("#data", 700); check("biz: sources and licences page", "CC BY 4.0" in m.inner_text("#view") and "Open Database License" in m.inner_text("#view"))
     go("#desk", 600); v = m.inner_text("#bizdesk"); check("Desk: discovery, suggestions, missing names", "Zyxwv Imaginary Market" in v and "Waiting for a decision" in v, v[:500]); m.locator("#bizdesk [data-bz=sgno]").first.click(); m.wait_for_timeout(600); check("Desk: a suggestion can be removed", "Zyxwv Imaginary Market" not in m.inner_text("#bizdesk"))
-    m.click("button[data-lang=fr]"); go("#suggest", 200); check("biz in French", "Une entreprise manque" in m.inner_text("#view") and "undefined" not in m.inner_text("#view")); m.click("button[data-lang=en]")
+    (m.evaluate("setLang('fr', true)"), m.wait_for_timeout(60)); go("#suggest", 200); check("biz in French", "Une entreprise manque" in m.inner_text("#view") and "undefined" not in m.inner_text("#view")); (m.evaluate("setLang('en', true)"), m.wait_for_timeout(60))
     check("no script errors", not errs, errs)
 finally: srv.kill()
 print(f"\n{P} passed, {F} failed"); sys.exit(bool(F))

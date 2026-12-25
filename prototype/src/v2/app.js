@@ -40,7 +40,7 @@ en: {
   pvText:"Private prototype for founder review — not the live site.", pvJourneys:"The 4 journeys", illusOn:"Illustrative examples: shown", illusOff:"Illustrative examples: hidden",
   navHome:"Home", navExplore:"Explore", navOpp:"Opportunities", navCommunity:"Community", navMe:"My space", searchAria:"Search",
   everywhere:"Everywhere", choosePlace:"Your city",
-  tagline:"Connect. Work. Belong.", heroIn:"Everything you need to live, connect and succeed in {place}.", brandLine:"For Africans living abroad", metaDesc:"Jobs, African-owned businesses, services, community and opportunities for Africans living abroad.", heroAny:"Jobs, businesses, services, community and opportunities for Africans living abroad.",
+  tagline:"Connect. Grow. Thrive.", heroIn:"Everything you need to live, connect and succeed in {place}.", brandLine:"For Africans living abroad", metaDesc:"Jobs, African-owned businesses, services, community and opportunities for Africans living abroad.", heroAny:"Jobs, businesses, services, community and opportunities for Africans living abroad.",
   searchPh:"Search guides, businesses, organizations, opportunities…", searchHint:"Try “braids Laval”, “bank account”, “scholarship”, “mosque Montréal”.",
   lookingFor:"What are you looking for today?",
   n_newhere:"New here", n_immigration:"Immigration", n_housing:"Housing", n_money:"Money & banking", n_study:"Study", n_work:"Find work",
@@ -104,14 +104,14 @@ en: {
   f_profile:"Profile or event (name or link)", f_requestType:"Request", rq_correction:"Correct information", rq_removal:"Remove the profile or event", rq_report:"Report a problem", f_details:"Details", f_replyEmail:"Your email, for our answer (private)", corrReceived:"Request received.", corrReceivedP:"We will answer by email. Removals are done within 7 days.",
   liveTag:"BETA", liveText:"My African Network is opening city by city. The directory and opportunities fill up as listings are added.",
   closedT:"Submissions open soon", closedP:"This section is not open yet. Today you can post a job, list your business or announce an event.", oppSoon:"Not open yet", oppSoonP:"Contracts, spaces, partnerships, scholarships and mentorship will open after jobs. Jobs are open now.",
-  footLive:"My African Network — Connect. Work. Belong. Guides researched from official sources; every listing says whether it is screened or public; sponsored content is always labelled.",
-  foot:"My African Network — Connect. Work. Belong. V2 private preview built from the live platform's approved content."
+  footLive:"My African Network — Connect. Grow. Thrive. Guides researched from official sources; every listing says whether it is screened or public; sponsored content is always labelled.",
+  foot:"My African Network — Connect. Grow. Thrive. V2 private preview built from the live platform's approved content."
 },
 fr: {
   pvText:"Prototype privé pour validation par le fondateur — pas le site en ligne.", pvJourneys:"Les 4 parcours", illusOn:"Exemples illustratifs : affichés", illusOff:"Exemples illustratifs : masqués",
   navHome:"Accueil", navExplore:"Explorer", navOpp:"Opportunités", navCommunity:"Communauté", navMe:"Mon espace", searchAria:"Rechercher",
   everywhere:"Partout", choosePlace:"Votre ville",
-  tagline:"Créer des liens. Travailler. Trouver sa place.", heroIn:"Tout ce qu’il faut pour vivre, créer des liens et réussir à : {place}.", brandLine:"Pour les Africains de l’étranger", metaDesc:"Emplois, entreprises africaines, services, communauté et opportunités pour les Africains qui vivent à l’étranger.", heroAny:"Emplois, entreprises, services, communauté et opportunités pour les Africains qui vivent à l’étranger.",
+  tagline:"Se relier. Grandir. Réussir.", heroIn:"Tout ce qu’il faut pour vivre, créer des liens et réussir à : {place}.", brandLine:"Pour les Africains de l’étranger", metaDesc:"Emplois, entreprises africaines, services, communauté et opportunités pour les Africains qui vivent à l’étranger.", heroAny:"Emplois, entreprises, services, communauté et opportunités pour les Africains qui vivent à l’étranger.",
   searchPh:"Chercher guides, entreprises, associations, opportunités…", searchHint:"Essayez « tresses Laval », « compte bancaire », « bourse », « mosquée Montréal ».",
   lookingFor:"Que cherchez-vous aujourd’hui ?",
   n_newhere:"Nouvel arrivant", n_immigration:"Immigration", n_housing:"Logement", n_money:"Argent et banque", n_study:"Études", n_work:"Trouver un emploi",
@@ -402,22 +402,6 @@ const askTiles = () => `<div class="tiles">${[["recommend","heart"],["connect","
 const catPills = (cur, p) => { const l = BIZ_CATS.map(c => [c, nBiz(c, p)]).filter(x => x[1] || x[0] === cur).sort((a, b) => b[1] - a[1]); return `<div class="chips" role="group">${[["", 0], ...l].map(([c]) => `<button type="button" data-go="#find${c ? "/" + c : ""}" aria-pressed="${c === (cur || "")}">${ci(c || "all")}${esc(c ? t("cat_" + c) : t("seeAll"))}</button>`).join("")}</div>`; };
 const searchForm = (id, ph, v) => `<form class="search" role="search" data-search><label class="sr-only" for="${id}">${esc(ph)}</label><input id="${id}" name="q" type="search" value="${esc(v || "")}" placeholder="${esc(ph)}" autocomplete="off"><button type="submit" aria-label="${esc(t("searchAria"))}">${ci("services")}</button></form>`;
 
-function vHome(){
-  const p = place, here = p.country ? (p.city || nameOf(p.country)) : "", biz = realIn(p, x => x.kind === "biz"), jobs = jobsIn(p), asks = asksIn(p), evs = realIn(p, x => x.kind === "event").sort((a, b) => a.date.localeCompare(b.date));
-  const order = NEED_ORDER[me.situation || ""].filter(k => ["newhere","immigration","housing","money","study","africa"].includes(k)), PH = {newhere:"relocation-new-home", immigration:"airport-travel", housing:"family-kitchen", money:"career-desk", study:"education-graduation", africa:"culture-textiles"};
-  const seen = new Set(), guides = needGuides(me.situation === "student" ? "study" : me.situation === "entrepreneur" ? "business" : me.situation === "jobseeker" ? "work" : "newhere", p).filter(a => !seen.has(a.pack) && seen.add(a.pack)).slice(0, 3);
-  return `<section class="hero3"><div class="ph">${pic("community-women", "(min-width:900px) 50vw, 100vw", 1)}</div><div class="wrap"><div class="tx"><h1>${esc(t("h1"))}</h1><p>${esc(t("h1p"))}</p>${searchForm("q-h", t("searchPh"))}<button class="loc" type="button" data-pick="mine">${ci("map")}<span>${esc(here ? placeName(p) : t("chooseCity"))}</span></button>${near && !here ? `<button class="loc nr" type="button" data-near>${esc(fmt(t("nearY"), {place: near.city}))}</button>` : ""}</div></div></section>
-  <div class="wrap">${quickBar()}<nav class="four" aria-label="${esc(t("lookingFor"))}">${[["#opportunities/employment","work","a_job",t("a_jobP")],["#find","all","a_biz",fmt(t("a_bizP"), {n: nBiz("", null), c: cityN()})],["#opportunities","business","a_opp",t("a_oppP")],["#community","community","a_com",t("a_comP")]].map(([h, i, k, s], n) => `<a href="${h}" class="n${n}"><span class="ic">${ci(i)}</span><b>${esc(t(k))}</b><small>${esc(s)}</small></a>`).join("")}</nav>
-  ${watchHome()}${homeInfo(p)}
-  ${(() => { const l = freshIn(p); return l.length ? `<section class="sec">${H2(here ? fmt(t("nowIn"), {place: here}) : t("nowH"), "#weekly")}<ul class="cards">${l.map(realItem).join("")}</ul></section>` : ""; })()}
-  <section class="sec">${H2(here ? fmt(t("bizIn"), {place: here}) : t("bizAll"), "#find")}${biz.length ? catPills(null, p) + `<ul class="cards">${homePick(biz, p).slice(0, 6).map(realItem).join("")}</ul>` : emptyBox(t("dirEmpty"), t("dirEmptyP"), submitBtn("business", t("listBiz"), true))}</section>
-  <section class="sec">${H2(here ? fmt(t("jobsIn"), {place: here}) : t("jobsH"), "#opportunities/employment", t("seeJobs"))}<div class="duo">${jobs.length ? `<div class="panel"><div><h3>${esc(t("alertB"))}</h3><p>${esc(tm("kp_alert"))}</p>${alertBtn(1)}</div></div>` : seekBox()}${emplBox()}</div></section>
-  <section class="sec">${H2(t("comH"), "#community")}${askTiles()}<div class="tiles" style="margin-top:10px">${weekBox(p)}${tile("#offers", "beauty", t("offerH"), t("kp_offer").split(".")[0])}</div></section>
-  <section class="sec">${foundBox()}</section>
-  <section class="sec">${H2(t("settleH"), "#explore", t("topics"))}<div class="topics">${order.map(k => `<a href="#need/${k}">${pic(PH[k], "(min-width:900px) 16vw, 45vw")}<b>${esc(t("n_" + k))}</b></a>`).join("")}</div><ul class="list guides">${guides.map(guideItem).join("")}</ul></section>
-  ${me.situation ? "" : `<section class="sec"><div class="panel"><div><h3>${esc(t("makeYours"))}</h3><p>${esc(t("makeYoursP"))}</p><a class="btn" href="#me">${esc(t("personalize"))}</a></div></div></section>`}</div>`;
-}
-
 let jf = {q:"", ind:"", type:"", exp:"", lang:"", min:"", per:"hour"};
 const jobText = x => [x.name, x.employer, JSON.stringify(x.desc), x.langs_req, x.langs_plus].join(" ").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const jobMatch = x => (!jf.q || jf.q.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/\s+/).every(w => jobText(x).includes(w))) && (!jf.ind || x.industry === jf.ind) && (!jf.type || x.jobtype === jf.type) && (!jf.exp || x.experience === jf.exp)
@@ -454,7 +438,7 @@ function vJobs(){
   <div class="f"><label for="jf-min">${esc(t("j_min"))}</label><div class="two"><input id="jf-min" name="min" type="number" min="0" inputmode="decimal" value="${esc(jf.min)}"><select name="per" aria-label="${esc(t("f_payper"))}">${Object.keys(PER).map(k => `<option value="${k}"${k === jf.per ? " selected" : ""}>/ ${esc(t("per_" + k))}</option>`).join("")}</select></div></div></div></details>
   <div class="btns"><button class="btn solid" type="submit">${esc(t("j_find"))}</button><button class="btn" type="button" data-jreset${any ? "" : " hidden"}>${esc(t("j_reset"))}</button></div></form>
   <section class="sec" id="job-results" aria-live="polite">${jobResults()}</section>
-  ${emplBox()}<section class="sec">${H2(t("f_guides"))}<ul class="list guides">${guidesFor(place, a => a.pack === "work").slice(0, 5).map(guideItem).join("")}</ul></section></div>`;
+  ${emplBox()}${(l => l.length ? `<section class="sec">${H2(t("f_guides"))}<ul class="list guides">${l.map(guideItem).join("")}</ul></section>` : "")(guidesFor(place, a => a.pack === "work").slice(0, 5))}</div>`;
 }
 const OPP_OPEN = ["contract","space","partnership","supplier","scholarship","mentorship","training"], OPI = {employment:"work", contract:"pro", space:"business", partnership:"community", supplier:"grocery", scholarship:"study", mentorship:"chat", training:"training"};
 function vOpps(type){
@@ -580,7 +564,7 @@ function vBiz(id){
   if (!x) return `<div class="wrap"><section class="hero"><h1 class="big">${esc(t("dirEmpty"))}</h1></section></div>`;
   const msg = encodeURIComponent(t("greet")), c = x.contact || {};
   const btn = (k, href, solid) => `<a class="btn${solid ? " tc" : ""}" href="${esc(href)}"${/^https/.test(href) ? ` target="_blank" rel="noopener noreferrer"` : ""}>${esc(t("c_" + k))}</a>`;
-  const buttons = [c.whatsapp && btn("whatsapp", `https://wa.me/${c.whatsapp.replace(/\D/g, "")}?text=${msg}`, true), c.phone && btn("phone", `tel:${c.phone}`), c.email && btn("email", `mailto:${c.email}?subject=My%20African%20Network&body=${msg}`, !c.whatsapp),
+  const buttons = [c.whatsapp && btn("whatsapp", `https://wa.me/${c.whatsapp.replace(/\D/g, "")}?text=${msg}`, true), c.phone && btn("phone", `tel:${c.phone}`, !c.whatsapp), c.email && btn("email", `mailto:${c.email}?subject=My%20African%20Network&body=${msg}`, !c.whatsapp && !c.phone),
     c.website && btn("website", c.website), x.address && ["biz", "org"].includes(x.kind) && `<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.name + ", " + x.address)}" target="_blank" rel="noopener noreferrer">${esc(t("onMap"))}</a>`, c.instagram && btn("instagram", c.instagram), c.facebook && btn("facebook", c.facebook)].filter(Boolean).join("");
   const services = ltx(x, "services");
   const evLine = x.kind === "event" ? `<p class="lede" style="font-weight:700">${esc(fmtDate(x.date))}${x.time ? " · " + esc(x.time) : ""} · ${esc(x.venue)}</p><p><b>${esc(t("f_org"))}:</b> ${esc(x.org)}${x.price ? ` · <b>${esc(t("f_price").split(" (")[0])}:</b> ${esc(x.price)}` : ""}</p>${x.link ? `<p><a class="btn tc" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${esc(t("f_link").split(" ")[0])} ↗</a></p>` : ""}` : "";
@@ -786,14 +770,14 @@ function render(flash){
     suggest: () => vSuggest(a), data: vData, play: vPlay, search: () => vSearch(a), guide: () => vGuide(a), biz: () => vBiz(a), me: () => vMe(flash), submit: () => { const [k, ...x] = a.split("/"); return vSubmit(k, null, x.join("/")); }, reply: () => vSubmit("reply", null, a), claim: () => vClaim(a), journeys: vJourneys, ask: () => vAsk(a), offers: vOffers, weekly: vWeekly, founding: vFounding, privacy: vPrivacy, manage: () => vManage(a), desk: vDesk, updates: () => vUpdates(a), today: vToday, info: () => vInfo(a), sign: () => vSign(a)};
   { const h2 = langNote() + browseBar() + (views[r] || vHome)(); $("view").innerHTML = isRtl(lang) ? h2.replace(/[→←]/g, c => c === "→" ? "←" : "→") : h2; }
   const on = document.querySelector(".chips [aria-pressed=true]"); if (on) on.parentElement.scrollLeft = Math.max(0, on.offsetLeft - on.parentElement.offsetLeft - 24);
-  const nav = {need: "home", find: "explore", listing: "explore", biz: "explore", claim: "explore", need: "explore", guide: "explore", play: "explore", search: "explore", reply: "community", ask: "community", weekly: "community", offers: "explore", founding: "home", privacy: "home", manage: "me", desk: "me", sign: "explore", updates: "explore", today: "home", info: "explore", submit: {job: "opportunities", opportunity: "opportunities", alert: "opportunities", request: "community", event: "community", organization: "community", notice: "community", digest: "community", offer: "explore", business: "explore"}[a.split("/")[0]] || "me", journeys: "home"}[r] || r;
-  document.querySelectorAll("[data-nav]").forEach(x => { if (x.dataset.nav === nav) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); });
+  const nav = r === "opportunities" && a === "employment" || r === "submit" && a === "job" || r === "biz" && (LISTINGS.find(x => x.id === a) || {}).kind === "job" ? "jobs" : {need: "home", find: "find", listing: "find", biz: "find", claim: "find", need: "explore", guide: "explore", play: "explore", search: "explore", reply: "community", ask: "community", weekly: "community", offers: "explore", founding: "home", privacy: "home", manage: "me", desk: "me", sign: "explore", updates: "explore", today: "home", info: "explore", submit: {job: "opportunities", opportunity: "opportunities", alert: "opportunities", request: "community", event: "community", organization: "community", notice: "community", digest: "community", offer: "explore", business: "explore"}[a.split("/")[0]] || "me", journeys: "home"}[r] || r;
+  document.querySelectorAll("[data-nav]").forEach(x => { if (x.dataset.nav === nav || nav === "find" && x.dataset.nav === "explore" && x.closest(".tabs")) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); });
   document.querySelectorAll("[data-t]").forEach(x => { x.textContent = t(x.dataset.t); });
-  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang)); { const o = $("lang-more"), x = lang !== "en" && lang !== "fr"; document.documentElement.toggleAttribute("data-more", x); o.setAttribute("aria-pressed", x); o.setAttribute("aria-label", t("langT") + ": " + L10N[lang].n); o.querySelector("span").textContent = x ? lang.toUpperCase() : "+" + (Object.keys(L10N).length - 2); }
+  { const o = $("lang-more"); o.setAttribute("aria-label", t("langT") + ": " + L10N[lang].n); o.querySelector("span").innerHTML = `<i>${esc(L10N[lang].n)}</i><i>${lang.toUpperCase()}</i>`; }
   $("place-label").textContent = place.country ? place.city || nameOf(place.country) : t("choosePlace");
   if (!LIVE) $("illus-toggle").textContent = illusOn ? t("illusOn") : t("illusOff");
   document.querySelector('meta[name="description"]').content = t("metaDesc");
-  $("foot").innerHTML = `<p><b>My African Network</b></p><p>${esc(t("foot1"))} ${esc(t("footBeta"))}</p><div class="fl"><a href="#submit/business">${esc(t("f_add"))}</a><a href="#suggest">${esc(t("sgH"))}</a><a href="#submit/job">${esc(t("f_job"))}</a><a href="#submit/offer">${esc(t("addOffer"))}</a><a href="#today">${esc(t("todT"))}</a><a href="#updates">${esc(t("updT"))}</a><a href="#founding">${esc(t("foundT"))}</a><a href="#weekly">${esc(t("weekH"))}</a><a href="#submit/correction">${esc(t("f_fix"))}</a><a href="#privacy">${esc(t("privacyL"))}</a></div><p>${esc(t("labels"))}</p><p><a href="https://dalaltechnologies.com" target="_blank" rel="noopener">${esc(t("madeBy"))}</a></p>`;
+  $("foot").innerHTML = `<p class="slo">${esc(t("tagline"))}</p><p><b>My African Network</b></p><p>${esc(t("foot1"))} ${esc(t("footBeta"))}</p><div class="fl"><a href="#submit/business">${esc(t("f_add"))}</a><a href="#suggest">${esc(t("sgH"))}</a><a href="#submit/job">${esc(t("f_job"))}</a><a href="#submit/offer">${esc(t("addOffer"))}</a><a href="#today">${esc(t("todT"))}</a><a href="#updates">${esc(t("updT"))}</a><a href="#founding">${esc(t("foundT"))}</a><a href="#weekly">${esc(t("weekH"))}</a><a href="#submit/correction">${esc(t("f_fix"))}</a><a href="#privacy">${esc(t("privacyL"))}</a><a href="#me">${esc(t("navMe"))}</a></div><p>${esc(t("labels"))}</p><p><a href="https://dalaltechnologies.com" target="_blank" rel="noopener">${esc(t("madeBy"))}</a></p>`;
   document.title = (r === "guide" && ARTICLES.find(x => x.slug === a) ? tt(ARTICLES.find(x => x.slug === a)).title + " · " : r === "biz" && LISTINGS.find(x => x.id === a) ? LISTINGS.find(x => x.id === a).name + " · " : "") + (LIVE ? "My African Network — " + t("tagline") : "My African Network V2 — preview");
   const sel = $("f-category"); if (sel) sel.addEventListener("change", () => { $("reg-note").hidden = !REGULATED.has(sel.value); });
 }
@@ -807,11 +791,13 @@ const browsePlace = (country, city) => { place = placeRec(country, city); };
 const place_ = () => place;
 function dialog(html){ $("dlg-in").innerHTML = html; $("dlg").showModal(); }
 document.addEventListener("click", e => {
-  const el = e.target.closest("[data-lang],[data-tr],[data-wantl],#lang-more,[data-save],[data-go],[data-preset],[data-inquiry],[data-report],[data-share],[data-close],[data-more],[data-clear-place],[data-forget],[data-setplace],[data-pick],[data-place],[data-mine],[data-jreset],#place-chip,#illus-toggle");
+  const el = e.target.closest("[data-lang],[data-tr],[data-wantl],#lang-more,[data-save],[data-go],[data-preset],[data-inquiry],[data-report],[data-share],[data-close],[data-more],[data-clear-place],[data-forget],[data-setplace],[data-pick],[data-place],[data-mine],[data-jreset],[data-jr],#menu-b,#place-chip,#illus-toggle");
   if (!el) return;
   if (el.dataset.lang) { if ($("dlg").open) $("dlg").close(); setLang(el.dataset.lang, true); return; } if (el.id === "lang-more") { langMenu(); return; } if (el.dataset.tr !== undefined) { translateNear(el); return; }
   if (el.dataset.wantl) { const w = el.dataset.wantl, had = store.get("adunyaa.v2.wantl", []); if (!had.includes(w)) { store.set("adunyaa.v2.wantl", [...had, w]); if (LIVE) fetch("/api/ask", {method: "POST", body: JSON.stringify({want: w})}).catch(() => {}); } el.setAttribute("aria-pressed", "true"); $("lg-s").textContent = t("langVoted"); return; }
   if (el.id === "illus-toggle") { illusOn = !illusOn; store.set("adunyaa.v2.illus", illusOn); render(); return; }
+  if (el.id === "menu-b") { menuDlg(); return; }
+  if (el.dataset.jr) { jrNow = el.dataset.jr; store.set("adunyaa.v2.jr", jrNow); const y = scrollY; render(); scrollTo(0, y); const n = document.querySelector(`[data-jr=${jrNow}]`); n && n.focus({preventScroll: true}); return; }
   if (el.id === "place-chip") { openPicker("mine"); return; }
   if (el.dataset.pick) { openPicker(el.dataset.pick); return; }
   if (el.dataset.mine !== undefined) { setPlace(place.country, place.adm ? "~" + norm(place.region) : place.city); render(); return; }

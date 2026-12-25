@@ -31,7 +31,7 @@ with sync_playwright() as p:
     for lang in ("en", "fr"):
         m = b.new_page(viewport={"width": 375, "height": 812}); errs = []
         m.on("pageerror", lambda e: errs.append(str(e)))
-        m.goto(U); m.click(f"button[data-lang={lang}]")
+        m.goto(U); (m.evaluate(f"setLang('{lang}', true)"), m.wait_for_timeout(60))
         over = []
         for r in ROUTES:
             m.goto(U + r); m.wait_for_timeout(120)
@@ -40,13 +40,13 @@ with sync_playwright() as p:
         m.goto(U + "#home"); m.wait_for_timeout(100)
         def clear(w):
             m.set_viewport_size({"width": w, "height": 812}); m.wait_for_timeout(80)
-            return m.evaluate("(()=>{const r=[...document.querySelectorAll('header.top .brand,header.top .place-chip,header.top .icon-btn,header.top .lang')].map(e=>e.getBoundingClientRect());return r.every((x,i)=>!i||x.left>=r[i-1].right-0.5)&&r[r.length-1].right<=innerWidth})()")
+            return m.evaluate("(()=>{const r=[...document.querySelectorAll('header.top .brand,header.top .place-chip,header.top .icon-btn,header.top .lg-b')].filter(e=>e.offsetParent).map(e=>e.getBoundingClientRect());return r.every((x,i)=>!i||x.left>=r[i-1].right-0.5)&&r[r.length-1].right<=innerWidth})()")
         check(f"{lang.upper()}: phone header: logo, city picker, search and language never overlap (320–430 px)", all([clear(w) for w in (320, 360, 390, 430, 375)]))
-        check(f"{lang.upper()}: home shows the headline, four main actions, search and city picker, not an article", m.locator(".hero3 h1").count() == 1 and m.locator(".four a").count() == 4 and m.locator("form.search").count() == 1 and m.locator(".hero3 [data-pick]").count() == 1 and m.locator("article").count() == 0)
+        check(f"{lang.upper()}: home shows the headline, four journeys with five steps, search and city picker, not an article", m.locator(".hd h1").count() == 1 and m.locator("[data-jr]").count() == 4 and m.locator(".path a").count() == 5 and m.locator("form.search").count() == 1 and m.locator(".sb [data-pick]").count() == 1 and m.locator("article").count() == 0)
         m.close()
-    m = b.new_page(viewport={"width": 390, "height": 844}); m.goto(U); m.click("button[data-lang=en]")
+    m = b.new_page(viewport={"width": 390, "height": 844}); m.goto(U); (m.evaluate("setLang('en', true)"), m.wait_for_timeout(60))
     m.goto(U + "#home")
-    check("tap targets: tabs, actions, cards and buttons at least 44 px tall", m.evaluate("[...document.querySelectorAll('nav.tabs a,.four a,.btn,.ab,.tile,.chips button')].filter(e=>e.offsetParent).every(e=>e.getBoundingClientRect().height>=44)"))
+    check("tap targets: tabs, actions, cards and buttons at least 44 px tall", m.evaluate("[...document.querySelectorAll('nav.tabs a,nav.tabs button,.jr button,.path a,.btn,.ab,.tile,.chips button')].filter(e=>e.offsetParent).every(e=>e.getBoundingClientRect().height>=44)"))
     m.evaluate("localStorage.setItem('adunyaa.v2.place', JSON.stringify({country:'FR',city:'Lyon'}))"); m.reload(); m.wait_for_timeout(150)
     check("a city with no business says so and invites a free listing; no invented counts", "No listing here yet." in m.inner_text("#view") and m.locator(".card.biz").count() == 0)
     m.evaluate("localStorage.removeItem('adunyaa.v2.place')"); m.reload(); m.wait_for_timeout(100)
@@ -96,7 +96,7 @@ with sync_playwright() as p:
     L = f"http://127.0.0.1:{srv3.server_address[1]}/"
     lv = b.new_page(viewport={"width": 390, "height": 844}); lerr = []
     lv.on("pageerror", lambda e: lerr.append(str(e)))
-    lv.goto(L); lv.click("button[data-lang=en]"); lv.wait_for_timeout(150)
+    lv.goto(L); (lv.evaluate("setLang('en', true)"), lv.wait_for_timeout(60)); lv.wait_for_timeout(150)
     check("live: no large beta banner or preview wording; Beta noted in the footer", lv.locator(".pv").count() == 0 and "Beta" in lv.inner_text("#foot") and "preview" not in lv.inner_text("body").lower() and lv.locator("#illus-toggle").count() == 0)
     for r in ["#home", "#find/beauty", "#search/braids%20Laval", "#community", "#opportunities"]:
         lv.goto(L + r); lv.wait_for_timeout(120)
@@ -199,7 +199,7 @@ with sync_playwright() as p:
         X = f"http://127.0.0.1:{srv4.server_address[1]}/"
         fx = b.new_page(viewport={"width": 390, "height": 844}); ferr = []
         fx.on("pageerror", lambda e: ferr.append(str(e)))
-        fx.goto(X); fx.click("button[data-lang=en]"); fx.evaluate("localStorage.setItem('adunyaa.v2.place', JSON.stringify({country:'CA',city:'Laval'}))"); fx.goto(X + "#home"); fx.reload(); fx.wait_for_timeout(150)
+        fx.goto(X); (fx.evaluate("setLang('en', true)"), fx.wait_for_timeout(60)); fx.evaluate("localStorage.setItem('adunyaa.v2.place', JSON.stringify({country:'CA',city:'Laval'}))"); fx.goto(X + "#home"); fx.reload(); fx.wait_for_timeout(150)
         check("listings: Laval home shows the screened salon with a 'Screened' mark and real counts", "Test Fixture Salon" in fx.inner_text("#view") and "Screened" in fx.inner_text(".card.biz .lab"))
         fx.goto(X + "#search/braids%20Laval"); fx.wait_for_timeout(120)
         check("listings: search 'braids Laval' finds the screened salon", fx.locator("a[href='#biz/test-salon-laval']").count() >= 1 and "1 screened" in fx.inner_text("#view .empty"))

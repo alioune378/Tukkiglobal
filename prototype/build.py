@@ -65,7 +65,8 @@ js = (SRC / ("app.js" if V2 else "app.template.js")).read_text(encoding="utf-8")
 subs = {
     "{{SITE_URL}}": SITE_URL,
     "{{LOGO_PRIMARY}}": svg("MAN_Logo_Horizontal.svg"),
-    "{{LOGO_REVERSE}}": svg("MAN_Logo_Horizontal_Reverse.svg"),
+    # approved reverse logo; on the site it uses the web palette (off-white and warm gold, approved 24 Dec 2026)
+    "{{LOGO_REVERSE}}": re.sub("#C99B49", "#C9A227", re.sub("#FFFFFF", "#F8F5F0", svg("MAN_Logo_Horizontal_Reverse.svg"), flags=re.I), flags=re.I) if V2 else svg("MAN_Logo_Horizontal_Reverse.svg"),
     "{{FAVICON_B64}}": base64.b64encode((WEB / "favicon.svg").read_bytes()).decode(),
 }
 jsubs = {
@@ -77,7 +78,7 @@ jsubs = {
     "{{RESOURCES_JSON}}": "[]",
 }
 if V2:
-    js = js.replace("{{NETWORK_JS}}", (SRC / "network.js").read_text(encoding="utf-8")).replace("{{INTEL_JS}}", (SRC / "intel.js").read_text(encoding="utf-8")).replace("{{EXT_JS}}", (SRC / "ext.js").read_text(encoding="utf-8") + (SRC / "biz.js").read_text(encoding="utf-8") + (SRC / "geo.js").read_text(encoding="utf-8") + (SRC / "i18n.js").read_text(encoding="utf-8"))
+    js = js.replace("{{NETWORK_JS}}", (SRC / "network.js").read_text(encoding="utf-8")).replace("{{INTEL_JS}}", (SRC / "intel.js").read_text(encoding="utf-8")).replace("{{EXT_JS}}", (SRC / "ext.js").read_text(encoding="utf-8") + (SRC / "biz.js").read_text(encoding="utf-8") + (SRC / "geo.js").read_text(encoding="utf-8") + (SRC / "i18n.js").read_text(encoding="utf-8") + (SRC / "design.js").read_text(encoding="utf-8"))
     # Languages: one text file each in src/i18n ("key=text", "_name", "_locale", "_dir", "_examples"). A new file is a new language.
     import hashlib
     L10N = {"en": {"n": "English", "loc": "en-CA", "dir": "ltr"}, "fr": {"n": "Français", "loc": "fr-CA", "dir": "ltr"}}; TEXTS = {}
@@ -92,6 +93,7 @@ if V2:
         for c in cols:
             lex.setdefault(c[0], []).extend([[w.replace("_", " "), " ".join(en).replace("_", " ")] for w in c[1:]])
     jsubs["{{L10N_JSON}}"] = json.dumps(L10N, ensure_ascii=False); jsubs["{{LEXICON_JSON}}"] = json.dumps(lex, ensure_ascii=False, separators=(",", ":"))
+    html = html.replace("{{DESIGN_CSS}}", (SRC / "design.css").read_text(encoding="utf-8"))
     # Right-to-left: the stylesheet is written once; its left and right become start and end.
     a, b = html.index("<style>"), html.index("</style>"); css = html[a:b]
     for x, y in ((r"\b(margin|padding|border)-left\b", r"\1-inline-start"), (r"\b(margin|padding|border)-right\b", r"\1-inline-end"), (r"(?<=[;{])left:", "inset-inline-start:"), (r"(?<=[;{])right:", "inset-inline-end:"), (r"text-align:left", "text-align:start"), (r"text-align:right", "text-align:end")):
@@ -166,7 +168,7 @@ manifest = {
     "name": "My African Network", "short_name": "My African Net", "lang": "en",
     "description": "Jobs, businesses, services, community and opportunities for Africans living abroad.",
     "start_url": "./", "display": "standalone",
-    "background_color": "#F8F6F0", "theme_color": "#103B32",
+    "background_color": "#F8F5F0", "theme_color": "#0B3D2C",
     "icons": [
         {"src": "app-icon-192.png", "sizes": "192x192", "type": "image/png"},
         {"src": "app-icon-512.png", "sizes": "512x512", "type": "image/png"},
