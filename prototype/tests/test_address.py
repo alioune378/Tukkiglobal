@@ -36,6 +36,7 @@ try:
     q.goto(U + "/en/us/zzzz"); q.wait_for_timeout(900); check("a town nobody knows opens the country", "United States" in q.inner_text("#place-label")); q.goto(U + "/b/bukom-cafe-washington"); q.wait_for_timeout(1500); check("short links still work", "/business/bukom-cafe-washington" in q.url, q.url)
     with c.expect_page() as pg: m.goto(U + "/en/community"); w(600); m.locator("nav.tabs [data-h='#opportunities/employment']").click(modifiers=["Control"])
     pg.value.wait_for_timeout(700); check("opens in a new tab too", "/en/jobs" in pg.value.url, pg.value.url); check("pictures, fonts and texts load from any depth", not [u for u in bad if re.search(r"\.(webp|woff2?|json|js|svg|png)", u)], bad[:5])
+    m.goto(U + "/en/guides/settle-paris"); w(900); m.click("a.ref[data-src='3']"); w(200); check("a source number leads to its source", m.evaluate("document.activeElement.closest('.srcs li') === document.querySelectorAll('.srcs li')[2]") and path() == "/en/guides/settle-paris")
     # terms and rules
     for l in L:
         for p in ("terms", "community-rules"):
