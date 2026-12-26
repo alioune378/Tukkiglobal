@@ -898,5 +898,6 @@ em_ca=Esta lista incluye las embajadas en Ottawa y los consulados en Quebec. Par
 em_fed=Lista federal
 em_only=Por ahora cubrimos Estados Unidos y Canadá.
 em_ext=extensión {n}
+em_away=Esta embajada también atiende a Canadá.
 em_mine=Tu embajada
 em_soon=Estamos leyendo las listas oficiales. Vuelve en unas horas o abre la fuente de abajo.

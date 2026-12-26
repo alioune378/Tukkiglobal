@@ -9,7 +9,7 @@ export const publicHost = h => /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(h) && !/(^|\.)(l
 // Numbers that cannot exist in their country.
 export const phoneOk = (p, cc) => { if (!p) return true; const r = { US: /^\+1[2-9]\d{2}[2-9]\d{6}$/, CA: /^\+1[2-9]\d{2}[2-9]\d{6}$/, FR: /^\+(33[1-9]\d{8}|(590|594|596|262)\d{9})$/, GB: /^\+44[1-9]\d{8,9}$/, BE: /^\+32[1-9]\d{7,8}$/, NL: /^\+31[1-9]\d{8}$/, ES: /^\+34[6-9]\d{8}$/, PT: /^\+351[2-9]\d{8}$/, CH: /^\+41[1-9]\d{8}$/ }[cc], own = { US: "+1", CA: "+1", FR: "+33", GB: "+44", BE: "+32", NL: "+31", ES: "+34", PT: "+351", CH: "+41" }[cc]; return !r || !p.startsWith(own) || (r.test(p) && !/(\d)\1{7}/.test(p)); };
 
-export function makeCheck({ store, biz, listed = [], safe = null, clock = () => new Date(), fetch: f = fetch, links = LINKS, budget = 8000, per = 24 }) {
+export function makeCheck({ store, biz, listed = [], safe = null, clock = () => new Date(), fetch: f = fetch, links = LINKS, budget = 6000, per = 24 }) {
   const today = (n = 0) => new Date(+clock() + n * 864e5).toISOString().slice(0, 10), days = d => (Date.parse(today()) - Date.parse(d)) / 864e5;
   async function visit(url) {
     let u = url; try { for (let i = 0; i < 5; i++) { const x = new URL(u); if (!/^https?:$/.test(x.protocol) || x.port || x.username || !publicHost(x.hostname)) return { st: "odd" }; const r = await f(x.href, { redirect: "manual", signal: AbortSignal.timeout(4000), headers: { "user-agent": UA, accept: "text/html,*/*;q=.5" } });

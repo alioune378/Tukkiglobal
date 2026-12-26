@@ -898,5 +898,6 @@ em_ca=Esta lista inclui as embaixadas em Otava e os consulados no Quebeque. Para
 em_fed=Lista federal
 em_only=Por agora cobrimos os Estados Unidos e o Canadá.
 em_ext=extensão {n}
+em_away=Esta embaixada também serve o Canadá.
 em_mine=A sua embaixada
 em_soon=Estamos a ler as listas oficiais. Volte dentro de algumas horas ou abra a fonte abaixo.

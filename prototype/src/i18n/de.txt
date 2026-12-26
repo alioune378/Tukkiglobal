@@ -898,5 +898,6 @@ em_ca=Diese Liste umfasst die Botschaften in Ottawa und die Konsulate in Québec
 em_fed=Bundesliste
 em_only=Bisher decken wir die USA und Kanada ab.
 em_ext=Durchwahl {n}
+em_away=Diese Botschaft ist auch für Kanada zuständig.
 em_mine=Deine Botschaft
 em_soon=Wir lesen gerade die amtlichen Listen. Komm in ein paar Stunden wieder oder öffne die Quelle unten.

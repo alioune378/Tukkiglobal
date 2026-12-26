@@ -898,5 +898,6 @@ em_ca=Questo elenco comprende le ambasciate a Ottawa e i consolati in Québec. P
 em_fed=Elenco federale
 em_only=Per ora copriamo gli Stati Uniti e il Canada.
 em_ext=interno {n}
+em_away=Questa ambasciata serve anche il Canada.
 em_mine=La tua ambasciata
 em_soon=Stiamo leggendo gli elenchi ufficiali. Torna tra qualche ora o apri la fonte qui sotto.

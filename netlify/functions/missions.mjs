@@ -1,0 +1,4 @@
+// Embassies and consulates from two government lists (netlify/lib/missions.mjs). A few pages an hour until all are read, then once a week. Netlify stops a scheduled task after 15 seconds and starts it again, so each run ends well before.
+import { makeMissions } from "../lib/missions.mjs"; import { makeCheck } from "../lib/check.mjs"; import { blobStore } from "../lib/store.mjs"; import { halted } from "../lib/safety.mjs"; import { timed } from "../lib/watch.mjs";
+export default async () => { const store = blobStore(); if (await halted(store, "imports") || await halted(store, "checks")) return console.log("paused"); return timed(store, "missions", async () => { console.log(JSON.stringify(await makeMissions({ store, visit: makeCheck({ store, biz: null }).visit }).run())); })(); };
+export const config = { schedule: "7,22,41,53 * * * *" };

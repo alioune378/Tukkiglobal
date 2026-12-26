@@ -898,5 +898,6 @@ em_ca=Deze lijst bevat de ambassades in Ottawa en de consulaten in Québec. Voor
 em_fed=Federale lijst
 em_only=Voorlopig behandelen we de Verenigde Staten en Canada.
 em_ext=toestel {n}
+em_away=Deze ambassade is er ook voor Canada.
 em_mine=Jouw ambassade
 em_soon=We lezen de officiële lijsten. Kom over een paar uur terug of open de bron hieronder.
