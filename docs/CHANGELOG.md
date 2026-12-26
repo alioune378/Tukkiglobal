@@ -2,6 +2,16 @@
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
 
+## 25 December 2026, night: replies to events (pilot cities)
+
+- Approved by the founder. An organizer in Columbus (US) or Montréal can let people say "I'm coming" on the event page, with a number of places if he wants. Off unless he ticks the box.
+- Kept: name, email, date, language, and the mark of the guest's private link. Seen by the organizer only, through his private link. The Desk and moderators see a number.
+- Erased by the hourly job when the event's day is over (Columbus and Montréal time), at once when it is cancelled or removed. Never in the safety copies. An event hidden after reports keeps its list, closed to everyone, until a decision or its date.
+- Guests take their name off from the event page, or from the link in the email when emails are on. Told by email when the event moves or is cancelled (emails on, 60 guests at most).
+- Limits: 12 replies a day per connection and per address, 500 places. Switch "Replies to events" at `#trust`.
+- An event now stays on the site through its last evening (it left at 7 pm Eastern, midnight UTC).
+- Code `netlify/lib/rsvp.mjs`, `prototype/src/v2/going.js`; tests `test_rsvp.mjs` (42, in the gate), `test_rsvp.py` (21).
+
 ## 25 December 2026, evening: embassies and consulates
 
 - New page `/en/embassies/us/<city>` and `/ca/<city>` in eight languages: the African embassies and consulates in the United States and Canada, one tap to call, write, open the website or find the way. In the menu, Explore, the search box and My Space ("Your embassy").

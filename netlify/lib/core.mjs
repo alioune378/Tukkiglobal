@@ -2,7 +2,7 @@
 // Rule: nothing a visitor sends is public until the founder approves it at the Desk.
 // Storage keys: rec/<id> full record (private) · pub/<id> public copy · queue/<id> waiting for review ·
 // reply/<ask>/<id> approved replies · sub/<id> alert and weekly subscriptions · img/<id> pictures · ev/<listing>/<day>/<type>/<x> one contact or view
-import { HOW, bare } from "./safety.mjs"; import { tight, near } from "./screen.mjs"; import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { makeRsvp, wish } from "./rsvp.mjs"; import { HOW, bare } from "./safety.mjs"; import { tight, near } from "./screen.mjs"; import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 
 const BIZ_CATS = ["grocery","restaurant","beauty","fashion","pro","construction","travel","training","tech","other"], REGULATED = ["construction","pro"];
 const ORG_TYPES = ["student","professional","cultural","worship","charity","support","education"], EV_TYPES = ["cultural","networking","religious","education","family","fundraiser"];
@@ -41,7 +41,7 @@ export function publicFields(kind, d, lang, today) {
   if (kind === "business") { base(); Object.assign(x, { kind: "biz", cat: pick(d, "category", BIZ_CATS), services: L(list(str(d, "services", 500))), hours: L(str(d, "hours", 200)), licence: str(d, "licence", 80), address: addr, contact: contacts(d) }); need(x.contact, "contact"); need(!REGULATED.includes(x.cat) || x.licence, "licence"); }
   else if (kind === "claim") { delete x.name; delete x.country; delete x.city; delete x.area; Object.assign(x, { services: L(list(str(d, "services", 500))), hours: L(str(d, "hours", 200)), address: str(d, "address", 200), contact: contacts(d) }); }
   else if (kind === "organization") { base(); Object.assign(x, { kind: "org", type: pick(d, "type", ORG_TYPES), services: L(list(str(d, "activities", 500))), address: addr, contact: contacts(d) }); need(x.contact, "contact"); }
-  else if (kind === "event") { base(); const day = str(d, "date", 10); need(isDay(day) && day >= today, "date"); Object.assign(x, { kind: "event", type: pick(d, "type", EV_TYPES), date: day, time: str(d, "time", 5), venue: str(d, "venue", 160), org: str(d, "org", 120), price: str(d, "price", 80), link: https(d, "link") }); need(x.venue, "venue"); need(x.org, "org"); }
+  else if (kind === "event") { base(); const day = str(d, "date", 10); need(isDay(day) && day >= today, "date"); Object.assign(x, { kind: "event", type: pick(d, "type", EV_TYPES), date: day, time: str(d, "time", 5), venue: str(d, "venue", 160), org: str(d, "org", 120), price: str(d, "price", 80), link: https(d, "link"), ...wish(d, x) }); need(x.venue, "venue"); need(x.org, "org"); }
   else if (kind === "job") { base(); Object.assign(x, { kind: "job", employer: str(d, "employer", 120), jobtype: pick(d, "jobtype", JOB_TYPES), industry: pick(d, "industry", INDS), experience: pick(d, "experience", EXPS), pay: str(d, "pay", 80), schedule: str(d, "schedule", 160), langs_req: str(d, "langs_req", 120), langs_plus: str(d, "langs_plus", 120), expires: until(60), biz: bizId(d), contact: contacts(d, true) });
     need(x.employer, "employer"); need(x.pay, "pay"); need(x.contact, "contact"); const m = parseFloat(d.pay_min); if (m > 0 && PERS.includes(d.pay_per)) Object.assign(x, { pay_min: m, pay_per: d.pay_per });
     need(!JOB_BAD.test(norm([x.name, d.desc, x.langs_req, x.langs_plus, x.pay, x.schedule].join(" "))), "jobBlocked"); }
@@ -57,7 +57,7 @@ const PRIV = ["owner_name","owner_role","owner_email","owner_phone","neq","regis
 const POSTS = ["business","organization","event","job","opportunity","request","offer","notice"];
 
 export function makeCore({ store, env = {}, clock = () => new Date(), known = {}, notify = async () => {}, findBiz = async () => null, alertStats = null, safe = null, listed = null, namesOf = null }) {
-  const today = () => clock().toISOString().slice(0, 10);
+  const today = () => clock().toISOString().slice(0, 10), rsvp = makeRsvp({ store, clock, safe, site: env.SITE || "" });
   const all = async prefix => (await Promise.all((await store.list(prefix)).map(k => store.get(k)))).filter(Boolean);
   const rec = async (id, key) => { need(/^[a-z0-9-]{3,90}$/.test(id || "") && typeof key === "string" && key.length < 80, "notFound"); const r = await store.get("rec/" + id); if (!r || !same(sha(key), r.key)) throw new Bad("notFound", 404); return r; };
   const enqueue = r => store.set("queue/" + r.id, { on: clock().toISOString() });
@@ -114,6 +114,7 @@ export function makeCore({ store, env = {}, clock = () => new Date(), known = {}
     const r = await rec(b.id, b.key), page = r.kind === "claim" ? r.target : r.id;
     const out = { id: r.id, kind: r.kind, status: r.status, title: r.title, target: r.target, page, pub: r.pub, draft: r.draft, note: r.note, mail: !!r.mail, appeal: r.appeal, can: ["rejected", "removed"].includes(r.status) && (!r.appeal || !!r.appeal.no && r.appeal.on < r.done), pics: await looks(r), lang: r.lang, created: r.created };
     if (r.status === "live" || r.pub) out.stats = await stats(page);
+    if (r.kind === "event" && r.pub && r.pub.rsvp && r.status === "live") { out.going = await rsvp.list(r.id); out.shut = !!r.pub.shut; }
     if (r.kind === "request") out.replies = (await all(`reply/${r.id}/`)).map(({ name, msg, on, email, biz }) => ({ name, msg, on, email, biz }));
     return out;
   }
@@ -121,7 +122,7 @@ export function makeCore({ store, env = {}, clock = () => new Date(), known = {}
     const r = await rec(b.id, b.key); need([...POSTS, "claim"].includes(r.kind), "kind");
     const now = r.draft || r.pub || {}, next = publicFields(r.kind, b.fields || {}, r.lang, today());
     if (next.desc && now.desc) next.desc = { ...next.desc };
-    for (const k of ["logo", "photos", "id"]) if (now[k]) next[k] = now[k];
+    for (const k of ["logo", "photos", "id", "shut"]) if (now[k]) next[k] = now[k];
     need(r.status !== "removed", "removed"); r.draft = next; r.title = next.name || r.title; delete r.note; if (safe) { need(await safe.count("e", r.id, 20), "tooMany"); r.safe = await safe.check(r, { edit: true, file: r.kind === "claim" ? await fileOf(r.target) : null }); }
     if (r.status !== "live" && r.status !== "unverified") r.status = r.safe && r.safe.level === "hold" ? "held" : "pending"; await store.set("rec/" + r.id, r); if (r.status !== "unverified") await enqueue(r); return { ok: true };
   }
@@ -148,13 +149,15 @@ export function makeCore({ store, env = {}, clock = () => new Date(), known = {}
   async function erase(r) {
     await Promise.all([store.del("rec/" + r.id), store.del("queue/" + r.id), store.del("pub/" + (r.kind === "claim" ? "claim/" : "") + r.id), r.kind === "reply" ? store.del(`reply/${r.target}/${r.id}`) : null]);
     if (r.kind === "request") for (const k of await store.list(`reply/${r.id}/`)) await store.del(k);
-    await forgetImages(imgs(r.pub), imgs(r.draft));
+    await forgetImages(imgs(r.pub), imgs(r.draft)); if (r.kind === "event") await rsvp.drop(r.id, r.title, (r.pub || {}).date || "");
   }
+  // The organiser closes or reopens the replies, or takes one name off his list. Needs his private link and a page that is online.
+  async function guests(b) { const r = await rec(b.id, b.key); need(r.kind === "event" && r.status === "live" && r.pub && r.pub.rsvp, "kind"); if (b.do === "out") await rsvp.out(r.id, b.g); else { need(["shut", "open"].includes(b.do), "action"); const p = await store.get("pub/" + r.id); need(p, "notFound"); for (const x of [p, r.pub, r.draft].filter(Boolean)) if (b.do === "shut") x.shut = 1; else delete x.shut; await store.set("pub/" + r.id, p); await store.set("rec/" + r.id, r); } return { ok: true, going: await rsvp.list(r.id), shut: !!r.pub.shut }; }
   async function remove(b) { await erase(await rec(b.id, b.key)); return { ok: true }; }
 
   // What the public site shows: approved items only, no private field.
   async function live() {
-    const t = today(), off = safe ? await safe.hidden() : ((await store.get("sfcfg")) || {}).off || [], items = (await all("pub/")).filter(x => !(x.expires && x.expires < t) && !(x.date && x.date < t) && !off.includes(x.id)).map(({ how, ver, ...x }) => ver && ver.until >= t ? { ...x, ver: ver.on } : x);
+    const t = today(), off = safe ? await safe.hidden() : ((await store.get("sfcfg")) || {}).off || [], items = (await all("pub/")).filter(x => !(x.expires && x.expires < t) && !(x.date && x.date < (x.kind === "event" ? new Date(+clock() - 6 * 36e5).toISOString().slice(0, 10) : t)) && !off.includes(x.id)).map(({ how, ver, ...x }) => ver && ver.until >= t ? { ...x, ver: ver.on } : x);
     const replies = await Promise.all(items.filter(x => x.kind === "ask").map(async x => [x.id, (await all(`reply/${x.id}/`)).sort((a, b) => a.on < b.on ? -1 : 1).map(({ name, msg, on, biz }) => ({ name, msg, on, biz }))]));
     const m = Object.fromEntries(replies);
     return { items: items.map(x => x.kind === "ask" ? { ...x, replies: m[x.id] } : x), ...(off.length ? { off } : {}) };
@@ -168,7 +171,7 @@ export function makeCore({ store, env = {}, clock = () => new Date(), known = {}
     if (b.action === "list") {
       const q = await store.list("queue/"), waiting = (await Promise.all(q.map(k => store.get("rec/" + k.slice(6))))).filter(Boolean); for (const r of waiting) { delete r.key; delete r.vt; delete r.who; r.pics = await looks(r); if (safe) r.by = await safe.about(r.priv.owner_email); if (r.kind === "claim") { r.file = await fileOf(r.target); r.owners = (await ownersOf(r.target)).filter(x => x.claim !== r.id).length; } } for (const r of waiting) if (safe) Object.assign(r, safe.lane(r, r.by)); const held = r => r.status === "held" || r.appeal && !r.appeal.no ? 0 : 1; waiting.sort((a, b2) => held(a) - held(b2) || (b2.risk || 0) - (a.risk || 0) || (a.created < b2.created ? -1 : 1));
       const subs = await all("sub/"), pubs = await all("pub/");
-      return { waiting, live: pubs.map(x => ({ id: x.claim || x.id, page: x.id, name: x.name || (known[x.id] || [])[0], kind: x.kind, city: x.city, on: x.screened_on, ver: x.ver, how: x.how, biz: ["claimed", "biz"].includes(x.kind) })).concat((await all("reply/")).map(x => ({ id: x.id, name: x.name + ": " + x.msg.slice(0, 60), kind: "reply", on: x.on }))), subs: { alert: subs.filter(s => s.kind === "alert").length, digest: subs.filter(s => s.kind === "digest").length }, email: !!(env.RESEND_API_KEY && env.MAIL_FROM && env.MAIL_POSTAL), ...(alertStats ? { al: await alertStats() } : {}) };
+      return { waiting, live: (await Promise.all(pubs.map(async x => x.rsvp ? { ...x, nGo: (await rsvp.list(x.id)).length } : x))).map(x => ({ ...(x.rsvp ? { going: x.nGo } : {}), id: x.claim || x.id, page: x.id, name: x.name || (known[x.id] || [])[0], kind: x.kind, city: x.city, on: x.screened_on, ver: x.ver, how: x.how, biz: ["claimed", "biz"].includes(x.kind) })).concat((await all("reply/")).map(x => ({ id: x.id, name: x.name + ": " + x.msg.slice(0, 60), kind: "reply", on: x.on }))), subs: { alert: subs.filter(s => s.kind === "alert").length, digest: subs.filter(s => s.kind === "digest").length }, email: !!(env.RESEND_API_KEY && env.MAIL_FROM && env.MAIL_POSTAL), ...(alertStats ? { al: await alertStats() } : {}) };
     }
     // Several at once: only those the server itself finds quick, looked at again at this moment.
     if (b.action === "approvemany") { need(safe && Array.isArray(b.ids), "action"); const done = [], left = []; for (const id of b.ids.slice(0, 40)) { const r = /^[a-z0-9-]{3,90}$/.test(id) && await store.get("rec/" + id), on = r && await store.get("queue/" + id); if (on) r.pics = await looks(r); if (!on || safe.lane(r, await safe.about(r.priv.owner_email)).lane !== "quick") { left.push(id); continue; } delete r.pics; await publish(r, "desk"); done.push(id); } return { ok: true, done, left }; }
@@ -194,7 +197,7 @@ export function makeCore({ store, env = {}, clock = () => new Date(), known = {}
   // The private link cannot be written again (only its mark is kept), so the message says where to find it.
   const back = () => null;
   // Off the site everywhere at once: lists, search, alerts and shared pages all read the public copy.
-  async function takeDown(r, why) { await Promise.all([store.del("pub/" + (r.kind === "claim" ? "claim/" : "") + r.id), store.del("queue/" + r.id), r.kind === "reply" ? store.del(`reply/${r.target}/${r.id}`) : null]); for (const i of imgs(r.pub)) { const q = await store.get("pic/" + i) || {}; await store.set("pic/" + i, { k: rnd(15), on: today(), h: q.h }); } r.status = "removed"; r.why = why; r.done = clock().toISOString(); r.pub = r.pub || r.draft; await store.set("rec/" + r.id, trim(r)); }
+  async function takeDown(r, why) { await Promise.all([store.del("pub/" + (r.kind === "claim" ? "claim/" : "") + r.id), store.del("queue/" + r.id), r.kind === "reply" ? store.del(`reply/${r.target}/${r.id}`) : null]); for (const i of imgs(r.pub)) { const q = await store.get("pic/" + i) || {}; await store.set("pic/" + i, { k: rnd(15), on: today(), h: q.h }); } r.status = "removed"; r.why = why; r.done = clock().toISOString(); r.pub = r.pub || r.draft; await store.set("rec/" + r.id, trim(r)); if (r.kind === "event" && why !== "reports") await rsvp.drop(r.id, r.title, (r.pub || {}).date || ""); }
   // Reports from several people: hidden first, looked at next.
   async function hold(id) { const r = await store.get("rec/" + id); if (!r || !r.pub || r.status !== "live") return false; await takeDown(r, "reports"); r.status = "held"; r.draft = r.draft || r.pub; await store.set("rec/" + r.id, r); await enqueue(r); return true; }
   async function publish(r, by) { const t = today();
@@ -203,7 +206,7 @@ export function makeCore({ store, env = {}, clock = () => new Date(), known = {}
         const was = r.pub, k = r.kind === "claim" ? "pub/claim/" + r.id : "pub/" + r.id, now = await store.get(k), old = imgs(r.pub); r.pub = { ...(r.draft || r.pub) }; delete r.draft; const firm = p => JSON.stringify([p.name, p.contact, p.address]), keep = now && now.ver && was && firm(was) === firm(r.pub) ? { ver: now.ver, how: now.how } : {};
         const p = { ...r.pub, ...keep, screened_on: t, consent_on: r.created.slice(0, 10) }; await seen(r.pub);
         if (r.kind === "claim") await store.set("pub/claim/" + r.id, { ...p, kind: "claimed", id: r.target, claim: r.id }); else await store.set("pub/" + r.id, { ...p, id: r.id });
-        await forgetImages(old.filter(i => i && !imgs(r.pub).includes(i)));
+        await forgetImages(old.filter(i => i && !imgs(r.pub).includes(i))); if (r.kind === "event" && now && was && ["date", "time", "venue"].some(f => was[f] !== r.pub[f])) await rsvp.moved(r.id, r.pub);
       }
       const first = r.status !== "live"; r.status = "live"; r.done = clock().toISOString(); if (by === "trusted") r.auto = 1; delete r.note; delete r.why; if (r.appeal) r.appeal.no = t; await store.set("rec/" + r.id, r); await store.del("queue/" + r.id); if (safe) { if (first && by !== "back") await safe.note(r, "ok"); if (by === "trusted") await safe.log("published without waiting (trusted)", r.id, r.title, "site"); } if (safe && by !== "back") await safe.say(r, "l", "", [safe.T(r.lang).lA, `${env.SITE || ""}/b/${r.kind === "claim" ? r.target : r.kind === "reply" ? r.target : r.id}`]); await notify("approved", r); return { ok: true };
   }
@@ -215,9 +218,9 @@ export function makeCore({ store, env = {}, clock = () => new Date(), known = {}
   const autos = async () => (await all("rec/")).filter(r => r.auto && r.status === "live" && r.done > new Date(+clock() - 30 * 864e5).toISOString()).sort((a, b) => a.done < b.done ? 1 : -1).slice(0, 40).map(r => ({ id: r.id, page: r.kind === "reply" ? r.target : r.id, title: r.title, kind: r.kind, on: r.done.slice(0, 10) }));
   const badges = async () => (await all("pub/")).filter(p => p.how && ["claimed", "biz"].includes(p.kind) || p.kind === "claimed").map(p => ({ id: p.claim || p.id, page: p.id, name: p.name || (known[p.id] || [])[0], how: p.how, ver: p.ver })).sort((a, b) => ((a.ver || {}).until || "9").localeCompare((b.ver || {}).until || "9"));
   // Every hour: confirmation links that could not leave, and what is kept too long.
-  async function tick() { let sent = 0, gone = 0; const d = n => new Date(+clock() - n * 864e5).toISOString().slice(0, 10); for (const k of await store.list("rec/")) { const r = await store.get(k); if (!r) continue; const on = (r.done || r.created || "").slice(0, 10);
+  async function tick() { let sent = 0, gone = 0; const guests = await rsvp.tick().catch(e => e.message); const d = n => new Date(+clock() - n * 864e5).toISOString().slice(0, 10); for (const k of await store.list("rec/")) { const r = await store.get(k); if (!r) continue; const on = (r.done || r.created || "").slice(0, 10);
       if (r.status === "unverified" && on < d(7) || ["rejected", "removed"].includes(r.status) && on < d(90) && !(r.appeal && !r.appeal.no)) { await erase(r); gone++; continue; }
       if (safe && safe.ready && r.late && r.status === "unverified" && sent < 20) { const t = rnd(18); r.vt = sha(t); if (await verifyLink(r, t)) { delete r.late; await store.set(k, r); sent++; } }
-      if (r.who && (r.whoOn || "") < d(30)) { delete r.who; delete r.whoOn; await store.set(k, r); } } return { sent, gone }; }
-  return { stat4: alertStats, guard, verify, appeal, hold, tick, mayShow, act, badges, downAll, upAll, autos, submit, mine, edit, image, remove, live, hit, desk, stats, all, today };
+      if (r.who && (r.whoOn || "") < d(30)) { delete r.who; delete r.whoOn; await store.set(k, r); } } return { sent, gone, guests }; }
+  return { rsvp, guests, stat4: alertStats, guard, verify, appeal, hold, tick, mayShow, act, badges, downAll, upAll, autos, submit, mine, edit, image, remove, live, hit, desk, stats, all, today };
 }

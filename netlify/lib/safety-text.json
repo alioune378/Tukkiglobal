@@ -9,7 +9,14 @@
   "nS": "Our answer about your post",
   "nB": "We could not accept “{t}” as it is. The private link you received when you sent it shows the reason and lets you correct it or ask for a second look.",
   "oS": "Your page was taken off My African Network",
-  "oB": "“{t}” is no longer on the site. The private link you received when you sent it shows the reason and lets you ask for a second look."
+  "oB": "“{t}” is no longer on the site. The private link you received when you sent it shows the reason and lets you ask for a second look.",
+  "gS": "You are on the list",
+  "gB": "You said you are coming to “{t}”. The organizer sees your name and your email. We erase both when the event is over. If you change your mind, or if this was not you, take your name off here.",
+  "gA": "Take my name off",
+  "wS": "An event was cancelled",
+  "wB": "“{t}” is no longer on My African Network, so it may be cancelled. Your name and email are erased. Ask the organizer if you are unsure.",
+  "cS": "An event has changed",
+  "cB": "“{t}” has a new date, time or place:"
  },
  "fr": {
   "vS": "Confirmez votre courriel pour My African Network",
@@ -21,7 +28,14 @@
   "nS": "Notre réponse sur votre publication",
   "nB": "Nous n’avons pas pu accepter « {t} » tel quel. Le lien privé reçu lors de l’envoi montre la raison et permet de corriger ou de demander un second avis.",
   "oS": "Votre page a été retirée de My African Network",
-  "oB": "« {t} » n’est plus sur le site. Le lien privé reçu lors de l’envoi montre la raison et permet de demander un second avis."
+  "oB": "« {t} » n’est plus sur le site. Le lien privé reçu lors de l’envoi montre la raison et permet de demander un second avis.",
+  "gS": "Vous êtes sur la liste",
+  "gB": "Vous avez dit que vous venez à « {t} ». L’organisateur voit votre nom et votre courriel. Nous effaçons les deux quand l’événement est terminé. Si vous changez d’avis, ou si ce n’était pas vous, retirez votre nom ici.",
+  "gA": "Retirer mon nom",
+  "wS": "Un événement a été annulé",
+  "wB": "« {t} » n’est plus sur My African Network : il est peut-être annulé. Votre nom et votre courriel sont effacés. En cas de doute, demandez à l’organisateur.",
+  "cS": "Un événement a changé",
+  "cB": "« {t} » a une nouvelle date, une nouvelle heure ou un nouveau lieu :"
  },
  "es": {
   "vS": "Confirma tu correo para My African Network",
@@ -33,7 +47,14 @@
   "nS": "Nuestra respuesta sobre tu publicación",
   "nB": "No hemos podido aceptar «{t}» tal como está. El enlace privado que recibiste al enviarlo muestra el motivo y permite corregirlo o pedir una segunda revisión.",
   "oS": "Tu página se ha retirado de My African Network",
-  "oB": "«{t}» ya no está en el sitio. El enlace privado que recibiste al enviarlo muestra el motivo y permite pedir una segunda revisión."
+  "oB": "«{t}» ya no está en el sitio. El enlace privado que recibiste al enviarlo muestra el motivo y permite pedir una segunda revisión.",
+  "gS": "Estás en la lista",
+  "gB": "Has dicho que vas a «{t}». El organizador ve tu nombre y tu email. Borramos los dos cuando termina el evento. Si cambias de idea, o si no fuiste tú, quita tu nombre aquí.",
+  "gA": "Quitar mi nombre",
+  "wS": "Un evento se ha cancelado",
+  "wB": "«{t}» ya no está en My African Network: puede que se haya cancelado. Tu nombre y tu email están borrados. Si tienes dudas, pregunta al organizador.",
+  "cS": "Un evento ha cambiado",
+  "cB": "«{t}» tiene nueva fecha, hora o lugar:"
  },
  "pt": {
   "vS": "Confirme o seu email para My African Network",
@@ -45,7 +66,14 @@
   "nS": "A nossa resposta sobre a sua publicação",
   "nB": "Não pudemos aceitar “{t}” tal como está. A ligação privada que recebeu no envio mostra o motivo e permite corrigir ou pedir uma segunda análise.",
   "oS": "A sua página foi retirada de My African Network",
-  "oB": "“{t}” já não está no site. A ligação privada que recebeu no envio mostra o motivo e permite pedir uma segunda análise."
+  "oB": "“{t}” já não está no site. A ligação privada que recebeu no envio mostra o motivo e permite pedir uma segunda análise.",
+  "gS": "Está na lista",
+  "gB": "Disse que vai a «{t}». O organizador vê o seu nome e o seu email. Apagamos os dois quando o evento termina. Se mudar de ideias, ou se não foi você, retire o seu nome aqui.",
+  "gA": "Retirar o meu nome",
+  "wS": "Um evento foi cancelado",
+  "wB": "«{t}» já não está em My African Network: pode ter sido cancelado. O seu nome e email foram apagados. Em caso de dúvida, pergunte ao organizador.",
+  "cS": "Um evento mudou",
+  "cB": "«{t}» tem nova data, hora ou local:"
  },
  "it": {
   "vS": "Conferma la tua email per My African Network",
@@ -57,7 +85,14 @@
   "nS": "La nostra risposta sulla tua pubblicazione",
   "nB": "Non abbiamo potuto accettare “{t}” così com’è. Il link privato ricevuto all’invio mostra il motivo e permette di correggere o chiedere un secondo esame.",
   "oS": "La tua pagina è stata tolta da My African Network",
-  "oB": "“{t}” non è più sul sito. Il link privato ricevuto all’invio mostra il motivo e permette di chiedere un secondo esame."
+  "oB": "“{t}” non è più sul sito. Il link privato ricevuto all’invio mostra il motivo e permette di chiedere un secondo esame.",
+  "gS": "Sei nella lista",
+  "gB": "Hai detto che verrai a «{t}». L’organizzatore vede il tuo nome e la tua email. Cancelliamo entrambi quando l’evento è finito. Se cambi idea, o se non eri tu, togli il tuo nome qui.",
+  "gA": "Togli il mio nome",
+  "wS": "Un evento è stato annullato",
+  "wB": "«{t}» non è più su My African Network: forse è stato annullato. Il tuo nome e la tua email sono cancellati. Se hai dubbi, chiedi all’organizzatore.",
+  "cS": "Un evento è cambiato",
+  "cB": "«{t}» ha una nuova data, ora o luogo:"
  },
  "de": {
   "vS": "Bestätige deine E-Mail für My African Network",
@@ -69,7 +104,14 @@
   "nS": "Unsere Antwort zu deinem Beitrag",
   "nB": "Wir konnten „{t}“ so nicht annehmen. Der private Link, den du beim Senden bekommen hast, zeigt den Grund und lässt dich korrigieren oder eine zweite Prüfung verlangen.",
   "oS": "Deine Seite wurde von My African Network entfernt",
-  "oB": "„{t}“ ist nicht mehr auf der Seite. Der private Link, den du beim Senden bekommen hast, zeigt den Grund und lässt dich eine zweite Prüfung verlangen."
+  "oB": "„{t}“ ist nicht mehr auf der Seite. Der private Link, den du beim Senden bekommen hast, zeigt den Grund und lässt dich eine zweite Prüfung verlangen.",
+  "gS": "Du stehst auf der Liste",
+  "gB": "Du hast zugesagt für „{t}“. Der Veranstalter sieht deinen Namen und deine E-Mail. Wir löschen beides, wenn die Veranstaltung vorbei ist. Wenn du es dir anders überlegst oder das nicht du warst, nimm deinen Namen hier heraus.",
+  "gA": "Meinen Namen entfernen",
+  "wS": "Eine Veranstaltung wurde abgesagt",
+  "wB": "„{t}“ ist nicht mehr auf My African Network und fällt vielleicht aus. Dein Name und deine E-Mail sind gelöscht. Frag im Zweifel den Veranstalter.",
+  "cS": "Eine Veranstaltung hat sich geändert",
+  "cB": "„{t}“ hat ein neues Datum, eine neue Uhrzeit oder einen neuen Ort:"
  },
  "nl": {
   "vS": "Bevestig je e-mail voor My African Network",
@@ -81,7 +123,14 @@
   "nS": "Ons antwoord over je bericht",
   "nB": "We konden “{t}” zo niet aannemen. De privélink die je bij het versturen kreeg, toont de reden en laat je verbeteren of een tweede beoordeling vragen.",
   "oS": "Je pagina is van My African Network gehaald",
-  "oB": "“{t}” staat niet meer op de site. De privélink die je bij het versturen kreeg, toont de reden en laat je een tweede beoordeling vragen."
+  "oB": "“{t}” staat niet meer op de site. De privélink die je bij het versturen kreeg, toont de reden en laat je een tweede beoordeling vragen.",
+  "gS": "Je staat op de lijst",
+  "gB": "Je hebt gezegd dat je naar “{t}” komt. De organisator ziet je naam en je e-mail. We wissen beide als het evenement voorbij is. Bedenk je je, of was jij dit niet, haal je naam dan hier weg.",
+  "gA": "Haal mijn naam weg",
+  "wS": "Een evenement is afgelast",
+  "wB": "“{t}” staat niet meer op My African Network en gaat misschien niet door. Je naam en e-mail zijn gewist. Vraag het bij twijfel aan de organisator.",
+  "cS": "Een evenement is veranderd",
+  "cB": "“{t}” heeft een nieuwe datum, tijd of plaats:"
  },
  "ar": {
   "vS": "أكّد بريدك لدى My African Network",
@@ -93,6 +142,13 @@
   "nS": "ردّنا بشأن منشورك",
   "nB": "لم نتمكن من قبول «{t}» كما هو. يوضح الرابط الخاص الذي تلقيته عند الإرسال السبب ويتيح لك التصحيح أو طلب مراجعة ثانية.",
   "oS": "أُزيلت صفحتك من My African Network",
-  "oB": "لم يعد «{t}» على الموقع. يوضح الرابط الخاص الذي تلقيته عند الإرسال السبب ويتيح لك طلب مراجعة ثانية."
+  "oB": "لم يعد «{t}» على الموقع. يوضح الرابط الخاص الذي تلقيته عند الإرسال السبب ويتيح لك طلب مراجعة ثانية.",
+  "gS": "أنت على القائمة",
+  "gB": "قلت إنك ستحضر «{t}». يرى المنظم اسمك وبريدك الإلكتروني. نمحوهما عند انتهاء الفعالية. إذا غيّرت رأيك، أو لم تكن أنت، فاحذف اسمك هنا.",
+  "gA": "احذف اسمي",
+  "wS": "أُلغيت فعالية",
+  "wB": "لم تعد «{t}» على My African Network، وربما أُلغيت. مُحي اسمك وبريدك. إن كان لديك شك فاسأل المنظم.",
+  "cS": "تغيّرت فعالية",
+  "cB": "لـ«{t}» تاريخ أو وقت أو مكان جديد:"
  }
 }

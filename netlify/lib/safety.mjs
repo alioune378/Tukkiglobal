@@ -14,7 +14,7 @@ export const totp = (secret, step) => { const c = Buffer.alloc(8); c.writeBigUIn
 // An IPv6 home has a whole /64: the mark is made from that part.
 const net = ip => { ip = String(ip || ""); if (!ip.includes(":")) return ip; const [a, b = ""] = ip.split("::"), l = a.split(":"), r = b ? b.split(":") : []; return [...l, ...Array(Math.max(0, 8 - l.length - r.length)).fill("0"), ...r].slice(0, 4).join(":"); };
 // Every part of the site that can be stopped alone, at once, from the Trust and Safety page.
-export const KINDS = ["business", "claim", "organization", "event", "job", "opportunity", "request", "reply", "offer", "notice"], PARTS = [...KINDS, "pictures", "reports", "suggest", "alerts", "mail", "push", "imports", "translate"];
+export const KINDS = ["business", "claim", "organization", "event", "job", "opportunity", "request", "reply", "offer", "notice"], PARTS = [...KINDS, "rsvp", "pictures", "reports", "suggest", "alerts", "mail", "push", "imports", "translate"];
 // Jobs that cost computing time look here first: a switch, or the brake of watch.mjs when the month's budget is used.
 export const halted = async (store, part) => ((await store.get("brake") || {}).parts || []).includes(part) || ((await store.get("sfcfg") || {}).stop || []).includes(part) ;
 // A picture is refused when it is not only a picture: a page, a script or a program inside, wrong sums, or a small file that unfolds into a giant one.
