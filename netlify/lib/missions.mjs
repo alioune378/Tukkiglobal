@@ -23,6 +23,14 @@ export const LIST = {
   ZA: ["SouthAfrica", "ZAF", "3051 Massachusetts Avenue NW, Washington, DC 20008|2022324400"], SS: ["SouthSudan", "SSD", "1015 31st Street NW, Suite 300, Washington, DC 20007|2022937940"], SD: ["Sudan", "SDN", "2210 Massachusetts Avenue NW, Washington, DC 20008|2023388565"], TZ: ["TanzaniaUnitedRepublicof", "TZA", "1232 22nd Street NW, Washington, DC 20037|2028841080"],
   TG: ["Togo", "TGO", "2208 Massachusetts Avenue NW, Washington, DC 20008|2022344212"], TN: ["Tunisia", "TUN", "1515 Massachusetts Avenue NW, Washington, DC 20005|2028621850"], UG: ["Uganda", "UGA", "5911 16th Street NW, Washington, DC 20011|2027260416"], ZM: ["Zambia", "ZMB", "2200 R Street NW, Washington, DC 20008|2022344009"], ZW: ["Zimbabwe", "ZWE", "1608 New Hampshire Avenue NW, Washington, DC 20009|2023327100"] };
 
+// Pages of the State Department opened and read by hand on SEED_ON, because its server may refuse ours. Used until our own reading works, 180 days at most. "city, st | phone | ext | email"
+const SEED_ON = "2026-12-26", SEED = {
+  SN: ["Washington, DC|2022340540||contact@ambasenegal-us.org", "Houston, TX|7137063300", "New York, NY|9174938950"], NG: ["Washington, DC|2028007201|100", "Atlanta, GA|7703946261", "New York, NY|2128080301"], ZA: ["Washington, DC|2409375760", "Los Angeles, CA|3236510902", "New York, NY|2126922401"],
+  SO: ["Washington, DC|2028539164||info@somaliembassydc.net"], ET: ["Washington, DC|2023641200||consular@ethiopianembassy.org", "Los Angeles, CA|2133656651|100|info@ethioconsulatela.org", "St. Paul, MN|9522978645||minnesota.consulate@mfa.gov.et"], GH: ["Washington, DC|2027090568||consul.washington@mfa.gov.gh", "New York, NY|2128321300|100|consular@ghanaconsulatenewyork.org", "Worcester, MA|5083732269"],
+  KE: ["Washington, DC|2023876101||immigration@kenyaembassy.com", "Los Angeles, CA|2133022580||immigration@kenyaconsulatela.com", "New York, NY|2124214741"], CM: ["Washington, DC|2022658790||mail@cameroonembassyusa.org"], CI: ["Washington, DC|2027970300||info@ambacidc.org"], GN: ["Washington, DC|2029864300", "New York, NY|2126878115"], ML: ["Washington, DC|2023322249||info@ambamali-us.ml"] };
+const old22 = (c, l) => { const [adr, p] = LIST[c][2].split("|"), o = adr && l.find(y => y.phone === "+1" + p); if (o && adr.includes(o.city + ", " + o.st)) { o.address = adr; o.adr22 = 1; } return l; };
+const seed = c => old22(c, SEED[c].map(x => { const [w, p, ext, email] = x.split("|"), [city, st] = w.split(", "); return { city, st, type: st === "DC" ? "emb" : "cons", phone: "+1" + p, ...(ext ? { ext } : {}), ...(email ? { email } : {}) }; }));
+
 const ENT = { amp: "&", nbsp: " ", quot: '"', apos: "'", lt: " ", gt: " ", rsquo: "’", eacute: "é", egrave: "è", ocirc: "ô", ccedil: "ç", acirc: "â", icirc: "î", agrave: "à", ecirc: "ê", Eacute: "É", Ocirc: "Ô", ndash: "-" };
 const unent = s => s.replace(/&#(x?)([0-9a-f]+);/gi, (m, h, n) => { const c = parseInt(n, h ? 16 : 10); return c > 31 && c < 0x10ffff ? String.fromCodePoint(c) : " "; }).replace(/&(\w+);/g, (m, k) => ENT[k] ?? " ");
 // HTML → lines. "¶" ends a paragraph, "#" opens a heading, a mail link leaves its address.
@@ -32,8 +40,8 @@ const MAIL = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i, mail = s => { const m = M
 
 export function readUS(html) { const L = lines(html), a = L.findIndex(x => /Foreign Consular Office Contact Information/i.test(x)); if (a < 0) return null; const out = []; let o = null;
   for (const x0 of L.slice(a + 1)) { if (/^(# |Privacy\b|You are about to leave)/i.test(x0)) break; for (const x of x0.split(/(?=\b(?:Telephone|Phone|Tel|Fax|Email)\b)|(?=⟦)/)) { const s = x.trim().replace(/[;,]$/, ""), m = /^([A-Z][A-Za-zé .'’-]{2,30}),? (D\.C\.?|[A-Z]{2})(?![A-Za-z])(?: ?[-(:].*)?$/.exec(s);
-    if (m) { o = { city: m[1].trim(), st: m[2].replace(/\./g, ""), type: /^Washington$/.test(m[1].trim()) ? "emb" : "cons" }; out.push(o); continue; } if (!o) continue; if (/^(Telephone|Phone|Tel)\b/i.test(s) && !o.phone) Object.assign(o, tel(s)); else if (/⟦/.test(s) && !o.email) { const e = mail(s); if (e) o.email = e; } } }
-  return out.filter(x => x.phone || x.email); }
+    if (m) { o = { city: m[1].trim(), st: m[2].replace(/\./g, ""), type: /^Washington$/.test(m[1].trim()) ? "emb" : "cons" }; out.push(o); continue; } if (!o) continue; if (/Permanent Mission|United Nations/i.test(s)) o.un = 1; if (/^(Telephone|Phone|Tel)\b/i.test(s) && !o.phone) Object.assign(o, tel(s)); else if (/⟦/.test(s) && !o.email) { const e = mail(s); if (e) o.email = e; } } }
+  return out.filter(x => (x.phone || x.email) && !x.un); }
 
 export function readCA(html) { const L = lines(html), on = (L.join(" ").match(/updated on ([A-Z][a-z]+ \d{1,2}, \d{4})/) || [])[1], P = [[]]; for (const x of L) if (x === "¶") P.push([]); else P.at(-1).push(x); const B = P.filter(p => p.length), out = []; let sec = "";
   for (let i = 0; i < B.length; i++) { const p = B[i]; if (p[0].startsWith("# ")) { const h = p[0].slice(2); sec = /^Diplomatic Mission/i.test(h) ? "emb" : /^Consular post/i.test(h) ? "cons" : ""; if (p.length < 2) continue; } if (!sec) continue; const k = p.findIndex(x => /^(Phone|Tel(ephone)?)\b/i.test(x)); if (k < 0) continue;
@@ -52,16 +60,19 @@ export function makeMissions({ store, clock = () => new Date(), fetch: f = fetch
         if (k === "us" && x) x = { l: x }; const old = (d.c[c] || {})[k], tr = d.tr[c + k] || { n: 0 };
         // An unreadable page changes nothing. A page that suddenly lists nobody is believed only the third time.
         if (!x || !x.l.length && old && old.l.length && tr.n < 2) { d.tr[c + k] = { on: today(), n: tr.n + 1, err: err || "empty" }; r.bad++; r.err.push(c + k + " " + (err || "empty")); if (!x) miss++; continue; } miss = 0; delete d.tr[c + k];
-        if (k === "us") { const [adr, p] = LIST[c][2].split("|"), o = adr && x.l.find(y => y.phone === "+1" + p); if (o && adr.includes(o.city + ", " + o.st)) { o.address = adr; o.adr22 = 1; } } for (const o of x.l) if (o.site) sites.push(o);
+        if (k === "us") old22(c, x.l); for (const o of x.l) if (o.site) sites.push(o);
         d.c[c] = { ...d.c[c], [k]: { v: V, on: today(), ...(x.on ? { at: x.on } : {}), l: x.l } }; r[k]++; } };
     await Promise.all([side("us"), side("ca")]);
     // A website that is gone, for sale or taken over is not passed on.
     if (visit) await Promise.all(sites.map(async o => { const v = await visit("http://" + o.site).catch(() => ({})); if (["gone", "nohost", "sale", "taken"].includes(v.st)) delete o.site; else if (v.st === "ok" && /^https:/.test(v.to || "")) o.tls = 1; }));
     if (r.us + r.ca + r.bad) await store.set("mi", d); return r; }
   // What readers see: only what was read in the last 60 days.
-  async function pub() { const d = await store.get("mi") || { c: {} }, c = {}; for (const [k, v] of Object.entries(d.c)) { for (const s of ["us", "ca"]) if (v[s] && age(v[s].on) <= 60) (c[k] = c[k] || {})[s] = { ...v[s], src: s, url: s === "us" ? US(LIST[k][0]) : CA(LIST[k][1]) };
-      // The Washington embassy that also serves Canada is on the Canadian list: it answers for the US while the American page has not been read.
-      const far = ((c[k] || {}).ca || { l: [] }).l.filter(o => o.away); if (far.length && !(c[k].us && c[k].us.l.length)) c[k].us = { ...c[k].ca, l: far.map(({ away, ...o }) => o) }; } return { c, src: SRC }; }
+  async function pub() { const d = await store.get("mi") || { c: {}, tr: {} }, c = {}; for (const [k, v] of Object.entries(d.c)) { for (const s of ["us", "ca"]) if (v[s] && age(v[s].on) <= 60) (c[k] = c[k] || {})[s] = { ...v[s], src: s, url: s === "us" ? US(LIST[k][0]) : CA(LIST[k][1]) };
+      // While the American page has not been read by us: our reading by hand, then the Washington embassy that also serves Canada (on the Canadian list), then a link to the page itself.
+      if (c[k] && !(c[k].us && c[k].us.l.length)) fill(k, c[k]); }
+    for (const k of Object.keys(LIST)) if (!c[k]) fill(k, c[k] = {});
+    const e = Object.entries(d.tr || {}); return { c, src: SRC, read: { us: Object.values(d.c).filter(x => x.us).length, ca: Object.values(d.c).filter(x => x.ca).length, err: [...new Set(e.map(([k, v]) => k.slice(2) + " " + v.err))].slice(0, 6) } }; }
+  function fill(k, x) { if (x.us) return; const far = (x.ca || { l: [] }).l.filter(o => o.away); if (SEED[k] && age(SEED_ON) <= 180) x.us = { on: SEED_ON, src: "us", url: US(LIST[k][0]), l: seed(k) }; else if (far.length) x.us = { ...x.ca, l: far.map(({ away, ...o }) => o) }; else x.us = { on: "", src: "us", url: US(LIST[k][0]), l: [], link: 1 }; }
   async function state() { const d = await store.get("mi") || { c: {}, tr: {} }, n = k => Object.values(d.c).filter(x => x[k]).length, o = k => Object.values(d.c).reduce((a, x) => a + (x[k] ? x[k].l.length : 0), 0), l = Object.values(d.c).flatMap(x => ["us", "ca"].map(k => x[k] && x[k].on)).filter(Boolean).sort(); return { us: n("us"), ca: n("ca"), nus: o("us"), nca: o("ca"), old: l[0] || "", bad: Object.entries(d.tr || {}).map(([k, v]) => [k, v.err]).slice(0, 12), nBad: Object.keys(d.tr || {}).length }; }
   return { run, pub, state };
 }

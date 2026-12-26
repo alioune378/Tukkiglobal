@@ -15,7 +15,7 @@ export async function handle(req, core, { store, geo, intel, biz, places, later,
       if (path === "biz") { const id = url.searchParams.get("id"), cc = (url.searchParams.get("cc") || "").toUpperCase(); if (id) { const x = await biz.byId(id); return x ? J(x, 200, { "netlify-cdn-cache-control": "public, s-maxage=300", "netlify-vary": "query" }) : J({ error: "notFound" }, 404); } const d = await biz.pub(cc === "ALL" ? "all" : cc); return J(d, 200, { "cache-control": "public, max-age=300", "netlify-cdn-cache-control": "public, s-maxage=600, stale-while-revalidate=3600", "netlify-vary": "query=cc|v" }); }
       if (path === "ticket" && safe) return J(await safe.ticket());
       if (path === "push-key") return J({ key: push ? await push.pub() : "" }, 200, { "cache-control": "public, max-age=3600" });
-      if (path === "embassies" && emb) { const d = await emb.pub(); return J(d, 200, Object.keys(d.c).length ? { "cache-control": "public, max-age=600", "netlify-cdn-cache-control": "public, s-maxage=3600", "netlify-vary": "query=none" } : {}); }
+      if (path === "embassies" && emb) { const d = await emb.pub(); return J(d, 200, d.read.ca > 40 ? { "cache-control": "public, max-age=600", "netlify-cdn-cache-control": "public, s-maxage=3600", "netlify-vary": "query=none" } : {}); }
       if (path === "biz-health") return J(await biz.health());
       if (path === "health") return J(await intel.health());
       const P = k => (url.searchParams.get(k) || "").slice(0, 120), CD = { "cache-control": "public, max-age=3600", "netlify-cdn-cache-control": "public, s-maxage=86400", "netlify-vary": "query" };

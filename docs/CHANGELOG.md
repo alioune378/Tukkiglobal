@@ -7,6 +7,7 @@
 - New page `/en/embassies/us/<city>` and `/ca/<city>` in eight languages: the African embassies and consulates in the United States and Canada, one tap to call, write, open the website or find the way. In the menu, Explore, the search box and My Space ("Your embassy").
 - Sources, read by the server (`netlify/lib/missions.mjs`, function `missions`, four times an hour until all are read): US State Department for the US, Government of Québec protocol directory for Ottawa and Québec. Every page again after 7 days. An unreadable page changes nothing, an office unread for 60 days disappears, names of diplomats are never kept.
 - Washington street addresses come from the Congressional Directory of October 2022, only where the phone is still the same, and the page says so.
+- The State Department page refuses or is slow for our server at times: eleven countries were read by hand on 26 December, the others show the Washington embassy of the Canadian list or a link to the official page. `/api/embassies` says what fails.
 - Not covered: consulates in the other Canadian provinces (link to the federal list) and other countries.
 - Tests: `test_missions.mjs` (24, part of the gate), `test_embassies.py` (21).
 

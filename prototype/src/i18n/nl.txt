@@ -899,5 +899,7 @@ em_fed=Federale lijst
 em_only=Voorlopig behandelen we de Verenigde Staten en Canada.
 em_ext=toestel {n}
 em_away=Deze ambassade is er ook voor Canada.
+em_link=De contactgegevens staan op de pagina van het Amerikaanse ministerie van Buitenlandse Zaken.
+em_open=Officiële contactgegevens openen
 em_mine=Jouw ambassade
 em_soon=We lezen de officiële lijsten. Kom over een paar uur terug of open de bron hieronder.
