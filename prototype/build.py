@@ -208,7 +208,7 @@ if V2 and not V2_PREVIEW and not FIXTURE:   # what the server needs to answer a 
     for slug, b in bodies.items():
         for u in set(re.findall(r'https?://[^\s"\'<>\\)\]]+', json.dumps(b, ensure_ascii=False))): _lk.setdefault(u.rstrip(".,;"), []).append(slug)
     (lib / "links.json").write_text(json.dumps({k: sorted(set(v))[:6] for k, v in sorted(_lk.items())}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
-    import hashlib as _h; (lib / "build.json").write_text(json.dumps({"index": _h.sha256(html.encode()).hexdigest()}) + "\n", encoding="utf-8")   # the hourly watch compares the live front page with this
+    import hashlib as _h; (lib / "build.json").write_text(json.dumps({"index": _h.sha256(html.encode()).hexdigest(), "app": _h.sha256((out.parent / "app.js").read_bytes()).hexdigest()}) + "\n", encoding="utf-8")   # the hourly watch compares the live front page with this
     (lib / "routes.mjs").write_text("// Copied by prototype/build.py from prototype/src/v2/routes.js. Do not edit here.\n" + (SRC / "routes.js").read_text(encoding="utf-8") + "export { toPath, fromPath, pageName, rtSlug, isRoute, RT_PLACE };\n", encoding="utf-8")
     # One switch for search engines: content/site.json. Closed = every file and every page says noindex.
     (out.parent / "_headers").write_text("# Written by prototype/build.py from content/site.json\n" + ("" if site["open_to_search"] else "/*\n  X-Robots-Tag: noindex, nofollow\n"), encoding="utf-8")

@@ -11,6 +11,8 @@
 - Not covered: consulates in the other Canadian provinces (link to the federal list) and other countries.
 - Tests: `test_missions.mjs` (24, part of the gate), `test_embassies.py` (21).
 
+- Hourly watch corrected: it called the front page changed at every look, because Netlify rewrites form tags. It now compares scripts, links, frames, handlers and words, names the part that differs, and checks the application file every six hours. Eight kinds of tampering tested.
+
 ## 25 December 2026: notifications, listing checks, cost warnings
 - Browser notifications in My Alerts: asked only by a tap, by city, country and subject, at once, daily or weekly, silent from 21:00 to 8:00, four a day at most, stopped in one tap. Encrypted for one browser, sent through the browser makers' free services. Works without email.
 - The founder can receive urgent warnings on his own device.
