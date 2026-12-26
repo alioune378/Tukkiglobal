@@ -2,6 +2,10 @@
 (Formerly ADUNYAA and TUKKI GLOBAL. Older entries use the names of their time and are kept as history.)
 
 
+## 25 December 2026, late night: faster directory rebuild
+
+- Putting the US directory together took 10 to 12 seconds, so the listing check passed Netlify's 15 seconds and was started again up to three times. Each name is now prepared once: same result, about six times faster (measured on 15,000 records). What does not fit in a run waits for the next one.
+
 ## 25 December 2026, night: replies to events (pilot cities)
 
 - Approved by the founder. An organizer in Columbus (US) or Montréal can let people say "I'm coming" on the event page, with a number of places if he wants. Off unless he ticks the box.
