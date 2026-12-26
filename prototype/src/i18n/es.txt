@@ -902,4 +902,4 @@ em_away=Esta embajada también atiende a Canadá.
 em_link=Los contactos están en la página del Departamento de Estado de EE. UU.
 em_open=Abrir los contactos oficiales
 em_mine=Tu embajada
-em_soon=Estamos leyendo las listas oficiales. Vuelve en unas horas o abre la fuente de abajo.
+em_soon=Todavía no tenemos los contactos de este país. Abre la lista oficial de abajo.
